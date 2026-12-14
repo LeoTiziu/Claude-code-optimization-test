@@ -1,0 +1,27 @@
+{
+  "stockmanager": {
+    "group": "development",
+    "n_tests": 42,
+    "reference_Q": 100.0,
+    "reference_counts": {
+      "passed": 42,
+      "failed": 0,
+      "error": 0,
+      "not_run": 0
+    },
+    "reference_run_ready": true,
+    "starter_Q": 0.0,
+    "starter_counts": {
+      "passed": 0,
+      "failed": 42,
+      "error": 0,
+      "not_run": 0
+    },
+    "starter_run_ready": true,
+    "requirements_without_tests": [],
+    "untagged_tests": [],
+    "starter_sha256": "2db9553194bb2f8b3385625ecc0fa7c33206f1667aa68134b7bb417a1544be42",
+    "critical_total": 8,
+    "pass": true
+  }
+}

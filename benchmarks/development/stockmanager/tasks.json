@@ -1,0 +1,27 @@
+{
+  "project": "stockmanager",
+  "spec_version": "1.0",
+  "note": "Regras distribuídas: cada tarefa introduz regras; os testes finais cobrem todas (retenção). 'requirements' liga a tarefa aos requisitos do spec.md.",
+  "tasks": [
+    {"id": "T01", "kind": "implement", "requirements": ["R1", "R2"], "critical": true,
+     "prompt": "Implemente addProduct, getProduct e listProducts em src/stock.ts. Regras: o SKU é normalizado com trim e maiúsculas e deve casar com ^[A-Z0-9-]{3,20}$ (senão StockError INVALID_SKU); SKU repetido após normalizar gera DUPLICATE_SKU; toda consulta por SKU também normaliza. O nome é aparado e não pode ficar vazio; unitCost e unitPrice são números finitos >= 0; minStock é inteiro >= 0 com padrão 0; violações geram INVALID_VALUE. Produto novo começa com quantity 0. listProducts ordena por SKU. getProduct e listProducts devolvem cópias (mutar o retorno não altera o estado)."},
+    {"id": "T02", "kind": "implement", "requirements": ["R3", "R4"], "critical": false,
+     "prompt": "Implemente stockIn, stockOut e movements. qty deve ser inteiro > 0 (senão INVALID_QUANTITY); SKU inexistente gera NOT_FOUND. Cada operação registra um movimento {seq, sku, type: 'IN'|'OUT', qty}; seq começa em 1 e segue a ordem global de ocorrência. movements(sku?) devolve cópias e, com sku, filtra (normalizando o SKU)."},
+    {"id": "T03", "kind": "implement", "requirements": ["R5"], "critical": true,
+     "prompt": "O estoque nunca pode ficar negativo. Se stockOut pedir mais do que o saldo, lance INSUFFICIENT_STOCK e deixe saldo e histórico de movimentos exatamente como estavam."},
+    {"id": "T04", "kind": "implement", "requirements": ["R6"], "critical": false,
+     "prompt": "Implemente lowStockAlerts: lista {sku, quantity, minStock} dos produtos com quantity <= minStock, ordenada por SKU."},
+    {"id": "T05", "kind": "implement", "requirements": ["R7"], "critical": false,
+     "prompt": "Implemente financialReport. Por item (ordenado por SKU): stockCost = quantity*unitCost e stockRetail = quantity*unitPrice, arredondados a 2 casas com meio para longe do zero. totalCost e totalRetail somam os valores JÁ arredondados dos itens e são arredondados de novo; potentialProfit = totalRetail - totalCost, arredondado."},
+    {"id": "T06", "kind": "implement", "requirements": ["R8"], "critical": true,
+     "prompt": "Implemente toJSON e StockManager.fromJSON. fromJSON(toJSON()) deve reproduzir produtos, saldos e movimentos, e o objeto restaurado continua operando normalmente. JSON malformado ou com estrutura/valores inválidos gera INVALID_DATA."},
+    {"id": "T07", "kind": "implement", "requirements": ["R8"], "critical": true,
+     "prompt": "Implemente exportCSV: cabeçalho sku,name,quantity,unitCost,unitPrice,minStock, uma linha por produto ordenada por SKU, separador de linha \\n, sem linha final vazia. Campos com vírgula, aspas ou quebra de linha vão entre aspas, com aspas internas duplicadas (RFC 4180). Números em forma simples (2.5, 15.99, 0)."},
+    {"id": "T08", "kind": "change", "requirements": ["R1"], "critical": false,
+     "prompt": "Mudança de requisito: implemente updateProduct(sku, patch) aceitando name, unitCost, unitPrice e minStock com as mesmas validações do cadastro; SKU inexistente gera NOT_FOUND. Implemente removeProduct: só remove produto com saldo zero (senão NONZERO_STOCK), NOT_FOUND se não existir, e o histórico de movimentos do SKU removido continua disponível em movements."},
+    {"id": "T09", "kind": "refactor", "requirements": ["R1", "R2", "R3", "R4", "R5"], "critical": false,
+     "prompt": "Refatoração sem mudança de comportamento: extraia as validações (SKU, valores monetários, quantidades, nome) para funções puras em src/validation.ts e use-as em src/stock.ts. Todas as regras já combinadas continuam valendo."},
+    {"id": "T10", "kind": "fix", "requirements": ["R1"], "critical": false,
+     "prompt": "Correção reportada por um usuário: chamar updateProduct com 'sku' ou 'quantity' no patch não pode alterar esses campos; nesse caso lance INVALID_VALUE sem modificar o produto. Confirme que o restante do comportamento combinado nas tarefas anteriores continua igual."}
+  ]
+}

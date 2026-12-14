@@ -1,0 +1,4 @@
+# LF fixo: os manifestos SHA-256 (testes congelados, estado inicial dos benchmarks,
+# modelo Static) dependem dos bytes exatos dos arquivos.
+* text=auto eol=lf
+*.png binary

@@ -73,7 +73,12 @@ def criterion(X: np.ndarray, kind: str = "D", interest: Sequence[int] | None = N
             raise ValueError("Ds exige índices das colunas de interesse")
         nuis = [j for j in range(X.shape[1]) if j not in set(interest)]
         Mn = X[:, nuis].T @ X[:, nuis]
-        return _logdet(M) - _logdet(Mn)
+        ld, ldn = _logdet(M), _logdet(Mn)
+        # submatriz principal de M definida positiva é definida positiva: ldn = -inf
+        # (ou ld = -inf) significa M singular; sem esta guarda a diferença vira +inf.
+        if not np.isfinite(ld) or not np.isfinite(ldn) or np.linalg.cond(M) > 1e12:
+            return -np.inf
+        return ld - ldn
     if kind == "I":
         if moments is None:
             raise ValueError("I exige matriz de momentos")
@@ -132,20 +137,26 @@ def optimal_design(spec: ModelSpec, levels: dict[str, Sequence[float]], blocks: 
 
 
 def add_replicates(points: np.ndarray, blocks: Sequence[str], n_rep: int, seed: int = 0):
-    """Duplica n_rep pontos espalhados (máximo da mínima distância entre réplicas),
-    cada um em bloco diferente do original quando possível, para estimar erro puro."""
+    """Duplica n_rep pontos para estimar erro puro, distribuídos igualmente entre
+    blocos (n_rep múltiplo do número de blocos). Em cada bloco escolhe pontos
+    espalhados (maximin em relação às réplicas já escolhidas) e coloca a cópia no
+    bloco seguinte, para que a réplica não compartilhe o bloco do original."""
     rng = np.random.default_rng(seed)
     blocks = list(blocks)
     uniq_b = list(dict.fromkeys(blocks))
+    if n_rep % len(uniq_b):
+        raise ValueError("n_rep deve ser múltiplo do número de blocos")
+    per = n_rep // len(uniq_b)
     chosen: list[int] = []
-    order = rng.permutation(len(points))
-    while len(chosen) < n_rep and len(chosen) < len(points):
-        if not chosen:
-            chosen.append(int(order[0]))
-            continue
-        d = np.min(np.linalg.norm(points[:, None, :] - points[chosen][None, :, :], axis=2), axis=1)
-        d[chosen] = -1
-        chosen.append(int(np.argmax(d)))
+    for b in uniq_b:
+        idx = [i for i, bb in enumerate(blocks) if bb == b]
+        for _ in range(per):
+            cand = [i for i in idx if i not in chosen]
+            if not chosen:
+                chosen.append(int(rng.choice(cand)))
+                continue
+            d = np.min(np.linalg.norm(points[cand][:, None, :] - points[chosen][None, :, :], axis=2), axis=1)
+            chosen.append(int(cand[int(np.argmax(d))]))
     new_pts = points[chosen]
     new_b = [uniq_b[(uniq_b.index(blocks[i]) + 1) % len(uniq_b)] for i in chosen]
     return np.vstack([points, new_pts]), blocks + new_b, chosen

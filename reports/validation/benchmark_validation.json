@@ -45,7 +45,7 @@
     "starter_run_ready": true,
     "requirements_without_tests": [],
     "untagged_tests": [],
-    "starter_sha256": "0eeef483ac053ff036f7a74cf1560baeb0d83fb1b1f0f07b783f0ca10860ad80",
+    "starter_sha256": "e19a47f0ac17d94a72bcc1196fa2f88868263242f019c5cb1a243ce02e21ad68",
     "critical_total": 8,
     "pass": true
   },
@@ -70,7 +70,7 @@
     "starter_run_ready": true,
     "requirements_without_tests": [],
     "untagged_tests": [],
-    "starter_sha256": "0d55438edac1d54da0a9aaa22dc5da01770da07d460bee4402957b089bae3bcc",
+    "starter_sha256": "35266205d4655a85aba599598b1e32a6232cf3f014a1aa237602e082b17e3f4d",
     "critical_total": 9,
     "pass": true
   },

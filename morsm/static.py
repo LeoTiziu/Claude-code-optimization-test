@@ -7,9 +7,10 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
-import hashlib
 import json
 from pathlib import Path
+
+from .hashing import content_sha256
 
 ARTIFACTS = ["static_model.json", "static_model_coefficients.csv", "static_model_card.md",
              "static_validation_protocol.json"]
@@ -17,11 +18,7 @@ MANIFEST = "static_model.sha256"
 
 
 def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 16), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    return content_sha256(path)
 
 
 class FrozenError(RuntimeError):

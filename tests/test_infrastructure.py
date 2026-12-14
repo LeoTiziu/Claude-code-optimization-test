@@ -142,6 +142,17 @@ def test_db_schema_enforces_classes_and_exclusion_reason(tmp_path):
         con.execute("INSERT INTO token_events (source,request_id,trial_id) VALUES ('x','r','nope')")
 
 
+def test_hash_is_stable_across_line_endings(tmp_path):
+    from morsm.hashing import content_sha256
+    a, b, c = tmp_path / "a.txt", tmp_path / "b.txt", tmp_path / "c.bin"
+    a.write_bytes(b"x\ny\n")
+    b.write_bytes(b"x\r\ny\r\n")
+    c.write_bytes(b"\x00\r\n")
+    assert content_sha256(a) == content_sha256(b)
+    assert content_sha256(c) != content_sha256(tmp_path / "a.txt")
+    assert evaluate.verify_manifest()["ok"]
+
+
 def test_evaluator_detects_broken_rule(tmp_path):
     """Mutante: remover a proteção contra saldo negativo deve derrubar R5 (crítico)."""
     ref = ROOT / "evaluator" / "reference_solutions" / "stockmanager"

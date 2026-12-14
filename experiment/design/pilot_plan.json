@@ -1,0 +1,94 @@
+{
+  "status": "PLANNED (not executed)",
+  "data_class": "pilot",
+  "trials": [
+    {
+      "trial_id": "PILOT-01",
+      "project": "dataanalyzer",
+      "config": "candidate_low",
+      "x1": 2000,
+      "x2": 12,
+      "c": "default",
+      "note": "X1 baixo, X2 central; compactação padrão (early_structured inviável sem contexto longo)",
+      "z1": 25000,
+      "z2": 0.25
+    },
+    {
+      "trial_id": "PILOT-02",
+      "project": "routeoptimizer",
+      "config": "M0_conventional",
+      "x1": 0,
+      "x2": null,
+      "c": "default",
+      "note": "Claude Code padrão: sem contexto adicional, sem limite de ferramentas",
+      "z1": 25000,
+      "z2": 0.25
+    },
+    {
+      "trial_id": "PILOT-03",
+      "project": "stockmanager",
+      "config": "M0_conventional",
+      "x1": 0,
+      "x2": null,
+      "c": "default",
+      "note": "Claude Code padrão: sem contexto adicional, sem limite de ferramentas",
+      "z1": 25000,
+      "z2": 0.25
+    },
+    {
+      "trial_id": "PILOT-04",
+      "project": "routeoptimizer",
+      "config": "candidate_low",
+      "x1": 2000,
+      "x2": 12,
+      "c": "default",
+      "note": "X1 baixo, X2 central; compactação padrão (early_structured inviável sem contexto longo)",
+      "z1": 25000,
+      "z2": 0.25
+    },
+    {
+      "trial_id": "PILOT-05",
+      "project": "dataanalyzer",
+      "config": "M0_conventional",
+      "x1": 0,
+      "x2": null,
+      "c": "default",
+      "note": "Claude Code padrão: sem contexto adicional, sem limite de ferramentas",
+      "z1": 25000,
+      "z2": 0.25
+    },
+    {
+      "trial_id": "PILOT-06",
+      "project": "schedulemanager",
+      "config": "M0_conventional",
+      "x1": 0,
+      "x2": null,
+      "c": "default",
+      "note": "Claude Code padrão: sem contexto adicional, sem limite de ferramentas",
+      "z1": 25000,
+      "z2": 0.25
+    },
+    {
+      "trial_id": "PILOT-07",
+      "project": "schedulemanager",
+      "config": "candidate_low",
+      "x1": 2000,
+      "x2": 12,
+      "c": "default",
+      "note": "X1 baixo, X2 central; compactação padrão (early_structured inviável sem contexto longo)",
+      "z1": 25000,
+      "z2": 0.25
+    },
+    {
+      "trial_id": "PILOT-08",
+      "project": "stockmanager",
+      "config": "candidate_low",
+      "x1": 2000,
+      "x2": 12,
+      "c": "default",
+      "note": "X1 baixo, X2 central; compactação padrão (early_structured inviável sem contexto longo)",
+      "z1": 25000,
+      "z2": 0.25
+    }
+  ]
+}

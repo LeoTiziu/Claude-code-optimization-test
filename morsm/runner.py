@@ -26,6 +26,7 @@ from pathlib import Path
 
 from . import budget as bmod
 from . import telemetry
+from .hashing import content_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 HOOK = ROOT / "telemetry" / "hooks" / "morsm_hook.py"
@@ -54,7 +55,7 @@ def tree_sha256(path: Path) -> str:
     for p in sorted(Path(path).rglob("*")):
         if p.is_file() and "node_modules" not in p.parts and ".git" not in p.parts:
             h.update(p.relative_to(path).as_posix().encode())
-            h.update(hashlib.sha256(p.read_bytes()).digest())
+            h.update(bytes.fromhex(content_sha256(p)))
     return h.hexdigest()
 
 

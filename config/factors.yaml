@@ -1,0 +1,49 @@
+# Fatores controláveis (seção 9). Níveis provisórios: calibrar no piloto.
+# controllability: direct | approximate | categorical | discrete | quantitative | observational | unavailable
+campaign_initial: [X1, X2, C1]
+quantitative:
+  X1:
+    name: Orçamento de contexto adicional
+    unit: tokens (estimados; observado = tokens de cache da 1a requisição)
+    levels: {low: 2000, center: 6000, high: 10000}
+    controllability: approximate
+    mechanism: arquivo .morsm/context.md montado pelo middleware e anexado ao prompt de sistema
+  X2:
+    name: Limite de iterações
+    unit: chamadas de ferramenta por ensaio
+    levels: {low: 6, center: 12, high: 18}
+    controllability: approximate
+    mechanism: hook PreToolUse com exit 2 (L01; --max-turns não confirmado)
+  X3:
+    name: Tamanho-alvo do prompt
+    unit: tokens
+    levels: {low: 150, center: 450, high: 750}
+    controllability: direct
+    note: candidato à triagem
+  X4:
+    name: Tamanho-alvo da resposta final
+    unit: tokens
+    levels: {low: 100, center: 300, high: 500}
+    controllability: approximate
+    note: só solicitado no prompt; não é limite imposto (L04)
+  X5:
+    name: Tarefas agrupadas por solicitação
+    unit: tarefas
+    levels: {low: 1, center: 2, high: 3}
+    controllability: discrete
+  X6:
+    name: Limiar de compactação
+    unit: tokens da janela de autocompactação
+    levels: {low: 100000, center: auto, high: auto}
+    controllability: approximate
+    note: CLI aceita só auto ou >= 100k (L02); níveis a recalibrar
+categorical:
+  C1: {name: Política de compactação, levels: [default, early_structured, none, external_summary],
+       campaign_levels: [default, early_structured], controllability: categorical}
+  C2: {name: Esforço de raciocínio, levels: [low, medium, high], controllability: categorical, flag: --effort}
+  C3: {name: Estrutura do prompt, levels: [free, structured], controllability: categorical}
+  C4: {name: Modelo de IA, levels: [sonnet], controllability: categorical, flag: --model}
+  C5: {name: Uso de skills, levels: [on, off], controllability: categorical, flag: --disable-slash-commands}
+  C6: {name: Uso de subagentes, levels: [on, off], controllability: categorical, flag: --disallowed-tools Task}
+  C7: {name: Estratégia de seleção de arquivos, levels: [agent, middleware_list], controllability: categorical}
+  C8: {name: Estratégia de verificação, levels: [none, tests, typecheck_and_tests], controllability: categorical}

@@ -9,7 +9,6 @@ Nomes de teste carregam o requisito: TypeScript "[R3][C] ..."; Python
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import shutil
@@ -20,6 +19,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from . import indicators
+from .hashing import content_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / "evaluator" / "independent_tests"
@@ -29,13 +29,13 @@ REQ_RE = re.compile(r"\[(R\d+)\](\[C\])?|test_(R\d+)_(C_)?", re.I)
 
 
 def _sha(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    return content_sha256(p)
 
 
 def build_manifest() -> Path:
     lines = [f"{_sha(p)}  {p.relative_to(TESTS).as_posix()}"
              for p in sorted(TESTS.rglob("*")) if p.is_file() and p.name != MANIFEST.name and "__pycache__" not in p.parts]
-    MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return MANIFEST
 
 

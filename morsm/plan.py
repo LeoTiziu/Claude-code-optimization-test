@@ -1,0 +1,121 @@
+"""Geração do plano experimental (FASE 10): piloto e arranjo combinado da Fase 2.
+
+Saídas em experiment/design/: matriz codificada e em unidades naturais (CSV),
+ordem aleatorizada por bloco, diagnósticos e comparação de critérios (JSON).
+Nada aqui executa ensaios.
+"""
+from __future__ import annotations
+
+import csv
+import json
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+from . import design
+from .terms import combined_array
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "experiment" / "design"
+PROJECTS_A = ["stockmanager", "schedulemanager", "dataanalyzer", "routeoptimizer"]
+XS, ZS, C = ["x1", "x2"], ["z1", "z2"], "c"
+
+
+def _levels() -> dict:
+    f = yaml.safe_load((ROOT / "config" / "factors.yaml").read_text(encoding="utf-8"))
+    n = yaml.safe_load((ROOT / "config" / "noise.yaml").read_text(encoding="utf-8"))
+    q = f["quantitative"]
+    z = n["campaign"]
+    return {
+        "x1": [q["X1"]["levels"][k] for k in ("low", "center", "high")],
+        "x2": [q["X2"]["levels"][k] for k in ("low", "center", "high")],
+        "z1": [z["Z1"]["levels"][k] for k in ("-1", "0", "+1")],
+        "z2": [z["Z2"]["levels"][k] for k in ("-1", "0", "+1")],
+        "c": f["categorical"]["C1"]["campaign_levels"],
+    }
+
+
+def decode(row: dict, lv: dict) -> dict:
+    idx = {-1: 0, 0: 1, 1: 2}
+    out = {k: lv[k][idx[int(round(row[k]))]] for k in ("x1", "x2", "z1", "z2")}
+    out["c"] = lv["c"][0] if row["c"] < 0 else lv["c"][1]
+    return out
+
+
+def make_cad(n_main: int = 56, n_rep: int = 8, seed: int = 20261214, n_starts: int = 8) -> dict:
+    spec = combined_array(XS, ZS, c=C)
+    cand = {"x1": [-1, 0, 1], "x2": [-1, 0, 1], "z1": [-1, 0, 1], "z2": [-1, 0, 1], "c": [-1, 1]}
+    per = n_main // len(PROJECTS_A)
+    blocks = [p for p in PROJECTS_A for _ in range(per)]
+    interest = [t for t in spec.terms if len(t) == 2 and t[0] != t[1] and any(v in ZS for v in t)]
+    omitted = [("z1", "z1"), ("z2", "z2"), ("z1", "z2"), ("x1", "x2", "z1")]
+    results = {}
+    for kind in ("D", "Ds", "I"):
+        d = design.optimal_design(spec, cand, blocks, kind=kind, interest_terms=interest if kind == "Ds" else (),
+                                  n_starts=n_starts, max_iter=30, seed=seed)
+        pts, blk, rep_idx = design.add_replicates(d["points"], d["blocks"], n_rep, seed=seed)
+        diag = design.diagnostics(spec, d["names"], pts, blk, omitted=omitted)
+        results[kind] = {"design": d, "points": pts, "blocks": blk, "replicated_from": rep_idx, "diag": diag}
+    # escolha pré-especificada: Ds (prioriza interações controle x ruído, seção 17), desde que posto completo
+    chosen = "Ds" if results["Ds"]["diag"]["full_rank"] else "D"
+    return {"spec": spec, "names": results[chosen]["design"]["names"], "chosen": chosen, "results": results,
+            "seed": seed, "interest_terms": [":".join(t) for t in interest]}
+
+
+def write_cad(cad: dict) -> dict:
+    OUT.mkdir(parents=True, exist_ok=True)
+    lv = _levels()
+    r = cad["results"][cad["chosen"]]
+    names, pts, blk = cad["names"], r["points"], r["blocks"]
+    order = design.randomize(len(pts), blk, seed=cad["seed"])
+    n_orig = len(pts) - len(r["replicated_from"])
+    rows = []
+    for run, i in enumerate(order, 1):
+        coded = dict(zip(names, pts[i].tolist()))
+        rows.append({"run_order": run, "design_index": i, "block_project": blk[i],
+                     "replicate_of": r["replicated_from"][i - n_orig] if i >= n_orig else "",
+                     **{f"{k}_coded": v for k, v in coded.items()},
+                     **{f"{k}_natural": v for k, v in decode(coded, lv).items()}})
+    with open(OUT / "cad_phase2.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    comp = {k: {kk: v["diag"][kk] for kk in ("n_runs", "n_params", "rank", "df_resid", "distinct_points",
+                                               "df_pure_error_treatment", "condition_number", "D_efficiency",
+                                               "prediction_variance_at_design")}
+            | {"max_VIF": max(v["diag"]["VIF"].values()), "alias_max_abs": v["diag"].get("alias", {}).get("max_abs")}
+            for k, v in cad["results"].items()}
+    report = {"status": "PLANNED (not executed)", "data_class": "design", "seed": cad["seed"],
+              "model_terms": cad["spec"].names, "n_coefficients_without_blocks": cad["spec"].p,
+              "block_effects": "fixos, soma zero (3 colunas para 4 projetos)",
+              "chosen_criterion": cad["chosen"], "interest_terms_Ds": cad["interest_terms"],
+              "criteria_comparison": comp, "diagnostics_chosen": r["diag"], "levels": lv,
+              "caveats": ["Níveis provisórios: recalibrar após o piloto.",
+                          "C1 'early_structured' exige autocompact >= 100k (L02); com Z1 <= 45k a compactação pode não ocorrer em nenhum braço.",
+                          "Isolamento real (Docker/usuário dedicado) é pré-requisito da execução (L06)."]}
+    (OUT / "cad_phase2_diagnostics.json").write_text(json.dumps(report, indent=2, ensure_ascii=False, default=float),
+                                                     encoding="utf-8", newline="\n")
+    return report
+
+
+def pilot_plan() -> list[dict]:
+    """8 ensaios: 2 por projeto do grupo A; convencional (M0) x candidata de baixo consumo.
+    Ruído no centro; ordem aleatória fixada por semente. Não é evidência confirmatória."""
+    rng = np.random.default_rng(20261214)
+    lv = _levels()
+    conv = {"config": "M0_conventional", "x1": 0, "x2": None, "c": "default",
+            "note": "Claude Code padrão: sem contexto adicional, sem limite de ferramentas"}
+    low = {"config": "candidate_low", "x1": lv["x1"][0], "x2": lv["x2"][1], "c": "default",
+           "note": "X1 baixo, X2 central; compactação padrão (early_structured inviável sem contexto longo)"}
+    trials = []
+    for p in PROJECTS_A:
+        for cfg in rng.permutation([conv, low]).tolist():
+            trials.append({"project": p, **cfg, "z1": lv["z1"][1], "z2": lv["z2"][1]})
+    order = rng.permutation(len(trials))
+    out = [{"trial_id": f"PILOT-{k + 1:02d}", **trials[i]} for k, i in enumerate(order)]
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "pilot_plan.json").write_text(json.dumps({"status": "PLANNED (not executed)", "data_class": "pilot",
+                                                     "trials": out}, indent=2, ensure_ascii=False),
+                                         encoding="utf-8", newline="\n")
+    return out

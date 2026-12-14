@@ -1,0 +1,23 @@
+# Fatores de ruído (seção 10). Níveis provisórios: calibrar no piloto.
+campaign:
+  Z1:
+    name: Histórico inicial acumulado
+    unit: tokens (estimados)
+    levels: {"-1": 5000, "0": 25000, "+1": 45000}
+    mechanism: reconstructed_history   # histórico reconstruído, NÃO histórico real de sessão (L10)
+  Z2:
+    name: Proporção de contexto irrelevante
+    unit: fração do histórico
+    levels: {"-1": 0.0, "0": 0.25, "+1": 0.5}
+    mechanism: parágrafos de outro domínio no histórico, com Z1 fixo
+invariant: As instruções essenciais da tarefa ficam no prompt da tarefa e não variam com Z1/Z2.
+covariates_or_blocks:
+  - {name: projeto, role: block}
+  - {name: período de execução, role: block_if_needed}
+  - {name: versão do Claude Code, role: recorded; mudança interrompe a campanha}
+  - {name: estado inicial do cache, role: recorded (cache_creation vs cache_read da 1a requisição)}
+  - {name: latência e falhas de ferramenta, role: covariate}
+not_noise_but_responses: [número de compactações, arquivos relidos, chamadas de ferramenta, retrabalho]
+operational_distribution:
+  status: pending   # não usar a distribuição artificial do DOE como operacional (seção 22)
+  options: [empirical, reference, robust_scenarios]

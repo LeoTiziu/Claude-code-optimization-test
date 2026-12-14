@@ -165,6 +165,20 @@ def test_combined_array_design_is_estimable_with_pure_error():
     assert sorted(order) == list(range(64))
 
 
+def test_ds_criterion_rejects_singular_designs():
+    spec = combined_array(XS, ZS, c="c")
+    levels = {"x1": [-1, 0, 1], "x2": [-1, 0, 1], "z1": [-1, 0, 1], "z2": [-1, 0, 1], "c": [-1, 1]}
+    blocks = [p for p in ["P1", "P2", "P3", "P4"] for _ in range(14)]
+    interest = [t for t in spec.terms if len(t) == 2 and t[0] != t[1] and any(v in ZS for v in t)]
+    X = design.model_matrix(spec, list(levels), np.zeros((56, 5)), blocks)
+    assert design.criterion(X, "Ds", [spec.terms.index(t) for t in interest]) == -np.inf
+    for seed in range(2):
+        d = design.optimal_design(spec, levels, blocks, kind="Ds", interest_terms=interest,
+                                  n_starts=4, max_iter=5, seed=seed)
+        assert np.isfinite(d["value"])
+        assert design.diagnostics(spec, d["names"], d["points"], d["blocks"])["full_rank"]
+
+
 def test_pareto_and_hypervolume():
     F = np.array([[1, 5], [2, 3], [3, 4], [4, 1], [5, 5]])
     assert optimize.pareto_mask(F).tolist() == [True, True, False, True, False]

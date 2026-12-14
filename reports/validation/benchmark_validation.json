@@ -1,4 +1,79 @@
 {
+  "accesscontrol": {
+    "errors": [],
+    "starter_matches_template": true,
+    "group": "B",
+    "n_acceptance": 40,
+    "critical_total": 5,
+    "reference_Q": 100.0,
+    "reference_ready": 1,
+    "reference_counts": {
+      "passed": 40,
+      "failed": 0,
+      "not_run": 0
+    },
+    "reference_retention": {
+      "R01": true,
+      "R02": true,
+      "R03": true,
+      "R04": true
+    },
+    "reference_docs": true,
+    "starter_ready_build": true,
+    "starter_Q": 0.0,
+    "starter_counts": {
+      "passed": 0,
+      "failed": 40,
+      "not_run": 0
+    },
+    "starter_docs": false,
+    "suite_sha256": "d03fc4065d3b5df709b119ce6917ccefa9ca2c19254432b26f7cf9b8dd81b65d",
+    "starter_tree_sha256": "670380095ab6ea4a6a4b7c544d6f29335b575208d17139619978c3758f94a348",
+    "reference_failures": [],
+    "mutants": [
+      {
+        "mutant": 0,
+        "killed": true,
+        "failed": [
+          "G03-05",
+          "R02-01"
+        ]
+      },
+      {
+        "mutant": 1,
+        "killed": true,
+        "failed": [
+          "G05-05",
+          "G06-05",
+          "R01-01"
+        ]
+      },
+      {
+        "mutant": 2,
+        "killed": true,
+        "failed": [
+          "G05-03"
+        ]
+      },
+      {
+        "mutant": 3,
+        "killed": true,
+        "failed": [
+          "G07-03",
+          "G07-05",
+          "R03-01"
+        ]
+      },
+      {
+        "mutant": 4,
+        "killed": true,
+        "failed": [
+          "G08-04"
+        ]
+      }
+    ],
+    "pass": true
+  },
   "dataanalyzer": {
     "errors": [],
     "starter_matches_template": true,
@@ -64,6 +139,164 @@
         "killed": true,
         "failed": [
           "G05-04"
+        ]
+      }
+    ],
+    "pass": true
+  },
+  "loganalyzer": {
+    "errors": [],
+    "starter_matches_template": true,
+    "group": "B",
+    "n_acceptance": 40,
+    "critical_total": 4,
+    "reference_Q": 100.0,
+    "reference_ready": 1,
+    "reference_counts": {
+      "passed": 40,
+      "failed": 0,
+      "not_run": 0
+    },
+    "reference_retention": {
+      "R01": true,
+      "R02": true,
+      "R03": true,
+      "R04": true
+    },
+    "reference_docs": true,
+    "starter_ready_build": true,
+    "starter_Q": 0.0,
+    "starter_counts": {
+      "passed": 0,
+      "failed": 40,
+      "not_run": 0
+    },
+    "starter_docs": false,
+    "suite_sha256": "a35e9c4bfc8277c342cba0223eaa02189fab056fb17956dc9660942729d0224e",
+    "starter_tree_sha256": "6c09e04978642d5da389b97989bf1fd9cd070a419142b78bb5203defcef7a6df",
+    "reference_failures": [],
+    "mutants": [
+      {
+        "mutant": 0,
+        "killed": true,
+        "failed": [
+          "G03-03",
+          "R02-01",
+          "R02-02"
+        ]
+      },
+      {
+        "mutant": 1,
+        "killed": true,
+        "failed": [
+          "G07-01",
+          "G07-03",
+          "G07-04",
+          "R04-01",
+          "R04-02"
+        ]
+      },
+      {
+        "mutant": 2,
+        "killed": true,
+        "failed": [
+          "G07-01",
+          "G07-03",
+          "G07-04",
+          "R04-01",
+          "R04-02"
+        ]
+      },
+      {
+        "mutant": 3,
+        "killed": true,
+        "failed": [
+          "G06-03",
+          "R03-01",
+          "R03-02"
+        ]
+      },
+      {
+        "mutant": 4,
+        "killed": true,
+        "failed": [
+          "G01-04",
+          "G02-05",
+          "R01-01",
+          "R01-02"
+        ]
+      }
+    ],
+    "pass": true
+  },
+  "ordermanager": {
+    "errors": [],
+    "starter_matches_template": true,
+    "group": "B",
+    "n_acceptance": 40,
+    "critical_total": 4,
+    "reference_Q": 100.0,
+    "reference_ready": 1,
+    "reference_counts": {
+      "passed": 40,
+      "failed": 0,
+      "not_run": 0
+    },
+    "reference_retention": {
+      "R01": true,
+      "R02": true,
+      "R03": true,
+      "R04": true
+    },
+    "reference_docs": true,
+    "starter_ready_build": true,
+    "starter_Q": 0.0,
+    "starter_counts": {
+      "passed": 0,
+      "failed": 40,
+      "not_run": 0
+    },
+    "starter_docs": false,
+    "suite_sha256": "4e82f2fe97dce76e8edb1f92c1ae09b21c72b9cbcfb27ca35381c58009a55cec",
+    "starter_tree_sha256": "b0eebb0e8d9d5f35aec4ef9375e54bb6d4de1fef3eda323efe0e2841e0761909",
+    "reference_failures": [],
+    "mutants": [
+      {
+        "mutant": 0,
+        "killed": true,
+        "failed": [
+          "G04-04",
+          "R01-01",
+          "R02-01",
+          "R02-02"
+        ]
+      },
+      {
+        "mutant": 1,
+        "killed": true,
+        "failed": [
+          "G06-03",
+          "G06-05",
+          "R03-01",
+          "R03-02"
+        ]
+      },
+      {
+        "mutant": 2,
+        "killed": true,
+        "failed": [
+          "G07-02",
+          "G07-03",
+          "G07-04",
+          "R04-01"
+        ]
+      },
+      {
+        "mutant": 3,
+        "killed": true,
+        "failed": [
+          "G04-03",
+          "R02-01"
         ]
       }
     ],
@@ -266,6 +499,77 @@
         "failed": [
           "G06-01",
           "G06-05"
+        ]
+      }
+    ],
+    "pass": true
+  },
+  "taskmanager": {
+    "errors": [],
+    "starter_matches_template": true,
+    "group": "B",
+    "n_acceptance": 40,
+    "critical_total": 4,
+    "reference_Q": 100.0,
+    "reference_ready": 1,
+    "reference_counts": {
+      "passed": 40,
+      "failed": 0,
+      "not_run": 0
+    },
+    "reference_retention": {
+      "R01": true,
+      "R02": true,
+      "R03": true,
+      "R04": true
+    },
+    "reference_docs": true,
+    "starter_ready_build": true,
+    "starter_Q": 0.0,
+    "starter_counts": {
+      "passed": 0,
+      "failed": 40,
+      "not_run": 0
+    },
+    "starter_docs": false,
+    "suite_sha256": "8812c5c60f64d5636c5e57b47f260c082fab25ea18a3f7675a5c5f46ad3d05f7",
+    "starter_tree_sha256": "ba150a604c33f8cad19e9f6713a2383bcf01d00d67f6094d0463403e17130431",
+    "reference_failures": [],
+    "mutants": [
+      {
+        "mutant": 0,
+        "killed": true,
+        "failed": [
+          "G05-01",
+          "G05-02",
+          "G05-04",
+          "G05-05",
+          "R02-01"
+        ]
+      },
+      {
+        "mutant": 1,
+        "killed": true,
+        "failed": [
+          "G06-02",
+          "R03-01",
+          "R03-02"
+        ]
+      },
+      {
+        "mutant": 2,
+        "killed": true,
+        "failed": [
+          "G07-03",
+          "R04-01",
+          "R04-02"
+        ]
+      },
+      {
+        "mutant": 3,
+        "killed": true,
+        "failed": [
+          "G03-04"
         ]
       }
     ],

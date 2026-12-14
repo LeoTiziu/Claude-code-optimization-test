@@ -8,6 +8,7 @@ O avaliador compara código e estrutura, nunca o texto da mensagem; números com
 """
 from __future__ import annotations
 
+import json
 import math
 from dataclasses import dataclass, field
 
@@ -82,9 +83,17 @@ class Suite:
         self.add(rid, name, steps, crit=False, kind="retention")
 
 
+def NOT_CONTAINS(*texts):
+    """Casa se a serialização JSON do valor não contém nenhum dos textos (ausência de segredos)."""
+    return {"__not_contains__": list(texts)}
+
+
 def match(exp, got) -> bool:
     if exp == ANY:
         return True
+    if isinstance(exp, dict) and "__not_contains__" in exp:
+        blob = json.dumps(got, ensure_ascii=False)
+        return not any(t in blob for t in exp["__not_contains__"])
     if isinstance(exp, bool) or isinstance(got, bool):
         return type(exp) is type(got) and exp == got
     if isinstance(exp, (int, float)) and isinstance(got, (int, float)):

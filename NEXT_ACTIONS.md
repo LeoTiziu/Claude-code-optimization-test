@@ -13,8 +13,8 @@ Proposta do piloto para decisão: `reports/pilot_proposal.md` (sugestão: autori
 
 ## Locais pendentes (podem avançar sozinhos)
 3. ~~Importar resultados no SQLite~~ **feito** (`morsm.dbimport`, dicionário gerado). Ligado ao CLI: `morsm report --export` (feito).
-4. ~~Monitor de compactação e extensão de contexto longo~~ **feito** (`morsm.compaction`, `morsm.long_context`); falta integrar T11–T15 ao executor para o cenário de contexto longo.
-5. ~~Tabelas T01–T04 e figuras F01–F04~~ **feitas** (`scripts/make_static_artifacts.py`). Pendentes: F02 com seta de retorno de linha mais limpa; demais figuras F05–F33 dependem de dados reais.
+4. ~~Monitor de compactação e extensão de contexto longo~~ **feito** (`morsm.compaction`, `morsm.long_context`); T11–T15 integradas ao executor (`TrialSpec(long_context=True)`, fora do denominador de Y3, regressão vs T10 registrada) — feito.
+5. ~~Tabelas T01–T04 e figuras F01–F04~~ **feitas** (`scripts/make_static_artifacts.py`). F02 com conector em cotovelo (feito). Demais figuras F05–F33 dependem de dados reais.
 6. Dashboard (instalar streamlit/plotly no venv; páginas com estados "dados pendentes").
 7. ~~Adaptador Codex como interface~~ **feito** (`morsm.adapters`; nenhuma flag do Codex presumida, L07). Pendente: medir o consumo da própria skill no piloto.
 8. Revisão bibliográfica verificável (seção 44): buscar, verificar cada referência (DOI/URL) e registrar buscas; nada sem verificação.

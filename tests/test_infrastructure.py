@@ -227,3 +227,18 @@ def test_every_project_has_contract_tasks_starter_and_reserved_group_b():
         assert (d / "contract_public.md").exists() and (d / "tasks.json").exists() and (d / "starter").exists()
         assert len(runner.load_tasks(slug)["tasks"]) == 10
         assert (d.parent.name == "holdout") == (p["group"] == "B")
+
+
+def test_long_context_scenario_adds_extension_without_changing_denominator(tmp_path, monkeypatch, ref_tree):
+    monkeypatch.setenv("MORSM_WORKSPACES", str(tmp_path / "runs"))
+    dr = runner.run_trial(_spec("T-long", long_context=True), None, dry_run=True)
+    assert len(dr["commands"]) == 15 and "--resume" in dr["commands"][14]
+    spec = runner.TrialSpec(run_id="FX-long", slug="stockmanager", phase="local_fixture", data_kind="simulated", long_context=True)
+    r = runner.run_trial(spec, None, dry_run=False, fixture_tree=ref_tree, results_root=tmp_path / "results")
+    res = r["result"]
+    assert results.validate_result(res) == []
+    assert res["responses"]["tasks_planned"] == 10 and res["responses"]["tasks_correct"] == 10
+    assert res["factors_planned"]["long_context_extension"] is True
+    assert any("extensão de contexto longo até T15" in n and "regressões vs T10=[]" in n for n in res["notes"])
+    build = json.loads((Path(r["result_dir"]) / "build.json").read_text(encoding="utf-8"))
+    assert build["extension"]["snapshot"] == "T15" and build["extension"]["Q"] == 100

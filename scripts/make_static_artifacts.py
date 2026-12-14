@@ -126,8 +126,12 @@ def f02_flow() -> None:
         _box(ax, x, y, 0.82, 0.65, s, OKABE[5] if i < 6 else OKABE[2], 7.5)
         if i < 9:
             nx, ny = pos[i + 1]
-            ax.annotate("", xy=(nx + (0.41 if i == 4 else 0), ny + (0.65 if i == 4 else 0.325)) if i == 4 else (nx, ny + 0.325),
-                        xytext=(x + (0.41 if i == 4 else 0.82), y if i == 4 else y + 0.325), arrowprops=dict(arrowstyle="->", lw=1))
+            if i == 4:  # retorno de linha: conector em cotovelo (desce, volta à esquerda, desce)
+                mid = (y + ny + 0.65) / 2
+                ax.plot([x + 0.41, x + 0.41, nx + 0.41], [y, mid, mid], color="black", lw=1)
+                ax.annotate("", xy=(nx + 0.41, ny + 0.65), xytext=(nx + 0.41, mid), arrowprops=dict(arrowstyle="->", lw=1))
+            else:
+                ax.annotate("", xy=(nx, ny + 0.325), xytext=(x + 0.82, y + 0.325), arrowprops=dict(arrowstyle="->", lw=1))
     _save(fig, "F02_methodology_flow")
 
 

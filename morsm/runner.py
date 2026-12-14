@@ -21,7 +21,7 @@ import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from . import bench, budget as bmod, context_pack, evaluate, features, results, telemetry
+from . import bench, budget as bmod, context_pack, evaluate, features, long_context, results, telemetry
 from .hashing import content_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +51,7 @@ class TrialSpec:
     effort: str | None = None
     seed: int = 20261214
     autocompact_tokens: int | None = None
+    long_context: bool = False           # cenário de contexto longo: + T11–T15 de manutenção (fora do denominador de Y3)
 
 
 def tree_sha256(path: Path) -> str:
@@ -179,7 +180,7 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
         raise ValueError("modo fixture exige data_kind=simulated e phase=local_fixture")
     if not fixture and spec.data_kind != "real":
         raise ValueError("execução com agente real exige data_kind=real")
-    tasks = load_tasks(spec.slug)["tasks"]
+    tasks = load_tasks(spec.slug)["tasks"] + (long_context.extension_tasks() if spec.long_context else [])
     session_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"morsm:{spec.run_id}"))
     root = results_root or results.RESULTS
     rdir = root / meta_info["id"] / spec.phase / spec.run_id
@@ -257,6 +258,13 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
     compactions = [h for h in hooks if h.get("event") in ("PreCompact", "PostCompact")] if not fixture else []
 
     score = evaluate.score_run(spec.slug, snap_trees)
+    ext = None
+    ext_ids = [t["id"] for t in tasks if t.get("in_productivity_denominator") is False and t["id"] in snap_trees]
+    if ext_ids:   # snapshot final da extensão: regressão em relação ao T10 (Y3 continua com denominador 10)
+        e = evaluate.evaluate_tree(spec.slug, snap_trees[ext_ids[-1]], retention=True)
+        base = (score["final"] or {}).get("group_satisfaction", {})
+        ext = {"snapshot": ext_ids[-1], "Q": e["Q"], "readiness": e["readiness"], "retention": e["retention"],
+               "regressions_vs_T10": [g for g, s in base.items() if s and not e["group_satisfaction"].get(g)]}
     final_tree = snap_trees.get("T10") or (list(snap_trees.values())[-1] if snap_trees else starter)
     pf = features.project_features(starter)
     run = {"run_id": spec.run_id, "project_id": meta_info["id"], "group": meta_info["group"], "phase": spec.phase, "data_kind": spec.data_kind,
@@ -267,10 +275,13 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
            "starter_hash": tree_sha256(starter), "workload_hash": content_sha256(bench.project_dir(spec.slug) / "tasks.json"),
            "test_suite_hash": evaluate.suite_hash(spec.slug),
            "factors_planned": {"x1_context_tokens": spec.x1_tokens, "x2_max_turns": spec.x2_max_turns, "c1_compaction_policy": spec.c1_policy,
-                               "z1_history_tokens": spec.z1_tokens, "z2_irrelevant_pct": spec.z2_pct},
+                               "z1_history_tokens": spec.z1_tokens, "z2_irrelevant_pct": spec.z2_pct,
+                               "long_context_extension": spec.long_context},
            "project_features": pf, "raw_path": str(rdir.relative_to(root.parent)) if _inside(rdir, root.parent) else str(rdir),
            "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
     notes = ["execução sem agente: snapshots de árvore fixture"] if fixture else []
+    if ext:
+        notes.append(f"extensão de contexto longo até {ext['snapshot']}: Q={ext['Q']}, regressões vs T10={ext['regressions_vs_T10']}")
     # tokens por tarefa pela janela de tempo (só com transcript)
     for row in task_rows:
         s, e = windows[row["task_id"]]
@@ -293,7 +304,7 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
     results.write_csv(rdir / "tasks.csv", task_rows)
     results.write_csv(rdir / "tests.csv", (score["final"]["tests"] if score["final"] else []))
     (rdir / "build.json").write_text(json.dumps({"final": score["final"] and {k: score["final"][k] for k in ("build_kind", "ready_build", "smoke_ok", "readiness", "build_checks", "docs")},
-                                                 "stages": {k: {"readiness": v["readiness"], "build_checks": v["build_checks"]} for k, v in score["stages"].items()}}, indent=2, ensure_ascii=False),
+                                                 "stages": {k: {"readiness": v["readiness"], "build_checks": v["build_checks"]} for k, v in score["stages"].items()}, "extension": ext}, indent=2, ensure_ascii=False),
                                      encoding="utf-8", newline="\n")
     (rdir / "patch.diff").write_text(results.make_patch(starter, final_tree), encoding="utf-8", newline="\n")
     (rdir / "summary.md").write_text(_summary(res, score), encoding="utf-8", newline="\n")

@@ -1,0 +1,9 @@
+{
+  "table": "T02_controllable_factors",
+  "generator": "scripts/make_static_artifacts.py",
+  "inputs_sha256_prefix": "a9e986df6bab7b90",
+  "inputs": [
+    "config\\factors.yaml"
+  ],
+  "data_kind": "design/config (sem resultados experimentais)"
+}

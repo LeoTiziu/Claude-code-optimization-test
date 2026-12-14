@@ -37,3 +37,11 @@ def test_experiment_dry_run(capsys, monkeypatch, tmp_path):
 def test_features_on_reference_projects():
     f = features.project_features(ROOT / "benchmarks" / "development" / "routeoptimizer" / "starter")
     assert f["W7_language"] == "python" and f["W1_loc"] > 30 and f["W2_files"] >= 4 and f["W9_has_initial_tests"] is True
+
+
+def test_committed_cad_follows_selection_rule_d19():
+    d = json.loads((ROOT / "experiment" / "design" / "cad_phase2_diagnostics.json").read_text(encoding="utf-8"))
+    comp = d["criteria_comparison"]
+    best = min(v["pv_grid_max"] for v in comp.values())
+    assert comp[d["chosen_criterion"]]["pv_grid_max"] <= 2 * best
+    assert d["diagnostics_chosen"]["full_rank"] and d["diagnostics_chosen"]["df_pure_error_treatment"] >= 8

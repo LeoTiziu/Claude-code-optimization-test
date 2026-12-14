@@ -57,8 +57,22 @@ def make_cad(n_main: int = 56, n_rep: int = 8, seed: int = 20261214, n_starts: i
         pts, blk, rep_idx = design.add_replicates(d["points"], d["blocks"], n_rep, seed=seed)
         diag = design.diagnostics(spec, d["names"], pts, blk, omitted=omitted)
         results[kind] = {"design": d, "points": pts, "blocks": blk, "replicated_from": rep_idx, "diag": diag}
-    # escolha pré-especificada: Ds (prioriza interações controle x ruído, seção 17), desde que posto completo
-    chosen = "Ds" if results["Ds"]["diag"]["full_rank"] else "D"
+    # Regra pré-especificada (D19, substitui D09): só são aceitáveis delineamentos de posto completo cuja variância de predição
+    # máxima na grade de X (Z=0, c=0) é <= 2x a menor entre os candidatos; entre os aceitáveis, vence o maior critério Ds
+    # (interações controle x ruído, seção 17). Evita um delineamento que estima bem Delta mas prevê mal o centro da região.
+    interest_idx = [spec.terms.index(t) for t in [tuple(x.split(":")) for x in [":".join(t) for t in interest]]]
+    grid = [[a, b, 0, 0, 0] for a in (-1, -0.5, 0, 0.5, 1) for b in (-1, -0.5, 0, 0.5, 1)]
+    for k, v in results.items():
+        X = design.model_matrix(spec, list(cand), v["points"], v["blocks"])
+        Minv = np.linalg.inv(X.T @ X) if v["diag"]["full_rank"] else None
+        pvs = [float(np.concatenate([spec.matrix(np.array([g]), list(cand))[0], np.zeros(X.shape[1] - spec.p)]) @ Minv @
+                     np.concatenate([spec.matrix(np.array([g]), list(cand))[0], np.zeros(X.shape[1] - spec.p)])) * len(X) for g in grid] if Minv is not None else [np.inf]
+        v["diag"]["pv_grid_max"], v["diag"]["pv_grid_mean"] = float(max(pvs)), float(np.mean(pvs))
+        v["diag"]["pv_center"] = float(pvs[12]) if Minv is not None else None
+        v["diag"]["ds_value"] = float(design.criterion(X, "Ds", interest_idx)) if Minv is not None else None
+    best_pv = min(v["diag"]["pv_grid_max"] for v in results.values())
+    ok_c = [k for k, v in results.items() if v["diag"]["full_rank"] and v["diag"]["pv_grid_max"] <= 2 * best_pv]
+    chosen = max(ok_c, key=lambda k: results[k]["diag"]["ds_value"])
     return {"spec": spec, "names": results[chosen]["design"]["names"], "chosen": chosen, "results": results,
             "seed": seed, "interest_terms": [":".join(t) for t in interest]}
 
@@ -83,13 +97,14 @@ def write_cad(cad: dict) -> dict:
         w.writerows(rows)
     comp = {k: {kk: v["diag"][kk] for kk in ("n_runs", "n_params", "rank", "df_resid", "distinct_points",
                                                "df_pure_error_treatment", "condition_number", "D_efficiency",
-                                               "prediction_variance_at_design")}
+                                               "prediction_variance_at_design", "pv_grid_max", "pv_grid_mean", "pv_center", "ds_value")}
             | {"max_VIF": max(v["diag"]["VIF"].values()), "alias_max_abs": v["diag"].get("alias", {}).get("max_abs")}
             for k, v in cad["results"].items()}
     report = {"status": "PLANNED (not executed)", "data_class": "design", "seed": cad["seed"],
               "model_terms": cad["spec"].names, "n_coefficients_without_blocks": cad["spec"].p,
               "block_effects": "fixos, soma zero (3 colunas para 4 projetos)",
               "chosen_criterion": cad["chosen"], "interest_terms_Ds": cad["interest_terms"],
+              "selection_rule": "D19: variância de predição máxima na grade de X <= 2x a menor entre candidatos; vence o maior Ds",
               "criteria_comparison": comp, "diagnostics_chosen": r["diag"], "levels": lv,
               "caveats": ["Níveis provisórios: recalibrar após o piloto.",
                           "C1 'early_structured' exige autocompact >= 100k (L02); com Z1 <= 45k a compactação pode não ocorrer em nenhum braço.",

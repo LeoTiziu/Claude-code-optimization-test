@@ -5,14 +5,16 @@ Regra de retomada automática: ver CLAUDE.md. Itens marcados **[usuário]** depe
 ## Feito (sessão 2, 2026-12-14)
 Pacote de prompts v1.0 integrado: 8 benchmarks CLI (320 casos, 35 críticos, 33 mutantes, retenção R01–R04), contratos públicos + esclarecimentos, tarefas T01–T10, pacotes de contexto X1/Z1/Z2, executor v2 com snapshot por tarefa e avaliação por estágio, resultados no schema do pacote, experiments.csv, modo fixture. 89 testes passando.
 
+Proposta do piloto para decisão: `reports/pilot_proposal.md` (sugestão: autorizar primeiro 1 ensaio).
+
 ## Bloqueadores do piloto
 1. **[usuário]** Isolamento real (L06): iniciar o Docker (e decidir a imagem/credenciais) ou criar usuário do Windows dedicado. Hoje só há workspace fora do repositório + negação de leitura + hook.
 2. **[usuário]** Autorização única do orçamento do piloto: copiar `config/authorizations/pilot.example.json` para `pilot.json`, ajustar os tetos e trocar `authorized` para `true`.
 
 ## Locais pendentes (podem avançar sozinhos)
-3. Importar `results/**/result.json` no SQLite (`morsm.db`) e exportar CSV/XLSX/JSON; dicionário de dados.
-4. Monitor de compactação: consolidar eventos PreCompact/PostCompact (hook) e `claude_code.compaction` (OTel) em `compactions`; workload de contexto longo legítimo (extensão de manutenção dos benchmarks).
-5. Tabelas automáticas (benchmarks, fatores, ruídos, níveis, matriz CAD) em CSV/XLSX/LaTeX/Markdown com versão dos dados e do script; figuras F01–F04 (arquitetura, fluxo, benchmarks, delineamento) em PDF/SVG/PNG 300 dpi.
+3. ~~Importar resultados no SQLite~~ **feito** (`morsm.dbimport`, dicionário gerado). Falta ligar ao CLI (`morsm report --export`).
+4. ~~Monitor de compactação e extensão de contexto longo~~ **feito** (`morsm.compaction`, `morsm.long_context`); falta integrar T11–T15 ao executor para o cenário de contexto longo.
+5. ~~Tabelas T01–T04 e figuras F01–F04~~ **feitas** (`scripts/make_static_artifacts.py`). Pendentes: F02 com seta de retorno de linha mais limpa; demais figuras F05–F33 dependem de dados reais.
 6. Dashboard (instalar streamlit/plotly no venv; páginas com estados "dados pendentes").
 7. Adaptador Codex como interface sem execução (L07); skill: medir o consumo da própria skill no piloto.
 8. Revisão bibliográfica verificável (seção 44): buscar, verificar cada referência (DOI/URL) e registrar buscas; nada sem verificação.

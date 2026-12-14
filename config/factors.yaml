@@ -43,7 +43,7 @@ categorical:
   C2: {name: Esforço de raciocínio, levels: [low, medium, high], controllability: categorical, flag: --effort}
   C3: {name: Estrutura do prompt, levels: [free, structured], controllability: categorical}
   C4: {name: Modelo de IA, levels: [sonnet], controllability: categorical, flag: --model}
-  C5: {name: Uso de skills, levels: [on, off], controllability: categorical, flag: --disable-slash-commands}
-  C6: {name: Uso de subagentes, levels: [on, off], controllability: categorical, flag: --disallowed-tools Task}
+  C5: {name: Uso de skills, levels: ["on", "off"], controllability: categorical, flag: --disable-slash-commands}
+  C6: {name: Uso de subagentes, levels: ["on", "off"], controllability: categorical, flag: --disallowed-tools Task}
   C7: {name: Estratégia de seleção de arquivos, levels: [agent, middleware_list], controllability: categorical}
   C8: {name: Estratégia de verificação, levels: [none, tests, typecheck_and_tests], controllability: categorical}

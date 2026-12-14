@@ -17,11 +17,7 @@ requisições dentro do ensaio **não** são observações independentes.
 
 ## Delineamento da Fase 2
 
-`experiment/design/cad_phase2.csv`: 56 corridas Ds-ótimas (interesse nas
-interações X×Z e c×Z) + 8 réplicas (2 por projeto, alocadas no bloco seguinte),
-16 corridas por projeto, blocos fixos por projeto, ordem aleatória por semente
-20261214. Modelo: 17 coeficientes + 3 de bloco; 44 g.l. residuais; 28 g.l. de
-erro puro. Diagnósticos em `cad_phase2_diagnostics.json`.
+`experiment/design/cad_phase2.csv`: 64 corridas (56 + 8 réplicas, 2 por projeto no bloco seguinte), 16 por projeto, blocos fixos por projeto, ordem aleatória por semente 20261214. Critério escolhido pela regra D19 (variância de predição na grade de X ≤ 2× a menor; entre os aceitáveis, maior Ds): **D-ótimo**. Modelo: 17 coeficientes + 3 de bloco; 44 g.l. residuais; 20 g.l. de erro puro; N·Var no centro 12,2. Diagnósticos em `cad_phase2_diagnostics.json`.
 
 ## Respostas e métricas
 

@@ -45,3 +45,19 @@ def test_committed_cad_follows_selection_rule_d19():
     best = min(v["pv_grid_max"] for v in comp.values())
     assert comp[d["chosen_criterion"]]["pv_grid_max"] <= 2 * best
     assert d["diagnostics_chosen"]["full_rank"] and d["diagnostics_chosen"]["df_pure_error_treatment"] >= 8
+
+def test_report_export(capsys, tmp_path):
+    assert cli.main(["report", "--export", "--db", str(tmp_path / "x.db"), "--out", str(tmp_path / "out")]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["exported_files"] > 20 and (tmp_path / "out" / "data_dictionary.md").exists()
+
+
+def test_adapters_do_not_presume_codex_flags():
+    from morsm import adapters
+    c = adapters.get("claude_code")
+    assert c.factor_mapping()["X2"].startswith("--max-turns") and c.factor_mapping()["C1"].startswith("--autocompact")
+    cx = adapters.get("codex")
+    assert all(v is None for v in cx.factor_mapping().values())
+    import pytest
+    with pytest.raises(adapters.AdapterUnavailable):
+        cx.build_commands(None, [], None, "s")

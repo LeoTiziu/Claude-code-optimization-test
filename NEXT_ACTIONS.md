@@ -12,11 +12,11 @@ Proposta do piloto para decisão: `reports/pilot_proposal.md` (sugestão: autori
 2. **[usuário]** Autorização única do orçamento do piloto: copiar `config/authorizations/pilot.example.json` para `pilot.json`, ajustar os tetos e trocar `authorized` para `true`.
 
 ## Locais pendentes (podem avançar sozinhos)
-3. ~~Importar resultados no SQLite~~ **feito** (`morsm.dbimport`, dicionário gerado). Falta ligar ao CLI (`morsm report --export`).
+3. ~~Importar resultados no SQLite~~ **feito** (`morsm.dbimport`, dicionário gerado). Ligado ao CLI: `morsm report --export` (feito).
 4. ~~Monitor de compactação e extensão de contexto longo~~ **feito** (`morsm.compaction`, `morsm.long_context`); falta integrar T11–T15 ao executor para o cenário de contexto longo.
 5. ~~Tabelas T01–T04 e figuras F01–F04~~ **feitas** (`scripts/make_static_artifacts.py`). Pendentes: F02 com seta de retorno de linha mais limpa; demais figuras F05–F33 dependem de dados reais.
 6. Dashboard (instalar streamlit/plotly no venv; páginas com estados "dados pendentes").
-7. Adaptador Codex como interface sem execução (L07); skill: medir o consumo da própria skill no piloto.
+7. ~~Adaptador Codex como interface~~ **feito** (`morsm.adapters`; nenhuma flag do Codex presumida, L07). Pendente: medir o consumo da própria skill no piloto.
 8. Revisão bibliográfica verificável (seção 44): buscar, verificar cada referência (DOI/URL) e registrar buscas; nada sem verificação.
 9. Esqueleto do manuscrito (LaTeX, EN e PT) com campos pendentes de autoria/financiamento/IA; geração automática de fragmentos só com dados reais.
 10. Protocolo v1 (congelar após o piloto): níveis, X2 (`--max-turns`), mecanismo de contexto (L13), definição de retrabalho (Y5), pesos, margem de não inferioridade.

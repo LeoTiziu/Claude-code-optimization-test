@@ -145,14 +145,23 @@ def cmd_requires_data(name: str):
     return f
 
 
-def cmd_report(_a) -> int:
+def cmd_report(a) -> int:
     import csv
     rows = list(csv.DictReader(open(ROOT / "EXPERIMENT_STATUS.csv", encoding="utf-8")))
     led = []
     if LEDGER.exists():
         led = [json.loads(l) for l in LEDGER.read_text(encoding="utf-8").splitlines() if l.strip()]
-    _print({"experiment_status": rows, "ledger_entries": len(led),
-            "real_trials_completed": sum(1 for e in led if e["kind"] == "trial_end")})
+    out = {"experiment_status": rows, "ledger_entries": len(led),
+           "real_trials_completed": sum(1 for e in led if e["kind"] == "trial_end")}
+    if getattr(a, "export", False):
+        from . import db, dbimport, results
+        con = db.connect(a.db or ROOT / "data" / "experiments.db")
+        out["imported"] = dbimport.import_results(con, results.RESULTS)
+        dest = Path(a.out) if a.out else ROOT / "reports" / "data_export"
+        out["exported_files"] = len(dbimport.export_tables(con, dest))
+        (dest / "data_dictionary.md").write_text(dbimport.data_dictionary(con), encoding="utf-8", newline="\n")
+        out["export_dir"] = str(dest)
+    _print(out)
     return 0
 
 
@@ -191,7 +200,11 @@ def main(argv=None) -> int:
     s.set_defaults(f=cmd_recommend)
     for name in ("analyze", "optimize", "freeze", "adapt", "run"):
         sub.add_parser(name).set_defaults(f=cmd_requires_data(name))
-    sub.add_parser("report").set_defaults(f=cmd_report)
+    s = sub.add_parser("report")
+    s.add_argument("--export", action="store_true", help="importa results/ no SQLite e exporta CSV/JSON/XLSX + dicionário")
+    s.add_argument("--db")
+    s.add_argument("--out")
+    s.set_defaults(f=cmd_report)
     sub.add_parser("dashboard").set_defaults(f=cmd_dashboard)
     a = p.parse_args(argv)
     return a.f(a)

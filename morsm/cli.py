@@ -169,7 +169,8 @@ def cmd_dashboard(_a) -> int:
     import importlib.util
     if importlib.util.find_spec("streamlit") is None:
         return _pending("streamlit não instalado (L12)")
-    return _pending("dashboard ainda não implementado (FASE 27)")
+    _print({"status": "ok", "run": f"{Path(sys.executable).parent / 'streamlit'} run {ROOT / 'dashboard' / 'app.py'}"})
+    return 0
 
 
 def main(argv=None) -> int:

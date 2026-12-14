@@ -13,12 +13,12 @@
     "09_math_models": "done (validação sintética)",
     "10_experimental_design": "done: CAD 64 corridas (Ds) e plano piloto de 8 ensaios",
     "11_optimization": "done (validação sintética)",
-    "12_module_validation": "done: 98 testes; CAD revisado (D19)",
+    "12_module_validation": "done: 103 testes; CAD revisado (D19); dashboard",
     "13_pilot_budget": "pending: requer autorização do usuário (config/authorizations/pilot.json)"
   },
   "real_trials_completed": 0,
   "tokens_consumed_by_experiments": 0,
-  "tests": {"framework": "98 passed", "benchmarks": "8/8 PASS (320 casos)"},
+  "tests": {"framework": "103 passed", "benchmarks": "8/8 PASS (320 casos)"},
   "blockers": ["isolamento real (L06)", "autorização do piloto", "mecanismo de contexto a medir (L13)", "--max-turns a confirmar (L14)"],
   "auto_resume": "regra em CLAUDE.md; rotina CronCreate de sessão (hora cheia + 17 min)",
   "repository": "https://github.com/LeoTiziu/Claude-code-optimization-test"

@@ -1,0 +1,77 @@
+{
+  "project_id": "P02",
+  "slug": "schedulemanager",
+  "source": "P02_schedulemanager_PROMPT.md",
+  "tasks": [
+    {
+      "id": "T01",
+      "request": "Implemente F01 — Clientes conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F01 e regressões aplicáveis",
+      "requirement": "F01",
+      "contract_row": "| F01 | Clientes | cliente.criar {id,nome}; ID único, nome não vazio. cliente.listar {}, por id. |"
+    },
+    {
+      "id": "T02",
+      "request": "Implemente F02 — Serviços conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F02 e regressões aplicáveis",
+      "requirement": "F02",
+      "contract_row": "| F02 | Serviços | servico.criar {id,nome,duracaoMinutos}; duração inteira 1–480, nome não vazio, ID único. servico.listar {}, por id. |"
+    },
+    {
+      "id": "T03",
+      "request": "Implemente F03 — Reserva conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F03 e regressões aplicáveis",
+      "requirement": "F03",
+      "contract_row": "| F03 | Reserva | agenda.criar {id,clienteId,servicoId,recursoId,inicio}; calcular fim pela duração do serviço; status ATIVO; validar referências e horário. |"
+    },
+    {
+      "id": "T04",
+      "request": "Implemente F04 — Conflitos conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F04 e regressões aplicáveis",
+      "requirement": "F04",
+      "contract_row": "| F04 | Conflitos | Em agenda.criar e agenda.reagendar, rejeitar interseção com reservas ATIVO do mesmo recurso OU cliente; limites adjacentes são válidos. |"
+    },
+    {
+      "id": "T05",
+      "request": "Implemente F05 — Disponibilidade conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F05 e regressões aplicáveis",
+      "requirement": "F05",
+      "contract_row": "| F05 | Disponibilidade | agenda.disponibilidade {recursoId,servicoId,de,ate}; janelas UTC em passos de 15 min desde de, fim <= ate; excluir conflitos do recurso ativo; ordenar por início. |"
+    },
+    {
+      "id": "T06",
+      "request": "Implemente F06 — Cancelamento conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F06 e regressões aplicáveis",
+      "requirement": "F06",
+      "contract_row": "| F06 | Cancelamento | agenda.cancelar {id}; ATIVO -> CANCELADO; cancelar novamente retorna CONFLITO; liberar horário e manter registro. |"
+    },
+    {
+      "id": "T07",
+      "request": "Implemente F07 — Reagendamento conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F07 e regressões aplicáveis",
+      "requirement": "F07",
+      "contract_row": "| F07 | Reagendamento | agenda.reagendar {id,inicio,recursoId}; somente ATIVO; preservar duração original; ignorar a própria reserva na checagem; conflito não altera registro. |"
+    },
+    {
+      "id": "T08",
+      "request": "Implemente F08 — Consulta e persistência conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F08 e regressões aplicáveis",
+      "requirement": "F08",
+      "contract_row": "| F08 | Consulta e persistência | agenda.listar {clienteId?,recursoId?,status?}; filtros AND, ordenar por início e id; preservar registros entre processos. |"
+    },
+    {
+      "id": "T09",
+      "request": "Integre as funcionalidades na CLI, revise tipagem/sintaxe e execute as verificações de execução. Corrija falhas dentro do limite atribuído.",
+      "acceptance": "Prontidão + smoke tests de integração congelados",
+      "requirement": null,
+      "contract_row": null
+    },
+    {
+      "id": "T10",
+      "request": "Faça revisão final, preserve regras de negócio anteriores, corrija regressões e documente a utilização com exemplos mínimos.",
+      "acceptance": "Todos os requisitos críticos, regressões e documentação de execução verificados externamente",
+      "requirement": null,
+      "contract_row": null
+    }
+  ]
+}

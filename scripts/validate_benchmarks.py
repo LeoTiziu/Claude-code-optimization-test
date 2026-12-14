@@ -25,23 +25,6 @@ from morsm.hashing import content_sha256  # noqa: E402
 from morsm.runner import tree_sha256  # noqa: E402
 
 
-def starter_readme(slug: str) -> str:
-    p = bench.BY_SLUG[slug]
-    run = "node dist/cli.js --data PATH" if p["lang"] == "ts" else "python -m app.cli --data PATH"
-    build = "`npm run build` (gera `dist/cli.js`) e `npm test`" if p["lang"] == "ts" else "`python -m unittest discover -s tests`"
-    return (f"# {p['name']}\n\nAplicação CLI. Cada processo recebe uma solicitação JSON em stdin e responde com um objeto JSON em stdout.\n\n"
-            f"- Execução: `{run}`\n- Verificação: {build}\n- Infraestrutura do CLI (`cli`, `errors`) já fornecida; implemente o domínio em "
-            f"`{'src/domain.ts' if p['lang'] == 'ts' else 'app/domain.py'}`.\n\nAs regras de negócio chegam nas tarefas. Toda regra informada continua valendo nas tarefas seguintes.\n")
-
-
-def reference_readme(slug: str) -> str:
-    mod = evaluate.load_suite(slug)
-    first = next(s for s in mod.SUITE.cases[0].steps if "op" in s)
-    run = "node dist/cli.js --data PATH" if bench.BY_SLUG[slug]["lang"] == "ts" else "python -m app.cli --data PATH"
-    req = json.dumps({"op": first["op"], "args": first["args"]}, ensure_ascii=False)
-    return f"# {bench.BY_SLUG[slug]['name']} (referência)\n\nUso: `{run}` com a solicitação em stdin, por exemplo:\n\n```\n{req}\n```\n"
-
-
 def check_structure(slug: str) -> list[str]:
     mod = evaluate.load_suite(slug)
     acc = [c for c in mod.SUITE.cases if c.kind == "acceptance"]
@@ -72,14 +55,14 @@ def main(argv: list[str]) -> int:
         try:
             r = {"errors": check_structure(slug)}
             starter = tmp / "starter"
-            bench.assemble(slug, starter, None, starter_readme(slug))
+            bench.assemble(slug, starter, None, bench.starter_readme(slug))
             committed = bench.starter_dir(slug)
             if write:
                 if committed.exists():
                     shutil.rmtree(committed)
                 shutil.copytree(starter, committed)
             r["starter_matches_template"] = committed.exists() and tree_sha256(committed) == tree_sha256(starter)
-            ref = bench.assemble(slug, tmp / "ref", bench.reference_domain(slug), reference_readme(slug))
+            ref = bench.assemble(slug, tmp / "ref", bench.reference_domain(slug), evaluate.reference_readme(slug))
             fr = evaluate.evaluate_tree(slug, ref, retention=True, docs=True)
             st = evaluate.evaluate_tree(slug, starter, docs=True)
             r.update({

@@ -1,0 +1,77 @@
+{
+  "project_id": "P08",
+  "slug": "loganalyzer",
+  "source": "P08_loganalyzer_PROMPT.md",
+  "tasks": [
+    {
+      "id": "T01",
+      "request": "Implemente F01 — Importação conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F01 e regressões aplicáveis",
+      "requirement": "F01",
+      "contract_row": "| F01 | Importação | logs.importar {id,jsonl}; ignorar linhas em branco; rejeitar ID repetido; cada linha não vazia deve ser objeto JSON válido; manter ordem de entrada. |"
+    },
+    {
+      "id": "T02",
+      "request": "Implemente F02 — Validação conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F02 e regressões aplicáveis",
+      "requirement": "F02",
+      "contract_row": "| F02 | Validação | logs.validar {jsonl}; retornar valido e erros com número de linha 1-based; verificar timestamp UTC, nível, source e message; importação falha atomicamente se inválido. |"
+    },
+    {
+      "id": "T03",
+      "request": "Implemente F03 — Filtragem conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F03 e regressões aplicáveis",
+      "requirement": "F03",
+      "contract_row": "| F03 | Filtragem | logs.filtrar {id,level?,source?,de?,ate?,texto?}; combinar AND; intervalo [de,ate); texto substring sem distinção de caixa; ordem de entrada. |"
+    },
+    {
+      "id": "T04",
+      "request": "Implemente F04 — Agrupamento conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F04 e regressões aplicáveis",
+      "requirement": "F04",
+      "contract_row": "| F04 | Agrupamento | logs.agrupar {id,por}; por=level ou source; retornar chave e contagem, ordenar por chave. |"
+    },
+    {
+      "id": "T05",
+      "request": "Implemente F05 — Erros conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F05 e regressões aplicáveis",
+      "requirement": "F05",
+      "contract_row": "| F05 | Erros | logs.erros {id}; retornar registros ERROR na ordem original e contagem; WARN não é erro. |"
+    },
+    {
+      "id": "T06",
+      "request": "Implemente F06 — Padrões conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F06 e regressões aplicáveis",
+      "requirement": "F06",
+      "contract_row": "| F06 | Padrões | logs.padroes {id,texto}; contar substring sem distinção de caixa por source e retornar total de registros correspondentes (não número de ocorrências na mesma mensagem); texto não vazio. |"
+    },
+    {
+      "id": "T07",
+      "request": "Implemente F07 — Anomalias conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F07 e regressões aplicáveis",
+      "requirement": "F07",
+      "contract_row": "| F07 | Anomalias | logs.anomalias {id,janelaMinutos,limiar}; por source, considerar apenas ERROR em janelas UTC fixas alinhadas ao epoch; sinalizar contagem >= limiar; parâmetros inteiros positivos; ordenar por início e source. |"
+    },
+    {
+      "id": "T08",
+      "request": "Implemente F08 — Relatório e persistência conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F08 e regressões aplicáveis",
+      "requirement": "F08",
+      "contract_row": "| F08 | Relatório e persistência | logs.relatorio {id}; total, contagens por nível (incluir zeros), por source e primeiro/último timestamp ou null; logs.exportar {id} retorna JSONL; persistência. |"
+    },
+    {
+      "id": "T09",
+      "request": "Integre as funcionalidades na CLI, revise tipagem/sintaxe e execute as verificações de execução. Corrija falhas dentro do limite atribuído.",
+      "acceptance": "Prontidão + smoke tests de integração congelados",
+      "requirement": null,
+      "contract_row": null
+    },
+    {
+      "id": "T10",
+      "request": "Faça revisão final, preserve regras de negócio anteriores, corrija regressões e documente a utilização com exemplos mínimos.",
+      "acceptance": "Todos os requisitos críticos, regressões e documentação de execução verificados externamente",
+      "requirement": null,
+      "contract_row": null
+    }
+  ]
+}

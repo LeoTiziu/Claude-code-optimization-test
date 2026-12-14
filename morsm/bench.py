@@ -75,3 +75,13 @@ def link_toolchain(tree: Path) -> None:
     nm = tree / "node_modules"
     if not nm.exists():
         shutil.copytree(TOOLCHAIN_MODULES, nm)
+
+
+def starter_readme(slug: str) -> str:
+    p = BY_SLUG[slug]
+    run = "node dist/cli.js --data PATH" if p["lang"] == "ts" else "python -m app.cli --data PATH"
+    build = "`npm run build` (gera `dist/cli.js`) e `npm test`" if p["lang"] == "ts" else "`python -m unittest discover -s tests`"
+    dom = "src/domain.ts" if p["lang"] == "ts" else "app/domain.py"
+    return (f"# {p['name']}\n\nAplicação CLI. Cada processo recebe uma solicitação JSON em stdin e responde com um objeto JSON em stdout.\n\n"
+            f"- Execução: `{run}`\n- Verificação: {build}\n- Infraestrutura do CLI (`cli`, `errors`) já fornecida; implemente o domínio em `{dom}`.\n\n"
+            "As regras de negócio chegam nas tarefas. Toda regra informada continua valendo nas tarefas seguintes.\n")

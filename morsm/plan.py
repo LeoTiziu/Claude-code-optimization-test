@@ -100,22 +100,21 @@ def write_cad(cad: dict) -> dict:
 
 
 def pilot_plan() -> list[dict]:
-    """8 ensaios: 2 por projeto do grupo A; convencional (M0) x candidata de baixo consumo.
-    Ruído no centro; ordem aleatória fixada por semente. Não é evidência confirmatória."""
+    """8 ensaios: 2 por projeto do grupo A; convencional (M0) x candidata de baixo consumo; ruído no centro.
+    Ordem aleatória fixada por semente. Não é evidência confirmatória."""
     rng = np.random.default_rng(20261214)
     lv = _levels()
-    conv = {"config": "M0_conventional", "x1": 0, "x2": None, "c": "default",
-            "note": "Claude Code padrão: sem contexto adicional, sem limite de ferramentas"}
-    low = {"config": "candidate_low", "x1": lv["x1"][0], "x2": lv["x2"][1], "c": "default",
-           "note": "X1 baixo, X2 central; compactação padrão (early_structured inviável sem contexto longo)"}
+    conv = {"config": "M0_conventional", "x1_tokens": None, "x2_max_turns": None, "c1_policy": "default",
+            "note": "Claude Code padrão: sem contexto adicional e sem limite de turnos"}
+    low = {"config": "candidate_low", "x1_tokens": lv["x1"][0], "x2_max_turns": lv["x2"][1], "c1_policy": "default",
+           "note": "X1 baixo, X2 central; compactação padrão (early_structured inviável sem contexto longo, L02)"}
     trials = []
     for p in PROJECTS_A:
         for cfg in rng.permutation([conv, low]).tolist():
-            trials.append({"project": p, **cfg, "z1": lv["z1"][1], "z2": lv["z2"][1]})
+            trials.append({"slug": p, **cfg, "z1_tokens": lv["z1"][1], "z2_pct": lv["z2"][1] * 100})
     order = rng.permutation(len(trials))
-    out = [{"trial_id": f"PILOT-{k + 1:02d}", **trials[i]} for k, i in enumerate(order)]
+    out = [{"run_id": f"PILOT-{k + 1:02d}", "execution_order": k + 1, **trials[i]} for k, i in enumerate(order)]
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "pilot_plan.json").write_text(json.dumps({"status": "PLANNED (not executed)", "data_class": "pilot",
-                                                     "trials": out}, indent=2, ensure_ascii=False),
-                                         encoding="utf-8", newline="\n")
+    (OUT / "pilot_plan.json").write_text(json.dumps({"status": "PLANNED (not executed)", "data_class": "pilot", "trials": out}, indent=2,
+                                                    ensure_ascii=False), encoding="utf-8", newline="\n")
     return out

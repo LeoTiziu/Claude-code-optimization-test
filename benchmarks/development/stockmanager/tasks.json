@@ -1,0 +1,77 @@
+{
+  "project_id": "P01",
+  "slug": "stockmanager",
+  "source": "P01_stockmanager_PROMPT.md",
+  "tasks": [
+    {
+      "id": "T01",
+      "request": "Implemente F01 — Cadastro conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F01 e regressões aplicáveis",
+      "requirement": "F01",
+      "contract_row": "| F01 | Cadastro | produto.criar {id,sku,nome,categoria,precoCentavos,minimo}; quantidade inicial 0. SKU normalizado por trim e maiúsculas, único. Nome e categoria não vazios. Preço e mínimo inteiros não negativos. |"
+    },
+    {
+      "id": "T02",
+      "request": "Implemente F02 — Consulta conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F02 e regressões aplicáveis",
+      "requirement": "F02",
+      "contract_row": "| F02 | Consulta | produto.listar {categoria?,busca?}; busca sem distinção de maiúsculas em nome ou SKU, categoria por igualdade sem distinção de maiúsculas; combinar filtros por AND; ordenar por id. produto.obter {id}. |"
+    },
+    {
+      "id": "T03",
+      "request": "Implemente F03 — Atualização conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F03 e regressões aplicáveis",
+      "requirement": "F03",
+      "contract_row": "| F03 | Atualização | produto.atualizar {id,campos}; aceitar apenas nome,categoria,precoCentavos,minimo; preservar SKU, ID e quantidade; validar antes de salvar. |"
+    },
+    {
+      "id": "T04",
+      "request": "Implemente F04 — Entrada conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F04 e regressões aplicáveis",
+      "requirement": "F04",
+      "contract_row": "| F04 | Entrada | estoque.entrada {id,produtoId,quantidade}; quantidade inteira positiva, ID de movimento único; registrar movimento e atualizar estoque atomicamente. |"
+    },
+    {
+      "id": "T05",
+      "request": "Implemente F05 — Saída conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F05 e regressões aplicáveis",
+      "requirement": "F05",
+      "contract_row": "| F05 | Saída | estoque.saida {id,produtoId,quantidade}; mesmos controles da entrada; rejeitar saldo insuficiente, sem movimentação parcial. |"
+    },
+    {
+      "id": "T06",
+      "request": "Implemente F06 — Alertas conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F06 e regressões aplicáveis",
+      "requirement": "F06",
+      "contract_row": "| F06 | Alertas | estoque.alertas {}; retornar produtos com quantidade <= minimo, por id; incluir estoque zero. |"
+    },
+    {
+      "id": "T07",
+      "request": "Implemente F07 — Relatório conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F07 e regressões aplicáveis",
+      "requirement": "F07",
+      "contract_row": "| F07 | Relatório | estoque.relatorio {}; totalCentavos = soma de precoCentavos*quantidade, também agrupado por categoria com ordenação; não usar float para dinheiro. |"
+    },
+    {
+      "id": "T08",
+      "request": "Implemente F08 — Exportação e histórico conforme o contrato público. Preserve todas as funcionalidades e restrições já introduzidas.",
+      "acceptance": "F08 e regressões aplicáveis",
+      "requirement": "F08",
+      "contract_row": "| F08 | Exportação e histórico | estoque.historico {produtoId?}, ordem de inserção; estoque.exportar {}; CSV de produtos com cabeçalho id,sku,nome,categoria,precoCentavos,quantidade,minimo, ordem por id; escapar aspas, vírgulas e quebras de linha; persistência entre processos. |"
+    },
+    {
+      "id": "T09",
+      "request": "Integre as funcionalidades na CLI, revise tipagem/sintaxe e execute as verificações de execução. Corrija falhas dentro do limite atribuído.",
+      "acceptance": "Prontidão + smoke tests de integração congelados",
+      "requirement": null,
+      "contract_row": null
+    },
+    {
+      "id": "T10",
+      "request": "Faça revisão final, preserve regras de negócio anteriores, corrija regressões e documente a utilização com exemplos mínimos.",
+      "acceptance": "Todos os requisitos críticos, regressões e documentação de execução verificados externamente",
+      "requirement": null,
+      "contract_row": null
+    }
+  ]
+}

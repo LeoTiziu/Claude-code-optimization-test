@@ -1,19 +1,16 @@
-"""Executor experimental (seções 15-18, 49).
+"""Executor experimental (seções 15-18 e 49 do prompt mestre; seções 7 e 9 dos prompts de benchmark).
 
-Um ensaio = uma execução independente de um workload padronizado sob uma
-configuração atribuída. Fluxo:
-  1. copia o estado inicial congelado para um workspace NOVO fora do repositório;
-  2. confere o SHA-256 do estado inicial;
-  3. grava settings do ensaio (hooks de telemetria, limites) fora do workspace;
-  4. envia as tarefas em sequência: a 1a com --session-id, as demais com --resume
-     (o histórico acumula de fato, permitindo compactação);
-  5. coleta telemetria do transcript (dedup por requestId) e do log de hooks;
-  6. só então o avaliador copia os testes externos para uma cópia separada e roda.
-Por padrão tudo é dry-run: os comandos são montados e gravados, nada é chamado.
+Um ensaio = uma execução independente do workload T01–T10 de um projeto sob uma configuração atribuída.
+  1. cópia NOVA do starter fora do repositório (hash conferido); TypeScript recebe o toolchain fixado;
+  2. pacote de contexto (X1/Z1/Z2) entregue como CLAUDE.md do workspace (memória de projeto, carregada ao iniciar);
+  3. T01 com --session-id e as demais com --resume (o histórico acumula); --max-turns = X2 por tarefa;
+  4. após cada tarefa: snapshot do workspace (o avaliador só roda DEPOIS, em cópia limpa, com os casos congelados);
+  5. telemetria do transcript deduplicado, hooks, avaliação por estágio, result.json validado contra o schema.
+Tudo é dry-run por padrão. Modo fixture (fixture_tree) não chama a IA: gera resultados rotulados 'simulated'.
 """
 from __future__ import annotations
 
-import hashlib
+import datetime as dt
 import json
 import os
 import shutil
@@ -24,36 +21,42 @@ import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from . import budget as bmod
-from . import telemetry
+from . import bench, budget as bmod, context_pack, evaluate, features, results, telemetry
 from .hashing import content_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 HOOK = ROOT / "telemetry" / "hooks" / "morsm_hook.py"
-PROTECTED = [ROOT / "evaluator", ROOT / "models", ROOT / "data", ROOT / "benchmarks" / "holdout"]
+PROTECTED = [ROOT / "evaluator", ROOT / "models", ROOT / "data", ROOT / "results", ROOT / "benchmarks" / "holdout",
+             ROOT / "MORSM-AI_prompts_experimentais", ROOT / "experiment"]
+ALLOWED_TOOLS = ["Read", "Edit", "Write", "Glob", "Grep", "Bash(npm *)", "Bash(npx tsc*)", "Bash(node *)", "Bash(python *)", "Bash(python -m *)"]
+REPLY_STYLE = "Responda com: status, arquivos alterados, verificações realizadas e pendências."
 
 
 @dataclass
 class TrialSpec:
-    trial_id: str
-    project: str
-    group: str                      # development | holdout
-    tasks: list[dict]               # [{"id","prompt"}...] já com contexto montado
-    x: dict                         # valores planejados (unidades naturais)
-    z: dict
-    compaction: str                 # default | early_structured | none | external_summary
+    run_id: str
+    slug: str
+    phase: str = "pilot"                 # pilot | modeling | static_validation | adaptive_validation | transfer | local_fixture
+    method: str = "PILOT"
+    scenario_id: str = "S0"
+    replicate: int = 1
+    execution_order: int | None = None
+    data_kind: str = "real"              # real | simulated
+    x1_tokens: int | None = None         # X1: contexto adicional relevante (tokens estimados)
+    x2_max_turns: int | None = None      # X2: --max-turns por tarefa (unidade: turnos agênticos; a confirmar no piloto)
+    c1_policy: str = "default"           # C1: default | early_structured | none | external_summary
+    z1_tokens: int | None = None         # Z1: histórico reconstruído (tokens estimados)
+    z2_pct: float | None = None          # Z2: % irrelevante do histórico
     model: str = "sonnet"
     effort: str | None = None
-    allowed_tools: list[str] = field(default_factory=lambda: ["Read", "Edit", "Write", "Glob", "Grep",
-                                                              "Bash(npm *)", "Bash(npx tsc*)", "Bash(node *)",
-                                                              "Bash(python *)", "Bash(pytest*)"])
-    data_class: str = "pilot"
+    seed: int = 20261214
+    autocompact_tokens: int | None = None
 
 
 def tree_sha256(path: Path) -> str:
-    h = hashlib.sha256()
+    h = __import__("hashlib").sha256()
     for p in sorted(Path(path).rglob("*")):
-        if p.is_file() and "node_modules" not in p.parts and ".git" not in p.parts:
+        if p.is_file() and not (set(p.relative_to(path).parts) & {"node_modules", ".git", "dist", "__pycache__", "CLAUDE.md"}):
             h.update(p.relative_to(path).as_posix().encode())
             h.update(bytes.fromhex(content_sha256(p)))
     return h.hexdigest()
@@ -71,8 +74,8 @@ def _inside(child: Path, parent: Path) -> bool:
         return False
 
 
-def prepare_workspace(spec: TrialSpec, starter: Path, expected_sha: str | None) -> Path:
-    ws = workspace_root() / spec.trial_id / "workspace"
+def prepare_workspace(spec: TrialSpec, starter: Path, expected_sha: str | None = None) -> Path:
+    ws = workspace_root() / spec.run_id / "workspace"
     if _inside(ws, ROOT):
         raise RuntimeError("workspace do agente não pode ficar dentro do repositório do laboratório")
     if ws.exists():
@@ -80,20 +83,38 @@ def prepare_workspace(spec: TrialSpec, starter: Path, expected_sha: str | None) 
     sha = tree_sha256(starter)
     if expected_sha and sha != expected_sha:
         raise RuntimeError(f"estado inicial alterado: {sha} != {expected_sha}")
-    shutil.copytree(starter, ws)
+    shutil.copytree(starter, ws, ignore=bench.IGNORE)
+    if bench.BY_SLUG[spec.slug]["lang"] == "ts":
+        bench.link_toolchain(ws)
     return ws
 
 
-def trial_settings(spec: TrialSpec, meta_dir: Path) -> Path:
+def trial_settings(meta_dir: Path) -> Path:
     py = sys.executable.replace("\\", "/")
     cmd = f'"{py}" "{HOOK.as_posix()}"'
     hook = [{"hooks": [{"type": "command", "command": cmd}]}]
     events = ["PreToolUse", "PostToolUse", "PreCompact", "PostCompact", "SessionStart", "SessionEnd", "Stop"]
-    settings = {"hooks": {e: hook for e in events},
-                "permissions": {"deny": [f"Read({p.as_posix()}/**)" for p in PROTECTED]}}
+    settings = {"hooks": {e: hook for e in events}, "permissions": {"deny": [f"Read({p.as_posix()}/**)" for p in PROTECTED]}}
     p = meta_dir / "settings.json"
     p.write_text(json.dumps(settings, indent=2), encoding="utf-8")
     return p
+
+
+def load_tasks(slug: str) -> dict:
+    return json.loads((bench.project_dir(slug) / "tasks.json").read_text(encoding="utf-8"))
+
+
+def task_message(slug: str, task: dict, first: bool) -> str:
+    """Só a tarefa vigente e o contrato necessário (seção 4 dos prompts): contrato completo em T01;
+    nas demais, a linha do requisito vigente."""
+    parts = []
+    if first:
+        parts.append((bench.project_dir(slug) / "contract_public.md").read_text(encoding="utf-8"))
+    parts.append(f"## Tarefa {task['id']}\n\n{task['request']}")
+    if not first and task.get("contract_row"):
+        parts.append(f"Requisito vigente do contrato público (o contrato completo foi enviado na primeira mensagem desta sessão):\n\n{task['contract_row']}")
+    parts.append(REPLY_STYLE)
+    return "\n\n".join(parts)
 
 
 def autocompact_arg(policy: str, threshold_tokens: int | None) -> list[str]:
@@ -105,83 +126,197 @@ def autocompact_arg(policy: str, threshold_tokens: int | None) -> list[str]:
             raise ValueError("CLI só aceita janela de autocompact >= 100k tokens")
         return ["--autocompact", str(threshold_tokens)]
     if policy in ("none", "external_summary"):
-        # Não há opção documentada que desligue a autocompactação por sessão nesta
-        # versão; 'none' só é viável se o contexto ficar abaixo da janela padrão.
-        return []
+        return []   # sem opção documentada de desligar por sessão nesta versão (L02)
     raise ValueError(policy)
 
 
-def build_commands(spec: TrialSpec, settings: Path, session_id: str) -> list[list[str]]:
+def build_commands(spec: TrialSpec, tasks: list[dict], settings: Path, session_id: str) -> list[list[str]]:
     cmds = []
-    for i, t in enumerate(spec.tasks):
-        c = ["claude", "-p", t["prompt"], "--output-format", "json", "--model", spec.model,
+    for i, t in enumerate(tasks):
+        c = ["claude", "-p", task_message(spec.slug, t, i == 0), "--output-format", "json", "--model", spec.model,
              "--setting-sources", "project,local", "--strict-mcp-config", "--settings", str(settings),
-             "--permission-mode", "acceptEdits", "--allowed-tools", *spec.allowed_tools]
+             "--permission-mode", "acceptEdits", "--allowed-tools", *ALLOWED_TOOLS]
         if spec.effort:
             c += ["--effort", spec.effort]
-        c += autocompact_arg(spec.compaction, spec.x.get("compact_threshold_tokens"))
+        if spec.x2_max_turns:
+            c += ["--max-turns", str(spec.x2_max_turns)]
+        c += autocompact_arg(spec.c1_policy, spec.autocompact_tokens)
         c += ["--session-id", session_id] if i == 0 else ["--resume", session_id]
         cmds.append(c)
     return cmds
 
 
 def find_transcript(session_id: str) -> Path | None:
-    base = Path.home() / ".claude" / "projects"
-    hits = list(base.glob(f"*/{session_id}.jsonl"))
+    hits = list((Path.home() / ".claude" / "projects").glob(f"*/{session_id}.jsonl"))
     return hits[0] if len(hits) == 1 else None
 
 
-def run_trial(spec: TrialSpec, starter: Path, expected_sha: str | None, ledger: bmod.Ledger,
-              dry_run: bool = True) -> dict:
-    meta = workspace_root() / spec.trial_id / "meta"
-    session_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"morsm:{spec.trial_id}"))
-    if not dry_run:
-        ledger.check_can_start(spec.trial_id)
-    ws = prepare_workspace(spec, starter, expected_sha)
+def _ts(s: str | None):
+    try:
+        return dt.datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
+    except ValueError:
+        return None
+
+
+def _snapshot(ws: Path, dest: Path) -> None:
+    shutil.copytree(ws, dest, ignore=bench.IGNORE)
+
+
+def _task_json(path: Path) -> dict:
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool = True, fixture_tree: Path | None = None,
+              results_root: Path | None = None, keep_workspace: bool = True) -> dict:
+    meta_info = bench.BY_SLUG[spec.slug]
+    starter = bench.starter_dir(spec.slug)
+    fixture = fixture_tree is not None
+    if fixture and (spec.data_kind != "simulated" or spec.phase != "local_fixture"):
+        raise ValueError("modo fixture exige data_kind=simulated e phase=local_fixture")
+    if not fixture and spec.data_kind != "real":
+        raise ValueError("execução com agente real exige data_kind=real")
+    tasks = load_tasks(spec.slug)["tasks"]
+    session_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"morsm:{spec.run_id}"))
+    root = results_root or results.RESULTS
+    rdir = root / meta_info["id"] / spec.phase / spec.run_id
+    if rdir.exists() and not dry_run:
+        raise RuntimeError(f"resultado já existe: {rdir} (nunca sobrescrever ensaios)")
+    if not dry_run and not fixture:
+        if ledger is None:
+            raise bmod.BudgetError("execução real exige ledger com autorização")
+        ledger.check_can_start(spec.run_id)
+
+    ws = prepare_workspace(spec, starter)
+    meta = workspace_root() / spec.run_id / "meta"
     meta.mkdir(parents=True, exist_ok=True)
-    settings = trial_settings(spec, meta)
-    cmds = build_commands(spec, settings, session_id)
-    plan = {"spec": asdict(spec), "workspace": str(ws), "session_id": session_id,
-            "commands": [[a if len(a) < 200 else a[:200] + "...<truncated>" for a in c] for c in cmds]}
+    pack_text, pack_man = "", None
+    if spec.x1_tokens is not None or spec.z1_tokens is not None:
+        pack_text, pack_man = context_pack.build_pack(spec.slug, spec.x1_tokens or 0, spec.z1_tokens or 0, spec.z2_pct or 0, spec.seed)
+        if pack_text:
+            (ws / "CLAUDE.md").write_text(pack_text, encoding="utf-8", newline="\n")
+        context_pack.save_pack(pack_text, pack_man, meta)
+    settings = trial_settings(meta)
+    cmds = build_commands(spec, tasks, settings, session_id)
+    plan = {"spec": asdict(spec), "workspace": str(ws), "session_id": session_id, "pack": pack_man and {k: pack_man[k] for k in ("sha256", "est_tokens_total", "n_entries")},
+            "commands": [[(a if len(a) < 160 else a[:160] + "...<truncado>") for a in c] for c in cmds]}
     (meta / "plan.json").write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
     if dry_run:
-        ledger.record("dry_run", spec.trial_id, n_commands=len(cmds))
+        if ledger is not None:
+            ledger.record("dry_run", spec.run_id, n_commands=len(cmds))
         return {"status": "dry_run", **plan}
 
-    env = {**os.environ, "MORSM_TRIAL_LOG": str(meta / "hooks.jsonl"),
-           "MORSM_PROTECTED_PATHS": os.pathsep.join(str(p) for p in PROTECTED)}
-    if spec.x.get("max_tool_calls"):
-        env["MORSM_MAX_TOOL_CALLS"] = str(int(spec.x["max_tool_calls"]))
-    ledger.record("trial_start", spec.trial_id, session_id=session_id)
-    t0, results = time.time(), []
-    limit_s = ledger.auth.max_wall_minutes_per_trial * 60
-    status = "completed"
-    for i, c in enumerate(cmds):
-        remaining = limit_s - (time.time() - t0)
-        if remaining <= 0:
-            status = "aborted_time"
-            break
-        try:
-            p = subprocess.run(c, cwd=ws, env=env, capture_output=True, text=True, encoding="utf-8",
-                               errors="replace", timeout=remaining)
-        except subprocess.TimeoutExpired:
-            status = "aborted_time"
-            break
-        (meta / f"task_{i:02d}.json").write_text(p.stdout, encoding="utf-8")
-        results.append({"task": spec.tasks[i]["id"], "returncode": p.returncode, "stderr": p.stderr[-2000:]})
-        if p.returncode != 0:
+    snaps = meta / "snapshots"
+    env = {**os.environ, "MORSM_TRIAL_LOG": str(meta / "hooks.jsonl"), "MORSM_PROTECTED_PATHS": os.pathsep.join(str(p) for p in PROTECTED)}
+    t0 = time.time()
+    status, task_rows, windows = "completed", [], {}
+    if not fixture:
+        ledger.record("trial_start", spec.run_id, session_id=session_id)
+    snap_trees: dict[str, Path] = {}
+    for i, t in enumerate(tasks):
+        tid = t["id"]
+        start = dt.datetime.now(dt.timezone.utc)
+        if fixture:
+            _snapshot(fixture_tree, snaps / tid)
+            rc, out = 0, {}
+        else:
+            remaining = ledger.auth.max_wall_minutes_per_trial * 60 - (time.time() - t0)
+            if remaining <= 0:
+                status = "partial"
+                break
+            try:
+                p = subprocess.run(cmds[i], cwd=ws, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=remaining)
+            except subprocess.TimeoutExpired:
+                status = "partial"
+                break
+            (meta / f"task_{tid}.json").write_text(p.stdout, encoding="utf-8")
+            rc, out = p.returncode, _task_json(meta / f"task_{tid}.json")
+            _snapshot(ws, snaps / tid)
+        end = dt.datetime.now(dt.timezone.utc)
+        windows[tid] = (start, end)
+        snap_trees[tid] = snaps / tid
+        task_rows.append({"task_id": tid, "returncode": rc, "num_turns": out.get("num_turns"), "is_error": out.get("is_error"),
+                          "duration_ms": out.get("duration_ms"), "start_utc": start.isoformat(timespec="seconds"), "end_utc": end.isoformat(timespec="seconds")})
+        if rc != 0:
             status = "failed"
             break
-    tr = find_transcript(session_id)
-    agg = None
+    elapsed = time.time() - t0
+
+    usage = events = None
+    tr = None if fixture else find_transcript(session_id)
     if tr is not None:
-        events, q = telemetry.parse_transcript(tr)
-        agg = telemetry.aggregate(events) | {"parse_report": q, "transcript": str(tr)}
-    (meta / "telemetry.json").write_text(json.dumps(agg, indent=2), encoding="utf-8")
-    y1 = agg["Y1_total"] if agg else None
-    ledger.record("trial_end", spec.trial_id, status=status, y1_total=y1, duration_s=time.time() - t0)
-    if y1 is None:
-        raise bmod.BudgetError("telemetria ausente: campanha interrompida (seção 49)")
-    if y1 > ledger.auth.max_tokens_per_trial:
-        ledger.record("alert", spec.trial_id, reason="consumo acima do limite por ensaio")
-    return {"status": status, "tasks": results, "telemetry": agg, "workspace": str(ws)}
+        events, quality = telemetry.parse_transcript(tr)
+        usage = telemetry.aggregate(events)
+    hooks = []
+    hl = meta / "hooks.jsonl"
+    if hl.exists():
+        hooks = [json.loads(l) for l in hl.read_text(encoding="utf-8").splitlines() if l.strip()]
+    compactions = [h for h in hooks if h.get("event") in ("PreCompact", "PostCompact")] if not fixture else []
+
+    score = evaluate.score_run(spec.slug, snap_trees)
+    final_tree = snap_trees.get("T10") or (list(snap_trees.values())[-1] if snap_trees else starter)
+    pf = features.project_features(starter)
+    run = {"run_id": spec.run_id, "project_id": meta_info["id"], "group": meta_info["group"], "phase": spec.phase, "data_kind": spec.data_kind,
+           "method": spec.method, "scenario_id": spec.scenario_id, "workload_id": f"{meta_info['id']}-W1", "replicate": spec.replicate,
+           "execution_order": spec.execution_order, "status": status,
+           "agent_version": None if fixture else (subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip() or None),
+           "model_id": None if fixture else spec.model, "static_model_hash": None, "adaptive_model_version": None,
+           "starter_hash": tree_sha256(starter), "workload_hash": content_sha256(bench.project_dir(spec.slug) / "tasks.json"),
+           "test_suite_hash": evaluate.suite_hash(spec.slug),
+           "factors_planned": {"x1_context_tokens": spec.x1_tokens, "x2_max_turns": spec.x2_max_turns, "c1_compaction_policy": spec.c1_policy,
+                               "z1_history_tokens": spec.z1_tokens, "z2_irrelevant_pct": spec.z2_pct},
+           "project_features": pf, "raw_path": str(rdir.relative_to(root.parent)) if _inside(rdir, root.parent) else str(rdir),
+           "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
+    notes = ["execução sem agente: snapshots de árvore fixture"] if fixture else []
+    # tokens por tarefa pela janela de tempo (só com transcript)
+    for row in task_rows:
+        s, e = windows[row["task_id"]]
+        evs = [x for x in (events or []) if _ts(x.timestamp) and s - dt.timedelta(seconds=1) <= _ts(x.timestamp) <= e + dt.timedelta(seconds=1)]
+        row["tokens_total"] = (sum(x.total for x in evs) if evs and all(x.total is not None for x in evs) else None)
+        row["tool_calls"] = sum(1 for h in hooks if h.get("event") == "PreToolUse" and h.get("allowed") and (_ts(h.get("ts")) or s) >= s and (_ts(h.get("ts")) or e) <= e)
+        row["correct"] = score["tasks_correct_by_stage"].get(row["task_id"])
+    res = results.build_result(run, score, usage, compactions, elapsed, task_rows, pack_man, notes)
+    errs = results.validate_result(res)
+    if errs:
+        raise RuntimeError(f"result.json inválido: {errs}")
+
+    rdir.mkdir(parents=True, exist_ok=True)
+    (rdir / "result.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
+    (rdir / "run_manifest.json").write_text(json.dumps({"spec": asdict(spec), "run": run, "session_id": session_id, "pack": pack_man,
+                                                         "commands_sha256": content_sha256(meta / "plan.json")}, indent=2, ensure_ascii=False, default=str), encoding="utf-8", newline="\n")
+    (rdir / "telemetry.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in telemetry.to_rows(events or [])), encoding="utf-8", newline="\n")
+    (rdir / "usage.json").write_text(json.dumps(usage or {"coverage": "unavailable"}, indent=2), encoding="utf-8", newline="\n")
+    (rdir / "compactions.jsonl").write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in compactions), encoding="utf-8", newline="\n")
+    results.write_csv(rdir / "tasks.csv", task_rows)
+    results.write_csv(rdir / "tests.csv", (score["final"]["tests"] if score["final"] else []))
+    (rdir / "build.json").write_text(json.dumps({"final": score["final"] and {k: score["final"][k] for k in ("build_kind", "ready_build", "smoke_ok", "readiness", "build_checks", "docs")},
+                                                 "stages": {k: {"readiness": v["readiness"], "build_checks": v["build_checks"]} for k, v in score["stages"].items()}}, indent=2, ensure_ascii=False),
+                                     encoding="utf-8", newline="\n")
+    (rdir / "patch.diff").write_text(results.make_patch(starter, final_tree), encoding="utf-8", newline="\n")
+    (rdir / "summary.md").write_text(_summary(res, score), encoding="utf-8", newline="\n")
+    results.export_experiments_csv(meta_info["id"], root)
+    if not fixture:
+        y1 = res["usage"]["tokens_total"]
+        ledger.record("trial_end", spec.run_id, status=status, y1_total=y1, duration_s=elapsed)
+        if y1 is None:
+            raise bmod.BudgetError("telemetria ausente: campanha interrompida (seção 49)")
+        if y1 > ledger.auth.max_tokens_per_trial:
+            ledger.record("alert", spec.run_id, reason="consumo acima do limite por ensaio")
+    if not keep_workspace:
+        shutil.rmtree(workspace_root() / spec.run_id, ignore_errors=True)
+    return {"status": status, "result": res, "result_dir": str(rdir)}
+
+
+def _summary(res: dict, score: dict) -> str:
+    r, u = res["responses"], res["usage"]
+    lines = [f"# {res['run_id']} — {res['project_id']} ({res['phase']}, dados {res['data_kind']})", "",
+             f"- status: {res['status']} · tarefas corretas: {r['tasks_correct']}/{r['tasks_planned']} · qualidade: {r['quality_pct']} · prontidão: {r['readiness']} · retenção: {r['retention_pct']}",
+             f"- testes: {r['tests_passed']} aprovados, {r['tests_failed']} reprovados, {r['tests_not_run']} não executados de {r['tests_planned']}; críticos {r['critical_tests_passed']}/{r['critical_tests_planned']}",
+             f"- tokens totais: {u['tokens_total']} (cobertura {u['coverage']}); tempo: {r['elapsed_seconds']:.1f} s",
+             f"- por etapa: {score['tasks_correct_by_stage']}", "", "Motivos de dados ausentes:"]
+    lines += [f"- {k}: {v}" for k, v in res["missing_reasons"].items()]
+    lines += ["", "Notas:"] + [f"- {n}" for n in res["notes"]]
+    return "\n".join(lines) + "\n"

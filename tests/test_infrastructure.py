@@ -1,0 +1,229 @@
+"""Telemetria, orçamento, banco, hash, executor (dry-run e fixture), resultados e avaliador. Fixtures sintéticas."""
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from morsm import bench, budget, db, evaluate, results, runner, telemetry
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+# ---------- telemetria ----------
+def _assistant(rid, mid, inp, cc, cr, out, side=False):
+    return json.dumps({"type": "assistant", "requestId": rid, "sessionId": "s1", "isSidechain": side, "timestamp": "t",
+                       "message": {"id": mid, "model": "m", "usage": {"input_tokens": inp, "cache_creation_input_tokens": cc,
+                                                                        "cache_read_input_tokens": cr, "output_tokens": out}}})
+
+
+def test_transcript_dedup_by_request(tmp_path):
+    lines = [_assistant("r1", "m1", 2, 100, 1000, 50)] * 3 + [_assistant("r2", "m2", 1, 0, 1100, 20, side=True), '{"type":"user"}', "not json"]
+    p = tmp_path / "t.jsonl"
+    p.write_text("\n".join(lines), encoding="utf-8")
+    ev, rep = telemetry.parse_transcript(p)
+    agg = telemetry.aggregate(ev)
+    assert agg["n_requests"] == 2 and rep["duplicates"] == 2 and rep["bad_json"] == 1
+    assert agg["Y1_total"] == 2 + 100 + 1000 + 50 + 1 + 0 + 1100 + 20
+    assert agg["Y1_uncached"] == 2 + 100 + 50 + 1 + 0 + 20 and agg["sidechain_requests"] == 1
+
+
+def test_missing_usage_field_is_not_zero(tmp_path):
+    rec = json.loads(_assistant("r1", "m1", 1, 1, 1, 1))
+    del rec["message"]["usage"]["cache_read_input_tokens"]
+    p = tmp_path / "t.jsonl"
+    p.write_text(json.dumps(rec), encoding="utf-8")
+    agg = telemetry.aggregate(telemetry.parse_transcript(p)[0])
+    assert agg["complete"] is False and agg["Y1_total"] is None
+
+
+def test_otlp_parsing_and_reconciliation():
+    def attr(k, v):
+        return {"key": k, "value": {"intValue": str(v)} if isinstance(v, int) else {"stringValue": v}}
+    base = [attr("request_id", "r1"), attr("input_tokens", 2), attr("output_tokens", 50), attr("cache_read_tokens", 1000), attr("cache_creation_tokens", 100)]
+    payload = {"resourceLogs": [{"resource": {"attributes": []}, "scopeLogs": [{"logRecords": [
+        {"attributes": [attr("event.name", "api_request")] + base}, {"attributes": [attr("event.name", "api_request")] + base},
+        {"attributes": [attr("event.name", "compaction"), attr("trigger", "auto"), attr("pre_tokens", 150000), attr("post_tokens", 20000)]}]}]}]}
+    recs = telemetry.parse_otlp_logs(payload)
+    ev = telemetry.otel_request_events(recs)
+    assert len(ev) == 1 and ev[0].total == 1152 and telemetry.otel_compactions(recs)[0]["pre_tokens"] == 150000
+    a = telemetry.aggregate(ev)
+    assert telemetry.reconcile(a, a)["ok"] and not telemetry.reconcile(a, dict(a, output_tokens=80))["ok"]
+
+
+# ---------- orçamento e banco ----------
+def test_budget_requires_authorization_and_limits(tmp_path):
+    with pytest.raises(budget.BudgetError):
+        budget.Ledger(tmp_path / "l.jsonl", None).check_can_start("t1")
+    a = tmp_path / "a.json"
+    a.write_text(json.dumps({"authorized": True, "phase": "pilot", "max_trials": 1, "max_total_tokens": 1000, "max_tokens_per_trial": 600,
+                             "max_wall_minutes_per_trial": 1, "authorized_by": "fixture", "authorized_utc": "x"}), encoding="utf-8")
+    led = budget.Ledger(tmp_path / "l.jsonl", budget.Authorization.load(a))
+    led.check_can_start("t1")
+    led.record("trial_end", "t1", y1_total=500)
+    with pytest.raises(budget.BudgetError):
+        led.check_can_start("t2")
+    led2 = budget.Ledger(tmp_path / "l2.jsonl", budget.Authorization.load(a))
+    led2.record("trial_end", "t0", y1_total=None)
+    with pytest.raises(budget.BudgetError):
+        led2.check_can_start("t1")
+
+
+def test_unauthorized_file_is_rejected(tmp_path):
+    a = tmp_path / "a.json"
+    a.write_text(json.dumps({"authorized": False}), encoding="utf-8")
+    with pytest.raises(budget.BudgetError):
+        budget.Authorization.load(a)
+
+
+def test_db_schema_enforces_classes_and_exclusion_reason(tmp_path):
+    con = db.connect(tmp_path / "x.db")
+    con.execute("INSERT INTO projects VALUES ('p','typescript','development',NULL,NULL,NULL,NULL)")
+    con.execute("INSERT INTO workloads VALUES ('w','p',NULL,NULL,NULL)")
+    con.execute("INSERT INTO experiments VALUES ('e','pilot','0.1','pilot',NULL,NULL)")
+    with pytest.raises(Exception):
+        con.execute("INSERT INTO experiments VALUES ('e2','pilot','0.1','made_up',NULL,NULL)")
+    with pytest.raises(Exception):
+        con.execute("INSERT INTO trials (trial_id,experiment_id,workload_id,x_planned_json,status,data_class) VALUES ('t','e','w','{}','excluded','pilot')")
+    with pytest.raises(Exception):
+        con.execute("INSERT INTO token_events (source,request_id,trial_id) VALUES ('x','r','nope')")
+
+
+def test_hash_is_stable_across_line_endings(tmp_path):
+    from morsm.hashing import content_sha256
+    a, b, c = tmp_path / "a.txt", tmp_path / "b.txt", tmp_path / "c.bin"
+    a.write_bytes(b"x\ny\n")
+    b.write_bytes(b"x\r\ny\r\n")
+    c.write_bytes(b"\x00\r\n")
+    assert content_sha256(a) == content_sha256(b) and content_sha256(c) != content_sha256(a)
+    assert evaluate.verify_manifest()["ok"]
+
+
+# ---------- executor ----------
+def _spec(run_id="T-test", slug="stockmanager", **kw):
+    base = dict(run_id=run_id, slug=slug, phase="pilot", x1_tokens=2000, x2_max_turns=12, z1_tokens=5000, z2_pct=25.0)
+    base.update(kw)
+    return runner.TrialSpec(**base)
+
+
+def test_dry_run_builds_chain_flags_and_isolated_workspace(tmp_path, monkeypatch):
+    monkeypatch.setenv("MORSM_WORKSPACES", str(tmp_path / "runs"))
+    r = runner.run_trial(_spec(), None, dry_run=True)
+    assert r["status"] == "dry_run" and len(r["commands"]) == 10
+    c0, c1 = r["commands"][0], r["commands"][1]
+    assert "--session-id" in c0 and "--resume" in c1 and c0[c0.index("--session-id") + 1] == c1[c1.index("--resume") + 1]
+    assert "--strict-mcp-config" in c0 and "--setting-sources" in c0 and c0[c0.index("--max-turns") + 1] == "12"
+    ws = Path(r["workspace"])
+    assert (ws / "CLAUDE.md").exists() and (ws / "node_modules").exists() and not (ws / "evaluator").exists()
+    with pytest.raises(RuntimeError):
+        runner.run_trial(_spec(), None, dry_run=True)   # nunca reutilizar workspace
+
+
+def test_task_messages_carry_only_current_task_and_contract(tmp_path):
+    tasks = runner.load_tasks("stockmanager")["tasks"]
+    m1, m2, m10 = (runner.task_message("stockmanager", t, i == 0) for i, t in enumerate(tasks) if t["id"] in ("T01", "T02", "T10"))
+    assert "Esclarecimentos congelados" in m1 and "## Tarefa T01" in m1
+    assert "Esclarecimentos congelados" not in m2 and "F02" in m2 and "F03 " not in m2.split("Requisito vigente")[1][:80]
+    for m in (m1, m2, m10):
+        assert "cases.py" not in m and "oráculo" not in m.lower() and "independent_tests" not in m
+
+
+def test_workspace_inside_repo_is_refused(monkeypatch):
+    monkeypatch.setenv("MORSM_WORKSPACES", str(ROOT / "runs" / "workspaces"))
+    with pytest.raises(RuntimeError):
+        runner.prepare_workspace(_spec("T-in"), bench.starter_dir("stockmanager"))
+
+
+def test_changed_initial_state_is_refused(tmp_path, monkeypatch):
+    monkeypatch.setenv("MORSM_WORKSPACES", str(tmp_path / "runs"))
+    with pytest.raises(RuntimeError):
+        runner.prepare_workspace(_spec("T-sha"), bench.starter_dir("stockmanager"), "0" * 64)
+
+
+def test_real_run_requires_authorization_and_real_data(tmp_path, monkeypatch):
+    monkeypatch.setenv("MORSM_WORKSPACES", str(tmp_path / "runs"))
+    with pytest.raises(budget.BudgetError):
+        runner.run_trial(_spec("T-a"), budget.Ledger(tmp_path / "l.jsonl", None), dry_run=False)
+    with pytest.raises(ValueError):
+        runner.run_trial(_spec("T-b", data_kind="simulated"), None, dry_run=False)
+
+
+def test_autocompact_respects_cli_minimum():
+    with pytest.raises(ValueError):
+        runner.autocompact_arg("early_structured", 50_000)
+    assert runner.autocompact_arg("early_structured", 120_000) == ["--autocompact", "120000"]
+
+
+# ---------- resultados e avaliador (fixture, sem IA) ----------
+def _fixture_run(tmp_path, monkeypatch, slug, tree, run_id):
+    monkeypatch.setenv("MORSM_WORKSPACES", str(tmp_path / "runs"))
+    spec = runner.TrialSpec(run_id=run_id, slug=slug, phase="local_fixture", data_kind="simulated", x1_tokens=None, z1_tokens=None)
+    return runner.run_trial(spec, None, dry_run=False, fixture_tree=tree, results_root=tmp_path / "results")
+
+
+@pytest.fixture(scope="module")
+def ref_tree(tmp_path_factory):
+    d = tmp_path_factory.mktemp("ref")
+    return bench.assemble("stockmanager", d / "t", bench.reference_domain("stockmanager"), evaluate.reference_readme("stockmanager"))
+
+
+def test_fixture_run_with_reference_is_valid_and_labeled_simulated(tmp_path, monkeypatch, ref_tree):
+    r = _fixture_run(tmp_path, monkeypatch, "stockmanager", ref_tree, "FX-ref")
+    res = r["result"]
+    assert results.validate_result(res) == []
+    assert res["data_kind"] == "simulated" and res["phase"] == "local_fixture"
+    assert res["responses"]["tasks_correct"] == 10 and res["responses"]["quality_pct"] == 100 and res["responses"]["retention_pct"] == 100
+    assert res["responses"]["tests_planned"] == 40 and res["responses"]["critical_tests_passed"] == res["responses"]["critical_tests_planned"]
+    assert res["usage"]["tokens_total"] is None and res["usage"]["coverage"] == "unavailable"   # sem telemetria: nulo, nunca zero
+    assert "tokens_total" in res["missing_reasons"] and res["responses"]["eta_per_million"] is None
+    d = Path(r["result_dir"])
+    for name in ("run_manifest.json", "usage.json", "tasks.csv", "tests.csv", "build.json", "compactions.jsonl", "result.json", "summary.md", "patch.diff", "telemetry.jsonl"):
+        assert (d / name).exists(), name
+    csv_rows = (tmp_path / "results" / "P01" / "experiments.csv").read_text(encoding="utf-8").strip().split("\n")
+    assert len(csv_rows) == 2 and csv_rows[0].split(",") == results.FLAT_COLUMNS
+    with pytest.raises(RuntimeError):
+        _fixture_run(tmp_path, monkeypatch, "stockmanager", ref_tree, "FX-ref")   # nunca sobrescrever
+
+
+def test_fixture_run_with_starter_scores_zero_not_null(tmp_path, monkeypatch):
+    r = _fixture_run(tmp_path, monkeypatch, "stockmanager", bench.starter_dir("stockmanager"), "FX-start")
+    res = r["result"]
+    assert results.validate_result(res) == []
+    assert res["responses"]["tasks_correct"] <= 1 and res["responses"]["quality_pct"] == 0
+    assert res["responses"]["readiness"] == 0   # build passa, mas a fumaça (primeira operação do contrato) não
+
+
+def test_stage_scoring_counts_only_satisfiable_cases(ref_tree, tmp_path):
+    snaps = {f"T{k:02d}": ref_tree for k in range(1, 11)}
+    sc = evaluate.score_run("stockmanager", snaps)
+    assert sc["tasks_correct"] == 10 and sc["final"]["regressions"] == []
+
+
+def test_result_validation_catches_inconsistencies(tmp_path, monkeypatch, ref_tree):
+    res = _fixture_run(tmp_path, monkeypatch, "stockmanager", ref_tree, "FX-v")["result"]
+    bad = json.loads(json.dumps(res))
+    bad["responses"]["tests_passed"] += 1
+    assert any("tests_executed" in e for e in results.validate_result(bad))
+    bad = json.loads(json.dumps(res))
+    bad["data_kind"] = "real"
+    assert any("local_fixture" in e for e in results.validate_result(bad))
+    bad = json.loads(json.dumps(res))
+    bad["usage"].update(coverage="complete", tokens_input_uncached=1, tokens_output=1, tokens_cache_read=1, tokens_cache_creation=1, tokens_total=9)
+    assert any("dupla contagem" in e for e in results.validate_result(bad))
+    bad = json.loads(json.dumps(res))
+    bad["missing_reasons"].pop("tokens_total")
+    assert any("sem motivo" in e for e in results.validate_result(bad))
+
+
+def test_evaluator_requires_frozen_manifest(monkeypatch, tmp_path):
+    monkeypatch.setattr(evaluate, "MANIFEST", tmp_path / "none.sha256")
+    with pytest.raises(RuntimeError):
+        evaluate.evaluate_tree("stockmanager", bench.starter_dir("stockmanager"))
+
+
+def test_every_project_has_contract_tasks_starter_and_reserved_group_b():
+    for slug, p in bench.BY_SLUG.items():
+        d = bench.project_dir(slug)
+        assert (d / "contract_public.md").exists() and (d / "tasks.json").exists() and (d / "starter").exists()
+        assert len(runner.load_tasks(slug)["tasks"]) == 10
+        assert (d.parent.name == "holdout") == (p["group"] == "B")

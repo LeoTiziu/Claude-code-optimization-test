@@ -82,7 +82,7 @@ def cmd_validate(_a) -> int:
 
 def cmd_evaluate(a) -> int:
     from . import evaluate
-    r = evaluate.evaluate(a.project, Path(a.solution))
+    r = evaluate.evaluate_tree(a.project, Path(a.solution), retention=True, docs=True)
     r.pop("tests")
     _print(r)
     return 0
@@ -91,15 +91,9 @@ def cmd_evaluate(a) -> int:
 def _pilot_specs() -> list:
     from .runner import TrialSpec
     plan = json.loads((ROOT / "experiment" / "design" / "pilot_plan.json").read_text(encoding="utf-8"))
-    specs = []
-    for t in plan["trials"]:
-        tasks = json.loads((ROOT / "benchmarks" / "development" / t["project"] / "tasks.json").read_text(encoding="utf-8"))
-        specs.append(TrialSpec(trial_id=t["trial_id"], project=t["project"], group="development",
-                               tasks=[{"id": k["id"], "prompt": k["prompt"]} for k in tasks["tasks"]],
-                               x={"context_budget_tokens": t["x1"], "max_tool_calls": t["x2"]},
-                               z={"z1": t["z1"], "z2": t["z2"]}, compaction=t["c"], data_class="pilot"))
-    return specs
-
+    return [TrialSpec(run_id=t["run_id"], slug=t["slug"], phase="pilot", method="PILOT", scenario_id="PILOT-C", execution_order=t["execution_order"],
+                      x1_tokens=t["x1_tokens"], x2_max_turns=t["x2_max_turns"], c1_policy=t["c1_policy"], z1_tokens=t["z1_tokens"],
+                      z2_pct=t["z2_pct"], data_kind="real") for t in plan["trials"]]
 
 def cmd_experiment(a) -> int:
     from . import budget, runner
@@ -113,17 +107,15 @@ def cmd_experiment(a) -> int:
         if not f.exists():
             return _pending(f"execução real exige {f} com authorized=true criado pelo usuário")
         auth = budget.Authorization.load(f)
-        return _pending("pacotes de contexto (X1, Z1, Z2) ainda não construídos; execução real bloqueada")
+        return _pending("isolamento real (L06) ainda não resolvido: execução real bloqueada até o usuário decidir Docker ou usuário dedicado")
     led = budget.Ledger(LEDGER, auth)
     out = []
     for s in _pilot_specs():
-        starter = ROOT / "benchmarks" / "development" / s.project / "starter"
         try:
-            r = runner.run_trial(s, starter, runner.tree_sha256(starter), led, dry_run=True)
-            out.append({"trial": s.trial_id, "status": r["status"], "n_calls": len(r["commands"]),
-                        "workspace": r["workspace"]})
+            r = runner.run_trial(s, led, dry_run=True)
+            out.append({"trial": s.run_id, "slug": s.slug, "status": r["status"], "n_calls": len(r["commands"]), "workspace": r["workspace"]})
         except RuntimeError as e:
-            out.append({"trial": s.trial_id, "status": "skipped", "reason": str(e)})
+            out.append({"trial": s.run_id, "status": "skipped", "reason": str(e)})
     _print({"mode": "dry_run", "trials": out})
     return 0
 

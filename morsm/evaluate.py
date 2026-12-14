@@ -277,3 +277,12 @@ def score_run(slug: str, snapshots: dict[str, Path], keep: bool = False) -> dict
         correct["T10"] = None
     return {"tasks_correct_by_stage": correct, "tasks_correct": sum(v is True for v in correct.values()),
             "tasks_planned": 10, "stages": stage, "final": final}
+
+
+def reference_readme(slug: str) -> str:
+    """README da árvore de referência: traz um exemplo executável (primeira operação do primeiro caso)."""
+    mod = load_suite(slug)
+    first = next(s for s in mod.SUITE.cases[0].steps if "op" in s)
+    run = "node dist/cli.js --data PATH" if bench.BY_SLUG[slug]["lang"] == "ts" else "python -m app.cli --data PATH"
+    req = json.dumps({"op": first["op"], "args": first["args"]}, ensure_ascii=False)
+    return f"# {bench.BY_SLUG[slug]['name']} (referência)\n\nUso: `{run}` com a solicitação em stdin, por exemplo:\n\n```\n{req}\n```\n"

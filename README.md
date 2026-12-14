@@ -7,7 +7,7 @@ médio de tokens e sua variabilidade sem perder qualidade funcional, usando
 arranjos combinados (controle × ruído), superfícies de média e variância e
 otimização multiobjetivo robusta.
 
-> Estado: **Fase 0 (infraestrutura)**. Nenhum experimento com IA foi executado.
+> Estado: **Fase 0 (infraestrutura), 8 benchmarks validados**. Nenhum experimento com IA foi executado.
 > Não há resultados empíricos neste repositório. Ver `PROGRESS.md`.
 
 ## Estrutura
@@ -15,11 +15,13 @@ otimização multiobjetivo robusta.
 | Pasta | Conteúdo |
 |---|---|
 | `morsm/` | motor matemático e infraestrutura (Python) |
-| `benchmarks/development/` | projetos do grupo A (modelagem): spec, tarefas, estado inicial |
-| `benchmarks/holdout/` | grupo B (validação externa) — ainda não construído (D07) |
-| `evaluator/` | testes independentes congelados (SHA-256), soluções de referência, toolchain TS |
+| `benchmarks/development/` | projetos do grupo A (modelagem): contrato público, tarefas T01–T10, starter |
+| `benchmarks/holdout/` | grupo B (validação externa): preparado; resultados reservados ao processo de ajuste |
+| `evaluator/` | casos independentes congelados (SHA-256), referências protegidas, toolchain TS |
 | `telemetry/hooks/` | hook de ensaio (telemetria, limite de chamadas, caminhos protegidos) |
 | `scripts/` | inspeção do ambiente, validação de benchmarks |
+| `MORSM-AI_prompts_experimentais/` | pacote normativo v1.0 (8 prompts, schema de resultados) — protegido dos ensaios |
+| `results/` | resultados por ensaio no schema do pacote (vazio até haver ensaios) |
 | `reports/` | relatórios gerados (ambiente, validação) |
 | `tests/` | testes do próprio framework |
 

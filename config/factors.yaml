@@ -7,13 +7,13 @@ quantitative:
     unit: tokens (estimados; observado = tokens de cache da 1a requisição)
     levels: {low: 2000, center: 6000, high: 10000}
     controllability: approximate
-    mechanism: arquivo .morsm/context.md montado pelo middleware e anexado ao prompt de sistema
+    mechanism: bloco 'CONTEXTO ADICIONAL' montado por morsm.context_pack e entregue como CLAUDE.md do workspace (D15, L13)
   X2:
     name: Limite de iterações
-    unit: chamadas de ferramenta por ensaio
+    unit: turnos agênticos por tarefa (--max-turns; documentado, a confirmar no piloto, L14)
     levels: {low: 6, center: 12, high: 18}
     controllability: approximate
-    mechanism: hook PreToolUse com exit 2 (L01; --max-turns não confirmado)
+    mechanism: --max-turns em cada chamada; reserva = hook PreToolUse (exit 2) com unidade declarada
   X3:
     name: Tamanho-alvo do prompt
     unit: tokens

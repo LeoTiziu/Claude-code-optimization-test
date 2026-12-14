@@ -1,16 +1,24 @@
 # Próximas ações (ordem de execução)
 
-Bloqueadores do piloto em **negrito**.
+Regra de retomada automática: ver CLAUDE.md. Itens marcados **[usuário]** dependem de decisão ou autorização humana; os demais são locais e podem avançar sozinhos.
 
-1. **Pacotes de contexto (X1, Z1, Z2)**: construir corpora legítimos por projeto (notas de revisão de código, changelog, discussões de manutenção) em `experiment/scenarios/corpus/<projeto>/{relevant,irrelevant}`, o montador determinístico por semente e testes que garantam que as instruções essenciais não mudam com Z1/Z2. Injeção via `--append-system-prompt-file` na 1a chamada (snapshot do prompt de sistema mantém nas seguintes).
-2. **Isolamento (L06)**: decidir entre Docker (iniciar o daemon; imagem com node 24 + python 3.13 + claude) ou usuário do Windows dedicado. Até lá, só piloto de calibração, declarado como tal.
-3. **Decisão do usuário sobre D01** (métrica primária com ou sem leitura de cache).
-4. Sondas sem custo relevante a incluir no piloto: aceitação de `--max-turns` (L01), carregamento do `~/.claude/CLAUDE.md` global com `--setting-sources project,local` (L05), formato OTLP (L08), campos do JSON de resultado (L09).
-5. Apresentar o orçamento do piloto (8 ensaios × 10 tarefas) e pedir autorização única → criar `config/authorizations/pilot.json`.
-6. Após o piloto: recalibrar níveis, revisar o CAD (`morsm plan`), congelar protocolo v1, testes e critérios.
-7. Grupo B (holdout): construir os 4 projetos (OrderManager, TaskManager, AccessControl, LogAnalyzer) antes da Fase 3 (D07).
-8. Monitor de compactação: consolidar eventos do hook (PreCompact/PostCompact) e do OTel em `compactions`; workload de contexto longo legítimo.
-9. Importação dos ensaios no SQLite (`morsm.db`) e exportações CSV/XLSX.
-10. Geração de tabelas (script `tabelas_abnt.py`/LaTeX) e figuras F01–F04 (só as que não dependem de dados: arquitetura, fluxograma, benchmarks, delineamento).
-11. Revisão bibliográfica verificável (seção 44) com registro de buscas; nenhuma referência sem verificação.
-12. Dashboard (instalar streamlit/plotly; L12), adaptador Codex (L07), manuscrito.
+## Feito (sessão 2, 2026-12-14)
+Pacote de prompts v1.0 integrado: 8 benchmarks CLI (320 casos, 35 críticos, 33 mutantes, retenção R01–R04), contratos públicos + esclarecimentos, tarefas T01–T10, pacotes de contexto X1/Z1/Z2, executor v2 com snapshot por tarefa e avaliação por estágio, resultados no schema do pacote, experiments.csv, modo fixture. 89 testes passando.
+
+## Bloqueadores do piloto
+1. **[usuário]** Isolamento real (L06): iniciar o Docker (e decidir a imagem/credenciais) ou criar usuário do Windows dedicado. Hoje só há workspace fora do repositório + negação de leitura + hook.
+2. **[usuário]** Autorização única do orçamento do piloto: copiar `config/authorizations/pilot.example.json` para `pilot.json`, ajustar os tetos e trocar `authorized` para `true`.
+
+## Locais pendentes (podem avançar sozinhos)
+3. Importar `results/**/result.json` no SQLite (`morsm.db`) e exportar CSV/XLSX/JSON; dicionário de dados.
+4. Monitor de compactação: consolidar eventos PreCompact/PostCompact (hook) e `claude_code.compaction` (OTel) em `compactions`; workload de contexto longo legítimo (extensão de manutenção dos benchmarks).
+5. Tabelas automáticas (benchmarks, fatores, ruídos, níveis, matriz CAD) em CSV/XLSX/LaTeX/Markdown com versão dos dados e do script; figuras F01–F04 (arquitetura, fluxo, benchmarks, delineamento) em PDF/SVG/PNG 300 dpi.
+6. Dashboard (instalar streamlit/plotly no venv; páginas com estados "dados pendentes").
+7. Adaptador Codex como interface sem execução (L07); skill: medir o consumo da própria skill no piloto.
+8. Revisão bibliográfica verificável (seção 44): buscar, verificar cada referência (DOI/URL) e registrar buscas; nada sem verificação.
+9. Esqueleto do manuscrito (LaTeX, EN e PT) com campos pendentes de autoria/financiamento/IA; geração automática de fragmentos só com dados reais.
+10. Protocolo v1 (congelar após o piloto): níveis, X2 (`--max-turns`), mecanismo de contexto (L13), definição de retrabalho (Y5), pesos, margem de não inferioridade.
+
+## Depois do piloto
+11. Recalibrar níveis; revisar o CAD (`morsm plan`); congelar protocolo, testes e critérios; apresentar orçamento da campanha de modelagem e pedir autorização.
+12. Campanha de modelagem (64 ensaios) → RSM convencional e robusta → convexidade → otimização → FREEZE MODEL (Static) → validação externa no grupo B (96) → Adaptive (48).

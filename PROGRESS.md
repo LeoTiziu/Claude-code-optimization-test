@@ -30,3 +30,17 @@ Bugs encontrados e corrigidos durante a sessão: critério Ds devolvia +∞ para
 **Skill**: `skills/morsm-ai/SKILL.md` + `references/modes.md`.
 
 Testes do framework: 68 passed (pytest, exit 0). Validação de benchmarks: exit 0.
+
+## 2026-12-14 — sessão 2 (pacote de prompts experimentais v1.0)
+
+Entrada do usuário: pasta `MORSM-AI_prompts_experimentais/` (8 prompts, schema de resultados, regra de execução). Verificação: seções genéricas idênticas nos 8; 216 ensaios previstos; as 4 divergências com a sessão 1 (interface, regras, 40 casos, schema) levaram à **substituição** dos benchmarks (D11). Nenhum ensaio com IA executado.
+
+- **Benchmarks 8/8** em CLI JSON (TS: P01, P02, P05, P06, P07; Python: P03, P04, P08). 40 casos de aceitação cada (5 por requisito), críticos marcados (4–5), 4 grupos de retenção R01–R04 (2 verificações cada), 3–5 mutantes por projeto, todos detectados. Total: 320 casos, 35 críticos, 33 mutantes.
+- **Avaliador único** (morsm/evaluate.py): casos como passos sobre o mesmo `--data`; build em cópia limpa (TS: toolchain fixado); estágio por caso (D12); prontidão = build + fumaça; documentação executável.
+- **Achados da validação:** nulo × nulo no desempate da referência P06 (bug corrigido); CSV de uma coluna não distingue campo vazio de linha em branco (esclarecido); contagens erradas nos meus casos (corrigidas antes do congelamento); caso com duas falhas simultâneas removido (D18).
+- **Contratos públicos** (seções 2–3 dos prompts, literais) + esclarecimentos congelados; `tasks.json` com T01–T10.
+- **Pacotes de contexto** X1/Z1/Z2 (único, determinístico, Z1 independente de Z2, sem vazamento de operações).
+- **Executor v2:** mensagens por tarefa, `--max-turns`, snapshot por tarefa, avaliação por estágio, `result.json` validado (schema + consistência), `experiments.csv`, artefatos por ensaio, modo fixture.
+- **Retomada automática:** regra em CLAUDE.md e rotina de sessão (CronCreate, hora cheia + 17 min). A rotina só vive enquanto a sessão do VS Code estiver aberta.
+
+Testes do framework: 89 passed (pytest, exit 0). Validação dos 8 benchmarks: exit 0.

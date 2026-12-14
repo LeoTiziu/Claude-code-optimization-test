@@ -1,0 +1,11 @@
+{
+  "authorized": false,
+  "phase": "pilot",
+  "max_trials": 8,
+  "max_total_tokens": null,
+  "max_tokens_per_trial": null,
+  "max_wall_minutes_per_trial": null,
+  "authorized_by": "",
+  "authorized_utc": "",
+  "_instrucoes": "Exemplo NÃO autorizado. Para autorizar, copie para pilot.json, defina os tetos (inteiros), preencha authorized_by/authorized_utc e troque authorized para true. Sem tetos numéricos o executor recusa."
+}

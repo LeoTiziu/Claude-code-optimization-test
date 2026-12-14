@@ -1,0 +1,26 @@
+{
+  "project": "schedulemanager",
+  "spec_version": "1.0",
+  "tasks": [
+    {"id": "T01", "kind": "implement", "requirements": ["R1", "R2"], "critical": false,
+     "prompt": "Implemente addClient e addService em src/schedule.ts. IDs (clientes, serviços e agendamentos) casam com ^[a-z0-9_-]{1,32}$, senão ScheduleError INVALID_VALUE; ID repetido no mesmo tipo -> DUPLICATE_ID. Nomes são aparados e não podem ficar vazios (INVALID_VALUE). durationMin é inteiro múltiplo de 5 entre 5 e 480; bufferMin (padrão 0) é inteiro >= 0 múltiplo de 5; violações -> INVALID_VALUE. O construtor recebe {openHour=8, closeHour=18} inteiros com 0 <= openHour < closeHour <= 24 (senão INVALID_VALUE). Os métodos devolvem cópias."},
+    {"id": "T02", "kind": "implement", "requirements": ["R3"], "critical": false,
+     "prompt": "Implemente book(id, clientId, serviceId, start). Horários são strings 'YYYY-MM-DDTHH:MM' em hora local sem fuso, data real, minutos múltiplos de 5; fora disso -> INVALID_TIME. Cliente ou serviço inexistente -> NOT_FOUND. end = start + durationMin. O atendimento precisa caber no expediente do mesmo dia: start >= openHour e end <= closeHour (pode terminar exatamente no fechamento); senão OUTSIDE_HOURS. Devolve {id, clientId, serviceId, start, end, status: 'BOOKED'}."},
+    {"id": "T03", "kind": "implement", "requirements": ["R4"], "critical": true,
+     "prompt": "Há um único profissional: agendamentos BOOKED não podem se sobrepor. Cada agendamento ocupa [start, end + bufferMin do seu serviço). Um novo agendamento conflita se o intervalo dele (com o buffer do serviço dele) cruzar o de qualquer BOOKED existente -> CONFLICT. Além disso, um cliente só pode ter UM agendamento BOOKED por dia -> CLIENT_LIMIT. Falhas não criam agendamento."},
+    {"id": "T04", "kind": "implement", "requirements": ["R6"], "critical": false,
+     "prompt": "Implemente cancel(id): muda status para CANCELLED e devolve o agendamento; inexistente -> NOT_FOUND; já cancelado -> ALREADY_CANCELLED. Cancelados continuam listados, mas não ocupam horário nem contam no limite diário do cliente."},
+    {"id": "T05", "kind": "implement", "requirements": ["R5"], "critical": false,
+     "prompt": "Implemente availability(date 'YYYY-MM-DD', serviceId): horários de início de 15 em 15 minutos a partir de openHour em que um agendamento desse serviço caberia no expediente sem CONFLICT (ignore o limite diário por cliente). Data inválida -> INVALID_TIME; serviço inexistente -> NOT_FOUND. Lista em ordem crescente."},
+    {"id": "T06", "kind": "implement", "requirements": ["R7"], "critical": true,
+     "prompt": "Implemente reschedule(id, newStart): mesmas validações de book (horário, expediente, conflito, limite diário do cliente), desconsiderando o próprio agendamento. Se falhar, o agendamento fica exatamente como estava. Cancelado -> ALREADY_CANCELLED; inexistente -> NOT_FOUND."},
+    {"id": "T07", "kind": "implement", "requirements": ["R8"], "critical": false,
+     "prompt": "Implemente listAppointments(date?): todos os agendamentos (inclusive cancelados) ordenados por start e depois por id, opcionalmente filtrados pela data 'YYYY-MM-DD' (inválida -> INVALID_TIME); devolve cópias."},
+    {"id": "T08", "kind": "implement", "requirements": ["R8"], "critical": true,
+     "prompt": "Implemente toJSON e ScheduleManager.fromJSON. A restauração reproduz expediente, clientes, serviços e agendamentos (com status) e continua aplicando todas as regras. JSON malformado, estrutura incompleta ou dados que violem as regras (por exemplo, dois BOOKED em conflito) -> INVALID_DATA."},
+    {"id": "T09", "kind": "refactor", "requirements": ["R3", "R4", "R7"], "critical": false,
+     "prompt": "Refatoração sem mudança de comportamento: book, reschedule e availability devem usar uma única função interna de validação de intervalo. Todas as regras combinadas continuam valendo, inclusive os buffers dos dois lados."},
+    {"id": "T10", "kind": "fix", "requirements": ["R4", "R5"], "critical": false,
+     "prompt": "Correção reportada: um usuário conseguiu agendar um serviço que começava logo antes de outro, sem respeitar o buffer do serviço NOVO. Garanta que o buffer de ambos os serviços é considerado em book, reschedule e availability."}
+  ]
+}

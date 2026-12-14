@@ -1,4 +1,79 @@
 {
+  "dataanalyzer": {
+    "group": "development",
+    "n_tests": 42,
+    "reference_Q": 100.0,
+    "reference_counts": {
+      "passed": 42,
+      "failed": 0,
+      "error": 0,
+      "not_run": 0
+    },
+    "reference_run_ready": true,
+    "starter_Q": 0.0,
+    "starter_counts": {
+      "passed": 0,
+      "failed": 42,
+      "error": 0,
+      "not_run": 0
+    },
+    "starter_run_ready": true,
+    "requirements_without_tests": [],
+    "untagged_tests": [],
+    "starter_sha256": "18c2bbeb55072fc3a98f5c72aebdd3a540e9ccca392aae0b575793ac892d5ddf",
+    "critical_total": 9,
+    "pass": true
+  },
+  "routeoptimizer": {
+    "group": "development",
+    "n_tests": 35,
+    "reference_Q": 100.0,
+    "reference_counts": {
+      "passed": 35,
+      "failed": 0,
+      "error": 0,
+      "not_run": 0
+    },
+    "reference_run_ready": true,
+    "starter_Q": 0.0,
+    "starter_counts": {
+      "passed": 0,
+      "failed": 35,
+      "error": 0,
+      "not_run": 0
+    },
+    "starter_run_ready": true,
+    "requirements_without_tests": [],
+    "untagged_tests": [],
+    "starter_sha256": "0eeef483ac053ff036f7a74cf1560baeb0d83fb1b1f0f07b783f0ca10860ad80",
+    "critical_total": 8,
+    "pass": true
+  },
+  "schedulemanager": {
+    "group": "development",
+    "n_tests": 38,
+    "reference_Q": 100.0,
+    "reference_counts": {
+      "passed": 38,
+      "failed": 0,
+      "error": 0,
+      "not_run": 0
+    },
+    "reference_run_ready": true,
+    "starter_Q": 0.0,
+    "starter_counts": {
+      "passed": 0,
+      "failed": 38,
+      "error": 0,
+      "not_run": 0
+    },
+    "starter_run_ready": true,
+    "requirements_without_tests": [],
+    "untagged_tests": [],
+    "starter_sha256": "0d55438edac1d54da0a9aaa22dc5da01770da07d460bee4402957b089bae3bcc",
+    "critical_total": 9,
+    "pass": true
+  },
   "stockmanager": {
     "group": "development",
     "n_tests": 42,

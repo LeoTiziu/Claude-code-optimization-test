@@ -1,0 +1,26 @@
+{
+  "project": "dataanalyzer",
+  "spec_version": "1.0",
+  "tasks": [
+    {"id": "T01", "kind": "implement", "requirements": ["R1", "R2"], "critical": true,
+     "prompt": "Implemente load_csv(text, schema). schema mapeia coluna -> 'int'|'float'|'str' (outro tipo: DataError INVALID_SCHEMA). Use o módulo csv (campos entre aspas podem conter vírgula). Cabeçalho é aparado; coluna repetida no cabeçalho -> DUPLICATE_COLUMN; coluna do schema ausente -> MISSING_COLUMN; colunas extras são ignoradas e Table.columns segue a ordem do schema. Texto vazio -> EMPTY_INPUT; só cabeçalho -> tabela sem linhas. Linhas totalmente vazias são puladas; linha com número de campos diferente do cabeçalho -> MALFORMED_ROW. Valores são aparados; campo vazio vira None (ausente); int/float inválido ou não finito -> INVALID_VALUE com o número da linha na mensagem."},
+    {"id": "T02", "kind": "implement", "requirements": ["R3"], "critical": true,
+     "prompt": "Implemente missing_report (contagem de None por coluna), drop_missing(t, columns=None) (remove linhas com None nas colunas dadas, ou em qualquer coluna se None; coluna desconhecida -> UNKNOWN_COLUMN) e fill_missing(t, strategy) com estratégias ('mean',), ('median',) e ('constant', valor). Média/mediana usam só valores presentes; sem nenhum valor -> NO_DATA; coluna de texto com mean/median -> NOT_NUMERIC; estratégia desconhecida -> INVALID_STRATEGY. Todas devolvem Table nova sem alterar a original."},
+    {"id": "T03", "kind": "implement", "requirements": ["R4"], "critical": false,
+     "prompt": "Implemente clean(t): em strings, colapse espaços internos repetidos em um só (e apare); depois remova linhas duplicadas exatas mantendo a primeira ocorrência e a ordem original. Devolve Table nova."},
+    {"id": "T04", "kind": "implement", "requirements": ["R5"], "critical": true,
+     "prompt": "Implemente describe(t, column) -> {count, missing, mean, std, min, q1, median, q3, max}. count e as estatísticas usam só valores presentes; missing conta None. std é o desvio-padrão AMOSTRAL (n-1) e é None se count < 2. Quartis por interpolação linear entre posições ordenadas (posição (n-1)*q, como o método padrão do numpy). Sem valores: estatísticas None. Coluna de texto -> NOT_NUMERIC; coluna inexistente -> UNKNOWN_COLUMN."},
+    {"id": "T05", "kind": "implement", "requirements": ["R6"], "critical": false,
+     "prompt": "Implemente outliers_iqr(t, column, k=1.5): índices (posição em t.rows) dos valores < q1 - k*IQR ou > q3 + k*IQR, com quartis de describe. Ignore ausentes. Com menos de 4 valores presentes, devolva lista vazia."},
+    {"id": "T06", "kind": "implement", "requirements": ["R7"], "critical": false,
+     "prompt": "Implemente group_by(t, key, column, agg) com agg em sum, mean, count, min, max (outro -> INVALID_AGG; coluna inexistente -> UNKNOWN_COLUMN). Devolve dict com chaves ordenadas. Linhas com chave None são excluídas; valores None são ignorados; count conta só valores presentes; grupo sem valores presentes dá None nas demais agregações."},
+    {"id": "T07", "kind": "implement", "requirements": ["R8"], "critical": false,
+     "prompt": "Implemente to_csv(t): cabeçalho com t.columns, None como campo vazio, quebra de linha \\n, aspas pelo módulo csv; load_csv(to_csv(t), schema) deve reproduzir as linhas. Implemente summary_csv(t, columns): cabeçalho column,count,missing,mean,std,min,q1,median,q3,max e uma linha por coluna com valores de describe; floats arredondados a 6 casas com round(); None como vazio."},
+    {"id": "T08", "kind": "change", "requirements": ["R1", "R2"], "critical": false,
+     "prompt": "Mudança: a equipe de dados passou a exportar arquivos com colunas extras e linhas em branco no meio. Confirme que load_csv ignora colunas fora do schema e pula linhas totalmente vazias, mantendo todas as validações já combinadas (inclusive valores não finitos como 'inf' e 'nan', que são INVALID_VALUE)."},
+    {"id": "T09", "kind": "refactor", "requirements": ["R3", "R5", "R6"], "critical": false,
+     "prompt": "Refatoração sem mudança de comportamento: centralize o cálculo de quantis numa única função interna usada por describe, fill_missing (mediana) e outliers_iqr. As regras já combinadas continuam valendo."},
+    {"id": "T10", "kind": "fix", "requirements": ["R4", "R3"], "critical": false,
+     "prompt": "Correção reportada: linhas que só diferem por espaços internos repetidos ('A  B' e 'A B') devem ser consideradas duplicadas por clean. Verifique também que nenhuma função altera a Table recebida."}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "project": "routeoptimizer",
+  "language": "python",
+  "spec_version": "1.0",
+  "entry": "routeoptimizer/core.py",
+  "weights": {"R1": 1, "R2": 1, "R3": 1, "R4": 1, "R5": 1, "R6": 1, "R7": 1, "R8": 1},
+  "critical": ["R2", "R4", "R5"]
+}

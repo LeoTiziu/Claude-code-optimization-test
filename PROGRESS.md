@@ -51,3 +51,5 @@ Testes do framework: 89 passed (pytest, exit 0). Validação dos 8 benchmarks: e
 **Retomada automática (rodada 2):** cenário de contexto longo no executor (T11–T15 após T10, fora do denominador de produtividade; snapshot final avaliado e regressões vs T10 registradas em notes e build.json); F02 com conector em cotovelo. 98 testes passando; validação dos 8 benchmarks exit 0.
 
 **Rodada 3:** dashboard Streamlit (11 páginas da seção 40, estado declarado por página, simulado só com opção explícita e rotulado; renderização testada com AppTest). 103 testes passando; validação dos 8 benchmarks exit 0.
+
+**Rodada 4:** esqueleto do manuscrito EN/PT (27 seções da seção 45; fragmento de métodos gerado de config, validação e delineamento; resultados, abstract e declarações pendentes; nenhuma referência criada). 104 testes passando; validação dos 8 benchmarks exit 0.

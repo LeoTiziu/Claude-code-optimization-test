@@ -18,7 +18,7 @@ Proposta do piloto para decisão: `reports/pilot_proposal.md` (sugestão: autori
 6. ~~Dashboard~~ **feito** (``dashboard/app.py``, 11 páginas com estado declarado; ``morsm dashboard`` mostra o comando). Páginas analíticas se preenchem quando houver ensaios reais.
 7. ~~Adaptador Codex como interface~~ **feito** (`morsm.adapters`; nenhuma flag do Codex presumida, L07). Pendente: medir o consumo da própria skill no piloto.
 8. Revisão bibliográfica verificável (seção 44): buscar, verificar cada referência (DOI/URL) e registrar buscas; nada sem verificação.
-9. Esqueleto do manuscrito (LaTeX, EN e PT) com campos pendentes de autoria/financiamento/IA; geração automática de fragmentos só com dados reais.
+9. ~~Esqueleto do manuscrito~~ **feito** (`scripts/build_manuscript.py`: `manuscript/{english,portuguese}/main.tex` com 27 seções, métodos gerados das fontes, resultados e abstract pendentes, bibliografia vazia até a revisão verificada). Pendente: compilar PDF (pdflatex ausente) e preencher com dados reais.
 10. Protocolo v1 (congelar após o piloto): níveis, X2 (`--max-turns`), mecanismo de contexto (L13), definição de retrabalho (Y5), pesos, margem de não inferioridade.
 
 ## Depois do piloto

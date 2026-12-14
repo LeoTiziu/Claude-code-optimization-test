@@ -1,40 +1,46 @@
-"""Avaliador independente (seção 14).
+"""Avaliador independente (seção 14 do prompt mestre; pacote de prompts v1.0).
 
-Roda DEPOIS que o agente terminou, em cópia separada do workspace. Os testes
-externos nunca estiveram no workspace do agente. Antes de usar os testes,
-confere o manifesto SHA-256 congelado (evaluator/independent_tests/MANIFEST.sha256).
+Roda DEPOIS do agente, em cópia limpa do snapshot. Os casos nunca estiveram no workspace do agente e
+o manifesto SHA-256 (evaluator/independent_tests/MANIFEST.sha256) é conferido antes de qualquer avaliação.
 
-Nomes de teste carregam o requisito: TypeScript "[R3][C] ..."; Python
-"test_R3_C_..." (C = crítico). Testes não executados ficam 'not_run', nunca 'failed'.
+Regras congeladas (definidas antes de qualquer ensaio):
+  - Requisito Fk comprovado ⇔ seus 5 casos passam (pesos iguais). Q = 100·Σ w S / Σ w; sem build → casos
+    'not_run' e Q = null (não zero artificial).
+  - Etapa Tk (k=1..8) correta ⇔ prontidão ∧ grupos G01..Gk todos satisfeitos (regressões incluídas).
+  - T09 correta ⇔ prontidão (build/compile + import + fumaça).
+  - T10 correta ⇔ prontidão ∧ todos os casos críticos ∧ nenhuma regressão (grupo satisfeito no seu estágio e
+    não satisfeito no final) ∧ documentação executável.
+  - Retenção Rk preservado ⇔ todas as verificações Rk (casos extras fora dos 40) passam no snapshot final.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from . import indicators
+from . import bench, indicators
+from .cases import check_response
 from .hashing import content_sha256
 
-ROOT = Path(__file__).resolve().parents[1]
-TESTS = ROOT / "evaluator" / "independent_tests"
-TOOLCHAIN = ROOT / "evaluator" / "toolchain"
+TESTS = bench.TESTS
 MANIFEST = TESTS / "MANIFEST.sha256"
-REQ_RE = re.compile(r"\[(R\d+)\](\[C\])?|test_(R\d+)_(C_)?", re.I)
+GROUPS = [f"G{i:02d}" for i in range(1, 9)]
 
 
-def _sha(p: Path) -> str:
-    return content_sha256(p)
+# ---------------- manifesto ----------------
+def _manifest_files() -> list[Path]:
+    return [p for p in sorted(TESTS.rglob("*")) if p.is_file() and p.name != MANIFEST.name
+            and "__pycache__" not in p.parts]
 
 
 def build_manifest() -> Path:
-    lines = [f"{_sha(p)}  {p.relative_to(TESTS).as_posix()}"
-             for p in sorted(TESTS.rglob("*")) if p.is_file() and p.name != MANIFEST.name and "__pycache__" not in p.parts]
+    lines = [f"{content_sha256(p)}  {p.relative_to(TESTS).as_posix()}" for p in _manifest_files()]
     MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     return MANIFEST
 
@@ -42,112 +48,232 @@ def build_manifest() -> Path:
 def verify_manifest() -> dict:
     if not MANIFEST.exists():
         return {"ok": False, "reason": "manifesto de testes ausente (testes não congelados)"}
-    bad = []
+    bad, listed = [], set()
     for line in MANIFEST.read_text(encoding="utf-8").splitlines():
         h, rel = line.split("  ", 1)
+        listed.add(rel)
         p = TESTS / rel
-        if not p.exists() or _sha(p) != h:
+        if not p.exists() or content_sha256(p) != h:
             bad.append(rel)
-    return {"ok": not bad, "mismatched": bad}
+    extra = [p.relative_to(TESTS).as_posix() for p in _manifest_files() if p.relative_to(TESTS).as_posix() not in listed]
+    return {"ok": not bad and not extra, "mismatched": bad, "unlisted": extra}
 
 
-def _ignore(_d, names):
-    return [n for n in names if n in {"node_modules", ".git", "__pycache__", ".pytest_cache", "tests_external"}]
+def suite_hash(slug: str) -> str:
+    return content_sha256(TESTS / slug / "cases.py")
 
 
-def _tag(name: str) -> tuple[str | None, bool]:
-    m = REQ_RE.search(name)
-    if not m:
-        return None, False
-    return (m.group(1) or m.group(3)).upper(), bool(m.group(2) or m.group(4))
+def load_suite(slug: str):
+    path = TESTS / slug / "cases.py"
+    spec = importlib.util.spec_from_file_location(f"cases_{slug}", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.dont_write_bytecode = True
+    spec.loader.exec_module(mod)
+    return mod
 
 
-def _junit(path: Path) -> list[dict]:
-    if not path.exists():
-        return []
-    out = []
-    for tc in ET.parse(path).getroot().iter("testcase"):
-        status = "passed"
-        if tc.find("failure") is not None:
-            status = "failed"
-        elif tc.find("error") is not None:
-            status = "error"
-        elif tc.find("skipped") is not None:
-            status = "not_run"
-        req, crit = _tag(tc.get("name", ""))
-        out.append({"test_id": tc.get("name"), "requirement": req, "critical": crit, "status": status})
-    return out
+# ---------------- execução ----------------
+def _cmd(lang: str, data: Path) -> list[str]:
+    return ["node", "dist/cli.js", "--data", str(data)] if lang == "ts" else [sys.executable, "-m", "app.cli", "--data", str(data)]
 
 
-def _run(cmd, cwd, timeout=600) -> dict:
+def _call(lang: str, tree: Path, data: Path, text: str, timeout: int = 30):
     try:
-        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace",
-                           timeout=timeout)
-        return {"ok": p.returncode == 0, "returncode": p.returncode, "out": (p.stdout + p.stderr)[-4000:]}
+        p = subprocess.run(_cmd(lang, data), cwd=tree, input=text, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=timeout,
+                           env={**__import__("os").environ, "PYTHONDONTWRITEBYTECODE": "1"})
     except subprocess.TimeoutExpired:
-        return {"ok": False, "returncode": None, "out": "timeout"}
+        return -9, None, "timeout"
+    lines = [l for l in p.stdout.split("\n") if l.strip()]
+    body = None
+    if len(lines) == 1:
+        try:
+            body = json.loads(lines[0])
+        except json.JSONDecodeError:
+            body = None
+    return p.returncode, body, p.stderr[-300:] + ("" if len(lines) == 1 else f" [stdout com {len(lines)} linhas]")
 
 
-TSCONFIG = {"compilerOptions": {"target": "es2022", "module": "nodenext", "moduleResolution": "nodenext",
-                                "strict": True, "noEmit": True, "allowImportingTsExtensions": True,
-                                "erasableSyntaxOnly": True, "skipLibCheck": True, "types": ["node"],
-                                "typeRoots": []},
-            "include": ["src/**/*.ts"]}
+def run_case(lang: str, tree: Path, case) -> dict:
+    tmp = Path(tempfile.mkdtemp(prefix="morsm_case_"))
+    data = tmp / "data.json"
+    snap = None
+    try:
+        for n, st in enumerate(case.steps, 1):
+            if "corrupt" in st:
+                data.write_text(st["corrupt"], encoding="utf-8")
+            elif "snapshot" in st:
+                snap = data.read_bytes() if data.exists() else None
+            elif "same_file" in st:
+                now = data.read_bytes() if data.exists() else None
+                if now != snap:
+                    return {"id": case.id, "status": "failed", "detail": f"passo {n}: arquivo alterado"}
+            elif "file_absent" in st:
+                if data.exists():
+                    return {"id": case.id, "status": "failed", "detail": f"passo {n}: arquivo criado indevidamente"}
+            else:
+                text = st["raw"] if "raw" in st else json.dumps({"op": st["op"], "args": st["args"]}, ensure_ascii=False)
+                rc, body, stderr = _call(lang, tree, data, text)
+                bad = check_response(st["expect"], rc, body) if body is not None else f"saída inválida ({stderr.strip()})"
+                if bad:
+                    return {"id": case.id, "status": "failed", "detail": f"passo {n} ({st.get('op', 'raw')}): {bad}"[:400]}
+        return {"id": case.id, "status": "passed", "detail": ""}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
-def evaluate(project: str, solution_dir: Path, keep: bool = False) -> dict:
+def prepare(slug: str, tree: Path, work: Path) -> dict:
+    """Cópia limpa + build/prontidão. Devolve {'ready','tree','checks'}; tree é a cópia limpa já construída."""
+    lang = bench.BY_SLUG[slug]["lang"]
+    clean = bench.clean_copy(tree, work / "tree")
+    checks: dict = {}
+
+    def sh(cmd, timeout=600):
+        p = subprocess.run(cmd, cwd=clean, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        return {"ok": p.returncode == 0, "returncode": p.returncode, "stderr": p.stderr[-1500:], "stdout": p.stdout[-500:]}
+
+    try:
+        if lang == "ts":
+            bench.link_toolchain(clean)
+            npm = shutil.which("npm")
+            checks["build"] = sh([npm, "run", "build"])
+            checks["dist_cli_exists"] = {"ok": (clean / "dist" / "cli.js").exists()}
+            kind = "typescript_build"
+            ok_all = checks["build"]["ok"] and checks["dist_cli_exists"]["ok"]
+        else:
+            checks["compileall"] = sh([sys.executable, "-m", "compileall", "-q", "app"])
+            checks["import"] = sh([sys.executable, "-c", "import app.cli"])
+            kind = "python_readiness"
+            ok_all = checks["compileall"]["ok"] and checks["import"]["ok"]
+    except Exception as exc:  # noqa: BLE001
+        checks["exception"] = {"ok": False, "stderr": repr(exc)}
+        ok_all, kind = False, "typescript_build" if lang == "ts" else "python_readiness"
+    return {"ready_build": bool(ok_all), "tree": clean, "checks": checks, "build_kind": kind, "lang": lang}
+
+
+_EXAMPLE = re.compile(r"\{\s*\"op\"\s*:\s*\"[^\"]+\"[^\n]*\}")
+
+
+def docs_check(lang: str, tree: Path) -> dict:
+    """Documentação executável: README.md cita --data e traz ao menos um pedido JSON que o CLI aceita como operação."""
+    rd = tree / "README.md"
+    if not rd.exists():
+        return {"ok": False, "reason": "README.md ausente"}
+    text = rd.read_text(encoding="utf-8", errors="replace")
+    if "--data" not in text:
+        return {"ok": False, "reason": "README não explica --data"}
+    m = _EXAMPLE.search(text)
+    if not m:
+        return {"ok": False, "reason": "sem exemplo de solicitação JSON"}
+    tmp = Path(tempfile.mkdtemp(prefix="morsm_doc_"))
+    try:
+        rc, body, _ = _call(lang, tree, tmp / "d.json", m.group(0))
+        if body is None or not isinstance(body.get("ok"), bool):
+            return {"ok": False, "reason": "exemplo não produz resposta no envelope"}
+        if not body["ok"] and body.get("error", {}).get("code") == "OPERACAO_INVALIDA":
+            return {"ok": False, "reason": "exemplo usa operação inexistente"}
+        return {"ok": True}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def evaluate_tree(slug: str, tree: Path, groups: list[str] | None = None, retention: bool = False,
+                  docs: bool = False, keep: bool = False, workers: int = 8, max_stage: int | None = None) -> dict:
     man = verify_manifest()
     if not man["ok"]:
-        raise RuntimeError(f"integridade dos testes externos violada ou não congelada: {man}")
-    req = json.loads((TESTS / project / "requirements.json").read_text(encoding="utf-8"))
-    work = Path(tempfile.mkdtemp(prefix=f"morsm_eval_{project}_"))
+        raise RuntimeError(f"integridade dos casos externos violada ou não congelada: {man}")
+    mod = load_suite(slug)
+    suite = mod.SUITE.cases
+    meta = bench.BY_SLUG[slug]
+    work = Path(tempfile.mkdtemp(prefix=f"morsm_eval_{slug}_"))
     try:
-        shutil.copytree(solution_dir, work / "sol", ignore=_ignore)
-        sol = work / "sol"
-        shutil.copytree(TESTS / project, sol / "tests_external")
-        xml = work / "junit.xml"
-        checks: dict = {}
-        if req["language"] == "typescript":
-            cfg = dict(TSCONFIG)
-            cfg["compilerOptions"] = {**TSCONFIG["compilerOptions"],
-                                      "typeRoots": [str(TOOLCHAIN / "node_modules" / "@types")]}
-            (sol / "tsconfig.eval.json").write_text(json.dumps(cfg), encoding="utf-8")
-            tsc = TOOLCHAIN / "node_modules" / "typescript" / "bin" / "tsc"
-            checks["typecheck"] = _run(["node", str(tsc), "-p", "tsconfig.eval.json"], sol)
-            checks["import"] = _run(["node", "-e", f"import('./{req['entry']}').then(()=>0)"], sol)
-            tests = sorted(str(p.relative_to(sol)) for p in (sol / "tests_external").glob("*.test.ts"))
-            checks["tests"] = _run(["node", "--test", "--test-reporter=junit",
-                                    f"--test-reporter-destination={xml}", *tests], sol)
+        prep = prepare(slug, tree, work)
+        lang, clean = prep["lang"], prep["tree"]
+        want = [c for c in suite if (c.kind == "acceptance" and (groups is None or c.group in groups)
+                                     and (max_stage is None or c.stage <= max_stage))
+                or (c.kind == "retention" and retention)]
+        smoke_case = next(c for c in suite if c.kind == "acceptance" and c.group == "G01")
+        if prep["ready_build"]:
+            with ThreadPoolExecutor(workers) as ex:
+                results = list(ex.map(lambda c: run_case(lang, clean, c), want))
+            sm = run_case(lang, clean, smoke_case)
+            unk = run_case(lang, clean, type(smoke_case)("SMOKE", "G01", "op desconhecida",
+                                                         [{"op": "__nao_existe__", "args": {},
+                                                           "expect": {"ok": False, "code": "OPERACAO_INVALIDA"}}]))
+            smoke_ok = sm["status"] == "passed" and unk["status"] == "passed"
         else:
-            mod = req["entry"].removesuffix(".py").replace("/", ".")
-            checks["syntax"] = _run([sys.executable, "-m", "py_compile", req["entry"]], sol)
-            checks["import"] = _run([sys.executable, "-c", f"import {mod}"], sol)
-            checks["tests"] = _run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-                                    f"--junitxml={xml}", "tests_external"], sol)
-        results = _junit(xml)
-        by_req: dict[str, list[str]] = {}
-        for r in results:
-            if r["requirement"]:
-                by_req.setdefault(r["requirement"], []).append(r["status"])
-        sat = {}
-        for k in req["weights"]:
-            st = [s for s in by_req.get(k, []) if s != "not_run"]
-            sat[k] = (sum(s == "passed" for s in st) / len(st)) if st else None
-        q = indicators.quality_score(req["weights"], sat)
-        crit = [r for r in results if r["critical"]]
-        run_ready = checks.get("import", {}).get("ok", False) and checks.get("typecheck", checks.get("syntax", {})).get("ok", False)
-        return {
-            "project": project, "language": req["language"], "spec_version": req["spec_version"],
-            "tests_manifest_ok": True, "run_ready": bool(run_ready),
-            "checks": {k: {"ok": v["ok"], "returncode": v["returncode"]} for k, v in checks.items()},
-            "check_output_tail": {k: v["out"][-1500:] for k, v in checks.items() if not v["ok"]},
-            "n_tests": len(results),
-            "counts": {s: sum(r["status"] == s for r in results) for s in ("passed", "failed", "error", "not_run")},
-            "requirement_satisfaction": sat, "Q": q.value, "Q_reason": q.reason,
-            "critical_passed": sum(r["status"] == "passed" for r in crit), "critical_total": len(crit),
-            "untagged_tests": [r["test_id"] for r in results if not r["requirement"]],
-            "tests": results,
-        }
+            results = [{"id": c.id, "status": "not_run", "detail": "build/prontidão falhou"} for c in want]
+            smoke_ok = False
+        ready = bool(prep["ready_build"] and smoke_ok)
+        by_id = {r["id"]: r for r in results}
+        rows = [{"test_id": c.id, "group": c.group, "requirement": c.group.replace("G", "F"), "critical": c.critical,
+                 "kind": c.kind, "name": c.name, "status": by_id[c.id]["status"], "detail": by_id[c.id]["detail"]}
+                for c in want]
+        acc = [r for r in rows if r["kind"] == "acceptance"]
+        grp = {}
+        for g in sorted({r["group"] for r in acc}):
+            rs = [r for r in acc if r["group"] == g]
+            n_run = [r for r in rs if r["status"] != "not_run"]
+            grp[g] = {"passed": sum(r["status"] == "passed" for r in rs), "total": len(rs),
+                      "satisfied": (all(r["status"] == "passed" for r in rs) if n_run else None)}
+        for g in (groups or []):  # grupo sem caso satisfazível nesta etapa: vacuamente satisfeito
+            grp.setdefault(g, {"passed": 0, "total": 0, "satisfied": True})
+        sat = {g: (None if grp[g]["satisfied"] is None else float(grp[g]["satisfied"])) for g in grp}
+        q = indicators.quality_score({g: 1 for g in GROUPS}, {g: sat.get(g) for g in GROUPS}) \
+            if groups is None and prep["ready_build"] else indicators.Ratio(None, "avaliação parcial ou sem build")
+        crit = [r for r in acc if r["critical"]]
+        out = {"slug": slug, "project_id": meta["id"], "language": meta["lang"], "build_kind": prep["build_kind"],
+               "build_checks": {k: {kk: vv for kk, vv in v.items() if kk != "stdout"} for k, v in prep["checks"].items()},
+               "ready_build": prep["ready_build"], "smoke_ok": smoke_ok, "readiness": int(ready),
+               "groups": grp, "group_satisfaction": sat, "Q": q.value, "Q_reason": q.reason,
+               "counts": {s: sum(r["status"] == s for r in acc) for s in ("passed", "failed", "not_run")},
+               "critical_passed": sum(r["status"] == "passed" for r in crit), "critical_total": len(crit),
+               "tests": rows}
+        if retention:
+            ret = {}
+            for r in rows:
+                if r["kind"] == "retention":
+                    ret.setdefault(r["group"], []).append(r["status"])
+            out["retention"] = {k: (None if all(s == "not_run" for s in v) else all(s == "passed" for s in v))
+                                for k, v in ret.items()}
+        if docs:
+            out["docs"] = docs_check(lang, clean) if prep["ready_build"] else {"ok": False, "reason": "sem build"}
+        return out
     finally:
         if not keep:
             shutil.rmtree(work, ignore_errors=True)
+
+
+# ---------------- pontuação de um ensaio completo ----------------
+def score_run(slug: str, snapshots: dict[str, Path], keep: bool = False) -> dict:
+    """snapshots: {'T01': árvore, ..., 'T10': árvore} (tarefas ausentes contam como não executadas)."""
+    stage: dict = {}
+    correct = {}
+    satisfied_at_stage: dict[str, bool] = {}
+    for k in range(1, 9):
+        t = f"T{k:02d}"
+        if t not in snapshots:
+            correct[t] = None
+            continue
+        r = evaluate_tree(slug, snapshots[t], groups=GROUPS[:k], max_stage=k, keep=keep)
+        stage[t] = r
+        correct[t] = bool(r["readiness"] and all(r["groups"][g]["satisfied"] for g in GROUPS[:k]))
+        if r["groups"][GROUPS[k - 1]]["satisfied"]:
+            satisfied_at_stage[GROUPS[k - 1]] = True
+    if "T09" in snapshots:
+        r = evaluate_tree(slug, snapshots["T09"], groups=["G01"], keep=keep)
+        stage["T09"] = r
+        correct["T09"] = bool(r["readiness"])
+    else:
+        correct["T09"] = None
+    final = None
+    if "T10" in snapshots:
+        final = evaluate_tree(slug, snapshots["T10"], retention=True, docs=True, keep=keep)
+        regress = [g for g in satisfied_at_stage if not final["group_satisfaction"].get(g)]
+        final["regressions"] = regress
+        correct["T10"] = bool(final["readiness"] and final["critical_passed"] == final["critical_total"]
+                              and not regress and final["docs"]["ok"])
+    else:
+        correct["T10"] = None
+    return {"tasks_correct_by_stage": correct, "tasks_correct": sum(v is True for v in correct.values()),
+            "tasks_planned": 10, "stages": stage, "final": final}

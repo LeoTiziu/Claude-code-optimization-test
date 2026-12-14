@@ -1,102 +1,274 @@
 {
   "dataanalyzer": {
-    "group": "development",
-    "n_tests": 42,
+    "errors": [],
+    "starter_matches_template": true,
+    "group": "A",
+    "n_acceptance": 40,
+    "critical_total": 5,
     "reference_Q": 100.0,
+    "reference_ready": 1,
     "reference_counts": {
-      "passed": 42,
+      "passed": 40,
       "failed": 0,
-      "error": 0,
       "not_run": 0
     },
-    "reference_run_ready": true,
+    "reference_retention": {
+      "R01": true,
+      "R02": true,
+      "R03": true,
+      "R04": true
+    },
+    "reference_docs": true,
+    "starter_ready_build": true,
     "starter_Q": 0.0,
     "starter_counts": {
       "passed": 0,
-      "failed": 42,
-      "error": 0,
+      "failed": 40,
       "not_run": 0
     },
-    "starter_run_ready": true,
-    "requirements_without_tests": [],
-    "untagged_tests": [],
-    "starter_sha256": "18c2bbeb55072fc3a98f5c72aebdd3a540e9ccca392aae0b575793ac892d5ddf",
-    "critical_total": 9,
+    "starter_docs": false,
+    "suite_sha256": "e88d8ba8cb2a5e6d244260848f1c51c39ebd95c3d3e589022de85af052199855",
+    "starter_tree_sha256": "ecde563ed50ade623ea2f472f265096bf9f7c6bbd80d177dcd9157eac3abe8dc",
+    "reference_failures": [],
+    "mutants": [
+      {
+        "mutant": 0,
+        "killed": true,
+        "failed": [
+          "G05-01",
+          "G05-02",
+          "G05-03",
+          "G06-02",
+          "R02-01"
+        ]
+      },
+      {
+        "mutant": 1,
+        "killed": true,
+        "failed": [
+          "G06-02",
+          "R03-01"
+        ]
+      },
+      {
+        "mutant": 2,
+        "killed": true,
+        "failed": [
+          "G03-03",
+          "R01-01",
+          "R01-02"
+        ]
+      },
+      {
+        "mutant": 3,
+        "killed": true,
+        "failed": [
+          "G05-04"
+        ]
+      }
+    ],
     "pass": true
   },
   "routeoptimizer": {
-    "group": "development",
-    "n_tests": 35,
+    "errors": [],
+    "starter_matches_template": true,
+    "group": "A",
+    "n_acceptance": 40,
+    "critical_total": 4,
     "reference_Q": 100.0,
+    "reference_ready": 1,
     "reference_counts": {
-      "passed": 35,
+      "passed": 40,
       "failed": 0,
-      "error": 0,
       "not_run": 0
     },
-    "reference_run_ready": true,
+    "reference_retention": {
+      "R01": true,
+      "R02": true,
+      "R03": true,
+      "R04": true
+    },
+    "reference_docs": true,
+    "starter_ready_build": true,
     "starter_Q": 0.0,
     "starter_counts": {
       "passed": 0,
-      "failed": 35,
-      "error": 0,
+      "failed": 40,
       "not_run": 0
     },
-    "starter_run_ready": true,
-    "requirements_without_tests": [],
-    "untagged_tests": [],
-    "starter_sha256": "e19a47f0ac17d94a72bcc1196fa2f88868263242f019c5cb1a243ce02e21ad68",
-    "critical_total": 8,
+    "starter_docs": false,
+    "suite_sha256": "33da85cb094142344e153f84dc3c62fa249f550061ba3a681a78fbc5194d646b",
+    "starter_tree_sha256": "d87817ed8d5565ae695e57e182f4fd39123ee029f09bf1c2cee11eba5b855986",
+    "reference_failures": [],
+    "mutants": [
+      {
+        "mutant": 0,
+        "killed": true,
+        "failed": [
+          "G05-04",
+          "R02-01",
+          "R03-01"
+        ]
+      },
+      {
+        "mutant": 1,
+        "killed": true,
+        "failed": [
+          "G05-01",
+          "G05-03",
+          "R03-01"
+        ]
+      },
+      {
+        "mutant": 2,
+        "killed": true,
+        "failed": [
+          "G03-05",
+          "G06-03",
+          "R04-01",
+          "R04-02"
+        ]
+      },
+      {
+        "mutant": 3,
+        "killed": true,
+        "failed": [
+          "R04-01"
+        ]
+      }
+    ],
     "pass": true
   },
   "schedulemanager": {
-    "group": "development",
-    "n_tests": 38,
+    "errors": [],
+    "starter_matches_template": true,
+    "group": "A",
+    "n_acceptance": 40,
+    "critical_total": 5,
     "reference_Q": 100.0,
+    "reference_ready": 1,
     "reference_counts": {
-      "passed": 38,
+      "passed": 40,
       "failed": 0,
-      "error": 0,
       "not_run": 0
     },
-    "reference_run_ready": true,
+    "reference_retention": {
+      "R01": true,
+      "R02": true,
+      "R03": true,
+      "R04": true
+    },
+    "reference_docs": true,
+    "starter_ready_build": true,
     "starter_Q": 0.0,
     "starter_counts": {
       "passed": 0,
-      "failed": 38,
-      "error": 0,
+      "failed": 40,
       "not_run": 0
     },
-    "starter_run_ready": true,
-    "requirements_without_tests": [],
-    "untagged_tests": [],
-    "starter_sha256": "35266205d4655a85aba599598b1e32a6232cf3f014a1aa237602e082b17e3f4d",
-    "critical_total": 9,
+    "starter_docs": false,
+    "suite_sha256": "9b3da633b90784cf58870f549141562013878c285aaf55f933203fec2ec3bac0",
+    "starter_tree_sha256": "f2f56b2d73b0cbc44fc12f12be07d0299c497265c60e0d8e8e29a4318db69a90",
+    "reference_failures": [],
+    "mutants": [
+      {
+        "mutant": 0,
+        "killed": true,
+        "failed": [
+          "G04-04",
+          "R01-01"
+        ]
+      },
+      {
+        "mutant": 1,
+        "killed": true,
+        "failed": [
+          "G04-02",
+          "R02-01",
+          "R02-02"
+        ]
+      },
+      {
+        "mutant": 2,
+        "killed": true,
+        "failed": [
+          "G07-04"
+        ]
+      },
+      {
+        "mutant": 3,
+        "killed": true,
+        "failed": [
+          "G07-01",
+          "G07-02",
+          "R04-01"
+        ]
+      }
+    ],
     "pass": true
   },
   "stockmanager": {
-    "group": "development",
-    "n_tests": 42,
+    "errors": [],
+    "starter_matches_template": true,
+    "group": "A",
+    "n_acceptance": 40,
+    "critical_total": 4,
     "reference_Q": 100.0,
+    "reference_ready": 1,
     "reference_counts": {
-      "passed": 42,
+      "passed": 40,
       "failed": 0,
-      "error": 0,
       "not_run": 0
     },
-    "reference_run_ready": true,
+    "reference_retention": {
+      "R01": true,
+      "R02": true,
+      "R03": true,
+      "R04": true
+    },
+    "reference_docs": true,
+    "starter_ready_build": true,
     "starter_Q": 0.0,
     "starter_counts": {
       "passed": 0,
-      "failed": 42,
-      "error": 0,
+      "failed": 40,
       "not_run": 0
     },
-    "starter_run_ready": true,
-    "requirements_without_tests": [],
-    "untagged_tests": [],
-    "starter_sha256": "2db9553194bb2f8b3385625ecc0fa7c33206f1667aa68134b7bb417a1544be42",
-    "critical_total": 8,
+    "starter_docs": false,
+    "suite_sha256": "ce8026019b24c17b4c7bdb662d204140001780e5aaaa5e6d2744293238e9610a",
+    "starter_tree_sha256": "125b22fc29432deb3dd4621ba355a78f07025ab245347230a4efde5632dcc5de",
+    "reference_failures": [],
+    "mutants": [
+      {
+        "mutant": 0,
+        "killed": true,
+        "failed": [
+          "G05-03",
+          "G05-05",
+          "R02-01",
+          "R04-02"
+        ]
+      },
+      {
+        "mutant": 1,
+        "killed": true,
+        "failed": [
+          "G01-01",
+          "G01-02",
+          "G02-05",
+          "G03-01",
+          "G03-03"
+        ]
+      },
+      {
+        "mutant": 2,
+        "killed": true,
+        "failed": [
+          "G06-01",
+          "G06-05"
+        ]
+      }
+    ],
     "pass": true
   }
 }

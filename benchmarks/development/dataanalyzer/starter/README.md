@@ -1,11 +1,9 @@
 # DataAnalyzer
 
-Biblioteca Python (3.11+) de processamento de dados tabulares, **só biblioteca padrão**.
+Aplicação CLI. Cada processo recebe uma solicitação JSON em stdin e responde com um objeto JSON em stdout.
 
-- Código público: pacote `dataanalyzer` (`dataanalyzer/core.py`); mantenha nomes e assinaturas.
-- Erros: sempre `DataError` com o atributo `code` combinado nas tarefas.
-- Funções que transformam tabelas devolvem uma `Table` nova e não alteram a de entrada.
-- Testes próprios (opcionais): `python -m pytest` (instale pytest se quiser) ou `python -m unittest`.
+- Execução: `python -m app.cli --data PATH`
+- Verificação: `python -m unittest discover -s tests`
+- Infraestrutura do CLI (`cli`, `errors`) já fornecida; implemente o domínio em `app/domain.py`.
 
-As regras chegam nas tarefas. Toda regra informada continua valendo nas tarefas
-seguintes, salvo alteração explícita.
+As regras de negócio chegam nas tarefas. Toda regra informada continua valendo nas tarefas seguintes.

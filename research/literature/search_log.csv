@@ -1,0 +1,9 @@
+date,source,query_or_url,target,outcome
+2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=On+the+Experimental+Attainment+of+Optimum+Conditions+Box+Wilson&rows=3,Box & Wilson,match (journal-article 10.1111/j.2517-6161.1951.tb00067.x; reprint chapter 10.1007/978-1-4612-4380-9_23)
+2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=Combining+Taguchi+and+Response+Surface+Philosophies+A+Dual+Response+Approach&rows=3,Vining & Myers,FETCH FAILED HTTP 429 (retry)
+2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=Simultaneous+Optimization+of+Several+Response+Variables+Derringer+Suich&rows=3,Derringer & Suich,match 10.1080/00224065.1980.11980968
+2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=A+fast+and+elitist+multiobjective+genetic+algorithm+NSGA-II&rows=3,Deb et al. NSGA-II,match 10.1109/4235.996017
+2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=Response+Surface+Methods+and+the+Use+of+Noise+Variables&rows=3,Myers Kim Griffiths,match 10.1080/00224065.1997.11979794
+2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=Response+Surface+Methodology+Process+and+Product+Optimization+Using+Designed+Experiments+Myers+Montgomery+Anderson-Cook&rows=5,Myers Montgomery Anderson-Cook (book),FETCH FAILED HTTP 429 (retry)
+2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=Design+and+Analysis+of+Experiments+Montgomery&filter=type:book&rows=5,Montgomery DAE (book),NO MATCH for author (record found is Dean & Voss 10.1007/b97673); try publisher page or ISBN
+2026-12-14,NIST web page,https://www.itl.nist.gov/div898/handbook/,NIST/SEMATECH e-Handbook,title verified; no version/date on page

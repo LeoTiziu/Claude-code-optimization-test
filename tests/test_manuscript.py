@@ -19,5 +19,11 @@ def test_manuscript_skeleton_has_no_invented_results_or_references():
         # o abstract e as seções de resultados não têm números: só marcação de pendência
         abstract = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", main, re.S).group(1)
         assert "\\pending" in abstract and not re.search(r"\d+(\.\d+)?\s*%", abstract)
+    import csv
     bib = (ROOT / "manuscript" / "bibliography" / "references.bib").read_text(encoding="utf-8")
-    assert "@" not in bib
+    ledger = {r["key"]: r for r in csv.DictReader(open(ROOT / "research" / "literature" / "references_ledger.csv", encoding="utf-8"))}
+    keys = re.findall(r"@\w+\{([^,]+),", bib)
+    assert keys and all(ledger[k]["verified"] == "true" for k in keys)   # só entradas verificadas
+    for k in keys:   # DOI da .bib igual ao do ledger
+        if ledger[k]["doi"]:
+            assert ledger[k]["doi"] in bib

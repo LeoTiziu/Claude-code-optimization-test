@@ -53,3 +53,5 @@ Testes do framework: 89 passed (pytest, exit 0). Validação dos 8 benchmarks: e
 **Rodada 3:** dashboard Streamlit (11 páginas da seção 40, estado declarado por página, simulado só com opção explícita e rotulado; renderização testada com AppTest). 103 testes passando; validação dos 8 benchmarks exit 0.
 
 **Rodada 4:** esqueleto do manuscrito EN/PT (27 seções da seção 45; fragmento de métodos gerado de config, validação e delineamento; resultados, abstract e declarações pendentes; nenhuma referência criada). 104 testes passando; validação dos 8 benchmarks exit 0.
+
+**Rodada 5:** revisão bibliográfica iniciada com verificação no Crossref: Box & Wilson (1951), Derringer & Suich (1980), Deb et al. (2002), Myers, Kim & Griffiths (1997) e página do NIST/SEMATECH verificados; Vining & Myers e livro RSM pendentes (HTTP 429); Montgomery DAE não localizado com o autor correto. Ledger, log de buscas e .bib só com verificados; teste exige que toda entrada da .bib esteja verificada no ledger. 104 testes; validação exit 0.

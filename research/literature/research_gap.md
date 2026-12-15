@@ -15,6 +15,7 @@
 Esta seção registra combinações que **não foram encontradas nas 8 fontes lidas**. Isso não basta para afirmar ineditismo.
 
 - **Ruído modelado explicitamente.** Nos trechos lidos, nenhuma fonte trata a variabilidade do consumo como resposta modelada a partir de fatores de ruído (histórico acumulado, contexto irrelevante) em arranjo combinado controle × ruído. [lulla2026agentsmd] reporta média, mediana e desvio-padrão sem separar ruído de controle. [li2026tokeneconomizer] trata a dispersão como desvio-padrão entre três seeds (p. 8), que diferem só pelo não determinismo do agente (p. 15), e compara níveis de esforço de raciocínio como métodos alternativos (p. 7). Não há, nos trechos lidos, fatores de ruído controlados nem modelo de média e variância.
+- **Seleção da configuração com validação externa reservada.** Em [li2026tokeneconomizer], os valores do controlador foram fixados em execuções de desenvolvimento nos mesmos seis repositórios usados na avaliação (p. 15) e os parâmetros servem de ajustes que o usuário move na fronteira custo–qualidade (p. 13). Nos trechos lidos não há escolha de configuração por modelo ajustado em um grupo e validado em projetos reservados.
 - **Superfície de resposta de configuração de agentes.** As fontes de DOE ([mao2026mixture], [ying2026orderofaddition]) não tratam configuração operacional de agentes de programação nem otimização multiobjetivo de média e variância de tokens com restrição de qualidade.
 - **Retenção de requisitos sob compactação em workload sequencial com avaliador independente.** [chen2026compactbench] mede perda de informação sob compactação, e [lindenbauer2025complexity] mede custo e resolução. Nenhuma das duas acompanha a retenção de regras de negócio introduzidas em tarefas anteriores e verificadas por casos congelados.
 
@@ -26,5 +27,5 @@ Em que medida um modelo de superfície de resposta com arranjo combinado (contro
 
 - Busca em Scopus e Web of Science (acesso institucional do usuário) com as mesmas strings de `search_log.csv`.
 - Ler as fontes restantes do ledger e os dois livros de DOE/RSM (ISBN pendente).
-- [li2026tokeneconomizer]: seção de método lida (seeds, configurações, custo com sobrecarga do controlador); falta ler os apêndices de hiperparâmetros (C) e de implementação (F).
+- [li2026tokeneconomizer]: seção de método lida (seeds, configurações, custo com sobrecarga do controlador); apêndices C e F lidos (configuração fixada em desenvolvimento nos mesmos repositórios; ajustes manuais).
 - Reescrever com a revista-alvo escolhida e citar no padrão dela.

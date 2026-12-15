@@ -50,9 +50,24 @@
      "claim": "O custo efetivo inclui as chamadas auxiliares do controlador, cobradas uma única vez por tarefa.",
      "page": 17,
      "quote": "Each auxiliary call is charged exactly once to the task boundary that invokes it"
+    },
+    {
+     "claim": "Os valores do controlador foram fixados antes das execuções principais, em execuções de desenvolvimento nos mesmos seis repositórios do SWE-Bench.",
+     "page": 15,
+     "quote": "All values were fixed before the main runs, in earlier development runs on the same six SWE-Bench repositories"
+    },
+    {
+     "claim": "Os parâmetros funcionam como ajustes que trocam economia adicional por maior risco de decisão errada, escolhidos pelo usuário ao longo da fronteira custo–qualidade.",
+     "page": 13,
+     "quote": "Each adjustment trades additional savings against a higher risk of a wrong decision"
+    },
+    {
+     "claim": "Compactar o contexto em pontos aprendidos aparece entre os controles a que o mesmo padrão se aplicaria.",
+     "page": 13,
+     "quote": "compacting context at learned points"
     }
    ],
-   "relacao": "Trabalho concorrente mais próximo: mesmo objetivo (custo de coding agents, incluindo Claude Code), por controle adaptativo heurístico. Trata a dispersão como desvio-padrão entre 3 seeds (não determinismo do agente) e o esforço de raciocínio como método alternativo, sem fatores de ruído controlados (histórico, contexto irrelevante), sem modelo de superfície de resposta e sem otimização de média e variância. Custo sensível a cache com sobrecarga do controlador incluída: semelhante à economia líquida do MORSM-AI, mas em métrica de custo e não em tokens processados (Y1)."
+   "relacao": "Trabalho concorrente mais próximo: mesmo objetivo (custo de coding agents, incluindo Claude Code), por controle adaptativo heurístico. Trata a dispersão como desvio-padrão entre 3 seeds (não determinismo do agente) e o esforço de raciocínio como método alternativo, sem fatores de ruído controlados (histórico, contexto irrelevante), sem modelo de superfície de resposta e sem otimização de média e variância. Custo sensível a cache com sobrecarga do controlador incluída: semelhante à economia líquida do MORSM-AI, mas em métrica de custo e não em tokens processados (Y1). A configuração foi fixada em execuções de desenvolvimento nos mesmos repositórios avaliados, sem grupo de validação reservado como o grupo B do MORSM-AI; a escolha do ponto na fronteira custo–qualidade fica com o usuário, sem otimização sistemática. A compactação em pontos aprendidos é citada como extensão possível, que é o fator C1 do MORSM-AI."
   },
   {
    "key": "lulla2026agentsmd",

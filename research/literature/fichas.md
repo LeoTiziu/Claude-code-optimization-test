@@ -10,8 +10,13 @@ Status: VERIFICADO = trecho literal encontrado na página indicada. 'Relação' 
 - Redução média de custo em tokens de 18,4–30,9% com sucesso de tarefa comparável (Claude Code, Codex, Copilot CLI). — p. 1: "TokenEconomizer reduces the average token cost by 18.4–30.9% with comparable task success" **[VERIFICADO]**
 - Qualidade medida por Pass@1 no SWE-Bench e eficiência por custo médio sensível a cache. — p. 7: "efficiency is mean cache-aware cost" **[VERIFICADO]**
 - O benefício leva algumas tarefas para aparecer: os repositórios ficam mais baratos a partir da sexta tarefa. — p. 8: "all become cheaper by the sixth task and remain cheaper thereafter" **[VERIFICADO]**
+- Cinco configurações agente–modelo (Claude Code com Sonnet 5 e Opus 4.8, Copilot CLI, Codex com dois modelos) nas mesmas 277 tarefas SWE-Bench de 6 repositórios. — p. 7: "Every setting runs the same 277 SWE-Bench tasks from 6 repositories" **[VERIFICADO]**
+- Execução padrão em esforço de raciocínio alto, comparada a esforço médio e baixo como métodos alternativos. — p. 7: "default execution is the unmodified agent at high reasoning effort, with no external control" **[VERIFICADO]**
+- Três seeds por configuração; tabelas reportam o desvio-padrão entre seeds. — p. 8: "subscripts give the standard deviation across the three seeds" **[VERIFICADO]**
+- Seeds diferem só pelo não determinismo do próprio agente. — p. 15: "seeds differ only in the agent’s own nonde- terminism" **[VERIFICADO]**
+- O custo efetivo inclui as chamadas auxiliares do controlador, cobradas uma única vez por tarefa. — p. 17: "Each auxiliary call is charged exactly once to the task boundary that invokes it" **[VERIFICADO]**
 
-**Relação com o MORSM-AI:** Trabalho concorrente mais próximo: mesmo objetivo (custo de coding agents, incluindo Claude Code), mas por controle adaptativo heurístico, sem modelo estatístico de média e variância nem fatores de ruído. Usa métrica de custo sensível a cache, distinta do Y1 (tokens processados) do MORSM-AI; a comparação deve explicitar essa diferença.
+**Relação com o MORSM-AI:** Trabalho concorrente mais próximo: mesmo objetivo (custo de coding agents, incluindo Claude Code), por controle adaptativo heurístico. Trata a dispersão como desvio-padrão entre 3 seeds (não determinismo do agente) e o esforço de raciocínio como método alternativo, sem fatores de ruído controlados (histórico, contexto irrelevante), sem modelo de superfície de resposta e sem otimização de média e variância. Custo sensível a cache com sobrecarga do controlador incluída: semelhante à economia líquida do MORSM-AI, mas em métrica de custo e não em tokens processados (Y1).
 
 ## lulla2026agentsmd
 

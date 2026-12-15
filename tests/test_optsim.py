@@ -35,6 +35,20 @@ def test_population_truth_lies_in_model_space():
     assert c["x2:z1"] > 0 and c["z1"] > 0 and c["x1"] > 0
 
 
+def test_y1_analysis_model_is_log_with_block_by_x2_and_estimable_on_cad():
+    import json
+    sp = plan.analysis_spec(block_x2=True)
+    assert plan.Y1_TRANSFORM == "log" and sp.p == 23
+    assert {"blkP01:x2", "blkP02:x2", "blkP03:x2"} <= set(sp.names) and plan.analysis_spec().p == 20
+    d = json.loads((plan.OUT / "cad_phase2_diagnostics.json").read_text(encoding="utf-8"))["analysis_model_Y1"]
+    assert d["rank"] == d["n_params"] == 23 and d["df_resid"] == 41 and d["max_VIF"] < 5
+
+
+def test_log_model_represents_cost_truth_better_than_linear():
+    r = optsim.simulate(n_rep=3, cv=0.05, seed=5, n_grid=21)
+    assert r["noise_free_fit_R2"]["log_blockx2"] > 0.999 > r["noise_free_fit_R2"]["linear_17"]
+
+
 def test_simulation_is_labeled_and_reproducible():
     r1 = optsim.simulate(n_rep=4, cv=0.05, seed=3, n_grid=21)
     r2 = optsim.simulate(n_rep=4, cv=0.05, seed=3, n_grid=21)

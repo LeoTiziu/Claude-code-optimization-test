@@ -20,6 +20,24 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "experiment" / "design"
 PROJECTS_A = ["stockmanager", "schedulemanager", "dataanalyzer", "routeoptimizer"]
 XS, ZS, C = ["x1", "x2"], ["z1", "z2"], "c"
+SLUG2PID = {"stockmanager": "P01", "schedulemanager": "P02", "dataanalyzer": "P03", "routeoptimizer": "P04"}
+BLOCK_IDS = [SLUG2PID[s] for s in PROJECTS_A]       # efeitos de bloco fixos, soma zero: o último = -(soma dos demais)
+Y1_TRANSFORM = "log"                                 # D24: Y1 (tokens) modelado em ln; efeitos multiplicativos (L21)
+
+
+def block_columns(pids) -> dict[str, np.ndarray]:
+    """Colunas de bloco em soma zero (k-1), nomeadas blk<projeto>."""
+    pids = list(pids)
+    return {f"blk{b}": np.array([1.0 if p == b else (-1.0 if p == BLOCK_IDS[-1] else 0.0) for p in pids]) for b in BLOCK_IDS[:-1]}
+
+
+def analysis_spec(block_x2: bool = False) -> "ModelSpec":
+    """Modelo de análise do arranjo combinado: 17 coeficientes + 3 de bloco [+ 3 de bloco x X2 (D24, só para Y1)].
+    Bloco x X2: o efeito de X2 escala com o número de requisições de cada projeto (L21)."""
+    blk = [f"blk{b}" for b in BLOCK_IDS[:-1]]
+    return combined_array(XS, ZS, c=C, extra=[(b,) for b in blk] + ([("x2", b) for b in blk] if block_x2 else []))
+
+
 # níveis com que o piloto foi planejado e executado (níveis provisórios de 2026-12-14); registro histórico
 PILOT_LEVELS = {"x1_low": 2000, "x2_center": 12, "z1_center": 25000, "z2_center": 0.25}
 
@@ -102,7 +120,15 @@ def write_cad(cad: dict) -> dict:
                                                "prediction_variance_at_design", "pv_grid_max", "pv_grid_mean", "pv_center", "ds_value")}
             | {"max_VIF": max(v["diag"]["VIF"].values()), "alias_max_abs": v["diag"].get("alias", {}).get("max_abs")}
             for k, v in cad["results"].items()}
-    report = {"status": "PLANNED (not executed)", "data_class": "design", "seed": cad["seed"],
+    d = {k: pts[:, j] for j, k in enumerate(names)} | block_columns([SLUG2PID[b] for b in blk])
+    sp = analysis_spec(block_x2=True)
+    Xa = sp.matrix(d)
+    from .rsm import vif
+    y1_model = {"transform": Y1_TRANSFORM, "decision": "D24", "terms": sp.names, "n_params": sp.p,
+                "rank": int(np.linalg.matrix_rank(Xa)), "df_resid": int(len(Xa) - np.linalg.matrix_rank(Xa)),
+                "condition_number": float(np.linalg.cond(Xa)), "max_VIF": float(max(vif(Xa, sp.names).values())),
+                "note": "estimabilidade do modelo de Y1 (ln, blocos e bloco x X2) no CAD já escolhido; o delineamento não muda"}
+    report = {"status": "PLANNED (not executed)", "data_class": "design", "seed": cad["seed"], "analysis_model_Y1": y1_model,
               "model_terms": cad["spec"].names, "n_coefficients_without_blocks": cad["spec"].p,
               "block_effects": "fixos, soma zero (3 colunas para 4 projetos)",
               "chosen_criterion": cad["chosen"], "interest_terms_Ds": cad["interest_terms"],

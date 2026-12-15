@@ -30,8 +30,7 @@ from .terms import ModelSpec, combined_array
 ROOT = Path(__file__).resolve().parents[1]
 PILOT_CSV = ROOT / "reports" / "pilot" / "pilot_comparison.csv"
 CAD_CSV = ROOT / "experiment" / "design" / "cad_phase2.csv"
-SLUG2PID = {"stockmanager": "P01", "schedulemanager": "P02", "dataanalyzer": "P03", "routeoptimizer": "P04"}
-BLOCKS = ["P01", "P02", "P03"]                      # soma zero: P04 = -(soma)
+SLUG2PID = plan.SLUG2PID
 SZ = np.diag([2 / 3, 2 / 3])                        # níveis -1/0/+1 equiprováveis (referência do DOE, seção 22)
 
 ASSUMPTIONS = {
@@ -39,6 +38,7 @@ ASSUMPTIONS = {
     "q_truth": {"b0": 97.0, "x2": 5.0, "x2:x2": -2.5, "z2": -1.5, "x2:z2": 1.0, "sd": 2.0},
     "z2_effect_on_tokens": 0.0, "c_effect": 0.0,
     "residual_cv_tokens": [0.05, 0.10],
+    "y1_models": "linear_17: 17 coeficientes + blocos em Y1; log_blockx2 (D24): ln(Y1) + blocos + bloco x X2, média e variância por Z na escala original pela média dos projetos de exp(eta + s2/2); Q sempre no modelo de 17 + blocos",
     "objective": "min mu_Y1 + lambda * sigma_Z(Y1), lambda = 1 (sigma só do ruído Z)",
     "constraint": "P(Q >= 95) >= 0.95 sob normalidade (resíduo incluído)",
     "noise_distribution": "Z1, Z2 independentes, níveis -1/0/+1 equiprováveis (distribuição operacional ainda pendente)",
@@ -157,15 +157,33 @@ def choose(muY, varY, muQ, varQ):
     return k, J, g
 
 
-def _spec():
-    return combined_array(plan.XS, plan.ZS, c=plan.C, extra=[(f"blk{b}",) for b in BLOCKS])
+Y1_MODELS = ("linear_17", "log_blockx2")
+Q_STRATEGIES = ("plug_in", "with_parameter_uncertainty", "reduced_models")
+VARIANTS = tuple(f"{m}|{q}" for m in Y1_MODELS for q in Q_STRATEGIES)
+ZGRID = [(a, b) for a in (-1.0, 0.0, 1.0) for b in (-1.0, 0.0, 1.0)]   # Z1, Z2 equiprováveis: SZ = diag(2/3, 2/3)
 
 
 def _data(cad: list[dict]) -> dict:
     d = {k: np.array([r[k] for r in cad]) for k in ("x1", "x2", "z1", "z2", "c")}
-    for b in BLOCKS:
-        d[f"blk{b}"] = np.array([1.0 if r["pid"] == b else (-1.0 if r["pid"] == "P04" else 0.0) for r in cad])
-    return d
+    return d | plan.block_columns([r["pid"] for r in cad])
+
+
+def _grid_mats(spec: ModelSpec, X: np.ndarray) -> dict:
+    """Matrizes do modelo na grade para cada (c, z, projeto): população = média dos 4 projetos na escala original."""
+    n, out = len(X), {}
+    for c in (-1.0, 1.0):
+        for j, (z1, z2) in enumerate(ZGRID):
+            for p in plan.BLOCK_IDS:
+                d = {"x1": X[:, 0], "x2": X[:, 1], "z1": np.full(n, z1), "z2": np.full(n, z2), "c": np.full(n, c)}
+                out[c, j, p] = spec.matrix(d | plan.block_columns([p] * n))
+    return out
+
+
+def log_surfaces(beta, sigma2: float, cols, mats: dict, c: float):
+    """Média e variância por Z de Ybar(x, z) = média dos projetos de exp(eta + s2/2), Z na grade equiprovável."""
+    Y = np.array([np.mean([np.exp(mats[c, j, p][:, cols] @ beta + sigma2 / 2) for p in plan.BLOCK_IDS], axis=0)
+                  for j in range(len(ZGRID))])
+    return Y.mean(axis=0), Y.var(axis=0)
 
 
 def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: int = 41, lv: dict | None = None,
@@ -173,8 +191,11 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
     anc = anc or pilot_anchors()
     lv = lv or plan._levels()
     cad = load_cad()
-    data, spec = _data(cad), _spec()
+    data = _data(cad)
+    spec_lin, spec_log = plan.analysis_spec(block_x2=False), plan.analysis_spec(block_x2=True)
     X = grid(n_grid)
+    mats = _grid_mats(spec_log, X)
+    col_of = {t: i for i, t in enumerate(spec_log.terms)}
     y_mean = np.array([y1_true(anc, lv, r["pid"], r["x1"], r["x2"], r["z1"]) for r in cad]) / 1e6   # milhões de tokens
     q_mean = q_true(data["x2"], data["z2"])
     # verdade: ótimo na mesma grade, para os dois níveis de c (c sem efeito na verdade)
@@ -185,31 +206,43 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
     cstar = min((c for c in tchoice if tchoice[c][0] is not None), key=lambda c: tchoice[c][1][tchoice[c][0]])
     xstar = X[tchoice[cstar][0]]
     true_coef = population_coefficients(anc, lv)
-    # ajuste sem ruído no CAD: viés de especificação (interações bloco x fator omitidas) separado do ruído
-    nf = fit_ols(data, y_mean, spec)
-    Xg = {c: spec.matrix({"x1": X[:, 0], "x2": X[:, 1], "z1": 0 * X[:, 0], "z2": 0 * X[:, 0], "c": c + 0 * X[:, 0],
-                          **{f"blk{b}": 0 * X[:, 0] for b in BLOCKS}}) for c in (-1.0, 1.0)}
+    # ajustes sem ruído no CAD: viés de especificação separado do ruído
+    nf = fit_ols(data, y_mean, spec_lin)
+    nf_log = fit_ols(data, np.log(y_mean), spec_log)
+    zero = {k: 0 * X[:, 0] for k in plan.block_columns([])}
+    Xg = {c: spec_lin.matrix({"x1": X[:, 0], "x2": X[:, 1], "z1": 0 * X[:, 0], "z2": 0 * X[:, 0], "c": c + 0 * X[:, 0]} | zero)
+          for c in (-1.0, 1.0)}
     rng = np.random.default_rng(seed)
     reps, first = {v: [] for v in VARIANTS}, None
     coefs_rep = []
     for _ in range(n_rep):
         y = y_mean * (1 + cv * rng.standard_normal(len(y_mean)))
         q = q_mean + ASSUMPTIONS["q_truth"]["sd"] * rng.standard_normal(len(q_mean))
-        fy, fq = fit_ols(data, y, spec), fit_ols(data, q, spec)
-        my = robust.from_fit(fy.beta, spec, plan.XS, plan.ZS, plan.C, fy.sigma2)
-        mq = robust.from_fit(fq.beta, spec, plan.XS, plan.ZS, plan.C, fq.sigma2)
+        fq = fit_ols(data, q, spec_lin)
+        fqr, sq = reduce_fit(data, q, spec_lin)
+        mq = {"full": robust.from_fit(fq.beta, spec_lin, plan.XS, plan.ZS, plan.C, fq.sigma2),
+              "reduced": robust.from_fit(fqr.beta, sq, plan.XS, plan.ZS, plan.C, fqr.sigma2)}
+        fy = fit_ols(data, y, spec_lin)
         coefs_rep.append(fy.coef())
-        fyr, sy = reduce_fit(data, y, spec)
-        fqr, sq = reduce_fit(data, q, spec)
-        red = (robust.from_fit(fyr.beta, sy, plan.XS, plan.ZS, plan.C, fyr.sigma2), robust.from_fit(fqr.beta, sq, plan.XS, plan.ZS, plan.C, fqr.sigma2))
+        fyr, syr = reduce_fit(data, y, spec_lin)
+        fl = fit_ols(data, np.log(y), spec_log)
+        flr, slr = reduce_fit(data, np.log(y), spec_log)
+        ysurf = {}   # (modelo de Y1, completo/reduzido, c) -> (média, variância por Z) na grade, M tokens
+        for c in (-1.0, 1.0):
+            for tag, f, sp in (("full", fy, spec_lin), ("reduced", fyr, syr)):
+                ysurf["linear_17", tag, c] = _surf(robust.from_fit(f.beta, sp, plan.XS, plan.ZS, plan.C, f.sigma2), X, c)
+            for tag, f, sp in (("full", fl, spec_log), ("reduced", flr, slr)):
+                ysurf["log_blockx2", tag, c] = log_surfaces(f.beta, f.sigma2, [col_of[t] for t in sp.terms], mats, c)
+        r2 = {"linear_17": fy.diagnostics["R2_pred"], "log_blockx2": fl.diagnostics["R2_pred"]}
         for var in VARIANTS:
-            m_y, m_q = red if var == "reduced_models" else (my, mq)
+            ym, qs = var.split("|")
+            tag = "reduced" if qs == "reduced_models" else "full"
             best = None
             for c in (-1.0, 1.0):
-                muY, vY = _surf(m_y, X, c)
-                muQ, vQ = _surf(m_q, X, c)
-                vQ = vQ + m_q.sigma2
-                if var == "with_parameter_uncertainty":   # margem: variância do estimador da média de Q na grade
+                muY, vY = ysurf[ym, tag, c]
+                muQ, vQ = _surf(mq[tag], X, c)
+                vQ = vQ + mq[tag].sigma2
+                if qs == "with_parameter_uncertainty":   # margem: variância do estimador da média de Q na grade
                     vQ = vQ + np.einsum("ni,ij,nj->n", Xg[c], fq.cov_beta, Xg[c])
                 k, J, _ = choose(muY, vY, muQ, vQ)
                 if k is not None and (best is None or J[k] < best[2]):
@@ -217,13 +250,14 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
             if best is None:
                 reps[var].append({"feasible_estimate": False})
                 continue
-            c, k = best[0], best[1]
+            c, k, Jhat = best
             _, Jt, gt = tchoice[c]
             mqt, vqt = tsurf[c][2][k], tsurf[c][3][k]
             reps[var].append({"feasible_estimate": True, "x1": float(X[k, 0]), "x2": float(X[k, 1]), "c": c,
                               "regret_pct": float(100 * (Jt[k] - Jstar) / Jstar), "true_feasible": bool(gt[k] <= 1e-9),
                               "true_P_Q_ge_qmin": float(stats.norm.sf((QMIN - mqt) / np.sqrt(vqt))),
-                              "R2_pred_Y1": fy.diagnostics["R2_pred"], "R2_pred_Q": fq.diagnostics["R2_pred"]})
+                              "J_pred_error_pct": float(100 * (Jhat - Jt[k]) / Jt[k]),
+                              "R2_pred_Y1": r2[ym], "R2_pred_Q": fq.diagnostics["R2_pred"]})
         if keep_first and first is None:
             first = {**{k2: v.tolist() for k2, v in data.items()}, "pid": [r["pid"] for r in cad], "Y1_Mtokens": y.tolist(), "Q": q.tolist()}
     terms = ["x1", "x2", "z1", "z2", "x1:x2", "x2:z1", "x1:z1", "x2^2", "c"]
@@ -234,14 +268,11 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
         "true_optimum": {"x1": float(xstar[0]), "x2": float(xstar[1]), "c": cstar, "J_Mtokens": float(Jstar),
                          "x1_natural": float(_nat(lv["x1"], xstar[0])), "x2_natural": float(_nat(lv["x2"], xstar[1])),
                          "true_P_Q_ge_qmin": float(stats.norm.sf((QMIN - tsurf[cstar][2][tchoice[cstar][0]]) / np.sqrt(tsurf[cstar][3][tchoice[cstar][0]])))},
-        "noise_free_fit_R2": nf.diagnostics["R2"],
+        "noise_free_fit_R2": {"linear_17": nf.diagnostics["R2"], "log_blockx2": nf_log.diagnostics["R2"]},
         "variants": {v: _summary(r, n_rep) for v, r in reps.items()},
-        "coefficients_Y1_Mtokens": coefs,
+        "coefficients_Y1_Mtokens_linear_17": coefs,
         "first_replicate": first,
     }
-
-
-VARIANTS = ("plug_in", "with_parameter_uncertainty", "reduced_models")
 
 
 def reduce_fit(data, y, spec: ModelSpec, alpha: float = 0.05):
@@ -275,6 +306,9 @@ def _summary(reps: list[dict], n_rep: int) -> dict:
             "x2_chosen": {"median": float(np.median([r["x2"] for r in ok])), "p10": float(np.quantile([r["x2"] for r in ok], 0.1)),
                           "p90": float(np.quantile([r["x2"] for r in ok], 0.9))},
             "x1_chosen_median": float(np.median([r["x1"] for r in ok])),
+            "J_pred_error_pct": {"median": float(np.median([r["J_pred_error_pct"] for r in ok])),
+                                 "p10": float(np.quantile([r["J_pred_error_pct"] for r in ok], 0.1)),
+                                 "p90": float(np.quantile([r["J_pred_error_pct"] for r in ok], 0.9))},
             "chosen_c_share_plus1": float(np.mean([r["c"] == 1.0 for r in ok])),
             "R2_pred": {"Y1_mean": float(np.mean([r["R2_pred_Y1"] for r in ok])), "Q_mean": float(np.mean([r["R2_pred_Q"] for r in ok]))}}
 

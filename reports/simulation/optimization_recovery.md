@@ -32,18 +32,26 @@ Extrapolação do modelo de custo, não medição. A redução dos níveis encol
 
 Ótimo verdadeiro (grade 41 x 41, c = ±1): x1 = -1,00 (1000 tokens), x2 = 0,45 (14,7 turnos), J = 6,44 M tokens.
 
-| CV do resíduo de Y1 | Variante | Ótimo estimado viável na verdade | P(Q ≥ 95) verdadeira, mediana (p10) | Arrependimento entre os viáveis, mediana (p90) | x2 escolhido, mediana | x1 escolhido, mediana |
-|---|---|---|---|---|---|---|
-| 5 % | plug-in | 24 % | 0,929 (0,859) | 2,3 % (4,9 %) | 0,30 | -0,20 |
-| 5 % | margem de incerteza dos coeficientes | 32 % | 0,940 (0,859) | 2,3 % (5,3 %) | 0,35 | -0,15 |
-| 5 % | modelos reduzidos | 36 % | 0,940 (0,868) | 1,7 % (4,1 %) | 0,35 | -1,00 |
-| 10 % | plug-in | 34 % | 0,940 (0,859) | 2,3 % (5,8 %) | 0,35 | -0,15 |
-| 10 % | margem de incerteza dos coeficientes | 42 % | 0,950 (0,881) | 2,8 % (6,2 %) | 0,40 | -0,15 |
-| 10 % | modelos reduzidos | 38 % | 0,940 (0,881) | 2,0 % (4,5 %) | 0,35 | -1,00 |
+Modelos de Y1: **linear 17** = 17 coeficientes + blocos (antes); **ln + bloco × X2** = ln(Y1) + blocos + bloco × X2 (D24), com média e variância por Z calculadas na escala original pela média dos projetos. Q fica no modelo de 17 coeficientes + blocos.
 
-500 réplicas por linha; semente 20261215. R² de predição médio: CV 5 %: Y1 0,939, Q 0,792; CV 10 %: Y1 0,850, Q 0,792.
+| CV do resíduo de Y1 | Modelo de Y1 | Estratégia para Q | Ótimo estimado viável na verdade | P(Q ≥ 95) verdadeira, mediana (p10) | Arrependimento entre os viáveis, mediana (p90) | Erro de previsão de J no ponto escolhido, mediana (p10; p90) | x2 escolhido, mediana | x1 escolhido, mediana | R² de predição de Y1 |
+|---|---|---|---|---|---|---|---|---|---|
+| 5 % | linear 17 | plug-in | 24 % | 0,929 (0,859) | 2,3 % (4,9 %) | -1,4 % (-4,3 %; 1,4 %) | 0,30 | -0,20 | 0,939 |
+| 5 % | linear 17 | margem de incerteza dos coeficientes | 32 % | 0,940 (0,859) | 2,3 % (5,3 %) | -1,4 % (-4,3 %; 1,3 %) | 0,35 | -0,15 | 0,939 |
+| 5 % | linear 17 | modelos reduzidos | 36 % | 0,940 (0,868) | 1,7 % (4,1 %) | -0,4 % (-3,2 %; 1,6 %) | 0,35 | -1,00 | 0,939 |
+| 5 % | ln + bloco × X2 | plug-in | 24 % | 0,929 (0,859) | 1,6 % (3,5 %) | -1,3 % (-3,6 %; 1,2 %) | 0,30 | -0,75 | 0,967 |
+| 5 % | ln + bloco × X2 | margem de incerteza dos coeficientes | 32 % | 0,940 (0,859) | 1,7 % (3,8 %) | -1,3 % (-3,6 %; 1,2 %) | 0,35 | -0,75 | 0,967 |
+| 5 % | ln + bloco × X2 | modelos reduzidos | 37 % | 0,940 (0,881) | 1,2 % (3,5 %) | -0,7 % (-3,0 %; 1,4 %) | 0,35 | -1,00 | 0,967 |
+| 10 % | linear 17 | plug-in | 34 % | 0,940 (0,859) | 2,3 % (5,8 %) | -3,6 % (-8,0 %; 1,5 %) | 0,35 | -0,15 | 0,850 |
+| 10 % | linear 17 | margem de incerteza dos coeficientes | 42 % | 0,950 (0,881) | 2,8 % (6,2 %) | -3,5 % (-8,1 %; 1,5 %) | 0,40 | -0,15 | 0,850 |
+| 10 % | linear 17 | modelos reduzidos | 38 % | 0,940 (0,881) | 2,0 % (4,5 %) | -0,9 % (-5,3 %; 2,5 %) | 0,35 | -1,00 | 0,850 |
+| 10 % | ln + bloco × X2 | plug-in | 35 % | 0,929 (0,859) | 2,3 % (5,8 %) | -3,5 % (-8,1 %; 1,4 %) | 0,30 | -0,50 | 0,873 |
+| 10 % | ln + bloco × X2 | margem de incerteza dos coeficientes | 42 % | 0,940 (0,881) | 2,3 % (6,4 %) | -3,7 % (-8,0 %; 1,3 %) | 0,35 | -0,55 | 0,873 |
+| 10 % | ln + bloco × X2 | modelos reduzidos | 38 % | 0,940 (0,881) | 1,7 % (4,0 %) | -0,9 % (-5,5 %; 2,4 %) | 0,35 | -1,00 | 0,873 |
 
-## Coeficientes de Y1 (M tokens por unidade codificada, CV 5 %)
+500 réplicas por linha; semente 20261215. R² de predição médio de Q: CV 5 %: 0,792; CV 10 %: 0,792. R² do ajuste sem ruído no CAD: linear 17 = 0,9867; ln + bloco × X2 = 0,9997.
+
+## Coeficientes de Y1 no modelo linear 17 (M tokens por unidade codificada, CV 5 %)
 
 | Termo | Verdadeiro (média dos projetos) | Ajuste sem ruído no CAD | Média estimada | DP |
 |---|---|---|---|---|
@@ -57,5 +65,5 @@ Extrapolação do modelo de custo, não medição. A redução dos níveis encol
 | x2^2 | 0,000 | -0,008 | -0,008 | 0,094 |
 | c | 0,000 | 0,024 | 0,025 | 0,037 |
 
-A diferença entre a coluna verdadeira e o ajuste sem ruído é viés de especificação: o efeito de X2 e dos pacotes escala com o número de requisições de cada projeto (interações bloco x fator), termos fora do modelo de 17 coeficientes.
+A diferença entre a coluna verdadeira e o ajuste sem ruído é viés de especificação: o efeito de X2 e dos pacotes escala com o número de requisições de cada projeto (interações bloco x fator), termos fora do modelo de 17 coeficientes. O modelo ln + bloco × X2 (D24) representa esse efeito multiplicativo.
 

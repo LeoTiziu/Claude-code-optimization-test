@@ -49,7 +49,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     SIM.mkdir(parents=True, exist_ok=True)
     (OUT / "optimization_recovery.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False, default=float), encoding="utf-8", newline="\n")
-    cols = ["x1", "x2", "z1", "z2", "c"] + [f"blk{b}" for b in optsim.BLOCKS] + ["pid", "Y1_Mtokens", "Q"]
+    cols = ["x1", "x2", "z1", "z2", "c"] + list(plan.block_columns([])) + ["pid", "Y1_Mtokens", "Q"]
     with open(SIM / "opt_test_rep0.csv", "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(cols + ["data_class"])
@@ -94,23 +94,32 @@ def _md(rep: dict) -> str:
           f"Ótimo verdadeiro (grade 41 x 41, c = ±1): x1 = {_f(runs[0]['true_optimum']['x1'])} "
           f"({int(runs[0]['true_optimum']['x1_natural'])} tokens), x2 = {_f(runs[0]['true_optimum']['x2'])} "
           f"({_f(runs[0]['true_optimum']['x2_natural'], 1)} turnos), J = {_f(runs[0]['true_optimum']['J_Mtokens'])} M tokens.", "",
-          "| CV do resíduo de Y1 | Variante | Ótimo estimado viável na verdade | P(Q ≥ 95) verdadeira, mediana (p10) | Arrependimento entre os viáveis, mediana (p90) | x2 escolhido, mediana | x1 escolhido, mediana |",
-          "|---|---|---|---|---|---|---|"]
+          "Modelos de Y1: **linear 17** = 17 coeficientes + blocos (antes); **ln + bloco × X2** = ln(Y1) + blocos + bloco × X2 (D24), "
+          "com média e variância por Z calculadas na escala original pela média dos projetos. Q fica no modelo de 17 coeficientes + blocos.", "",
+          "| CV do resíduo de Y1 | Modelo de Y1 | Estratégia para Q | Ótimo estimado viável na verdade | P(Q ≥ 95) verdadeira, mediana (p10) | Arrependimento entre os viáveis, mediana (p90) | Erro de previsão de J no ponto escolhido, mediana (p10; p90) | x2 escolhido, mediana | x1 escolhido, mediana | R² de predição de Y1 |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    ymod = {"linear_17": "linear 17", "log_blockx2": "ln + bloco × X2"}
     names = {"plug_in": "plug-in", "with_parameter_uncertainty": "margem de incerteza dos coeficientes", "reduced_models": "modelos reduzidos"}
     for r in runs:
         for v, s in r["variants"].items():
-            rg = s["regret_pct_among_true_feasible"]
-            L.append(f"| {_f(100 * r['cv'], 0)} % | {names[v]} | {_f(100 * s['share_true_feasible'], 0)} % | "
+            ym, qs = v.split("|")
+            rg, je = s["regret_pct_among_true_feasible"], s["J_pred_error_pct"]
+            L.append(f"| {_f(100 * r['cv'], 0)} % | {ymod[ym]} | {names[qs]} | {_f(100 * s['share_true_feasible'], 0)} % | "
                      f"{_f(s['true_P_Q_ge_qmin']['median'], 3)} ({_f(s['true_P_Q_ge_qmin']['p10'], 3)}) | "
-                     f"{(_f(rg['median'], 1) + ' % (' + _f(rg['p90'], 1) + ' %)') if rg else '—'} | {_f(s['x2_chosen']['median'])} | {_f(s['x1_chosen_median'])} |")
-    L += ["", f"{runs[0]['n_rep']} réplicas por linha; semente {runs[0]['seed']}. R² de predição médio: "
-          + "; ".join(f"CV {_f(100 * r['cv'], 0)} %: Y1 {_f(r['variants']['plug_in']['R2_pred']['Y1_mean'], 3)}, Q {_f(r['variants']['plug_in']['R2_pred']['Q_mean'], 3)}" for r in runs) + ".", "",
-          "## Coeficientes de Y1 (M tokens por unidade codificada, CV 5 %)", "",
+                     f"{(_f(rg['median'], 1) + ' % (' + _f(rg['p90'], 1) + ' %)') if rg else '—'} | "
+                     f"{_f(je['median'], 1)} % ({_f(je['p10'], 1)} %; {_f(je['p90'], 1)} %) | "
+                     f"{_f(s['x2_chosen']['median'])} | {_f(s['x1_chosen_median'])} | {_f(s['R2_pred']['Y1_mean'], 3)} |")
+    nf = runs[0]["noise_free_fit_R2"]
+    L += ["", f"{runs[0]['n_rep']} réplicas por linha; semente {runs[0]['seed']}. R² de predição médio de Q: "
+          + "; ".join(f"CV {_f(100 * r['cv'], 0)} %: {_f(r['variants']['linear_17|plug_in']['R2_pred']['Q_mean'], 3)}" for r in runs)
+          + f". R² do ajuste sem ruído no CAD: linear 17 = {_f(nf['linear_17'], 4)}; ln + bloco × X2 = {_f(nf['log_blockx2'], 4)}.", "",
+          "## Coeficientes de Y1 no modelo linear 17 (M tokens por unidade codificada, CV 5 %)", "",
           "| Termo | Verdadeiro (média dos projetos) | Ajuste sem ruído no CAD | Média estimada | DP |", "|---|---|---|---|---|"]
-    for t, c in runs[0]["coefficients_Y1_Mtokens"].items():
+    for t, c in runs[0]["coefficients_Y1_Mtokens_linear_17"].items():
         L.append(f"| {t} | {_f(c['true_population'], 3)} | {_f(c['noise_free_fit_on_CAD'], 3)} | {_f(c['mean'], 3)} | {_f(c['sd'], 3)} |")
     L += ["", "A diferença entre a coluna verdadeira e o ajuste sem ruído é viés de especificação: o efeito de X2 e dos pacotes "
-          "escala com o número de requisições de cada projeto (interações bloco x fator), termos fora do modelo de 17 coeficientes.", ""]
+          "escala com o número de requisições de cada projeto (interações bloco x fator), termos fora do modelo de 17 coeficientes. "
+          "O modelo ln + bloco × X2 (D24) representa esse efeito multiplicativo.", ""]
     return "\n".join(L) + "\n"
 
 

@@ -1,5 +1,5 @@
 phase,planned_runs,completed_runs,data_class,authorized,notes
-pilot,8,1,pilot,yes (3 ensaios),PILOT-01 valido; PILOT-05 e PILOT-REF blocked (limite de uso da assinatura) - repetir com novo run_id
+pilot,8,3,pilot,yes (3 ensaios),PILOT-01; PILOT-05-R1; PILOT-REF-R1 validos (3/3 autorizados); bloqueados excluidos
 modeling_cad,64,0,modeling,no,depende do piloto
 external_static,96,0,external_validation,no,depende do congelamento do Static; grupo B reservado
 adaptive,48,0,adaptive_learning,no,depende da validacao Static

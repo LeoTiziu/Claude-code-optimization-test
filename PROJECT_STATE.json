@@ -16,8 +16,8 @@
     "12_module_validation": "done: 104 testes; CAD revisado (D19); dashboard; esqueleto do manuscrito",
     "13_pilot_budget": "pending: requer autorização do usuário (config/authorizations/pilot.json)"
   },
-  "real_trials_completed": 1,
-  "tokens_consumed_by_experiments": 4486896,
+  "real_trials_completed": 3,
+  "tokens_consumed_by_experiments": 13062916,
   "tests": {"framework": "115 passed", "benchmarks": "8/8 PASS (320 casos)"},
   "blockers": ["isolamento real (L06)", "autorização do piloto", "mecanismo de contexto a medir (L13)", "--max-turns a confirmar (L14)"],
   "auto_resume": "regra em CLAUDE.md; rotina CronCreate de sessão (hora cheia + 17 min)",

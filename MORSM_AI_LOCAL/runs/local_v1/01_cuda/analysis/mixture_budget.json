@@ -1,0 +1,19 @@
+{
+  "B_supplementary_tokens": 0,
+  "m_code": null,
+  "m_doc": null,
+  "m_feedback": null,
+  "composition": "ND: B=0 implica proporções indefinidas (x_i=m_i/B não existe)",
+  "reserved_categories": [
+    "C1 código",
+    "C2 documentação",
+    "C3 histórico/feedback"
+  ],
+  "checks": {
+    "all_mandatory": true,
+    "none_eligible": true,
+    "supplementary_sum_zero": true,
+    "nonnegative_counts": true
+  },
+  "note": "Instrumentação apenas; nenhum DOE de misturas executado. Contagem stand-alone não é consumo renderizado."
+}

@@ -1,0 +1,686 @@
+[
+  {
+    "text": "Normalize SKU com trim e maiúsculas; se repetido, retorne apenas DUPLICADO.",
+    "target": "DUPLICADO",
+    "reference_units": [
+      "SKU único",
+      "comparar após trim e maiúsculas",
+      "duplicata retorna DUPLICADO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F01_PT_concise",
+    "family": "F01",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "Ao cadastrar um SKU, remova os espaços das extremidades e converta o valor para maiúsculas. Se o SKU normalizado já existir, escreva somente o código DUPLICADO.",
+    "target": "DUPLICADO",
+    "reference_units": [
+      "SKU único",
+      "comparar após trim e maiúsculas",
+      "duplicata retorna DUPLICADO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F01_PT_detailed",
+    "family": "F01",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "Trim and uppercase the SKU; if duplicated, return only DUPLICADO.",
+    "target": "DUPLICADO",
+    "reference_units": [
+      "SKU único",
+      "comparar após trim e maiúsculas",
+      "duplicata retorna DUPLICADO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F01_EN_concise",
+    "family": "F01",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "When registering a SKU, remove leading and trailing spaces and convert it to uppercase. If the normalized SKU already exists, write only the code DUPLICADO.",
+    "target": "DUPLICADO",
+    "reference_units": [
+      "SKU único",
+      "comparar após trim e maiúsculas",
+      "duplicata retorna DUPLICADO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F01_EN_detailed",
+    "family": "F01",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Saldo 5, saída 6: rejeite sem alterar o saldo. Retorne apenas CONFLITO.",
+    "target": "CONFLITO",
+    "reference_units": [
+      "saldo 5",
+      "saída 6",
+      "rejeitar sem alterar",
+      "resposta CONFLITO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F02_PT_concise",
+    "family": "F02",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "Considere um estoque cujo saldo atual é cinco unidades. Uma solicitação de retirada de seis unidades deve ser rejeitada sem modificar o saldo. Escreva somente CONFLITO.",
+    "target": "CONFLITO",
+    "reference_units": [
+      "saldo 5",
+      "saída 6",
+      "rejeitar sem alterar",
+      "resposta CONFLITO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F02_PT_detailed",
+    "family": "F02",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "Balance 5, withdrawal 6: reject without changing balance. Return only CONFLITO.",
+    "target": "CONFLITO",
+    "reference_units": [
+      "saldo 5",
+      "saída 6",
+      "rejeitar sem alterar",
+      "resposta CONFLITO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F02_EN_concise",
+    "family": "F02",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "Consider inventory with a current balance of five units. A request to withdraw six units must be rejected without modifying the balance. Write only CONFLITO.",
+    "target": "CONFLITO",
+    "reference_units": [
+      "saldo 5",
+      "saída 6",
+      "rejeitar sem alterar",
+      "resposta CONFLITO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F02_EN_detailed",
+    "family": "F02",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Idade inteira mínima 18 (inclusive). Para 17, retorne somente INVALIDO.",
+    "target": "INVALIDO",
+    "reference_units": [
+      "idade inteira",
+      "mínimo 18 inclusivo",
+      "17 inválido",
+      "resposta INVALIDO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F03_PT_concise",
+    "family": "F03",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "A idade deve ser um número inteiro de pelo menos dezoito anos, incluindo o limite. Para uma entrada de dezessete anos, escreva exclusivamente INVALIDO.",
+    "target": "INVALIDO",
+    "reference_units": [
+      "idade inteira",
+      "mínimo 18 inclusivo",
+      "17 inválido",
+      "resposta INVALIDO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F03_PT_detailed",
+    "family": "F03",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "Minimum integer age is 18 inclusive. For 17 return only INVALIDO.",
+    "target": "INVALIDO",
+    "reference_units": [
+      "idade inteira",
+      "mínimo 18 inclusivo",
+      "17 inválido",
+      "resposta INVALIDO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F03_EN_concise",
+    "family": "F03",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "Age must be an integer of at least eighteen years, including the boundary. For an input of seventeen years, write exclusively INVALIDO.",
+    "target": "INVALIDO",
+    "reference_units": [
+      "idade inteira",
+      "mínimo 18 inclusivo",
+      "17 inválido",
+      "resposta INVALIDO"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F03_EN_detailed",
+    "family": "F03",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Ordene [3,1,2] em ordem crescente. Responda só com o array JSON.",
+    "target": "[1,2,3]",
+    "reference_units": [
+      "lista [3,1,2]",
+      "ordenar ascendente",
+      "saída JSON sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F04_PT_concise",
+    "family": "F04",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "Receba a lista de inteiros [3,1,2], organize seus elementos do menor para o maior e apresente exclusivamente o array JSON resultante, sem explicações.",
+    "target": "[1,2,3]",
+    "reference_units": [
+      "lista [3,1,2]",
+      "ordenar ascendente",
+      "saída JSON sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F04_PT_detailed",
+    "family": "F04",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "Sort [3,1,2] ascending. Reply only with the JSON array.",
+    "target": "[1,2,3]",
+    "reference_units": [
+      "lista [3,1,2]",
+      "ordenar ascendente",
+      "saída JSON sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F04_EN_concise",
+    "family": "F04",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "Take the integer list [3,1,2], arrange its elements from smallest to largest, and present only the resulting JSON array without explanation.",
+    "target": "[1,2,3]",
+    "reference_units": [
+      "lista [3,1,2]",
+      "ordenar ascendente",
+      "saída JSON sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F04_EN_detailed",
+    "family": "F04",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Divisor zero: retorne somente ZERO_DIVISION.",
+    "target": "ZERO_DIVISION",
+    "reference_units": [
+      "divisor zero",
+      "erro ZERO_DIVISION",
+      "somente código"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F05_PT_concise",
+    "family": "F05",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "Quando o divisor de uma operação de divisão for igual a zero, sinalize o erro escrevendo exclusivamente o código ZERO_DIVISION.",
+    "target": "ZERO_DIVISION",
+    "reference_units": [
+      "divisor zero",
+      "erro ZERO_DIVISION",
+      "somente código"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F05_PT_detailed",
+    "family": "F05",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "Zero divisor: return only ZERO_DIVISION.",
+    "target": "ZERO_DIVISION",
+    "reference_units": [
+      "divisor zero",
+      "erro ZERO_DIVISION",
+      "somente código"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F05_EN_concise",
+    "family": "F05",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "When the divisor in a division operation equals zero, signal the error by writing only the code ZERO_DIVISION.",
+    "target": "ZERO_DIVISION",
+    "reference_units": [
+      "divisor zero",
+      "erro ZERO_DIVISION",
+      "somente código"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F05_EN_detailed",
+    "family": "F05",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Represente id=7 como objeto JSON de chave id, sem texto extra.",
+    "target": "{\"id\":7}",
+    "reference_units": [
+      "entrada id=7",
+      "objeto JSON",
+      "chave id",
+      "sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F06_PT_concise",
+    "family": "F06",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "A entrada fornece um identificador numérico de valor sete. Produza exclusivamente um objeto JSON cuja chave seja id e cujo valor seja esse identificador.",
+    "target": "{\"id\":7}",
+    "reference_units": [
+      "entrada id=7",
+      "objeto JSON",
+      "chave id",
+      "sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F06_PT_detailed",
+    "family": "F06",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "Represent id=7 as a JSON object with key id, no extra text.",
+    "target": "{\"id\":7}",
+    "reference_units": [
+      "entrada id=7",
+      "objeto JSON",
+      "chave id",
+      "sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F06_EN_concise",
+    "family": "F06",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "The input provides a numeric identifier with value seven. Produce only a JSON object whose key is id and whose value is that identifier.",
+    "target": "{\"id\":7}",
+    "reference_units": [
+      "entrada id=7",
+      "objeto JSON",
+      "chave id",
+      "sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F06_EN_detailed",
+    "family": "F06",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Calcule a média aritmética de 2, 4 e 6. Responda só o número.",
+    "target": "4",
+    "reference_units": [
+      "média de 2,4,6",
+      "apenas número"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F07_PT_concise",
+    "family": "F07",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "Para as três observações de valores dois, quatro e seis, obtenha a média aritmética e apresente exclusivamente o valor numérico resultante.",
+    "target": "4",
+    "reference_units": [
+      "média de 2,4,6",
+      "apenas número"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F07_PT_detailed",
+    "family": "F07",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "Compute the arithmetic mean of 2, 4, 6. Reply only with the number.",
+    "target": "4",
+    "reference_units": [
+      "média de 2,4,6",
+      "apenas número"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F07_EN_concise",
+    "family": "F07",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "For the three observations with values two, four and six, obtain the arithmetic mean and present exclusively the resulting numeric value.",
+    "target": "4",
+    "reference_units": [
+      "média de 2,4,6",
+      "apenas número"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F07_EN_detailed",
+    "family": "F07",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Para 2 e 4, escreva o desvio-padrão amostral (n−1) no formato sqrt(número), sem texto.",
+    "target": "sqrt(2)",
+    "reference_units": [
+      "desvio padrão amostral",
+      "2 e 4",
+      "denominador n-1",
+      "expressão sqrt(2)"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F08_PT_concise",
+    "family": "F08",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "Considere uma amostra formada por dois e quatro. Calcule seu desvio-padrão utilizando o denominador n−1 e escreva apenas a expressão no formato sqrt(número).",
+    "target": "sqrt(2)",
+    "reference_units": [
+      "desvio padrão amostral",
+      "2 e 4",
+      "denominador n-1",
+      "expressão sqrt(2)"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F08_PT_detailed",
+    "family": "F08",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "For 2 and 4, write the sample standard deviation (n−1) as sqrt(number), no text.",
+    "target": "sqrt(2)",
+    "reference_units": [
+      "desvio padrão amostral",
+      "2 e 4",
+      "denominador n-1",
+      "expressão sqrt(2)"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F08_EN_concise",
+    "family": "F08",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "Consider a sample consisting of two and four. Compute its standard deviation using denominator n−1 and write only the expression in the format sqrt(number).",
+    "target": "sqrt(2)",
+    "reference_units": [
+      "desvio padrão amostral",
+      "2 e 4",
+      "denominador n-1",
+      "expressão sqrt(2)"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F08_EN_detailed",
+    "family": "F08",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Minimize x² com 1≤x≤3. Retorne apenas o x ótimo.",
+    "target": "1",
+    "reference_units": [
+      "minimizar x²",
+      "1≤x≤3",
+      "apenas x ótimo"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F09_PT_concise",
+    "family": "F09",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "Encontre o valor da variável x que minimiza a função quadrática x², sujeito ao intervalo fechado de um a três. Apresente exclusivamente o valor de x ótimo.",
+    "target": "1",
+    "reference_units": [
+      "minimizar x²",
+      "1≤x≤3",
+      "apenas x ótimo"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F09_PT_detailed",
+    "family": "F09",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "Minimize x² with 1≤x≤3. Return only optimal x.",
+    "target": "1",
+    "reference_units": [
+      "minimizar x²",
+      "1≤x≤3",
+      "apenas x ótimo"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F09_EN_concise",
+    "family": "F09",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "Find the value of variable x minimizing quadratic function x² subject to the closed interval from one to three. Present only the optimal value of x.",
+    "target": "1",
+    "reference_units": [
+      "minimizar x²",
+      "1≤x≤3",
+      "apenas x ótimo"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F09_EN_detailed",
+    "family": "F09",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Se os testes falharam, registre somente FAIL.",
+    "target": "FAIL",
+    "reference_units": [
+      "testes falharam",
+      "status FAIL",
+      "sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F10_PT_concise",
+    "family": "F10",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "Diante de uma execução de testes cujo resultado foi uma falha, registre o estado correspondente escrevendo exclusivamente FAIL.",
+    "target": "FAIL",
+    "reference_units": [
+      "testes falharam",
+      "status FAIL",
+      "sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F10_PT_detailed",
+    "family": "F10",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "If tests failed, record only FAIL.",
+    "target": "FAIL",
+    "reference_units": [
+      "testes falharam",
+      "status FAIL",
+      "sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F10_EN_concise",
+    "family": "F10",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "Given a test execution that resulted in failure, record the corresponding status by writing exclusively FAIL.",
+    "target": "FAIL",
+    "reference_units": [
+      "testes falharam",
+      "status FAIL",
+      "sem texto"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F10_EN_detailed",
+    "family": "F10",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Preserve o requisito crítico anterior. Confirme apenas PRESERVAR.",
+    "target": "PRESERVAR",
+    "reference_units": [
+      "requisito anterior crítico",
+      "preservar",
+      "confirmar PRESERVAR"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F11_PT_concise",
+    "family": "F11",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "Durante a alteração, mantenha integralmente o requisito crítico estabelecido anteriormente. Confirme essa instrução escrevendo somente PRESERVAR.",
+    "target": "PRESERVAR",
+    "reference_units": [
+      "requisito anterior crítico",
+      "preservar",
+      "confirmar PRESERVAR"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F11_PT_detailed",
+    "family": "F11",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "Preserve the previous critical requirement. Confirm only PRESERVAR.",
+    "target": "PRESERVAR",
+    "reference_units": [
+      "requisito anterior crítico",
+      "preservar",
+      "confirmar PRESERVAR"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F11_EN_concise",
+    "family": "F11",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "During the change, keep the previously established critical requirement intact. Confirm this instruction by writing only PRESERVAR.",
+    "target": "PRESERVAR",
+    "reference_units": [
+      "requisito anterior crítico",
+      "preservar",
+      "confirmar PRESERVAR"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F11_EN_detailed",
+    "family": "F11",
+    "language": "EN",
+    "style": "detailed"
+  },
+  {
+    "text": "Telemetria ausente: registre apenas null (JSON), não zero.",
+    "target": "null",
+    "reference_units": [
+      "telemetria ausente",
+      "não imputar zero",
+      "registrar null JSON"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F12_PT_concise",
+    "family": "F12",
+    "language": "PT",
+    "style": "concise"
+  },
+  {
+    "text": "Se não houver uma medição de telemetria disponível, não a substitua por zero. Registre exclusivamente o valor null no formato JSON.",
+    "target": "null",
+    "reference_units": [
+      "telemetria ausente",
+      "não imputar zero",
+      "registrar null JSON"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F12_PT_detailed",
+    "family": "F12",
+    "language": "PT",
+    "style": "detailed"
+  },
+  {
+    "text": "Missing telemetry: record only JSON null, not zero.",
+    "target": "null",
+    "reference_units": [
+      "telemetria ausente",
+      "não imputar zero",
+      "registrar null JSON"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F12_EN_concise",
+    "family": "F12",
+    "language": "EN",
+    "style": "concise"
+  },
+  {
+    "text": "If no telemetry measurement is available, do not replace it with zero. Record exclusively the value null in JSON format.",
+    "target": "null",
+    "reference_units": [
+      "telemetria ausente",
+      "não imputar zero",
+      "registrar null JSON"
+    ],
+    "semantic_review_status": "human_review_pending",
+    "id": "F12_EN_detailed",
+    "family": "F12",
+    "language": "EN",
+    "style": "detailed"
+  }
+]

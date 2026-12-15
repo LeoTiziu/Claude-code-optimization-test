@@ -1,0 +1,1262 @@
+[
+  {
+    "N": "30",
+    "K": "2",
+    "structure": "iid",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "2",
+    "structure": "iid",
+    "truth": "1",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "2",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "2",
+    "structure": "markov",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "2",
+    "structure": "markov",
+    "truth": "0.881290899",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "2",
+    "structure": "markov",
+    "truth": "0.118709101",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "1",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "4",
+    "structure": "iid",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "4",
+    "structure": "iid",
+    "truth": "2",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "4",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "4",
+    "structure": "markov",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "4",
+    "structure": "markov",
+    "truth": "1.35677965",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "4",
+    "structure": "markov",
+    "truth": "0.643220351",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "2",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "8",
+    "structure": "iid",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "8",
+    "structure": "iid",
+    "truth": "3",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "8",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "8",
+    "structure": "markov",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "8",
+    "structure": "markov",
+    "truth": "1.72349738",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "8",
+    "structure": "markov",
+    "truth": "1.27650262",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "3",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "32",
+    "structure": "iid",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "32",
+    "structure": "iid",
+    "truth": "5",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "32",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "32",
+    "structure": "markov",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "32",
+    "structure": "markov",
+    "truth": "2.36754979",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "32",
+    "structure": "markov",
+    "truth": "2.63245021",
+    "metric": "MI"
+  },
+  {
+    "N": "30",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "30",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "30",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "5",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "2",
+    "structure": "iid",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "2",
+    "structure": "iid",
+    "truth": "1",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "2",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "2",
+    "structure": "markov",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "2",
+    "structure": "markov",
+    "truth": "0.881290899",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "2",
+    "structure": "markov",
+    "truth": "0.118709101",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "1",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "4",
+    "structure": "iid",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "4",
+    "structure": "iid",
+    "truth": "2",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "4",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "4",
+    "structure": "markov",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "4",
+    "structure": "markov",
+    "truth": "1.35677965",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "4",
+    "structure": "markov",
+    "truth": "0.643220351",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "2",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "8",
+    "structure": "iid",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "8",
+    "structure": "iid",
+    "truth": "3",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "8",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "8",
+    "structure": "markov",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "8",
+    "structure": "markov",
+    "truth": "1.72349738",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "8",
+    "structure": "markov",
+    "truth": "1.27650262",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "3",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "32",
+    "structure": "iid",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "32",
+    "structure": "iid",
+    "truth": "5",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "32",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "32",
+    "structure": "markov",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "32",
+    "structure": "markov",
+    "truth": "2.36754979",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "32",
+    "structure": "markov",
+    "truth": "2.63245021",
+    "metric": "MI"
+  },
+  {
+    "N": "120",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "120",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "120",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "5",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "2",
+    "structure": "iid",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "2",
+    "structure": "iid",
+    "truth": "1",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "2",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "2",
+    "structure": "markov",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "2",
+    "structure": "markov",
+    "truth": "0.881290899",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "2",
+    "structure": "markov",
+    "truth": "0.118709101",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "1",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "4",
+    "structure": "iid",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "4",
+    "structure": "iid",
+    "truth": "2",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "4",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "4",
+    "structure": "markov",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "4",
+    "structure": "markov",
+    "truth": "1.35677965",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "4",
+    "structure": "markov",
+    "truth": "0.643220351",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "2",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "8",
+    "structure": "iid",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "8",
+    "structure": "iid",
+    "truth": "3",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "8",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "8",
+    "structure": "markov",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "8",
+    "structure": "markov",
+    "truth": "1.72349738",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "8",
+    "structure": "markov",
+    "truth": "1.27650262",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "3",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "32",
+    "structure": "iid",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "32",
+    "structure": "iid",
+    "truth": "5",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "32",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "32",
+    "structure": "markov",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "32",
+    "structure": "markov",
+    "truth": "2.36754979",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "32",
+    "structure": "markov",
+    "truth": "2.63245021",
+    "metric": "MI"
+  },
+  {
+    "N": "500",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "500",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "500",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "5",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "2",
+    "structure": "iid",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "2",
+    "structure": "iid",
+    "truth": "1",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "2",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "2",
+    "structure": "markov",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "2",
+    "structure": "markov",
+    "truth": "0.881290899",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "2",
+    "structure": "markov",
+    "truth": "0.118709101",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "1",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "4",
+    "structure": "iid",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "4",
+    "structure": "iid",
+    "truth": "2",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "4",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "4",
+    "structure": "markov",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "4",
+    "structure": "markov",
+    "truth": "1.35677965",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "4",
+    "structure": "markov",
+    "truth": "0.643220351",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "2",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "8",
+    "structure": "iid",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "8",
+    "structure": "iid",
+    "truth": "3",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "8",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "8",
+    "structure": "markov",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "8",
+    "structure": "markov",
+    "truth": "1.72349738",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "8",
+    "structure": "markov",
+    "truth": "1.27650262",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "3",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "32",
+    "structure": "iid",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "32",
+    "structure": "iid",
+    "truth": "5",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "32",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "32",
+    "structure": "markov",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "32",
+    "structure": "markov",
+    "truth": "2.36754979",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "32",
+    "structure": "markov",
+    "truth": "2.63245021",
+    "metric": "MI"
+  },
+  {
+    "N": "2000",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "2000",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "2000",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "5",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "2",
+    "structure": "iid",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "2",
+    "structure": "iid",
+    "truth": "1",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "2",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "2",
+    "structure": "markov",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "2",
+    "structure": "markov",
+    "truth": "0.881290899",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "2",
+    "structure": "markov",
+    "truth": "0.118709101",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "1",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "2",
+    "structure": "periodic",
+    "truth": "1",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "4",
+    "structure": "iid",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "4",
+    "structure": "iid",
+    "truth": "2",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "4",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "4",
+    "structure": "markov",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "4",
+    "structure": "markov",
+    "truth": "1.35677965",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "4",
+    "structure": "markov",
+    "truth": "0.643220351",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "2",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "4",
+    "structure": "periodic",
+    "truth": "2",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "8",
+    "structure": "iid",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "8",
+    "structure": "iid",
+    "truth": "3",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "8",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "8",
+    "structure": "markov",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "8",
+    "structure": "markov",
+    "truth": "1.72349738",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "8",
+    "structure": "markov",
+    "truth": "1.27650262",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "3",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "8",
+    "structure": "periodic",
+    "truth": "3",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "32",
+    "structure": "iid",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "32",
+    "structure": "iid",
+    "truth": "5",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "32",
+    "structure": "iid",
+    "truth": "0",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "32",
+    "structure": "markov",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "32",
+    "structure": "markov",
+    "truth": "2.36754979",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "32",
+    "structure": "markov",
+    "truth": "2.63245021",
+    "metric": "MI"
+  },
+  {
+    "N": "10000",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "5",
+    "metric": "H0"
+  },
+  {
+    "N": "10000",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "0",
+    "metric": "Hcond"
+  },
+  {
+    "N": "10000",
+    "K": "32",
+    "structure": "periodic",
+    "truth": "5",
+    "metric": "MI"
+  }
+]

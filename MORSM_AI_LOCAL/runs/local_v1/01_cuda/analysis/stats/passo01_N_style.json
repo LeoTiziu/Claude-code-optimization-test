@@ -1,0 +1,30 @@
+{
+ "nome": "passo01_N_style",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-15T16:51:19",
+ "veredito": "SEM PROBLEMAS DETECTADOS",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-15T16:51:19",
+  "grupos": [
+   "concise",
+   "detailed"
+  ],
+  "n": [
+   12,
+   12
+  ],
+  "normal": true,
+  "levene_p": 0.7498187382775098,
+  "teste": "t pareado",
+  "p": 4.6950524142381436e-08,
+  "efeito": "δ de Cliff = −0,97"
+ },
+ "achados": [],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

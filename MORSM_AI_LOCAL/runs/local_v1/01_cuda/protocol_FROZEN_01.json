@@ -1,0 +1,55 @@
+{
+  "protocol_version": "01-local-1.0.0",
+  "stage": "01",
+  "frozen_utc": "2026-12-15T19:50:09Z",
+  "source_hashes": {
+    "analysis_core.py": "ab14973ad8d7559cc6b6315fd8abc018ed81ec60c7ff68b2c09ff72af871c199",
+    "data/code_tests_02B.json": "868a41e5749d062ef61fe3cc07a64d8b53b6c3d8f026b5639f1c85a603dfd179",
+    "data/corpus_01.json": "56718027afa8d138f213c5943f180cb8d86c8bc0823ed68781f00b4269609341",
+    "data/corpus_01B.json": "e18fa3ab44dc18430d988ca2dc7fac90d74ca309f36a405b26caf1efdcfc2a6b",
+    "data/corpus_02.json": "e4bd3ca5a8969197c3012c6709272d4e5a7d8be1924b2839d86c1f0982e613c0",
+    "data/corpus_02B.json": "e89772032a746f1f478b5e879088e4ea892e59ca4c8088a40865533cbc7520a1",
+    "data/corpus_02C.json": "ed82acca0aa654970a3b685a516829ff2c4e2fed9312d2ec19e56ef418053a0c",
+    "data/plan_02.json": "6fa12917888ba5e2159e605c0a10833128a4650da28d960f9804150cfaed006e",
+    "data/plan_02B.json": "ca20ecc6387c1b2548b9ce2546c3ddcf56181a118193c9f54d64e902cd9c04bb",
+    "data/source_manifest.json": "9d577efad706e2265b1b3c5d0674d8d08a56d1503e6c7ed461e3d29a5fea3633",
+    "data/synthetic_conditions.json": "36af529426f38d851c264fea5197a7929631251df247278840ae672db9a614a4",
+    "engine.py": "c7a0313748b47196bc58c914a79378264e039f07ee55a6a5bd37c84880e73d24",
+    "evaluators.py": "adadbb0a96ce3a1d94847ee71ad5d791db1b2ee373e6645879de680e1a9e8176",
+    "fake_backend.py": "15e62cd21038f56563421d7f65aab1792220481dd743316e2245cf381a3360e4",
+    "historical.py": "eb0bd1743e9c2f563c501fa15c016f7847c813c64bf50c565be37320ff0bec14",
+    "local_setup.py": "d95236c35ce18a9bde9b8904d6afa7411c895652e847ca407042f692357b8287",
+    "run.py": "a1f8233fdafa806864a7998ed324561d6b0382b50fda6c05b2ae57dbac23071e",
+    "step01.py": "159fb0632a68c7450352b271a1e0fab8273678758e649f0ec0fc57857ade4934",
+    "test_fixture_pipeline.py": "9acef0891ad1f55f66b4d4f61e425c4183b1ec7b746ea3eaa8ac9a108845d1a8",
+    "tests_local.py": "d9cf4b38f4950e99ec6ab3cfe8bf8d4cd6cb66819f62e3f985067282cdf640f9"
+  },
+  "docs": {
+    "CLAUDE.md": "5e947d7a66cd51b668095ba78e4b536fc432ee06cc4c2778acc2e4f9b6f8fb91",
+    "README.md": "3527769086ff11c37ac281c618ccbc66c1d99fd16e0a9dd911f2b9811d2708e6",
+    "PROTOCOL.md": "3e3ca9363b3e37c0c996fcaa5151905e014bb129f51d2a3ab6fe8b652487ee12",
+    "DECISIONS.md": "8fde6a9f46d97c3486d0e67e4907c1a612fc51c37a05a975c601f18b702da2c9",
+    "LIMITATIONS.md": "30d6bce52d84030d89b806bd030da889a419e68bcc4838238143712c9f51bafb",
+    "CHANGELOG.md": "d8fa64b90f3a390dc67ba388450670b9b2d8fbf614f70cec17625a0125825889",
+    "prompts/PASSO_01_E_01B.md": "e974e4bdaf27b577d06dad1b8df7527d874240d40d507cf97dfccbb2aa9ec3a4",
+    "data/source_manifest.json": "9d577efad706e2265b1b3c5d0674d8d08a56d1503e6c7ed461e3d29a5fea3633"
+  },
+  "historical_reports": {
+    "01.md": "e87d901dea0578a7125018e69bbd258ddf73cd1fe540cbf32d206a2fb7d352d9",
+    "01B.md": "81046c82e01596d6d9d31eef0340574c0a10bbe828e813571b9c0c217ccfb6df",
+    "02.md": "fcc9e8c16b3960590c7b68139af3f0cc9cdb34e57d71520562af047a61dc9c9c",
+    "02B.md": "691de6b6f4f23fcdacf15926536761b6263a61ae0a670c1c5d1bd9b8b173b193",
+    "02C.md": "ee6996343e2c03d6d67f0e9fdca5009ca60376deca98a898cc3b996a83b42a75"
+  },
+  "environment_sha256": "8d654d8b7659b7d97d3efd13a90c31d6ce691ee49967030ea07896758864a683",
+  "pytest": {
+    "exit_code": 0,
+    "summary": "39 passed in 1.96s",
+    "log": "protocol/pytest_01.log"
+  },
+  "smoke_files": [
+    "smoke/cpu_20261215T194932Z/smoke.json",
+    "smoke/cuda_20261215T194900Z/smoke.json"
+  ],
+  "plan_size": 24
+}

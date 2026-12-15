@@ -1,0 +1,19 @@
+verificacao,estado,detalhe
+"Identidade tokenizer/modelo (cabeça 151936, 271 IDs não mapeados, EOS 151645/151643)",OK,"{""vocab_head"": 151936, ""unmapped_count"": 271, ""eos"": [151645, 151643]}"
+SHA-256 do chat template,OK,cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f
+48 textos tokenizados,OK,48
+Roundtrip exato 48/48,OK,48/48
+IDs crus contíguos dentro do prompt renderizado,OK,48/48
+Nenhum ID não mapeado nos textos,OK,0
+Identidade Hcond + MI = H(B) nos N−1 pares (48 textos),OK,máx. desvio 8.88e-16 bits
+12 controles; periódico e permutado com histogramas idênticos,OK,assert em controls()
+Probes válidos 24/24,OK,
+72 posições-alvo (benchmark histórico),OK,72
+Tokenização conjunta = prefixo + alvo separado (todos),OK,24/24
+log-softmax numpy float64 vs torch: máx. ≤ 0.001 bits,OK,máx. observado 3.25e-06 bits
+Causalidade do prefixo: máx. |Δp| ≤ 0.01,OK,máx. observado 0.00351
+Recomputação independente (scipy) de CE e H_pred a partir dos logits armazenados,OK,máx. |ΔCE| 2.46e-15; máx. |ΔH| 2.14e-15
+Sem intent órfão (toda tentativa iniciada terminou como completed ou failed),OK,
+"Manifesto de mistura: 48 blocos K obrigatórios, não elegíveis, B=0, proporções ND",OK,
+Nove figuras PNG+SVG,OK,9/9
+IDs idênticos ao histórico Colab (48 textos),OK,48/48

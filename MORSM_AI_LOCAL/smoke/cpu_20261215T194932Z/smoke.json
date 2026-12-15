@@ -1,0 +1,203 @@
+{
+  "kind": "SMOKE — NOT SCIENTIFIC EVIDENCE",
+  "utc": "2026-12-15T19:49:32Z",
+  "device": "cpu",
+  "load_seconds": 6.489626300011878,
+  "profile": {
+    "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+    "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+    "template_sha": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "device": "cpu",
+    "dtype": "torch.float32",
+    "gpu": null,
+    "torch": "2.14.1+cu130",
+    "transformers": "4.57.1",
+    "cuda": "13.0",
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "vocab": 151936,
+    "eos": [
+      151645,
+      151643
+    ],
+    "pad": 151643,
+    "cpu_threads": 24,
+    "tokenizer_class": "Qwen2TokenizerFast",
+    "identity": {
+      "vocab_head": 151936,
+      "unmapped_count": 271,
+      "eos": [
+        151645,
+        151643
+      ],
+      "tokenizer_len": 151665,
+      "expected": {
+        "vocab_head": 151936,
+        "unmapped_count": 271,
+        "eos": [
+          151645,
+          151643
+        ]
+      },
+      "ok": true
+    },
+    "probe_tolerances": {
+      "logsoftmax_bits": 0.0001,
+      "causal_prob": 0.01
+    },
+    "sdpa": "sdpa"
+  },
+  "probe": {
+    "prompt_tokens": 36,
+    "target_tokens": 1,
+    "target_bytes": 2,
+    "target_ids": [
+      3925
+    ],
+    "input_ids": [
+      151644,
+      8948,
+      198,
+      2610,
+      525,
+      1207,
+      16948,
+      11,
+      3465,
+      553,
+      54364,
+      14817,
+      13,
+      1446,
+      525,
+      264,
+      10950,
+      17847,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      20841,
+      448,
+      279,
+      3175,
+      3409,
+      10402,
+      13,
+      151645,
+      198,
+      151644,
+      77091,
+      198
+    ],
+    "CE": 0.010831032517662258,
+    "PPL": 1.007535751583886,
+    "S_seq": 0.010831032517662258,
+    "bits_per_target_byte": 0.005415516258831129,
+    "H_pred_mean": 0.1116745541168526,
+    "p_EOS_after_reference": 0.9923191535365102,
+    "concat_matches_joint": true,
+    "joint_ids_if_different": null,
+    "logsoftmax_max_delta_bits": 4.8408239173625134e-05,
+    "causal_prefix_max_delta_prob": 2.2069686855807902e-08,
+    "seconds": 0.3160665999894263,
+    "positions": [
+      {
+        "position": 1,
+        "target_id": 3925,
+        "token_piece": "OK",
+        "p_target": 0.9925206112318699,
+        "surprisal": 0.010831032517662258,
+        "H_pred": 0.1116745541168526,
+        "rank": 1,
+        "top_ids": [
+          3925,
+          562,
+          14004,
+          11578,
+          32313
+        ],
+        "top_pieces": [
+          "OK",
+          "ok",
+          "YES",
+          "Ok",
+          "Okay"
+        ],
+        "top_probs": [
+          0.9925206112318699,
+          0.001025382411636984,
+          0.0007568609774578879,
+          0.0007260185352814128,
+          0.0005015730342259879
+        ],
+        "remaining_mass": 0.00446955380952796,
+        "unmapped_mass": 5.102078172565751e-08
+      }
+    ]
+  },
+  "generate": {
+    "response": "OK",
+    "input_ids": [
+      151644,
+      8948,
+      198,
+      2610,
+      525,
+      1207,
+      16948,
+      11,
+      3465,
+      553,
+      54364,
+      14817,
+      13,
+      1446,
+      525,
+      264,
+      10950,
+      17847,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      20841,
+      448,
+      279,
+      3175,
+      3409,
+      10402,
+      13,
+      151645,
+      198,
+      151644,
+      77091,
+      198
+    ],
+    "output_ids": [
+      3925,
+      151645
+    ],
+    "prompt_tokens": 36,
+    "output_tokens": 2,
+    "output_content_tokens": 1,
+    "total_tokens": 38,
+    "eos": true,
+    "truncated": false,
+    "seconds": 0.39063909999094903,
+    "H_raw_first": 0.11167406943991551,
+    "H_policy_first": -0.0,
+    "pmax": 0.992520644280264,
+    "margin": 0.991495260856603,
+    "H_raw_mean": 0.09765308144150098,
+    "H_policy_mean": 0.0,
+    "surprisal_raw_sum": 0.02196192164797136,
+    "surprisal_policy_sum": 0.0,
+    "filter_delta": 0.0
+  },
+  "status": "ok"
+}

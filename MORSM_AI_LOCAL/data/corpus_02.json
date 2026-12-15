@@ -1,0 +1,122 @@
+[
+  {
+    "id": "F01C_EN_concise",
+    "family": "F01C",
+    "language": "EN",
+    "style": "concise",
+    "text": "Existing SKU ABC; input \" abc \". Trim and uppercase. If duplicated, return only DUPLICADO.",
+    "target": "DUPLICADO",
+    "source": "corrected",
+    "representation": "not_applicable"
+  },
+  {
+    "id": "F01C_EN_detailed",
+    "family": "F01C",
+    "language": "EN",
+    "style": "detailed",
+    "text": "The registry already contains SKU ABC. The new input is \" abc \". Remove leading and trailing spaces and uppercase the new SKU. If the result already exists in the registry, write only DUPLICADO.",
+    "target": "DUPLICADO",
+    "source": "corrected",
+    "representation": "not_applicable"
+  },
+  {
+    "id": "F04_EN_concise",
+    "family": "F04",
+    "language": "EN",
+    "style": "concise",
+    "text": "Sort [3,1,2] ascending. Reply only with the JSON array.",
+    "target": "[1,2,3]",
+    "source": "original",
+    "representation": "as_original"
+  },
+  {
+    "id": "F04_EN_detailed",
+    "family": "F04",
+    "language": "EN",
+    "style": "detailed",
+    "text": "Take the integer list [3,1,2], arrange its elements from smallest to largest, and present only the resulting JSON array without explanation.",
+    "target": "[1,2,3]",
+    "source": "original",
+    "representation": "as_original"
+  },
+  {
+    "id": "DOE_F07_EN_concise_digits",
+    "family": "F07",
+    "language": "EN",
+    "style": "concise",
+    "text": "Compute the arithmetic mean of 2, 4, and 6. Reply only with the number.",
+    "target": "4",
+    "source": "factorial",
+    "representation": "digits"
+  },
+  {
+    "id": "DOE_F07_EN_detailed_digits",
+    "family": "F07",
+    "language": "EN",
+    "style": "detailed",
+    "text": "Consider three observations with values 2, 4, and 6. Compute the arithmetic mean of those observations and present exclusively the numeric result.",
+    "target": "4",
+    "source": "factorial",
+    "representation": "digits"
+  },
+  {
+    "id": "DOE_F08_EN_concise_digits",
+    "family": "F08",
+    "language": "EN",
+    "style": "concise",
+    "text": "For 2 and 4, compute sample standard deviation (n−1) as sqrt(number), no text.",
+    "target": "sqrt(2)",
+    "source": "factorial",
+    "representation": "digits"
+  },
+  {
+    "id": "DOE_F08_EN_detailed_digits",
+    "family": "F08",
+    "language": "EN",
+    "style": "detailed",
+    "text": "Consider a sample consisting of 2 and 4. Compute its standard deviation using denominator n−1 and write only the expression in the format sqrt(number).",
+    "target": "sqrt(2)",
+    "source": "factorial",
+    "representation": "digits"
+  },
+  {
+    "id": "F10_EN_concise",
+    "family": "F10",
+    "language": "EN",
+    "style": "concise",
+    "text": "If tests failed, record only FAIL.",
+    "target": "FAIL",
+    "source": "original",
+    "representation": "as_original"
+  },
+  {
+    "id": "F10_EN_detailed",
+    "family": "F10",
+    "language": "EN",
+    "style": "detailed",
+    "text": "Given a test execution that resulted in failure, record the corresponding status by writing exclusively FAIL.",
+    "target": "FAIL",
+    "source": "original",
+    "representation": "as_original"
+  },
+  {
+    "id": "F12_EN_concise",
+    "family": "F12",
+    "language": "EN",
+    "style": "concise",
+    "text": "Missing telemetry: record only JSON null, not zero.",
+    "target": "null",
+    "source": "original",
+    "representation": "as_original"
+  },
+  {
+    "id": "F12_EN_detailed",
+    "family": "F12",
+    "language": "EN",
+    "style": "detailed",
+    "text": "If no telemetry measurement is available, do not replace it with zero. Record exclusively the value null in JSON format.",
+    "target": "null",
+    "source": "original",
+    "representation": "as_original"
+  }
+]

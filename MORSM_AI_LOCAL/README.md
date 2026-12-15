@@ -1,0 +1,90 @@
+# MORSM-AI Local | versão inicial de migração
+
+Projeto Python para executar a pesquisa sem Colab e sem API de LLM paga. Claude Code desenvolve, revisa e orquestra; a inferência experimental utiliza o modelo aberto Qwen local. A primeira entrega contém um executor funcional inicial, dados/planos reconstruídos dos relatórios anteriores e especificações completas para finalizar e validar cada etapa. Não é uma conversão byte a byte dos notebooks originais, que não estavam disponíveis nesta sessão. Os testes de inferência real no hardware do usuário permanecem pendentes.
+
+## Começar com Claude Code (recomendado)
+
+1. Extraia o ZIP em uma pasta nova, por exemplo `C:\Pesquisa\MORSM_AI_LOCAL`. Abra o terminal nessa pasta.
+2. Inicie `claude` normalmente, sem desabilitar permissões. Cole o texto de `PROMPT_INICIAL.md`. O arquivo `CLAUDE.md` contém as regras permanentes e o roadmap.
+3. Claude deve auditar o starter, concluir a instrumentação e análises da etapa autorizada, instalar dependências em venv local, testar, executar e parar para revisão. Não executar as cinco etapas em uma única chamada. Envie o Markdown da etapa e, se necessário, o ZIP de evidências ao avaliador.
+
+## Instalação manual alternativa (PowerShell, Windows)
+
+Detecte primeiro o hardware e o Python. Se `nvidia-smi` existir, registre seu resultado; ausência não comprova falha de GPU (pode ser de outro fabricante). Se necessário, instale Python 3.11/3.12 pelo instalador oficial. Não altere a política global de scripts: é possível usar o executável do venv diretamente sem ativação.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+```
+
+Instale **torch** com o comando indicado em https://pytorch.org/get-started/locally/ para o SO e GPU/driver reais, usando `.\.venv\Scripts\python.exe -m pip` no lugar de `pip`. Se não houver backend GPU suportado, escolha CPU. Não adivinhe versão CUDA a partir dos 8 GB. Depois:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -q tests_local.py
+.\.venv\Scripts\python.exe run.py 01 --plan-only
+```
+
+No Linux/macOS, use `python3 -m venv .venv` e `.venv/bin/python`. Registre versões e verifique RAM, espaço e revisão do modelo antes do download. Dependências fixadas para o tokenizer; o torch deve ser escolhido localmente. O modelo histórico é Qwen2.5-Coder-1.5B-Instruct; download histórico ~3,09 GB, cache reutilizado. Execute com rede no primeiro carregamento; `--offline` permite exigir cache local nas próximas execuções.
+
+## Fluxo local validado (Windows, protocolo `01-local-1.0.0`)
+
+Ambiente usado: venv Python 3.11 em `%LOCALAPPDATA%\morsm_ai\venv` (fora do OneDrive), torch 2.14.1+cu130 do índice oficial, `requirements.txt`. Com `$py="$env:LOCALAPPDATA\morsm_ai\venv\Scripts\python.exe"`:
+
+```powershell
+& $py -m pytest -q tests_local.py          # testes sem IA
+& $py test_fixture_pipeline.py             # integração com backend artificial (temporário; não é evidência)
+& $py local_setup.py download              # revisão fixa; tamanhos e SHA-256 conferidos
+& $py local_setup.py inventory             # protocol/ENVIRONMENT.json, pip_freeze.txt
+& $py local_setup.py smoke --device cuda   # inferência isolada em smoke/ (não científica)
+& $py local_setup.py smoke --device cpu    # valida o caminho de fallback
+& $py local_setup.py freeze 01             # protocol/FROZEN_01.json (exige pytest verde)
+& $py run.py 01 --run-id local_v1 --device auto
+& $py run.py 01 --report-only runs\local_v1\01_cuda   # regenera relatório a partir das evidências
+```
+
+Ver `PROTOCOL.md`, `DECISIONS.md`, `LIMITATIONS.md` e `CHANGELOG.md`.
+
+## Comandos reais (executar um por vez; autorização e parecer entre etapas)
+
+Com o Python do venv, a partir da raiz:
+
+```text
+python run.py 01 --run-id local_v1 --device auto
+python run.py 01B --run-id local_v1 --device auto
+python run.py 02 --run-id local_v1 --device auto --pilot
+python run.py 02 --run-id local_v1 --device auto
+python run.py 02B --run-id local_v1 --device auto --pilot
+python run.py 02B --run-id local_v1 --device auto
+python run.py 02C --run-id local_v1 --device auto --pilot
+python run.py 02C --run-id local_v1 --device auto
+```
+
+`--plan-only` não baixa modelo; `--device auto` tenta CUDA e reinicia a etapa em CPU separado caso o backend não seja utilizável; `--device cpu` força CPU; `--device cuda` força GPU sem fallback. FP16 em GPU, FP32 em CPU, batch 1. Um estágio parcial pode ser retomado com o mesmo ID e perfil, sem repetir registros completos. Se uma execução CPU já foi iniciada após fallback, retome explicitamente `--device cpu` para evitar nova tentativa GPU. `--max-seconds N` limita a sessão entre corridas, não interrompe uma inferência no meio; o precompute e relatório podem ultrapassar o limite. Se mudar código/planos/perfil, usar novo ID. Não executar dois processos no mesmo run/profile. O Claude deve acrescentar lock e validação dos gates antes da campanha real, conforme CLAUDE.md. Se for necessário usar um ID novo apenas em 02C, adaptar seleção explícita e hash da fonte 02B; não copiar arquivos entre perfis para contornar bloqueios.
+
+## Planejamento reconstruído
+
+| Passo | Unidades com modelo | Piloto | Outras operações |
+|---|---:|---:|---|
+| 01 | 24 probes teacher forcing | 24 | 48 tokenizações, 12 controles |
+| 01B | 84 gerações + 84 probes | 84 | 6000 sequências, 48000 permutações |
+| 02 | 504 gerações | 72 | 432 transformações de logits fixos |
+| 02B | 780 gerações | 156 | auditoria dos 480 principais do 02 e validação multivariada |
+| 02C | 144 gerações | 48 | auditoria determinística dos 780 do 02B |
+
+Total: 1512 gerações livres (84+504+780+144), mais 108 probes de referência, sem contar pré-computações. Pilotos pertencem ao plano, não são adicionais. Não confundir probes/transformações com gerações livres nem com réplicas independentes. Planos 02/02B preservam ordem/seeds extraídas do relatório; 02C reconstitui planejamento proposto, sem corridas históricas reais. 01B greedy não depende de amostragem por seed. CPU e GPU são perfis distintos; comparar com cautela.
+
+## Arquivos e resultados
+
+- `CLAUDE.md`: prompt mestre e roteiro completo até a RSM, misturas, otimização robusta, Static/Adaptive e transferência futura para Claude Code.
+- `PROMPT_INICIAL.md`: texto de kickoff para colar no Claude Code.
+- `prompts/`: especificações completas e critérios de revisão para as partes 1 e 2.
+- `run.py`, `engine.py`, `evaluators.py`, `analysis_core.py`: implementação inicial do executor, backend, avaliação e análises.
+- `data/`: corpora, planos, casos de teste, manifesto da origem.
+- `historico/`: cópias dos cinco relatórios recebidos; **referência, não resultado local**.
+- `tests_local.py`, `test_fixture_pipeline.py`: testes sem inferência real.
+- `runs/<id>/<stage>_<device>/`: plano, perfil, hashes, raw JSON por corrida, log de tentativas, CSV, gráficos, Markdown; Claude deve completar pacote ZIP, inventário e análises específicas conforme instruções.
+
+## Estado da implementação
+
+O núcleo já implementa tokenização/controles, simulação e permutações, probes, geração de todas as campanhas, auditoria de políticas de amostragem, avaliação independente, normalização, feedback, checkpoint, fallback, resumo, contrastes, PCA/CV por família e bootstrap pareado. Não é uma versão final validada de artigo. Pendências a completar pelo Claude antes dos gates científicos: inventário completo, lock, gates e registro de tentativas/interrupções, testes de integração com torch real, auditoria 02→02B, métricas auxiliares e todas as figuras/tabelas originais, teste de invariância de features, equivalência dos avaliadores, ZIP e relatório curto, validação de fontes dos checkpoints. Os prompts detalham essas pendências. A escolha de Python local, bibliotecas, estrutura de arquivos, limites de memória e tolerâncias é decisão de engenharia inicial, sujeita a verificação. Não declare conclusão científica até revisão humana.

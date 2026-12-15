@@ -1,0 +1,33 @@
+﻿python.exe : `torch_dtype` is deprecated! Use `dtype` instead!
+No linha:1 caractere:644
++ ... ython.exe"; & $v run.py 01 --run-id local_v1 --device auto *> runs_01 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (`torch_dtype` i...dtype` instead!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+01 1/24 F01_PT_concise
+01 2/24 F01_PT_detailed
+01 3/24 F01_EN_concise
+01 4/24 F01_EN_detailed
+01 5/24 F02_PT_concise
+01 6/24 F02_PT_detailed
+01 7/24 F02_EN_concise
+01 8/24 F02_EN_detailed
+01 9/24 F04_PT_concise
+01 10/24 F04_PT_detailed
+01 11/24 F04_EN_concise
+01 12/24 F04_EN_detailed
+01 13/24 F05_PT_concise
+01 14/24 F05_PT_detailed
+01 15/24 F05_EN_concise
+01 16/24 F05_EN_detailed
+01 17/24 F07_PT_concise
+01 18/24 F07_PT_detailed
+01 19/24 F07_EN_concise
+01 20/24 F07_EN_detailed
+01 21/24 F10_PT_concise
+01 22/24 F10_PT_detailed
+01 23/24 F10_EN_concise
+01 24/24 F10_EN_detailed
+Relatório: C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\runs\local_v1\01_cuda\MORSM_AI_PASSO_01_RELATORIO_FINAL.md
+ZIP: C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\runs\local_v1\01_cuda\EVIDENCIAS_PASSO_01_local_v1_01_cuda.zip

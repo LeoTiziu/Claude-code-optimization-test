@@ -1,9 +1,0 @@
-{
-  "table": "T04_cad_matrix",
-  "generator": "scripts/make_static_artifacts.py",
-  "inputs_sha256_prefix": "8e427cd026a72da8",
-  "inputs": [
-    "experiment\\design\\cad_phase2.csv"
-  ],
-  "data_kind": "design/config (sem resultados experimentais)"
-}

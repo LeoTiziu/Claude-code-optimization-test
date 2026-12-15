@@ -1,0 +1,39 @@
+{
+ "nome": "passo01_CE_style",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-15T16:51:17",
+ "veredito": "COM RESSALVAS",
+ "n_erros": 0,
+ "n_avisos": 1,
+ "resumo": {
+  "data": "2026-12-15T16:51:17",
+  "grupos": [
+   "concise",
+   "detailed"
+  ],
+  "n": [
+   6,
+   6
+  ],
+  "normal": false,
+  "levene_p": 0.6948008141531938,
+  "teste": "t pareado",
+  "p": 0.7225831433288227,
+  "efeito": "δ de Cliff = 0,00"
+ },
+ "achados": [
+  {
+   "severidade": "AVISO",
+   "codigo": "PRESSUPOSTO",
+   "achado": "teste t com dados não normais",
+   "evidencia": "Shapiro–Wilk p < 0,05",
+   "consequencia": "p aproximado",
+   "sugestao": "use o teste não paramétrico indicado"
+  }
+ ],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

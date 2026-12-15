@@ -1,5 +1,0 @@
-phase,planned_runs,completed_runs,data_class,authorized,notes
-pilot,9,9,pilot,yes (9 ensaios),8 concluidos + PILOT-07 interrompido por error_max_turns (L19); 2 bloqueados excluidos; 49,4 M de 50 M tokens
-modeling_cad,64,0,modeling,no,depende do piloto
-external_static,96,0,external_validation,no,depende do congelamento do Static; grupo B reservado
-adaptive,48,0,adaptive_learning,no,depende da validacao Static

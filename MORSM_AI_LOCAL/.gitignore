@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.cache/
+*.pyc
+*.tmp
+# Campaign evidence is versioned except bulky logits (kept inside the evidence ZIP) and live locks.
+runs/**/logits/
+runs/**/.lock

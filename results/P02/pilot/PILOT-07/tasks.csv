@@ -1,2 +1,0 @@
-task_id,returncode,num_turns,is_error,duration_ms,start_utc,end_utc,tokens_total,n_requests,tool_calls,correct
-T01,1,13,True,52447,2026-12-15T05:01:53.340746+00:00,2026-12-15T05:02:46.715955+00:00,1441829,12,14,True

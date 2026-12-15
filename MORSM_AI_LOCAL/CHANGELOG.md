@@ -1,0 +1,22 @@
+# CHANGELOG
+
+## 01-analysis-1.0.2 — alinhamento com `MORSM_AI_REFERENCIAL_MATEMATICO_v1_0.md` (somente relatório)
+- O referencial foi adicionado ao projeto durante a sessão, depois do congelamento do protocolo `01-local-1.0.0` e da campanha. Conferência MAT-01/MAT-02: identidades, alinhamento e unidades já coincidiam; faltavam itens de relato.
+- Acrescentados: R_g do MAT-01.2 (`R_MAT01`, sinal R > 0 = redução) ao lado do `pct` original, média de razões versus razão de totais, N/K², p_max e margem por posição (derivados do top-5 da cabeça completa já salvo), política de empate do rank, declaração de EOS e tabela de rastreabilidade MAT-XX ↔ implementação ↔ teste. Referencial incluído no ZIP.
+- Nenhum número existente muda; nenhuma nova inferência.
+
+## 01-analysis-1.0.1 — pós-campanha `local_v1/01_cuda` (somente relatório)
+- `step01.py`: **as Figuras 2, 3 e 4 da versão 1.0.0 estavam vazias** — o filtro usava `t.style`, que no pandas é o atributo `Styler` e não a coluna `style`, selecionando zero linhas; corrigido para `t['style']`. A verificação "nove figuras" só testava a existência dos arquivos; agora cada figura confere o número de marcas desenhadas (48 textos, 24 probes, 9 barras de controle) e falha se diferir. Layout das Figuras 1, 2 e 6 (legendas sobre os dados) e 9 (eixo secundário de PPL colidia com o painel direito; removido, PPL = 2^CE indicada no rótulo). Tabelas e números não usavam esse filtro e não mudam. Cabeçalho do relatório passa a trazer o SHA-256 do código de análise e um aviso quando ele difere do congelado na campanha.
+- Nenhuma mudança no executor, no plano, nas evidências brutas ou em qualquer número; relatório regenerado com `run.py 01 --report-only`. O protocolo congelado `01-local-1.0.0` (`protocol/FROZEN_01.json`) continua descrevendo a campanha; uma nova campanha do Passo 01 exigiria novo congelamento e novo ID.
+- Adendo `ADENDO_ANALISE_ESTATISTICA.md` na pasta da campanha (analisador `analise_estatistica.py`, médias por família).
+
+## 01-local-1.0.0 — auditoria e complementação do starter para o Passo 01
+- `analysis_core.empirical`: K_eff, H0/log2 K, transições, pares únicos/singleton, fração de contextos singleton, flag de suporte limitado do Hcond, n-gramas repetidos (2 e 3).
+- `engine.Backend.probe`: S_seq por soma direta, bits por byte, pieces e top pieces, tempo, IDs de entrada/alvo, rejeição de alvo com EOS, verificação independente do log-softmax (torch × numpy) e da causalidade do prefixo com tolerâncias pré-especificadas; opção de devolver logits crus.
+- `engine.Backend`: verificação de identidade (cabeça 151936, 271 IDs não mapeados, EOS) no perfil; falha bloqueia.
+- `step01.py` (novo): tokenização completa (bytes, code points, palavras, razões, contiguidade no prompt renderizado), controles com checagem de histogramas, manifesto de mistura B = 0, contrastes pareados por família com bootstrap descritivo, recomputação independente a partir dos logits, comparação lado a lado com o Colab, 9 figuras PNG+SVG, relatório completo, `REPORT_FOR_REVIEW.md` e ZIP determinístico.
+- `historical.py` (novo): parser somente leitura das tabelas de `historico/`.
+- `run.py`: lock por perfil com recuperação explícita, verificação do protocolo congelado, logits salvos por probe (órfãos preservados), intents com UTC, traceback anterior arquivado, `--report-only`.
+- `local_setup.py` (novo): inventário, download verificado, smoke isolado, congelamento com pytest.
+- Testes novos: alinhamento CE/PPL com modelo causal falso, identidade MI, n-gramas, controles, contrastes, manifesto B = 0, lock, manifesto de fontes, parser histórico. Fixture de integração atualizada.
+- Passos 01-B a 02-C: código do starter preservado, sem auditoria completa nesta versão.

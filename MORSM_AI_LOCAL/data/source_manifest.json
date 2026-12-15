@@ -1,0 +1,22 @@
+{
+  "01": {
+    "name": "MORSM_AI_PASSO_01_RELATORIO_FINAL.md",
+    "sha256": "e87d901dea0578a7125018e69bbd258ddf73cd1fe540cbf32d206a2fb7d352d9"
+  },
+  "01B": {
+    "name": "MORSM_AI_PASSO_01B_RELATORIO_FINAL.md",
+    "sha256": "81046c82e01596d6d9d31eef0340574c0a10bbe828e813571b9c0c217ccfb6df"
+  },
+  "02": {
+    "name": "MORSM_AI_PASSO_02_RELATORIO_FINAL.md",
+    "sha256": "fcc9e8c16b3960590c7b68139af3f0cc9cdb34e57d71520562af047a61dc9c9c"
+  },
+  "02B": {
+    "name": "MORSM_AI_PASSO_02B_RELATORIO_FINAL.md",
+    "sha256": "691de6b6f4f23fcdacf15926536761b6263a61ae0a670c1c5d1bd9b8b173b193"
+  },
+  "02C": {
+    "name": "MORSM_AI_PASSO_02C_RELATORIO_FINAL (2).md",
+    "sha256": "ee6996343e2c03d6d67f0e9fdca5009ca60376deca98a898cc3b996a83b42a75"
+  }
+}

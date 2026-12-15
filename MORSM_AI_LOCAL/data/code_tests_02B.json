@@ -1,0 +1,218 @@
+{
+  "C_SORT": [
+    {
+      "input": [
+        3,
+        1,
+        2
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        1,
+        2,
+        3
+      ],
+      "pass_test": true
+    },
+    {
+      "input": [],
+      "expected": [],
+      "actual": [],
+      "pass_test": true
+    },
+    {
+      "input": [
+        5,
+        -1,
+        5,
+        0
+      ],
+      "expected": [
+        -1,
+        0,
+        5,
+        5
+      ],
+      "actual": [
+        -1,
+        0,
+        5,
+        5
+      ],
+      "pass_test": true
+    },
+    {
+      "input": [
+        8
+      ],
+      "expected": [
+        8
+      ],
+      "actual": [
+        8
+      ],
+      "pass_test": true
+    },
+    {
+      "input": [
+        0,
+        -2,
+        -3
+      ],
+      "expected": [
+        -3,
+        -2,
+        0
+      ],
+      "actual": [
+        -3,
+        -2,
+        0
+      ],
+      "pass_test": true
+    },
+    {
+      "input": [
+        9,
+        8,
+        7,
+        6
+      ],
+      "expected": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "actual": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "pass_test": true
+    }
+  ],
+  "C_RANGE": [
+    {
+      "input": [
+        3,
+        1,
+        2
+      ],
+      "expected": 2,
+      "actual": 2,
+      "pass_test": true
+    },
+    {
+      "input": [
+        7
+      ],
+      "expected": 0,
+      "actual": 0,
+      "pass_test": true
+    },
+    {
+      "input": [
+        -3,
+        0,
+        6
+      ],
+      "expected": 9,
+      "actual": 9,
+      "pass_test": true
+    },
+    {
+      "input": [
+        1,
+        2
+      ],
+      "expected": 1,
+      "actual": 1,
+      "pass_test": true
+    },
+    {
+      "input": [
+        100,
+        -100
+      ],
+      "expected": 200,
+      "actual": 200,
+      "pass_test": true
+    },
+    {
+      "input": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "expected": 1,
+      "actual": 1,
+      "pass_test": true
+    }
+  ],
+  "C_MEAN": [
+    {
+      "input": [
+        2,
+        4,
+        6
+      ],
+      "expected": 4.0,
+      "actual": 4.0,
+      "pass_test": true
+    },
+    {
+      "input": [
+        7
+      ],
+      "expected": 7.0,
+      "actual": 7.0,
+      "pass_test": true
+    },
+    {
+      "input": [
+        -3,
+        0,
+        6
+      ],
+      "expected": 1.0,
+      "actual": 1.0,
+      "pass_test": true
+    },
+    {
+      "input": [
+        1,
+        2
+      ],
+      "expected": 1.5,
+      "actual": 1.5,
+      "pass_test": true
+    },
+    {
+      "input": [
+        100,
+        -100
+      ],
+      "expected": 0.0,
+      "actual": 0.0,
+      "pass_test": true
+    },
+    {
+      "input": [
+        2,
+        2,
+        2,
+        3
+      ],
+      "expected": 2.25,
+      "actual": 2.25,
+      "pass_test": true
+    }
+  ]
+}

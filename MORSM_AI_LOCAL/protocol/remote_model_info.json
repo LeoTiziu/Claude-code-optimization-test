@@ -1,0 +1,30 @@
+{
+  "config.json": {
+    "size": 660,
+    "sha256": null
+  },
+  "generation_config.json": {
+    "size": 242,
+    "sha256": null
+  },
+  "merges.txt": {
+    "size": 1671839,
+    "sha256": null
+  },
+  "model.safetensors": {
+    "size": 3087467144,
+    "sha256": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8"
+  },
+  "tokenizer.json": {
+    "size": 7031645,
+    "sha256": null
+  },
+  "tokenizer_config.json": {
+    "size": 7305,
+    "sha256": null
+  },
+  "vocab.json": {
+    "size": 2776833,
+    "sha256": null
+  }
+}

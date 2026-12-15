@@ -1,7 +1,0 @@
-block,runs,purpose,tokens_point,tokens_low,tokens_high,usd_equiv_5m_point,usd_equiv_1h_point,basis,fits_remaining_authorized
-B1,1,completar P02 baixo consumo (PILOT-07 preservado),9020694,8699318,9440830,2.11,2.41,"PILOT-06 (P02 convencional) x razão baixo/convencional dos 3 pares completos (0,89-0,94)",False
-B2,6,replicar centro e região informativa em 2 benchmarks A,37223499,24900840,60060750,8.71,9.93,"média, mín. e máx. por ensaio dos 7 ensaios concluídos do desenho comparativo",False
-B3,4,turnos restritivos (X2 = 6) e qualidade observável,21566102,8300280,40040500,5.05,5.75,"X2 = 6 nunca observado: extrapolação; faixa larga (limite inferior arbitrário de 50 % do menor ensaio, a confirmar)",False
-B4,4,compactação: comparação mecanística A vs B (ou A vs C),,16600560,,,,"não estimável com o piloto: exige histórico legítimo acima do limiar de compactação (>= 100k no ambiente reportado, L02); só o limite inferior (4 workloads completos) é conhecido",
-B5,4,resposta final concisa vs convencional,24815666,16600560,40040500,5.81,6.62,como B2,False
-DOE64,64,campanha de modelagem (referência),397050651,265608960,640648000,92.94,105.94,"64 x consumo por ensaio observado no piloto; o relatório anterior estimava 356,9 M por simulação",False

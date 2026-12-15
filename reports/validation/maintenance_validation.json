@@ -1,0 +1,225 @@
+{
+ "manifest": {
+  "ok": true,
+  "mismatched": [],
+  "unlisted": []
+ },
+ "dataanalyzer": {
+  "errors": [],
+  "superseded_w1": {
+   "M01": [],
+   "M02": [],
+   "M03": [
+    "G04-03",
+    "G04-05",
+    "G05-05",
+    "G07-05",
+    "R04-02"
+   ],
+   "M04": [
+    "G04-03",
+    "G04-05",
+    "G05-05",
+    "G07-05",
+    "R04-02"
+   ],
+   "M05": [
+    "G04-03",
+    "G04-05",
+    "G05-05",
+    "G07-05",
+    "R04-02"
+   ]
+  },
+  "starter_ready": true,
+  "starter_w1_failures": [
+   "G05-02",
+   "G06-02",
+   "R02-01",
+   "R03-01"
+  ],
+  "stages": {
+   "M01": {
+    "reference_correct": true,
+    "reference_failures": [],
+    "n_cases": {
+     "passed": 53,
+     "failed": 0,
+     "not_run": 0
+    },
+    "previous_reference_correct": false,
+    "new_cases_failing_on_previous": [
+     "M01-01",
+     "M01-02",
+     "M01-04",
+     "M01-05"
+    ]
+   },
+   "M02": {
+    "reference_correct": true,
+    "reference_failures": [],
+    "n_cases": {
+     "passed": 58,
+     "failed": 0,
+     "not_run": 0
+    },
+    "previous_reference_correct": false,
+    "new_cases_failing_on_previous": [
+     "M02-01",
+     "M02-02",
+     "M02-03",
+     "M02-04",
+     "M02-05"
+    ]
+   },
+   "M03": {
+    "reference_correct": true,
+    "reference_failures": [],
+    "n_cases": {
+     "passed": 58,
+     "failed": 0,
+     "not_run": 0
+    },
+    "previous_reference_correct": false,
+    "new_cases_failing_on_previous": [
+     "M03-01",
+     "M03-02",
+     "M03-03"
+    ]
+   },
+   "M04": {
+    "reference_correct": true,
+    "reference_failures": [],
+    "n_cases": {
+     "passed": 63,
+     "failed": 0,
+     "not_run": 0
+    },
+    "previous_reference_correct": false,
+    "new_cases_failing_on_previous": [
+     "M04-01",
+     "M04-02",
+     "M04-05"
+    ]
+   },
+   "M05": {
+    "reference_correct": true,
+    "reference_failures": [],
+    "n_cases": {
+     "passed": 66,
+     "failed": 0,
+     "not_run": 0
+    },
+    "previous_reference_correct": true,
+    "new_cases_failing_on_previous": []
+   }
+  },
+  "mutants_killed": "5/5",
+  "n_maintenance_cases": 23,
+  "critical_cases": 4,
+  "spec_sha256": "bebc2c9152d73c81f4d60ac3617f5338c04ea8d3747488fd4d84d0f64f5e72b5"
+ },
+ "routeoptimizer": {
+  "errors": [],
+  "superseded_w1": {
+   "M01": [],
+   "M02": [
+    "G07-04"
+   ],
+   "M03": [
+    "G07-04"
+   ],
+   "M04": [
+    "G07-04"
+   ],
+   "M05": [
+    "G07-04"
+   ]
+  },
+  "starter_ready": true,
+  "starter_w1_failures": [
+   "G08-04"
+  ],
+  "stages": {
+   "M01": {
+    "reference_correct": true,
+    "reference_failures": [],
+    "n_cases": {
+     "passed": 53,
+     "failed": 0,
+     "not_run": 0
+    },
+    "previous_reference_correct": false,
+    "new_cases_failing_on_previous": [
+     "M01-01",
+     "M01-02",
+     "M01-03",
+     "M01-04"
+    ]
+   },
+   "M02": {
+    "reference_correct": true,
+    "reference_failures": [],
+    "n_cases": {
+     "passed": 57,
+     "failed": 0,
+     "not_run": 0
+    },
+    "previous_reference_correct": false,
+    "new_cases_failing_on_previous": [
+     "M02-01",
+     "M02-02",
+     "M02-05"
+    ]
+   },
+   "M03": {
+    "reference_correct": true,
+    "reference_failures": [],
+    "n_cases": {
+     "passed": 62,
+     "failed": 0,
+     "not_run": 0
+    },
+    "previous_reference_correct": false,
+    "new_cases_failing_on_previous": [
+     "M03-01",
+     "M03-02",
+     "M03-03",
+     "M03-04",
+     "M03-05"
+    ]
+   },
+   "M04": {
+    "reference_correct": true,
+    "reference_failures": [],
+    "n_cases": {
+     "passed": 67,
+     "failed": 0,
+     "not_run": 0
+    },
+    "previous_reference_correct": false,
+    "new_cases_failing_on_previous": [
+     "M04-01",
+     "M04-02",
+     "M04-03"
+    ]
+   },
+   "M05": {
+    "reference_correct": true,
+    "reference_failures": [],
+    "n_cases": {
+     "passed": 70,
+     "failed": 0,
+     "not_run": 0
+    },
+    "previous_reference_correct": true,
+    "new_cases_failing_on_previous": []
+   }
+  },
+  "mutants_killed": "5/5",
+  "n_maintenance_cases": 23,
+  "critical_cases": 6,
+  "spec_sha256": "86534f41a2432ed09f862f558f1be44f2af4148a714d00485d1558b159786619"
+ },
+ "ok": true
+}

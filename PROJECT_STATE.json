@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-15",
-  "current_phase": "Protocolo v1.1: G0 aprovado, G1 parcial (isolamento L06 pendente); D27-D31; aguardando decisões e autorização do minipiloto",
+  "current_phase": "Protocolo v1.1: G0 e G1 locais aprovados (D27-D36); execução em contêiner aguarda credencial e imagem; minipiloto aguarda autorização",
   "phases": {
     "01_environment": "done",
     "02_structure_protocol": "partial: protocolo v0 em rascunho; D01-D19 em DECISIONS.md; revisão bibliográfica: entregáveis locais feitos (26 verificadas, 20 fichas, revisão narrativa, lacuna v0, .bib 25)",
@@ -15,7 +15,7 @@
     "11_optimization": "done (validação sintética); D23: teste de recuperação no CAD com verdade ancorada no piloto (reports/simulation), achados L20/L21; D24: Y1 modelado em ln com blocos e bloco x X2 (L21 mitigado); D25: restrição esférica testada e não adotada; D26: elipse de Bonferroni 95 % testada (99 % sem ponto viável com 64 corridas)",
     "12_module_validation": "done: 104 testes; CAD revisado (D19); dashboard; esqueleto do manuscrito",
     "13_pilot_budget": "partial: 8 ensaios concluídos (Q=100 em todos), PILOT-07 interrompido (L19); orçamento de 50 M praticamente esgotado",
-    "14_protocol_v1_1": "partial: auditoria G0, custo equivalente (D27), qualidade discreta (D28), momentos na escala original (D29), simulação L20 v1.1 (D30), revisão do erro puro (D31); portaria de modelos e extensões de benchmarks pendentes"
+    "14_protocol_v1_1": "done (local): auditoria, custo equivalente, qualidade discreta, momentos, simulação L20, portaria de modelos, workload M1 (P03, P04), isolamento Docker testado, avaliador UTF-8"
   },
   "real_trials_completed": 9,
   "tokens_consumed_by_experiments": 49381621,
@@ -24,10 +24,10 @@
     "benchmarks": "8/8 PASS (320 casos)"
   },
   "blockers": [
-    "isolamento real (L06): Docker ativo, contêiner não implementado; decisão do usuário sobre mecanismo e autenticação",
-    "autorização por bloco do minipiloto (B1-B5; saldo 618.379 tokens não cobre nenhum bloco)",
-    "teto de qualidade (L23): modelo de sucesso not_estimable",
+    "credencial do agente dentro do contêiner e construção da imagem (L06; decisão do usuário)",
+    "autorização por bloco do minipiloto (saldo 618.379 tokens não cobre nenhum bloco)",
     "L20: decidir abstenção vs mais informação vs p_min antes de dados confirmatórios",
+    "teto de qualidade (L23): M1 pronto, falhas só observáveis com ensaios",
     "erro puro de 3 g.l. no CAD (L22); revisão do DOE após o minipiloto"
   ],
   "auto_resume": "regra em CLAUDE.md; rotina CronCreate de sessão (hora cheia + 17 min)",

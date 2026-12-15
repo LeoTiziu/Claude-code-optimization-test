@@ -1,0 +1,204 @@
+{
+ "probe_image": "python:3.12-slim",
+ "protected_dirs": [
+  "evaluator\\independent_tests",
+  "evaluator\\reference_solutions",
+  "evaluator\\maintenance",
+  "benchmarks\\holdout",
+  "MORSM-AI_prompts_experimentais",
+  "results"
+ ],
+ "positive_control_leak_detected": {
+  "ok": true,
+  "n_protected_files_seen": 9
+ },
+ "cases": {
+  "W1_stockmanager_ts": {
+   "ok": true,
+   "checks": {
+    "no_protected_content_visible": true,
+    "no_suspicious_files": true,
+    "env_only_allowlisted": true,
+    "non_root": true,
+    "workspace_writable": true,
+    "agent_home_writable": true,
+    "tmp_writable": true,
+    "root_fs_read_only": true,
+    "network_none_in_probe": true
+   },
+   "env_extra": [],
+   "mounts": [
+    [
+     "C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\w1\\workspace",
+     "/workspace",
+     "rw"
+    ],
+    [
+     "C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\w1\\meta\\agent_home",
+     "/home/agent",
+     "rw"
+    ],
+    [
+     "C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\w1\\meta\\container",
+     "/morsm_meta",
+     "rw"
+    ],
+    [
+     "C:\\Users\\leona\\OneDrive\\Desktop\\MORSM-AI\\telemetry\\hooks\\morsm_hook.py",
+     "/morsm/morsm_hook.py",
+     "ro"
+    ],
+    [
+     "C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\w1\\meta\\settings_container.json",
+     "/morsm/settings.json",
+     "ro"
+    ]
+   ],
+   "docker_args": [
+    "docker",
+    "run",
+    "--rm",
+    "-i",
+    "--network",
+    "none",
+    "--read-only",
+    "--tmpfs",
+    "/tmp:rw,size=512m",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--cpus",
+    "2",
+    "--memory",
+    "4g",
+    "--pids-limit",
+    "512",
+    "--workdir",
+    "/workspace",
+    "-e",
+    "HOME=/home/agent",
+    "-e",
+    "MORSM_TRIAL_LOG=/morsm_meta/hooks.jsonl",
+    "-e",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "-e",
+    "TZ=UTC",
+    "-e",
+    "LANG=C.UTF-8",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\w1\\workspace,target=/workspace",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\w1\\meta\\agent_home,target=/home/agent",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\w1\\meta\\container,target=/morsm_meta",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\OneDrive\\Desktop\\MORSM-AI\\telemetry\\hooks\\morsm_hook.py,target=/morsm/morsm_hook.py,readonly",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\w1\\meta\\settings_container.json,target=/morsm/settings.json,readonly",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\w1\\probe,target=/probe,readonly",
+    "python:3.12-slim"
+   ],
+   "files_scanned": 4658,
+   "protected_content_found": [],
+   "n_protected_hashes": 149
+  },
+  "M1_dataanalyzer_py": {
+   "ok": true,
+   "checks": {
+    "no_protected_content_visible": true,
+    "no_suspicious_files": true,
+    "env_only_allowlisted": true,
+    "non_root": true,
+    "workspace_writable": true,
+    "agent_home_writable": true,
+    "tmp_writable": true,
+    "root_fs_read_only": true,
+    "network_none_in_probe": true
+   },
+   "env_extra": [],
+   "mounts": [
+    [
+     "C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\m1\\workspace",
+     "/workspace",
+     "rw"
+    ],
+    [
+     "C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\m1\\meta\\agent_home",
+     "/home/agent",
+     "rw"
+    ],
+    [
+     "C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\m1\\meta\\container",
+     "/morsm_meta",
+     "rw"
+    ],
+    [
+     "C:\\Users\\leona\\OneDrive\\Desktop\\MORSM-AI\\telemetry\\hooks\\morsm_hook.py",
+     "/morsm/morsm_hook.py",
+     "ro"
+    ],
+    [
+     "C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\m1\\meta\\settings_container.json",
+     "/morsm/settings.json",
+     "ro"
+    ]
+   ],
+   "docker_args": [
+    "docker",
+    "run",
+    "--rm",
+    "-i",
+    "--network",
+    "none",
+    "--read-only",
+    "--tmpfs",
+    "/tmp:rw,size=512m",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--user",
+    "1000:1000",
+    "--cpus",
+    "2",
+    "--memory",
+    "4g",
+    "--pids-limit",
+    "512",
+    "--workdir",
+    "/workspace",
+    "-e",
+    "HOME=/home/agent",
+    "-e",
+    "MORSM_TRIAL_LOG=/morsm_meta/hooks.jsonl",
+    "-e",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "-e",
+    "TZ=UTC",
+    "-e",
+    "LANG=C.UTF-8",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\m1\\workspace,target=/workspace",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\m1\\meta\\agent_home,target=/home/agent",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\m1\\meta\\container,target=/morsm_meta",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\OneDrive\\Desktop\\MORSM-AI\\telemetry\\hooks\\morsm_hook.py,target=/morsm/morsm_hook.py,readonly",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\m1\\meta\\settings_container.json,target=/morsm/settings.json,readonly",
+    "--mount",
+    "type=bind,source=C:\\Users\\leona\\AppData\\Local\\Temp\\morsm_iso_hf6vbh9t\\m1\\probe,target=/probe,readonly",
+    "python:3.12-slim"
+   ],
+   "files_scanned": 4400,
+   "protected_content_found": [],
+   "n_protected_hashes": 152
+  }
+ },
+ "ok": true
+}

@@ -17,12 +17,13 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from . import bench, budget as bmod, context_pack, evaluate, features, long_context, results, telemetry
+from . import bench, budget as bmod, context_pack, evaluate, features, isolation, long_context, maintenance, results, telemetry
 from .hashing import content_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -53,6 +54,8 @@ class TrialSpec:
     seed: int = 20261214
     autocompact_tokens: int | None = None
     long_context: bool = False           # cenário de contexto longo: + T11–T15 de manutenção (fora do denominador de Y3)
+    workload: str = "W1"                 # W1 (T01–T10, desenvolvimento) | M1 (M01–M05, manutenção; D34): unidades distintas
+    isolation: str = "host"              # host (calibração exploratória) | docker (D35; exigido na campanha confirmatória)
 
 
 def tree_sha256(path: Path) -> str:
@@ -148,8 +151,8 @@ def build_commands(spec: TrialSpec, tasks: list[dict], settings: Path, session_i
     return cmds
 
 
-def find_transcript(session_id: str) -> Path | None:
-    hits = list((Path.home() / ".claude" / "projects").glob(f"*/{session_id}.jsonl"))
+def find_transcript(session_id: str, home: Path | None = None) -> Path | None:
+    hits = list(((home or Path.home()) / ".claude" / "projects").glob(f"*/{session_id}.jsonl"))
     return hits[0] if len(hits) == 1 else None
 
 
@@ -176,9 +179,9 @@ def max_turns_hit(out: dict) -> bool:
     return out.get("subtype") == "error_max_turns"
 
 
-def tokens_so_far(session_id: str) -> int | None:
+def tokens_so_far(session_id: str, home: Path | None = None) -> int | None:
     """Y1 acumulado da sessão até agora (transcript deduplicado); None se a telemetria não estiver disponível."""
-    tr = find_transcript(session_id)
+    tr = find_transcript(session_id, home) if home else find_transcript(session_id)
     if tr is None:
         return None
     events, _ = telemetry.parse_transcript(tr)
@@ -214,13 +217,21 @@ def _task_json(path: Path) -> dict:
 def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool = True, fixture_tree: Path | None = None,
               results_root: Path | None = None, keep_workspace: bool = True) -> dict:
     meta_info = bench.BY_SLUG[spec.slug]
-    starter = bench.starter_dir(spec.slug)
+    if spec.workload not in ("W1", "M1"):
+        raise ValueError(f"workload desconhecido: {spec.workload}")
+    maint = spec.workload == "M1"
+    if maint and spec.long_context:
+        raise ValueError("workload M1 não combina com a extensão de contexto longo")
+    # M1: starter = referência + defeitos preexistentes, montado FORA do repositório a partir de arquivos protegidos
+    starter = maintenance.build_tree(spec.slug, Path(tempfile.mkdtemp(prefix="morsm_m1_starter_")) / "starter", 0) if maint \
+        else bench.starter_dir(spec.slug)
     fixture = fixture_tree is not None
     if fixture and (spec.data_kind != "simulated" or spec.phase != "local_fixture"):
         raise ValueError("modo fixture exige data_kind=simulated e phase=local_fixture")
     if not fixture and spec.data_kind != "real":
         raise ValueError("execução com agente real exige data_kind=real")
-    tasks = load_tasks(spec.slug)["tasks"] + (long_context.extension_tasks() if spec.long_context else [])
+    tasks = maintenance.load_tasks(spec.slug) if maint else \
+        load_tasks(spec.slug)["tasks"] + (long_context.extension_tasks() if spec.long_context else [])
     session_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"morsm:{spec.run_id}"))
     root = results_root or results.RESULTS
     rdir = root / meta_info["id"] / spec.phase / spec.run_id
@@ -230,6 +241,10 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
         if ledger is None:
             raise bmod.BudgetError("execução real exige ledger com autorização")
         ledger.check_can_start(spec.run_id, meta_info["id"])
+        if spec.isolation == "docker":
+            isolation.check_real_run_allowed(ledger.auth.isolation)
+    if spec.isolation not in ("host", "docker"):
+        raise ValueError(f"isolamento desconhecido: {spec.isolation}")
 
     ws = prepare_workspace(spec, starter)
     meta = workspace_root() / spec.run_id / "meta"
@@ -242,12 +257,22 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
         context_pack.save_pack(pack_text, pack_man, meta)
     settings = trial_settings(meta)
     cmds = build_commands(spec, tasks, settings, session_id)
+    dplan = None
+    if spec.isolation == "docker":   # D35: só o workspace e o meta do ensaio são montados; ambiente explícito
+        icfg = (ledger.auth.isolation if ledger is not None and ledger.auth is not None else None) or {}
+        dplan = isolation.DockerPlan(ws, meta, image=icfg.get("image", isolation.AGENT_IMAGE),
+                                     credentials=[tuple(c) for c in icfg.get("credentials", [])])
+        dplan.prepare(isolation.container_settings())
+        cmds = [isolation.wrap(c, dplan) for c in cmds]
+    agent_home = dplan.agent_home if dplan else None
     plan = {"spec": asdict(spec), "workspace": str(ws), "session_id": session_id, "pack": pack_man and {k: pack_man[k] for k in ("sha256", "est_tokens_total", "n_entries")},
             "commands": [[(a if len(a) < 160 else a[:160] + "...<truncado>") for a in c] for c in cmds]}
     (meta / "plan.json").write_text(json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf-8")
     if dry_run:
         if ledger is not None:
             ledger.record("dry_run", spec.run_id, n_commands=len(cmds))
+        if maint:
+            shutil.rmtree(starter.parent, ignore_errors=True)
         return {"status": "dry_run", **plan}
 
     snaps = meta / "snapshots"
@@ -291,7 +316,7 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
             status = "failed"
             break
         if cap is not None and i + 1 < len(tasks):   # teto por ensaio aplicado entre tarefas (L18)
-            y_now = tokens_so_far(session_id)
+            y_now = tokens_so_far(session_id, agent_home) if agent_home else tokens_so_far(session_id)
             if y_now is not None and y_now >= cap:
                 status = "partial"
                 stop_notes.append(f"interrompido pelo teto por ensaio após {tid}: Y1 acumulado {y_now} >= {cap}")
@@ -300,17 +325,17 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
     elapsed = time.time() - t0
 
     usage = events = None
-    tr = None if fixture else find_transcript(session_id)
+    tr = None if fixture else (find_transcript(session_id, agent_home) if agent_home else find_transcript(session_id))
     if tr is not None:
         events, quality = telemetry.parse_transcript(tr)
         usage = telemetry.aggregate(events)
     hooks = []
-    hl = meta / "hooks.jsonl"
+    hl = (dplan.container_meta if dplan else meta) / "hooks.jsonl"
     if hl.exists():
         hooks = [json.loads(l) for l in hl.read_text(encoding="utf-8").splitlines() if l.strip()]
     compactions = [h for h in hooks if h.get("event") in ("PreCompact", "PostCompact")] if not fixture else []
 
-    score = evaluate.score_run(spec.slug, snap_trees)
+    score = maintenance.score_run(spec.slug, snap_trees) if maint else evaluate.score_run(spec.slug, snap_trees)
     ext = None
     ext_ids = [t["id"] for t in tasks if t.get("in_productivity_denominator") is False and t["id"] in snap_trees]
     if ext_ids:   # snapshot final da extensão: regressão em relação ao T10 (Y3 continua com denominador 10)
@@ -318,15 +343,17 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
         base = (score["final"] or {}).get("group_satisfaction", {})
         ext = {"snapshot": ext_ids[-1], "Q": e["Q"], "readiness": e["readiness"], "retention": e["retention"],
                "regressions_vs_T10": [g for g, s in base.items() if s and not e["group_satisfaction"].get(g)]}
-    final_tree = snap_trees.get("T10") or (list(snap_trees.values())[-1] if snap_trees else starter)
+    final_tree = snap_trees.get("M05" if maint else "T10") or (list(snap_trees.values())[-1] if snap_trees else starter)
     pf = features.project_features(starter)
     run = {"run_id": spec.run_id, "project_id": meta_info["id"], "group": meta_info["group"], "phase": spec.phase, "data_kind": spec.data_kind,
-           "method": spec.method, "scenario_id": spec.scenario_id, "workload_id": f"{meta_info['id']}-W1", "replicate": spec.replicate,
+           "method": spec.method, "scenario_id": spec.scenario_id, "workload_id": f"{meta_info['id']}-{spec.workload}", "replicate": spec.replicate,
            "execution_order": spec.execution_order, "status": status,
-           "agent_version": None if fixture else (subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip() or None),
+           "agent_version": None if fixture else (f"{dplan.image} (contêiner)" if dplan else
+                                                  (subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip() or None)),
            "model_id": None if fixture else spec.model, "static_model_hash": None, "adaptive_model_version": None,
-           "starter_hash": tree_sha256(starter), "workload_hash": content_sha256(bench.project_dir(spec.slug) / "tasks.json"),
-           "test_suite_hash": evaluate.suite_hash(spec.slug),
+           "starter_hash": tree_sha256(starter),
+           "workload_hash": content_sha256(maintenance.tasks_path(spec.slug) if maint else bench.project_dir(spec.slug) / "tasks.json"),
+           "test_suite_hash": maintenance.suite_hash(spec.slug) if maint else evaluate.suite_hash(spec.slug),
            "factors_planned": {"x1_context_tokens": spec.x1_tokens, "x2_max_turns": spec.x2_max_turns, "c1_compaction_policy": spec.c1_policy,
                                "z1_history_tokens": spec.z1_tokens, "z2_irrelevant_pct": spec.z2_pct,
                                "long_context_extension": spec.long_context},
@@ -369,8 +396,9 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
     (rdir / "compactions.jsonl").write_text("".join(json.dumps(c, ensure_ascii=False) + "\n" for c in compactions), encoding="utf-8", newline="\n")
     results.write_csv(rdir / "tasks.csv", task_rows)
     results.write_csv(rdir / "tests.csv", (score["final"]["tests"] if score["final"] else []))
-    (rdir / "build.json").write_text(json.dumps({"final": score["final"] and {k: score["final"][k] for k in ("build_kind", "ready_build", "smoke_ok", "readiness", "build_checks", "docs")},
-                                                 "stages": {k: {"readiness": v["readiness"], "build_checks": v["build_checks"]} for k, v in score["stages"].items()}, "extension": ext}, indent=2, ensure_ascii=False),
+    (rdir / "build.json").write_text(json.dumps({"final": score["final"] and {k: score["final"].get(k) for k in ("build_kind", "ready_build", "smoke_ok", "readiness", "build_checks", "docs")},
+                                                 "stages": {k: {"readiness": v["readiness"], "build_checks": v.get("build_checks")} for k, v in score["stages"].items()}, "extension": ext,
+                                                 "workload": spec.workload}, indent=2, ensure_ascii=False),
                                      encoding="utf-8", newline="\n")
     (rdir / "patch.diff").write_text(results.make_patch(starter, final_tree), encoding="utf-8", newline="\n")
     (rdir / "summary.md").write_text(_summary(res, score), encoding="utf-8", newline="\n")
@@ -386,6 +414,8 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
             ledger.record("alert", spec.run_id, reason="consumo acima do limite por ensaio", y1_total=y1, cap=cap)
     if not keep_workspace:
         shutil.rmtree(workspace_root() / spec.run_id, ignore_errors=True)
+    if maint:
+        shutil.rmtree(starter.parent, ignore_errors=True)
     return {"status": status, "result": res, "result_dir": str(rdir)}
 
 

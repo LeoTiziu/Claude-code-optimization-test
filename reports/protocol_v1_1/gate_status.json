@@ -10,20 +10,36 @@
     }
   },
   "G1_local_corrections": {
-    "status": "partial",
+    "status": "passed_local (execução real em contêiner depende de G2: credencial e imagem)",
     "items": {
       "telemetry_reconciled_equivalent_cost": "done (D27)",
       "qreq_qcase_success_probabilistic_model": "done (D28); modelo de sucesso not_estimable com os dados reais",
       "moments_variance_covariance_hessians_lnY1": "done (D29)",
       "discrete_domain_no_solution_handling": "done (simv11)",
       "new_simulations_l20_procedures": "done (D30): mitigada em simulação ao custo de alta abstenção",
-      "isolation_negative_tests_budget_recovery": "NOT PASSED: isolamento não implementado (L06); orçamento projetado; testes negativos pendentes",
-      "framework_test_report": "done: ver audit_baseline.md"
+      "isolation_negative_tests_budget_recovery": "done for infrastructure (D35): testes negativos aprovados com controle positivo; execução real ainda exige imagem construída e credencial declarada",
+      "framework_test_report": "done: ver audit_baseline.md",
+      "model_gate_portaria": "done (D33)",
+      "maintenance_workload_m1": "done (D34)",
+      "evaluator_encoding": "done (D36)"
     },
-    "blocker": "isolamento (L06) depende de decisão do usuário sobre mecanismo e autenticação"
+    "blocker": "credencial do agente no contêiner e construção da imagem: decisão do usuário"
   },
-  "G2_minipilot_release": {"status": "pending_user", "items": {"matrix_and_budget": "proposta em minipilot_proposal.md (sem matriz exata)", "written_authorization": "ausente", "executable_interventions_isolation": "isolamento não aprovado"}},
-  "G3_doe_release": {"status": "not_started"},
-  "G4_candidate_static": {"status": "not_started"},
-  "G5_validation_adaptive_article": {"status": "not_started"}
+  "G2_minipilot_release": {
+    "status": "pending_user",
+    "items": {
+      "matrix_and_budget": "proposta em minipilot_proposal.md (sem matriz exata)",
+      "written_authorization": "ausente",
+      "executable_interventions_isolation": "infraestrutura Docker testada (D35); faltam imagem do agente e credencial declarada [usuário]; B3 pode usar o workload M1 (D34)"
+    }
+  },
+  "G3_doe_release": {
+    "status": "not_started"
+  },
+  "G4_candidate_static": {
+    "status": "not_started"
+  },
+  "G5_validation_adaptive_article": {
+    "status": "not_started"
+  }
 }

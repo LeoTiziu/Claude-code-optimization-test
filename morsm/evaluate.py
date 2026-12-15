@@ -81,7 +81,9 @@ def _call(lang: str, tree: Path, data: Path, text: str, timeout: int = 30):
     try:
         p = subprocess.run(_cmd(lang, data), cwd=tree, input=text, capture_output=True, text=True,
                            encoding="utf-8", errors="replace", timeout=timeout,
-                           env={**__import__("os").environ, "PYTHONDONTWRITEBYTECODE": "1"})
+                           # D36: E/S do CLI avaliado sempre em UTF-8 (contrato); sem isto o resultado dependia da
+                           # localidade do host (cp1252 no Windows) em casos com caracteres não ASCII
+                           env={**__import__("os").environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8"})
     except subprocess.TimeoutExpired:
         return -9, None, "timeout"
     lines = [l for l in p.stdout.split("\n") if l.strip()]

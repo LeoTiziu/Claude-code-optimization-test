@@ -4,7 +4,8 @@ Regra de retomada automática: ver CLAUDE.md. Itens marcados **[usuário]** depe
 
 ## Protocolo v1.1 (2026-12-15)
 Fase local G0/G1 feita (D27–D31; `reports/protocol_v1_1/`). Pendências locais em `reports/protocol_v1_1/next_actions.md` (portaria de modelos, extensões de manutenção de 2 benchmarks A, revisão do DOE na região inteira, texto de métodos do manuscrito, testes negativos de isolamento).
-- **[usuário]** Isolamento (L06): Docker ou usuário dedicado, e autenticação dentro dele.
+- Feito (D32–D36): portaria de modelos, workload de manutenção M1 (P03, P04), isolamento Docker com testes negativos, avaliador UTF-8.
+- **[usuário]** Isolamento (L06): Docker escolhido (D32); falta declarar a credencial do agente no contêiner e construir a imagem.
 - **[usuário]** Autorização por bloco do minipiloto (`reports/protocol_v1_1/minipilot_proposal.md`).
 - **[usuário]** L20: aceitar abstenção, ampliar informação perto da fronteira ou rever p_min; congelar WS-v1, Δ, perfil de ruído e regra de escolha.
 

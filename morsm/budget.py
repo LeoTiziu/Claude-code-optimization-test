@@ -26,6 +26,7 @@ class Authorization:
     authorized_by: str
     authorized_utc: str
     max_tokens_per_trial_by_project: dict[str, int] | None = None   # teto por projeto (L18); ausente = teto geral
+    isolation: dict | None = None   # D35: {"mode": "docker", "image": ..., "credentials": [[host, container], ...]} declarado pelo usuário
 
     @classmethod
     def load(cls, path: Path) -> "Authorization":
@@ -34,7 +35,7 @@ class Authorization:
             raise BudgetError(f"{path}: 'authorized' não é true")
         by_proj = {k: int(v) for k, v in (d.get("max_tokens_per_trial_by_project") or {}).items()}
         return cls(d["phase"], int(d["max_trials"]), int(d["max_total_tokens"]), int(d["max_tokens_per_trial"]),
-                   float(d["max_wall_minutes_per_trial"]), d["authorized_by"], d["authorized_utc"], by_proj or None)
+                   float(d["max_wall_minutes_per_trial"]), d["authorized_by"], d["authorized_utc"], by_proj or None, d.get("isolation"))
 
     def cap_for(self, project_id: str | None = None) -> int:
         """Teto de tokens de um ensaio do projeto: o valor por projeto, se houver, senão o geral."""

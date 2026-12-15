@@ -129,7 +129,7 @@ def build_result(run: dict, score: dict, usage: dict | None, compactions: list[d
         "project_features": run.get("project_features", {}),
         "usage": usage_block,
         "responses": {
-            "quality_pct": q, "retention_pct": retention, "tasks_planned": 10, "tasks_correct": score["tasks_correct"], "rework_count": None,
+            "quality_pct": q, "retention_pct": retention, "tasks_planned": score.get("tasks_planned", 10), "tasks_correct": score["tasks_correct"], "rework_count": None,
             "readiness": final["readiness"] if final else None, "build_kind": final["build_kind"] if final else None,
             "tests_planned": planned, "tests_executed": (acc["passed"] + acc["failed"]) if acc else None, "tests_passed": acc["passed"] if acc else None,
             "tests_failed": acc["failed"] if acc else None, "tests_not_run": acc["not_run"] if acc else None,

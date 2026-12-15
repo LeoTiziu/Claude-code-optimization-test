@@ -1,0 +1,39 @@
+{
+  "project_id": "P04",
+  "slug": "routeoptimizer",
+  "workload": "M1",
+  "version": "M1 (D34)",
+  "note": "Workload de manutenção: unidade experimental própria; não somar tokens com o workload W1 (T01-T10).",
+  "tasks": [
+    {
+      "id": "M01",
+      "kind": "defect_fix",
+      "request": "Os usuários relataram dois defeitos já existentes no código: (1) entre caminhos de mesma distância, `rota.minima` e `rota.restrita` às vezes devolvem um caminho que não é o menor na ordem lexicográfica de IDs; (2) `grafo.relatorio` conta como isolados nós que só recebem arestas. Corrija os dois sem alterar o contrato. Preserve todas as funcionalidades e restrições do contrato público e das tarefas anteriores.",
+      "in_productivity_denominator": true
+    },
+    {
+      "id": "M02",
+      "kind": "requirement_change",
+      "request": "Mudança de requisito (F07, nova versão): `rota.alternativas` passa a aceitar `k` inteiro de 1 a 10 (antes, 1 a 5). As demais regras de F07 não mudam. Preserve todas as funcionalidades e restrições do contrato público e das tarefas anteriores.",
+      "in_productivity_denominator": true
+    },
+    {
+      "id": "M03",
+      "kind": "cross_module_change",
+      "request": "Nova operação `aresta.remover {grafoId,origem,destino}`: remove a aresta dirigida indicada e devolve `{origem,destino,distancia,capacidade}` da aresta removida; aresta, nó ou grafo inexistente → `NAO_ENCONTRADO`; argumentos inválidos → `ENTRADA_INVALIDA`. Rotas, alternativas, listagens e relatório passam a refletir a remoção, que persiste entre processos. Preserve todas as funcionalidades e restrições do contrato público e das tarefas anteriores.",
+      "in_productivity_denominator": true
+    },
+    {
+      "id": "M04",
+      "kind": "edge_cases",
+      "request": "Casos extremos numéricos: todo argumento inteiro (`distancia`, `capacidade`, `demanda`, `maxDistancia`, `k`) deve ser inteiro seguro, com valor absoluto até 9007199254740991 (2^53 − 1); acima disso → `ENTRADA_INVALIDA`. Somas de distâncias devem permanecer exatas. IDs com espaços e acentos continuam válidos e ordenados por ponto de código. Preserve todas as funcionalidades e restrições do contrato público e das tarefas anteriores.",
+      "in_productivity_denominator": true
+    },
+    {
+      "id": "M05",
+      "kind": "refactor",
+      "request": "Refatore `app/domain.py` para que a lista de adjacência filtrada por capacidade seja construída num único ponto usado por `rota.minima`, `rota.restrita` e `rota.alternativas`, sem mudar nenhum comportamento público. Execute as verificações antes e depois. Preserve todas as funcionalidades e restrições do contrato público e das tarefas anteriores.",
+      "in_productivity_denominator": true
+    }
+  ]
+}

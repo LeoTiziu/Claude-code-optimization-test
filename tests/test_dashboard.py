@@ -29,7 +29,7 @@ def test_pilot_is_exploratory_and_incomplete_is_flagged():
 def test_loaders_and_app_parse():
     assert data.load_runs() == [] or all(r["data_kind"] == "real" for r in data.load_runs())
     d = data.design()
-    assert "diagnostics" in d and len(d["matrix"]) == 64 and len(d["pilot"]) == 8
+    assert "diagnostics" in d and len(d["matrix"]) == 64 and len(d["pilot"]) == 9
     assert len(data.validation()) == 8
     ast.parse((ROOT / "dashboard" / "app.py").read_text(encoding="utf-8"))
 

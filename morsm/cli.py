@@ -110,6 +110,8 @@ def cmd_experiment(a) -> int:
         led = budget.Ledger(LEDGER, auth)
         done = []
         for s in _pilot_specs():
+            if a.trial and s.run_id not in a.trial:
+                continue
             if led.done(s.run_id):
                 continue
             try:
@@ -207,10 +209,12 @@ def main(argv=None) -> int:
     s = sub.add_parser("experiment")
     s.add_argument("--phase", default="pilot")
     s.add_argument("--execute", action="store_true")
+    s.add_argument("--trial", nargs="*", help="run_ids do plano a executar (padrão: ordem do plano)")
     s.set_defaults(f=cmd_experiment)
     s = sub.add_parser("resume")
     s.add_argument("--phase", default="pilot")
     s.add_argument("--execute", action="store_true")
+    s.add_argument("--trial", nargs="*")
     s.set_defaults(f=cmd_experiment)
     s = sub.add_parser("recommend")
     s.add_argument("path")

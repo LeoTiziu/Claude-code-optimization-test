@@ -242,3 +242,10 @@ def test_long_context_scenario_adds_extension_without_changing_denominator(tmp_p
     assert any("extensão de contexto longo até T15" in n and "regressões vs T10=[]" in n for n in res["notes"])
     build = json.loads((Path(r["result_dir"]) / "build.json").read_text(encoding="utf-8"))
     assert build["extension"]["snapshot"] == "T15" and build["extension"]["Q"] == 100
+
+def test_each_request_is_assigned_to_exactly_one_task():
+    import datetime as dt
+    t0 = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
+    starts = [t0, t0 + dt.timedelta(seconds=10), t0 + dt.timedelta(seconds=20)]
+    ev = [t0 + dt.timedelta(seconds=s) for s in (1, 9.999, 10, 10.5, 25)] + [t0 - dt.timedelta(seconds=1), None]
+    assert runner.assign_to_tasks(ev, starts) == [0, 0, 1, 1, 2, None, None]

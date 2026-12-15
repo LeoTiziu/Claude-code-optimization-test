@@ -97,6 +97,18 @@
       "note": "X1 baixo, X2 central; compactação padrão (early_structured inviável sem contexto longo, L02)",
       "z1_tokens": 25000,
       "z2_pct": 25.0
+    },
+    {
+      "run_id": "PILOT-REF",
+      "execution_order": 9,
+      "slug": "dataanalyzer",
+      "config": "reference_no_pack",
+      "x1_tokens": null,
+      "x2_max_turns": null,
+      "c1_policy": "default",
+      "z1_tokens": null,
+      "z2_pct": null,
+      "note": "sem CLAUDE.md de pacote; mede o contexto-base (prompt do sistema, ferramentas, configuração global)"
     }
   ]
 }

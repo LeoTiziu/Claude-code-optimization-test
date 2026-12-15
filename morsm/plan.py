@@ -129,6 +129,10 @@ def pilot_plan() -> list[dict]:
             trials.append({"slug": p, **cfg, "z1_tokens": lv["z1"][1], "z2_pct": lv["z2"][1] * 100})
     order = rng.permutation(len(trials))
     out = [{"run_id": f"PILOT-{k + 1:02d}", "execution_order": k + 1, **trials[i]} for k, i in enumerate(order)]
+    # sonda de referência (L05/L13): sem pacote de contexto, para medir o contexto-base da 1a requisição
+    out.append({"run_id": "PILOT-REF", "execution_order": len(out) + 1, "slug": "dataanalyzer", "config": "reference_no_pack",
+                "x1_tokens": None, "x2_max_turns": None, "c1_policy": "default", "z1_tokens": None, "z2_pct": None,
+                "note": "sem CLAUDE.md de pacote; mede o contexto-base (prompt do sistema, ferramentas, configuração global)"})
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "pilot_plan.json").write_text(json.dumps({"status": "PLANNED (not executed)", "data_class": "pilot", "trials": out}, indent=2,
                                                     ensure_ascii=False), encoding="utf-8", newline="\n")

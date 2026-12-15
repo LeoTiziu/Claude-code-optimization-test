@@ -159,6 +159,20 @@ def _ts(s: str | None):
         return None
 
 
+def assign_to_tasks(event_times: list, starts: list) -> list[int | None]:
+    """Índice da tarefa de cada evento: a última iniciada antes (ou no instante) do evento. Cada evento entra em
+    exatamente uma tarefa; evento anterior à primeira tarefa fica sem tarefa (None). As chamadas são sequenciais."""
+    out = []
+    for t in event_times:
+        k = None
+        if t is not None:
+            for i, s in enumerate(starts):
+                if s <= t:
+                    k = i
+        out.append(k)
+    return out
+
+
 def _snapshot(ws: Path, dest: Path) -> None:
     shutil.copytree(ws, dest, ignore=bench.IGNORE)
 
@@ -240,7 +254,7 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
         windows[tid] = (start, end)
         snap_trees[tid] = snaps / tid
         task_rows.append({"task_id": tid, "returncode": rc, "num_turns": out.get("num_turns"), "is_error": out.get("is_error"),
-                          "duration_ms": out.get("duration_ms"), "start_utc": start.isoformat(timespec="seconds"), "end_utc": end.isoformat(timespec="seconds")})
+                          "duration_ms": out.get("duration_ms"), "start_utc": start.isoformat(timespec="microseconds"), "end_utc": end.isoformat(timespec="microseconds")})
         if rc != 0:
             status = "failed"
             break
@@ -282,11 +296,21 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
     notes = ["execução sem agente: snapshots de árvore fixture"] if fixture else []
     if ext:
         notes.append(f"extensão de contexto longo até {ext['snapshot']}: Q={ext['Q']}, regressões vs T10={ext['regressions_vs_T10']}")
-    # tokens por tarefa pela janela de tempo (só com transcript)
+    # tokens por tarefa: cada requisição entra em exatamente uma tarefa (L17); a soma tem de bater com o total
+    starts = [windows[r["task_id"]][0] for r in task_rows]
+    owner = assign_to_tasks([_ts(x.timestamp) for x in (events or [])], starts)
+    for i, row in enumerate(task_rows):
+        evs = [x for x, k in zip(events or [], owner) if k == i]
+        row["tokens_total"] = (sum(x.total for x in evs) if evs and all(x.total is not None for x in evs) else None)
+        row["n_requests"] = len(evs)
+    if events and usage and usage.get("Y1_total") is not None:
+        per = [r["tokens_total"] for r in task_rows]
+        if None in per or None in owner or sum(per) != usage["Y1_total"]:
+            for r in task_rows:
+                r["tokens_total"] = None
+            notes.append("tokens por tarefa anulados: atribuição não fecha com o total deduplicado")
     for row in task_rows:
         s, e = windows[row["task_id"]]
-        evs = [x for x in (events or []) if _ts(x.timestamp) and s - dt.timedelta(seconds=1) <= _ts(x.timestamp) <= e + dt.timedelta(seconds=1)]
-        row["tokens_total"] = (sum(x.total for x in evs) if evs and all(x.total is not None for x in evs) else None)
         row["tool_calls"] = sum(1 for h in hooks if h.get("event") == "PreToolUse" and h.get("allowed") and (_ts(h.get("ts")) or s) >= s and (_ts(h.get("ts")) or e) <= e)
         row["correct"] = score["tasks_correct_by_stage"].get(row["task_id"])
     res = results.build_result(run, score, usage, compactions, elapsed, task_rows, pack_man, notes)

@@ -30,7 +30,7 @@ def test_experiment_dry_run(capsys, monkeypatch, tmp_path):
     monkeypatch.setattr(cli, "LEDGER", tmp_path / "ledger.jsonl")
     assert cli.main(["experiment", "--phase", "pilot"]) == 0
     out = json.loads(capsys.readouterr().out)
-    assert out["mode"] == "dry_run" and len(out["trials"]) == 8
+    assert out["mode"] == "dry_run" and len(out["trials"]) == 9   # 8 do plano + PILOT-REF
     assert all(t["status"] == "dry_run" and t["n_calls"] == 10 for t in out["trials"])
 
 

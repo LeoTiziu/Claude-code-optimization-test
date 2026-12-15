@@ -49,6 +49,12 @@ def main() -> int:
     rep = {"data_class": "simulated", "decision": "D23", "levels": {"new": lv_new, "old": lv_old},
            "pilot_anchors": anc, "assumptions": optsim.ASSUMPTIONS, "predicted_campaign_cost_tokens": cost,
            "monte_carlo": runs, "sphere_constraint_scan": sphere,
+           "bonferroni_ellipse": {"alpha_joint": optsim.ELLIPSE_ALPHA, "responses": optsim.ELLIPSE_M,
+                                  "k_Q": optsim.ellipse_radius(20, 44), "k_Y1_log": optsim.ellipse_radius(23, 41),
+                                  "best_Q_lower_bound": [(r["cv"], r["variants"]["log_blockx2|bonferroni_ellipse"]["best_Q_lower_bound"]) for r in runs],
+                                  "share_no_feasible_point": {f"cv={r['cv']}|{v}": 1 - s["share_feasible_estimate"]
+                                                              for r in runs for v, s in r["variants"].items() if v.endswith("bonferroni_ellipse")},
+                                  "runs_needed": optsim.ellipse_runs_needed()},
            "caveat": "Verdade de Y1 extrapolada de 8 ensaios (n = 1 por configuração); verdade de Q hipotética. "
                      "Testa o encadeamento ajuste -> superfícies robustas -> otimização, não o efeito real dos fatores."}
     OUT.mkdir(parents=True, exist_ok=True)
@@ -66,6 +72,14 @@ def main() -> int:
                       "share_true_feasible": {f"cv={r['cv']}": {v: round(s["share_true_feasible"], 3) for v, s in r["variants"].items()} for r in runs}},
                      indent=2, ensure_ascii=False, default=float))
     return 0
+
+
+def _feas(s: dict) -> str:
+    """Viabilidade verdadeira entre as réplicas com ponto viável estimado; avisa quando nem todas tiveram ponto viável."""
+    out = f"{_f(100 * s['share_true_feasible'], 0)} %"
+    if s["share_feasible_estimate"] < 1:
+        out += f" (só {_f(100 * s['share_feasible_estimate'], 1)} % das réplicas tiveram ponto viável estimado)"
+    return out
 
 
 def _md(rep: dict) -> str:
@@ -104,12 +118,17 @@ def _md(rep: dict) -> str:
           "| CV do resíduo de Y1 | Modelo de Y1 | Estratégia para Q | Ótimo estimado viável na verdade | P(Q ≥ 95) verdadeira, mediana (p10) | Arrependimento entre os viáveis, mediana (p90) | Erro de previsão de J no ponto escolhido, mediana (p10; p90) | x2 escolhido, mediana | x1 escolhido, mediana | R² de predição de Y1 |",
           "|---|---|---|---|---|---|---|---|---|---|"]
     ymod = {"linear_17": "linear 17", "log_blockx2": "ln + bloco × X2"}
-    names = {"plug_in": "plug-in", "with_parameter_uncertainty": "margem de incerteza dos coeficientes", "reduced_models": "modelos reduzidos"}
+    names = {"plug_in": "plug-in", "with_parameter_uncertainty": "margem de incerteza dos coeficientes", "reduced_models": "modelos reduzidos",
+             "bonferroni_ellipse": "elipse de Bonferroni 95 % (Y1 e Q)"}
     for r in runs:
         for v, s in r["variants"].items():
             ym, qs = v.split("|")
+            if "share_true_feasible" not in s:
+                L.append(f"| {_f(100 * r['cv'], 0)} % | {ymod[ym]} | {names[qs]} | sem ponto viável em "
+                         f"{_f(100 * (1 - s['share_feasible_estimate']), 0)} % das réplicas | — | — | — | — | — | — |")
+                continue
             rg, je = s["regret_pct_among_true_feasible"], s["J_pred_error_pct"]
-            L.append(f"| {_f(100 * r['cv'], 0)} % | {ymod[ym]} | {names[qs]} | {_f(100 * s['share_true_feasible'], 0)} % | "
+            L.append(f"| {_f(100 * r['cv'], 0)} % | {ymod[ym]} | {names[qs]} | {_feas(s)} | "
                      f"{_f(s['true_P_Q_ge_qmin']['median'], 3)} ({_f(s['true_P_Q_ge_qmin']['p10'], 3)}) | "
                      f"{(_f(rg['median'], 1) + ' % (' + _f(rg['p90'], 1) + ' %)') if rg else '—'} | "
                      f"{_f(je['median'], 1)} % ({_f(je['p10'], 1)} %; {_f(je['p90'], 1)} %) | "
@@ -133,13 +152,34 @@ def _md(rep: dict) -> str:
     for s in rep["sphere_constraint_scan"]:
         t = s["true_optimum"]
         for v, st in s["variants"].items():
+            if "share_true_feasible" not in st:
+                continue   # elipse de Bonferroni: sem ponto viável (seção própria)
             rc = st["regret_vs_cube_pct_among_true_feasible"]
             L.append(f"| {'quadrado' if s['rho'] is None else _f(s['rho'], 1)} | {_f(t['x1'])}; {_f(t['x2'])}; {_f(t['J_Mtokens'], 3)} | "
-                     f"{names[v.split('|')[1]]} | {_f(100 * st['share_true_feasible'], 0)} % | "
+                     f"{names[v.split('|')[1]]} | {_feas(st)} | "
                      f"{_f(st['true_P_Q_ge_qmin']['median'], 3)} ({_f(st['true_P_Q_ge_qmin']['p10'], 3)}) | "
                      f"{(_f(rc['median'], 1) + ' % (' + _f(rc['p90'], 1) + ' %)') if rc else '—'} | {_f(st['x1_chosen_median'])} |")
     L += ["", "A violação da restrição de qualidade (L20) acontece ao longo de x2, na fronteira de Q, dentro da esfera; a esfera só "
           "corta o canto de x1. Por isso a restrição esférica não corrige L20 e, com ρ = 1, ainda exclui o ótimo verdadeiro.", ""]
+    el, need = rep["bonferroni_ellipse"], rep["bonferroni_ellipse"]["runs_needed"]
+    L += ["## Elipse de confiança de Bonferroni de 95 % (D26)", "",
+          "Confiança conjunta de 95 % nas duas respostas (Y1 e Q), 97,5 % em cada (Bonferroni). Em cada resposta, o pior caso "
+          "dentro do elipsoide de confiança dos coeficientes, (b − β)ᵀ(XᵀX)(b − β) ≤ p s² F(0,975; p, gl), é x'b ∓ k·ep(x'b) com "
+          "k = √(p F): limite inferior de μQ na restrição de qualidade e limite superior de Y1 no objetivo "
+          "(no modelo ln, limite superior de η em cada ponto, conservador).", "",
+          f"- Raio com 64 corridas: k = {_f(el['k_Q'], 2)} para Q (p = 20, gl = 44) e k = {_f(el['k_Y1_log'], 2)} para ln(Y1) (p = 23, gl = 41).",
+          f"- Resultado (500 réplicas por CV, os dois modelos de Y1): {_f(100 * max(el['share_no_feasible_point'].values()), 0)} % das réplicas "
+          f"não têm nenhum ponto viável; nas demais ({_f(100 * (1 - max(el['share_no_feasible_point'].values())), 0)} %), o ponto escolhido "
+          "é viável na verdade, mas mais caro (tabela do Monte Carlo). Melhor limite inferior de Q "
+          "alcançável na grade (μQ no pior caso − z₀,₉₅ σQ), mediana (p10; p90): "
+          + "; ".join(f"CV {_f(100 * c, 0)} %: {_f(b['median'], 1)} ({_f(b['p10'], 1)}; {_f(b['p90'], 1)})" for c, b in el["best_Q_lower_bound"])
+          + f". Na verdade (hipotética), o melhor valor possível é {_f(need['true_best_lower_bound'], 2)}: sobra só "
+          f"{_f(need['true_best_lower_bound'] - 95, 2)} ponto para a incerteza dos coeficientes.",
+          (f"- Seriam necessárias {need['cad_replicates']} réplicas do CAD ({need['runs']} corridas; k = {_f(need['k'], 2)}) para que "
+           f"algum ponto ficasse viável, e só perto de x2 = {_f(need['first_feasible_x'][1], 2)} (σ de Q conhecido, igual à verdade hipotética)."
+           if need["runs"] else "- Nem 40 réplicas do CAD tornariam a restrição viável."),
+          "", "A elipse garante a restrição para todos os coeficientes compatíveis com os dados, mas com 20 coeficientes o elipsoide é "
+          "largo demais para o orçamento de 64 corridas: com o CAD atual, a regra quase nunca tem ponto viável.", ""]
     return "\n".join(L) + "\n"
 
 

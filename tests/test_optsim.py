@@ -59,6 +59,17 @@ def test_sphere_constraint_is_applied_to_truth_and_estimate():
     assert all(k.startswith("log_blockx2|") for k in r["variants"])
 
 
+def test_bonferroni_ellipse_radius_and_conservatism():
+    from scipy import stats
+    k = optsim.ellipse_radius(20, 44)
+    assert np.isclose(k, np.sqrt(20 * stats.f.ppf(1 - 0.05 / 2, 20, 44))) and k > stats.t.ppf(0.9875, 44)
+    r = optsim.simulate(n_rep=4, cv=0.05, seed=5, n_grid=21, y1_models=("log_blockx2",))
+    el, pi = r["variants"]["log_blockx2|bonferroni_ellipse"], r["variants"]["log_blockx2|plug_in"]
+    assert el["best_Q_lower_bound"]["median"] < pi["best_Q_lower_bound"]["median"]
+    need = optsim.ellipse_runs_needed()
+    assert need["runs"] is None or need["runs"] > 64
+
+
 def test_simulation_is_labeled_and_reproducible():
     r1 = optsim.simulate(n_rep=4, cv=0.05, seed=3, n_grid=21)
     r2 = optsim.simulate(n_rep=4, cv=0.05, seed=3, n_grid=21)

@@ -158,7 +158,8 @@ def choose(muY, varY, muQ, varQ, region=None):
 
 
 Y1_MODELS = ("linear_17", "log_blockx2")
-Q_STRATEGIES = ("plug_in", "with_parameter_uncertainty", "reduced_models")
+Q_STRATEGIES = ("plug_in", "with_parameter_uncertainty", "reduced_models", "bonferroni_ellipse")
+ELLIPSE_ALPHA, ELLIPSE_M = 0.05, 2   # confiança conjunta de 95 % nas duas respostas (Y1 e Q): 97,5 % em cada (Bonferroni)
 VARIANTS = tuple(f"{m}|{q}" for m in Y1_MODELS for q in Q_STRATEGIES)
 ZGRID = [(a, b) for a in (-1.0, 0.0, 1.0) for b in (-1.0, 0.0, 1.0)]   # Z1, Z2 equiprováveis: SZ = diag(2/3, 2/3)
 
@@ -184,6 +185,52 @@ def log_surfaces(beta, sigma2: float, cols, mats: dict, c: float):
     Y = np.array([np.mean([np.exp(mats[c, j, p][:, cols] @ beta + sigma2 / 2) for p in plan.BLOCK_IDS], axis=0)
                   for j in range(len(ZGRID))])
     return Y.mean(axis=0), Y.var(axis=0)
+
+
+def ellipse_radius(p: int, df: int, alpha: float = ELLIPSE_ALPHA, m: int = ELLIPSE_M) -> float:
+    """Raio da elipse (elipsoide) de confiança dos coeficientes, (b - beta)' (X'X) (b - beta) <= p s2 F(1 - alpha/m; p, df):
+    o pior caso de x'beta no elipsoide é x'b -/+ k ep(x'b), com k = sqrt(p F). Bonferroni: alpha/m por resposta."""
+    return float(np.sqrt(p * stats.f.ppf(1 - alpha / m, p, df)))
+
+
+def log_surfaces_upper(beta, cov, sigma2: float, cols, mats: dict, c: float, k: float):
+    """Como log_surfaces, com eta no limite superior da elipse de confiança em cada ponto (limite conservador)."""
+    out = []
+    for j in range(len(ZGRID)):
+        acc = []
+        for p in plan.BLOCK_IDS:
+            M = mats[c, j, p][:, cols]
+            se = np.sqrt(np.einsum("ni,ij,nj->n", M, cov, M))
+            acc.append(np.exp(M @ beta + k * se + sigma2 / 2))
+        out.append(np.mean(acc, axis=0))
+    Y = np.array(out)
+    return Y.mean(axis=0), Y.var(axis=0)
+
+
+def ellipse_runs_needed(n_grid: int = 41, max_reps: int = 40) -> dict:
+    """Quantas réplicas do CAD tornariam viável a restrição de Q com a elipse de Bonferroni, sob a verdade hipotética de Q
+    (sigma conhecido): menor m com max_x [LB_verdade(x) - k(m) sigma sqrt(x'(X'X)^-1 x / m)] >= QMIN."""
+    cad = load_cad()
+    sp = plan.analysis_spec(block_x2=False)
+    Xd = sp.matrix(_data(cad))
+    XtXi = np.linalg.inv(Xd.T @ Xd)
+    X = grid(n_grid)
+    t = ASSUMPTIONS["q_truth"]
+    s = t["sd"]
+    aq = t["z2"] + t["x2:z2"] * X[:, 1]
+    lbt = q_true(X[:, 1], 0.0) - Z95 * np.sqrt(aq ** 2 * SZ[1, 1] + s ** 2)
+    se0 = {c: s * np.sqrt(np.einsum("ni,ij,nj->n", G, XtXi, G)) for c in (-1.0, 1.0)
+           for G in [sp.matrix({"x1": X[:, 0], "x2": X[:, 1], "z1": 0 * X[:, 0], "z2": 0 * X[:, 0], "c": c + 0 * X[:, 0]}
+                               | {k: 0 * X[:, 0] for k in plan.block_columns([])})]}
+    for m in range(1, max_reps + 1):
+        k = ellipse_radius(sp.p, len(Xd) * m - sp.p)
+        for c in (-1.0, 1.0):
+            ok = lbt - k * se0[c] / np.sqrt(m) >= QMIN
+            if ok.any():
+                i = int(np.flatnonzero(ok)[np.argmax((lbt - k * se0[c] / np.sqrt(m))[ok])])
+                return {"cad_replicates": m, "runs": len(Xd) * m, "k": k, "first_feasible_x": X[i].tolist(),
+                        "true_best_lower_bound": float(lbt.max()), "assumption": "sigma de Q conhecido = verdade hipotética"}
+    return {"cad_replicates": None, "runs": None, "true_best_lower_bound": float(lbt.max())}
 
 
 def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: int = 41, lv: dict | None = None,
@@ -239,22 +286,35 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
                 ysurf["linear_17", tag, c] = _surf(robust.from_fit(f.beta, sp, plan.XS, plan.ZS, plan.C, f.sigma2), X, c)
             for tag, f, sp in (("full", fl, spec_log), ("reduced", flr, slr)):
                 ysurf["log_blockx2", tag, c] = log_surfaces(f.beta, f.sigma2, [col_of[t] for t in sp.terms], mats, c)
+        # elipse de confiança de Bonferroni (95 % conjunto): pior caso de Q (limite inferior) e de Y1 (limite superior)
+        kq, ky_lin, ky_log = (ellipse_radius(f.spec.p, f.df_resid) for f in (fq, fy, fl))
+        for c in (-1.0, 1.0):
+            seq = np.sqrt(np.einsum("ni,ij,nj->n", Xg[c], fq.cov_beta, Xg[c]))
+            ysurf["qlow", c] = kq * seq
+            muY, vY = ysurf["linear_17", "full", c]
+            ysurf["linear_17", "ellipse", c] = (muY + ky_lin * np.sqrt(np.einsum("ni,ij,nj->n", Xg[c], fy.cov_beta, Xg[c])), vY)
+            ysurf["log_blockx2", "ellipse", c] = log_surfaces_upper(fl.beta, fl.cov_beta, fl.sigma2, list(range(spec_log.p)), mats, c, ky_log)
         r2 = {"linear_17": fy.diagnostics["R2_pred"], "log_blockx2": fl.diagnostics["R2_pred"]}
         for var in variants:
             ym, qs = var.split("|")
-            tag = "reduced" if qs == "reduced_models" else "full"
-            best = None
+            tag = {"reduced_models": "reduced", "bonferroni_ellipse": "ellipse"}.get(qs, "full")
+            qtag = "reduced" if tag == "reduced" else "full"
+            best, qbound = None, -np.inf
             for c in (-1.0, 1.0):
                 muY, vY = ysurf[ym, tag, c]
-                muQ, vQ = _surf(mq[tag], X, c)
-                vQ = vQ + mq[tag].sigma2
+                muQ, vQ = _surf(mq[qtag], X, c)
+                vQ = vQ + mq[qtag].sigma2
+                if qs == "bonferroni_ellipse":
+                    muQ = muQ - ysurf["qlow", c]
                 if qs == "with_parameter_uncertainty":   # margem: variância do estimador da média de Q na grade
                     vQ = vQ + np.einsum("ni,ij,nj->n", Xg[c], fq.cov_beta, Xg[c])
+                lb = muQ - Z95 * np.sqrt(np.maximum(vQ, 0))
+                qbound = max(qbound, float(lb.max() if region is None else lb[region].max()))
                 k, J, _ = choose(muY, vY, muQ, vQ, region=region)
                 if k is not None and (best is None or J[k] < best[2]):
                     best = (c, k, J[k])
             if best is None:
-                reps[var].append({"feasible_estimate": False})
+                reps[var].append({"feasible_estimate": False, "best_Q_lower_bound": qbound})
                 continue
             c, k, Jhat = best
             _, Jt, gt = tchoice[c]
@@ -262,7 +322,7 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
             reps[var].append({"feasible_estimate": True, "x1": float(X[k, 0]), "x2": float(X[k, 1]), "c": c,
                               "regret_pct": float(100 * (Jt[k] - Jstar) / Jstar), "regret_vs_cube_pct": float(100 * (Jt[k] - Jcube) / Jcube), "true_feasible": bool(gt[k] <= 1e-9),
                               "true_P_Q_ge_qmin": float(stats.norm.sf((QMIN - mqt) / np.sqrt(vqt))),
-                              "J_pred_error_pct": float(100 * (Jhat - Jt[k]) / Jt[k]),
+                              "J_pred_error_pct": float(100 * (Jhat - Jt[k]) / Jt[k]), "best_Q_lower_bound": qbound,
                               "R2_pred_Y1": r2[ym], "R2_pred_Q": fq.diagnostics["R2_pred"]})
         if keep_first and first is None:
             first = {**{k2: v.tolist() for k2, v in data.items()}, "pid": [r["pid"] for r in cad], "Y1_Mtokens": y.tolist(), "Q": q.tolist()}
@@ -299,12 +359,14 @@ def reduce_fit(data, y, spec: ModelSpec, alpha: float = 0.05):
 
 def _summary(reps: list[dict], n_rep: int) -> dict:
     ok = [r for r in reps if r["feasible_estimate"]]
+    lbq = np.array([r["best_Q_lower_bound"] for r in reps])
+    best_lb = {"median": float(np.median(lbq)), "p10": float(np.quantile(lbq, 0.1)), "p90": float(np.quantile(lbq, 0.9))}
     if not ok:
-        return {"share_feasible_estimate": 0.0}
+        return {"share_feasible_estimate": 0.0, "best_Q_lower_bound": best_lb}
     feas = [r for r in ok if r["true_feasible"]]
     reg = np.array([r["regret_pct"] for r in feas])
     p = np.array([r["true_P_Q_ge_qmin"] for r in ok])
-    return {"share_feasible_estimate": len(ok) / n_rep,
+    return {"share_feasible_estimate": len(ok) / n_rep, "best_Q_lower_bound": best_lb,
             "share_true_feasible": len(feas) / len(ok),
             "true_P_Q_ge_qmin": {"median": float(np.median(p)), "p10": float(np.quantile(p, 0.1)), "min": float(p.min())},
             "regret_vs_cube_pct_among_true_feasible": ({"median": float(np.median([r["regret_vs_cube_pct"] for r in feas])),

@@ -192,6 +192,11 @@
       "variants": {
         "linear_17|plug_in": {
           "share_feasible_estimate": 1.0,
+          "best_Q_lower_bound": {
+            "median": 97.01866380183611,
+            "p10": 96.22741888093762,
+            "p90": 97.9253639780495
+          },
           "share_true_feasible": 0.236,
           "true_P_Q_ge_qmin": {
             "median": 0.9292892983866521,
@@ -226,6 +231,11 @@
         },
         "linear_17|with_parameter_uncertainty": {
           "share_feasible_estimate": 1.0,
+          "best_Q_lower_bound": {
+            "median": 96.79424902232844,
+            "p10": 96.00773104297413,
+            "p90": 97.69484964630284
+          },
           "share_true_feasible": 0.318,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -260,6 +270,11 @@
         },
         "linear_17|reduced_models": {
           "share_feasible_estimate": 0.99,
+          "best_Q_lower_bound": {
+            "median": 96.45787162678816,
+            "p10": 95.61190160277307,
+            "p90": 97.52173904949377
+          },
           "share_true_feasible": 0.3616161616161616,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -292,8 +307,52 @@
             "Q_mean": 0.7926162357221336
           }
         },
+        "linear_17|bonferroni_ellipse": {
+          "share_feasible_estimate": 0.01,
+          "best_Q_lower_bound": {
+            "median": 92.64048425404943,
+            "p10": 91.47847255325715,
+            "p90": 93.91122648670573
+          },
+          "share_true_feasible": 1.0,
+          "true_P_Q_ge_qmin": {
+            "median": 0.98108582000687,
+            "p10": 0.98108582000687,
+            "min": 0.98108582000687
+          },
+          "regret_vs_cube_pct_among_true_feasible": {
+            "median": 5.567152854326821,
+            "p90": 6.0715109229511715
+          },
+          "regret_pct_among_true_feasible": {
+            "median": 5.567152854326821,
+            "p90": 6.0715109229511715,
+            "share_below_2pct": 0.0
+          },
+          "x2_chosen": {
+            "median": 0.75,
+            "p10": 0.75,
+            "p90": 0.9600000000000001
+          },
+          "x1_chosen_median": -0.8,
+          "J_pred_error_pct": {
+            "median": 14.200182496780704,
+            "p10": 8.87592823775704,
+            "p90": 15.064705325835977
+          },
+          "chosen_c_share_plus1": 0.4,
+          "R2_pred": {
+            "Y1_mean": 0.9383178895402405,
+            "Q_mean": 0.8671396412257699
+          }
+        },
         "log_blockx2|plug_in": {
           "share_feasible_estimate": 1.0,
+          "best_Q_lower_bound": {
+            "median": 97.01866380183611,
+            "p10": 96.22741888093762,
+            "p90": 97.9253639780495
+          },
           "share_true_feasible": 0.244,
           "true_P_Q_ge_qmin": {
             "median": 0.9292892983866521,
@@ -328,6 +387,11 @@
         },
         "log_blockx2|with_parameter_uncertainty": {
           "share_feasible_estimate": 1.0,
+          "best_Q_lower_bound": {
+            "median": 96.79424902232844,
+            "p10": 96.00773104297413,
+            "p90": 97.69484964630284
+          },
           "share_true_feasible": 0.322,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -362,6 +426,11 @@
         },
         "log_blockx2|reduced_models": {
           "share_feasible_estimate": 0.99,
+          "best_Q_lower_bound": {
+            "median": 96.45787162678816,
+            "p10": 95.61190160277307,
+            "p90": 97.52173904949377
+          },
           "share_true_feasible": 0.3656565656565657,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -392,6 +461,45 @@
           "R2_pred": {
             "Y1_mean": 0.9665294982015085,
             "Q_mean": 0.7926162357221336
+          }
+        },
+        "log_blockx2|bonferroni_ellipse": {
+          "share_feasible_estimate": 0.01,
+          "best_Q_lower_bound": {
+            "median": 92.64048425404943,
+            "p10": 91.47847255325715,
+            "p90": 93.91122648670573
+          },
+          "share_true_feasible": 1.0,
+          "true_P_Q_ge_qmin": {
+            "median": 0.98108582000687,
+            "p10": 0.98108582000687,
+            "min": 0.98108582000687
+          },
+          "regret_vs_cube_pct_among_true_feasible": {
+            "median": 5.567152854326821,
+            "p90": 6.0715109229511715
+          },
+          "regret_pct_among_true_feasible": {
+            "median": 5.567152854326821,
+            "p90": 6.0715109229511715,
+            "share_below_2pct": 0.0
+          },
+          "x2_chosen": {
+            "median": 0.75,
+            "p10": 0.75,
+            "p90": 0.9600000000000001
+          },
+          "x1_chosen_median": -0.6499999999999999,
+          "J_pred_error_pct": {
+            "median": 20.828048024739804,
+            "p10": 15.286325505042136,
+            "p90": 23.301981415868063
+          },
+          "chosen_c_share_plus1": 0.4,
+          "R2_pred": {
+            "Y1_mean": 0.9675849897480455,
+            "Q_mean": 0.8671396412257699
           }
         }
       },
@@ -476,6 +584,11 @@
       "variants": {
         "linear_17|plug_in": {
           "share_feasible_estimate": 1.0,
+          "best_Q_lower_bound": {
+            "median": 97.01866380183611,
+            "p10": 96.22741888093762,
+            "p90": 97.9253639780495
+          },
           "share_true_feasible": 0.342,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -510,6 +623,11 @@
         },
         "linear_17|with_parameter_uncertainty": {
           "share_feasible_estimate": 1.0,
+          "best_Q_lower_bound": {
+            "median": 96.79424902232844,
+            "p10": 96.00773104297413,
+            "p90": 97.69484964630284
+          },
           "share_true_feasible": 0.42,
           "true_P_Q_ge_qmin": {
             "median": 0.9497078755482375,
@@ -544,6 +662,11 @@
         },
         "linear_17|reduced_models": {
           "share_feasible_estimate": 0.99,
+          "best_Q_lower_bound": {
+            "median": 96.45787162678816,
+            "p10": 95.61190160277307,
+            "p90": 97.52173904949377
+          },
           "share_true_feasible": 0.3797979797979798,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -576,8 +699,52 @@
             "Q_mean": 0.7926162357221336
           }
         },
+        "linear_17|bonferroni_ellipse": {
+          "share_feasible_estimate": 0.01,
+          "best_Q_lower_bound": {
+            "median": 92.64048425404943,
+            "p10": 91.47847255325715,
+            "p90": 93.91122648670573
+          },
+          "share_true_feasible": 1.0,
+          "true_P_Q_ge_qmin": {
+            "median": 0.98108582000687,
+            "p10": 0.98108582000687,
+            "min": 0.98108582000687
+          },
+          "regret_vs_cube_pct_among_true_feasible": {
+            "median": 5.567152854326821,
+            "p90": 6.0715109229511715
+          },
+          "regret_pct_among_true_feasible": {
+            "median": 5.567152854326821,
+            "p90": 6.0715109229511715,
+            "share_below_2pct": 0.0
+          },
+          "x2_chosen": {
+            "median": 0.75,
+            "p10": 0.75,
+            "p90": 0.9600000000000001
+          },
+          "x1_chosen_median": -0.75,
+          "J_pred_error_pct": {
+            "median": 21.820526866399366,
+            "p10": 13.187240275483337,
+            "p90": 24.584616226862263
+          },
+          "chosen_c_share_plus1": 0.4,
+          "R2_pred": {
+            "Y1_mean": 0.8514820250526112,
+            "Q_mean": 0.8671396412257699
+          }
+        },
         "log_blockx2|plug_in": {
           "share_feasible_estimate": 1.0,
+          "best_Q_lower_bound": {
+            "median": 97.01866380183611,
+            "p10": 96.22741888093762,
+            "p90": 97.9253639780495
+          },
           "share_true_feasible": 0.352,
           "true_P_Q_ge_qmin": {
             "median": 0.9292892983866521,
@@ -612,6 +779,11 @@
         },
         "log_blockx2|with_parameter_uncertainty": {
           "share_feasible_estimate": 1.0,
+          "best_Q_lower_bound": {
+            "median": 96.79424902232844,
+            "p10": 96.00773104297413,
+            "p90": 97.69484964630284
+          },
           "share_true_feasible": 0.416,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -646,6 +818,11 @@
         },
         "log_blockx2|reduced_models": {
           "share_feasible_estimate": 0.99,
+          "best_Q_lower_bound": {
+            "median": 96.45787162678816,
+            "p10": 95.61190160277307,
+            "p90": 97.52173904949377
+          },
           "share_true_feasible": 0.37575757575757573,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -676,6 +853,45 @@
           "R2_pred": {
             "Y1_mean": 0.8734330307143039,
             "Q_mean": 0.7926162357221336
+          }
+        },
+        "log_blockx2|bonferroni_ellipse": {
+          "share_feasible_estimate": 0.01,
+          "best_Q_lower_bound": {
+            "median": 92.64048425404943,
+            "p10": 91.47847255325715,
+            "p90": 93.91122648670573
+          },
+          "share_true_feasible": 1.0,
+          "true_P_Q_ge_qmin": {
+            "median": 0.98108582000687,
+            "p10": 0.98108582000687,
+            "min": 0.98108582000687
+          },
+          "regret_vs_cube_pct_among_true_feasible": {
+            "median": 5.567152854326821,
+            "p90": 6.0715109229511715
+          },
+          "regret_pct_among_true_feasible": {
+            "median": 5.567152854326821,
+            "p90": 6.0715109229511715,
+            "share_below_2pct": 0.0
+          },
+          "x2_chosen": {
+            "median": 0.75,
+            "p10": 0.75,
+            "p90": 0.9600000000000001
+          },
+          "x1_chosen_median": -0.6499999999999999,
+          "J_pred_error_pct": {
+            "median": 47.22492422408852,
+            "p10": 33.097250667564005,
+            "p90": 53.19817991680701
+          },
+          "chosen_c_share_plus1": 0.4,
+          "R2_pred": {
+            "Y1_mean": 0.8749246054675917,
+            "Q_mean": 0.8671396412257699
           }
         }
       },
@@ -762,6 +978,11 @@
       "variants": {
         "log_blockx2|plug_in": {
           "share_feasible_estimate": 1.0,
+          "best_Q_lower_bound": {
+            "median": 97.01866380183611,
+            "p10": 96.22741888093762,
+            "p90": 97.9253639780495
+          },
           "share_true_feasible": 0.244,
           "true_P_Q_ge_qmin": {
             "median": 0.9292892983866521,
@@ -796,6 +1017,11 @@
         },
         "log_blockx2|with_parameter_uncertainty": {
           "share_feasible_estimate": 1.0,
+          "best_Q_lower_bound": {
+            "median": 96.79424902232844,
+            "p10": 96.00773104297413,
+            "p90": 97.69484964630284
+          },
           "share_true_feasible": 0.322,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -830,6 +1056,11 @@
         },
         "log_blockx2|reduced_models": {
           "share_feasible_estimate": 0.99,
+          "best_Q_lower_bound": {
+            "median": 96.45787162678816,
+            "p10": 95.61190160277307,
+            "p90": 97.52173904949377
+          },
           "share_true_feasible": 0.3656565656565657,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -860,6 +1091,45 @@
           "R2_pred": {
             "Y1_mean": 0.9665294982015085,
             "Q_mean": 0.7926162357221336
+          }
+        },
+        "log_blockx2|bonferroni_ellipse": {
+          "share_feasible_estimate": 0.01,
+          "best_Q_lower_bound": {
+            "median": 92.64048425404943,
+            "p10": 91.47847255325715,
+            "p90": 93.91122648670573
+          },
+          "share_true_feasible": 1.0,
+          "true_P_Q_ge_qmin": {
+            "median": 0.98108582000687,
+            "p10": 0.98108582000687,
+            "min": 0.98108582000687
+          },
+          "regret_vs_cube_pct_among_true_feasible": {
+            "median": 5.567152854326821,
+            "p90": 6.0715109229511715
+          },
+          "regret_pct_among_true_feasible": {
+            "median": 5.567152854326821,
+            "p90": 6.0715109229511715,
+            "share_below_2pct": 0.0
+          },
+          "x2_chosen": {
+            "median": 0.75,
+            "p10": 0.75,
+            "p90": 0.9600000000000001
+          },
+          "x1_chosen_median": -0.6499999999999999,
+          "J_pred_error_pct": {
+            "median": 20.828048024739804,
+            "p10": 15.286325505042136,
+            "p90": 23.301981415868063
+          },
+          "chosen_c_share_plus1": 0.4,
+          "R2_pred": {
+            "Y1_mean": 0.9675849897480455,
+            "Q_mean": 0.8671396412257699
           }
         }
       },
@@ -944,6 +1214,11 @@
       "variants": {
         "log_blockx2|plug_in": {
           "share_feasible_estimate": 0.984,
+          "best_Q_lower_bound": {
+            "median": 96.61679080873525,
+            "p10": 95.67170830155179,
+            "p90": 97.70736444425606
+          },
           "share_true_feasible": 0.23577235772357724,
           "true_P_Q_ge_qmin": {
             "median": 0.9292892983866521,
@@ -978,6 +1253,11 @@
         },
         "log_blockx2|with_parameter_uncertainty": {
           "share_feasible_estimate": 0.97,
+          "best_Q_lower_bound": {
+            "median": 96.39408334914751,
+            "p10": 95.49118487317864,
+            "p90": 97.50493546245393
+          },
           "share_true_feasible": 0.29896907216494845,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -1012,6 +1292,11 @@
         },
         "log_blockx2|reduced_models": {
           "share_feasible_estimate": 0.988,
+          "best_Q_lower_bound": {
+            "median": 96.3182388114817,
+            "p10": 95.59353025685675,
+            "p90": 97.2468315379819
+          },
           "share_true_feasible": 0.37044534412955465,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -1042,6 +1327,14 @@
           "R2_pred": {
             "Y1_mean": 0.9665242811878387,
             "Q_mean": 0.7925925555265196
+          }
+        },
+        "log_blockx2|bonferroni_ellipse": {
+          "share_feasible_estimate": 0.0,
+          "best_Q_lower_bound": {
+            "median": 92.21726281003086,
+            "p10": 91.0220870987606,
+            "p90": 93.53048751572027
           }
         }
       },
@@ -1126,6 +1419,11 @@
       "variants": {
         "log_blockx2|plug_in": {
           "share_feasible_estimate": 0.998,
+          "best_Q_lower_bound": {
+            "median": 96.74171675881206,
+            "p10": 95.86860894096955,
+            "p90": 97.76527793396693
+          },
           "share_true_feasible": 0.23246492985971945,
           "true_P_Q_ge_qmin": {
             "median": 0.9292892983866521,
@@ -1160,6 +1458,11 @@
         },
         "log_blockx2|with_parameter_uncertainty": {
           "share_feasible_estimate": 0.99,
+          "best_Q_lower_bound": {
+            "median": 96.5373529770371,
+            "p10": 95.69217897876456,
+            "p90": 97.5373545056518
+          },
           "share_true_feasible": 0.30303030303030304,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -1194,6 +1497,11 @@
         },
         "log_blockx2|reduced_models": {
           "share_feasible_estimate": 0.99,
+          "best_Q_lower_bound": {
+            "median": 96.37828892193909,
+            "p10": 95.60552732882113,
+            "p90": 97.31545809304062
+          },
           "share_true_feasible": 0.36363636363636365,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -1224,6 +1532,45 @@
           "R2_pred": {
             "Y1_mean": 0.9665294982015085,
             "Q_mean": 0.7926162357221336
+          }
+        },
+        "log_blockx2|bonferroni_ellipse": {
+          "share_feasible_estimate": 0.004,
+          "best_Q_lower_bound": {
+            "median": 92.47851018214106,
+            "p10": 91.32519918226548,
+            "p90": 93.74042370597303
+          },
+          "share_true_feasible": 1.0,
+          "true_P_Q_ge_qmin": {
+            "median": 0.9834532764271722,
+            "p10": 0.9815593112909304,
+            "min": 0.98108582000687
+          },
+          "regret_vs_cube_pct_among_true_feasible": {
+            "median": 5.890577381300398,
+            "p90": 6.149317002879259
+          },
+          "regret_pct_among_true_feasible": {
+            "median": 5.890577381300398,
+            "p90": 6.149317002879259,
+            "share_below_2pct": 0.0
+          },
+          "x2_chosen": {
+            "median": 0.8500000000000001,
+            "p10": 0.77,
+            "p90": 0.9300000000000002
+          },
+          "x1_chosen_median": 0.125,
+          "J_pred_error_pct": {
+            "median": 18.368858796884325,
+            "p10": 16.30880117844281,
+            "p90": 20.428916415325844
+          },
+          "chosen_c_share_plus1": 0.5,
+          "R2_pred": {
+            "Y1_mean": 0.9745466845082777,
+            "Q_mean": 0.8659961645767285
           }
         }
       },
@@ -1308,6 +1655,11 @@
       "variants": {
         "log_blockx2|plug_in": {
           "share_feasible_estimate": 0.998,
+          "best_Q_lower_bound": {
+            "median": 96.82968220943224,
+            "p10": 96.01083714169567,
+            "p90": 97.81397931390345
+          },
           "share_true_feasible": 0.24048096192384769,
           "true_P_Q_ge_qmin": {
             "median": 0.9292892983866521,
@@ -1342,6 +1694,11 @@
         },
         "log_blockx2|with_parameter_uncertainty": {
           "share_feasible_estimate": 0.998,
+          "best_Q_lower_bound": {
+            "median": 96.63821600091055,
+            "p10": 95.81999972945368,
+            "p90": 97.58948776220113
+          },
           "share_true_feasible": 0.3186372745490982,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -1376,6 +1733,11 @@
         },
         "log_blockx2|reduced_models": {
           "share_feasible_estimate": 0.99,
+          "best_Q_lower_bound": {
+            "median": 96.42101156114742,
+            "p10": 95.61177124609107,
+            "p90": 97.34497945937548
+          },
           "share_true_feasible": 0.36363636363636365,
           "true_P_Q_ge_qmin": {
             "median": 0.9404599335306407,
@@ -1406,6 +1768,45 @@
           "R2_pred": {
             "Y1_mean": 0.9665294982015085,
             "Q_mean": 0.7926162357221336
+          }
+        },
+        "log_blockx2|bonferroni_ellipse": {
+          "share_feasible_estimate": 0.008,
+          "best_Q_lower_bound": {
+            "median": 92.58619758254656,
+            "p10": 91.44327701894159,
+            "p90": 93.81734965978028
+          },
+          "share_true_feasible": 1.0,
+          "true_P_Q_ge_qmin": {
+            "median": 0.9819422270173042,
+            "p10": 0.98108582000687,
+            "min": 0.98108582000687
+          },
+          "regret_vs_cube_pct_among_true_feasible": {
+            "median": 5.544817678092705,
+            "p90": 6.014074957380864
+          },
+          "regret_pct_among_true_feasible": {
+            "median": 5.544817678092705,
+            "p90": 6.014074957380864,
+            "share_below_2pct": 0.0
+          },
+          "x2_chosen": {
+            "median": 0.775,
+            "p10": 0.75,
+            "p90": 0.8700000000000001
+          },
+          "x1_chosen_median": 0.07500000000000007,
+          "J_pred_error_pct": {
+            "median": 18.355772936532773,
+            "p10": 15.353408951231927,
+            "p90": 20.9091659813773
+          },
+          "chosen_c_share_plus1": 0.5,
+          "R2_pred": {
+            "Y1_mean": 0.9695474811689817,
+            "Q_mean": 0.8645167803984288
           }
         }
       },
@@ -1467,5 +1868,46 @@
       }
     }
   ],
+  "bonferroni_ellipse": {
+    "alpha_joint": 0.05,
+    "responses": 2,
+    "k_Q": 6.377625917007717,
+    "k_Y1_log": 6.801107354099736,
+    "best_Q_lower_bound": [
+      [
+        0.05,
+        {
+          "median": 92.64048425404943,
+          "p10": 91.47847255325715,
+          "p90": 93.91122648670573
+        }
+      ],
+      [
+        0.1,
+        {
+          "median": 92.64048425404943,
+          "p10": 91.47847255325715,
+          "p90": 93.91122648670573
+        }
+      ]
+    ],
+    "share_no_feasible_point": {
+      "cv=0.05|linear_17|bonferroni_ellipse": 0.99,
+      "cv=0.05|log_blockx2|bonferroni_ellipse": 0.99,
+      "cv=0.1|linear_17|bonferroni_ellipse": 0.99,
+      "cv=0.1|log_blockx2|bonferroni_ellipse": 0.99
+    },
+    "runs_needed": {
+      "cad_replicates": 11,
+      "runs": 704,
+      "k": 5.8799869394340885,
+      "first_feasible_x": [
+        -0.85,
+        0.9500000000000002
+      ],
+      "true_best_lower_bound": 96.14245659366888,
+      "assumption": "sigma de Q conhecido = verdade hipotética"
+    }
+  },
   "caveat": "Verdade de Y1 extrapolada de 8 ensaios (n = 1 por configuração); verdade de Q hipotética. Testa o encadeamento ajuste -> superfícies robustas -> otimização, não o efeito real dos fatores."
 }

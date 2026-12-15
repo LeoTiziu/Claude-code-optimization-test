@@ -27,3 +27,14 @@ def test_manuscript_skeleton_has_no_invented_results_or_references():
     for k in keys:   # DOI da .bib igual ao do ledger
         if ledger[k]["doi"]:
             assert ledger[k]["doi"] in bib
+
+
+def test_generated_literature_cites_only_bib_keys():
+    subprocess.run([sys.executable, str(ROOT / "scripts" / "build_manuscript.py")], check=True, capture_output=True)
+    bib = set(re.findall(r"@\w+\{([^,]+),", (ROOT / "manuscript" / "bibliography" / "references.bib").read_text(encoding="utf-8")))
+    for d in ("english", "portuguese"):
+        for name in ("generated_literature.tex", "generated_gap.tex"):
+            tex = (ROOT / "manuscript" / d / name).read_text(encoding="utf-8")
+            keys = set(re.findall(r"\\cite\{([^}]+)\}", tex))
+            assert keys and keys <= bib, (d, name, keys - bib)
+            assert "[li2026" not in tex and "\\subsection*{Pend" not in tex

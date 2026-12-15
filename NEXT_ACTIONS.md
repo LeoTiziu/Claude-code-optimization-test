@@ -11,15 +11,15 @@ Proposta do piloto para decisão: `reports/pilot_proposal.md` (sugestão: autori
 1. **[usuário]** Isolamento real (L06): iniciar o Docker (e decidir a imagem/credenciais) ou criar usuário do Windows dedicado. Hoje só há workspace fora do repositório + negação de leitura + hook.
 2. **[usuário]** Autorização única do orçamento do piloto: copiar `config/authorizations/pilot.example.json` para `pilot.json`, ajustar os tetos e trocar `authorized` para `true`.
 
-## Locais pendentes (podem avançar sozinhos)
+## Itens locais (estado em 2026-12-14: todos os itens locais executáveis sem o usuário foram concluídos; o restante depende de decisão, acesso ou dados do piloto)
 3. ~~Importar resultados no SQLite~~ **feito** (`morsm.dbimport`, dicionário gerado). Ligado ao CLI: `morsm report --export` (feito).
 4. ~~Monitor de compactação e extensão de contexto longo~~ **feito** (`morsm.compaction`, `morsm.long_context`); T11–T15 integradas ao executor (`TrialSpec(long_context=True)`, fora do denominador de Y3, regressão vs T10 registrada) — feito.
 5. ~~Tabelas T01–T04 e figuras F01–F04~~ **feitas** (`scripts/make_static_artifacts.py`). F02 com conector em cotovelo (feito). Demais figuras F05–F33 dependem de dados reais.
 6. ~~Dashboard~~ **feito** (``dashboard/app.py``, 11 páginas com estado declarado; ``morsm dashboard`` mostra o comando). Páginas analíticas se preenchem quando houver ensaios reais.
 7. ~~Adaptador Codex como interface~~ **feito** (`morsm.adapters`; nenhuma flag do Codex presumida, L07). Pendente: medir o consumo da própria skill no piloto.
 8. ~~Revisão bibliográfica verificável (seção 44)~~ **entregáveis locais feitos**: ledger (28; 26 verificadas; 20 lidas), `search_log.csv` (29 buscas), 20 fichas com trechos conferidos, `literature_database.xlsx`, `literature_clusters.csv` (7 grupos), `literature_review.md` (narrativa, não PRISMA), `research_gap.md`, `.bib` (25 entradas verificadas). Pendentes que dependem do usuário **[usuário]**: busca em Scopus/WoS (acesso institucional); ISBN/edições dos livros RSM e DAE; textos completos de Box & Wilson, Vining & Myers, Myers et al., Derringer & Suich, Deb et al. (acesso pago) para fichas de conteúdo.
-9. ~~Esqueleto do manuscrito~~ **feito** (`scripts/build_manuscript.py`: `manuscript/{english,portuguese}/main.tex` com 27 seções, métodos gerados das fontes, resultados e abstract pendentes, bibliografia vazia até a revisão verificada). Pendente: compilar PDF (pdflatex ausente) e preencher com dados reais.
-10. Protocolo v1 (congelar após o piloto): níveis, X2 (`--max-turns`), mecanismo de contexto (L13), definição de retrabalho (Y5), pesos, margem de não inferioridade.
+9. ~~Esqueleto do manuscrito~~ **feito**, agora com Revisão da literatura e Lacuna gerados de `research/literature` (EN e PT; `\cite` só de chaves verificadas na `.bib`; teste). Pendente **[usuário]**: compilar o PDF exige instalar uma distribuição LaTeX (pdflatex ausente; instalação global não feita sem autorização). Resultados, abstract e declarações dependem de dados reais e dos autores.
+10. **[depois do piloto]** Protocolo v1 (congelar após o piloto): níveis, X2 (`--max-turns`), mecanismo de contexto (L13), definição de retrabalho (Y5), pesos, margem de não inferioridade.
 
 ## Depois do piloto
 11. Recalibrar níveis; revisar o CAD (`morsm plan`); congelar protocolo, testes e critérios; apresentar orçamento da campanha de modelagem e pedir autorização.

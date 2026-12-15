@@ -27,7 +27,7 @@ def test_fichas_quotes_found_on_cited_pages():
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "verify_fichas.py")], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
 
-@pytest.mark.parametrize("doc", ["research_gap.md", "literature_review.md"])
+@pytest.mark.parametrize("doc", ["research_gap.md", "literature_review.md", "research_gap_en.md", "literature_review_en.md"])
 def test_research_gap_cites_only_read_sources_and_claims_no_novelty(doc):
     import re
     gap = (LIT / doc).read_text(encoding="utf-8")
@@ -38,7 +38,7 @@ def test_research_gap_cites_only_read_sources_and_claims_no_novelty(doc):
         assert int(pages) in {c["page"] for c in fichas[key]["claims"]}, (key, pages)
     low = gap.lower()
     for w in ("inédit", "pela primeira vez", "novel", "first to", "nunca foi"):
-        assert w not in low.replace("não afirma ineditismo", "").replace("afirmar ineditismo", "").replace("afirma ineditismo", ""), w
+        assert w not in low.replace("não afirma ineditismo", "").replace("afirmar ineditismo", "").replace("afirma ineditismo", "").replace("claims novelty", "").replace("claim novelty", ""), w
 
 def test_ledger_and_search_log_are_well_formed_csv():
     for name in ("references_ledger.csv", "search_log.csv"):

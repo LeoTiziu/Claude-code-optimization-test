@@ -77,6 +77,38 @@ def methods_fragment(lang: str, x: dict) -> str:
             f"Z1 = {x['z1']['-1']}/{x['z1']['0']}/{x['z1']['+1']} tokens, Z2 = {x['z2']['-1']}/{x['z2']['0']}/{x['z2']['+1']}; níveis provisórios até o piloto.\n")
 
 
+LIT = ROOT / "research" / "literature"
+
+
+def md_to_tex(md: str) -> str:
+    """Converte o rascunho Markdown em LaTeX: [chave] -> \\cite{chave}, (p. N) -> (p.~N), ## -> subsection*.
+    Descarta o título (#) e a seção de pendências internas."""
+    import re
+    out = []
+    skip = False
+    for line in md.splitlines():
+        if line.startswith("# "):
+            continue
+        if line.startswith("## "):
+            skip = line.lower().startswith(("## pendências", "## pending"))
+            if not skip:
+                out.append("\\subsection*{" + line[3:].strip() + "}")
+            continue
+        if skip:
+            continue
+        s = line.replace("\\", "\\textbackslash{}").replace("&", "\\&").replace("%", "\\%").replace("#", "\\#").replace("_", "\\_")
+        s = re.sub(r"\[([a-z0-9]+)\]", r"\\cite{\1}", s)
+        s = re.sub(r"\(p\. (\d+)\)", r"(p.~\1)", s)
+        s = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", s)
+        s = re.sub(r"\*(.+?)\*", r"\\emph{\1}", s)
+        s = re.sub(r"`([^`]+)`", r"\\texttt{\1}", s)
+        s = re.sub(r"^- ", r"\\par\\noindent$\\bullet$ ", s)
+        s = re.sub(r"^(\d+)\. ", r"\\par\\noindent \1. ", s)
+        s = s.replace("×", "$\\times$").replace("≥", "$\\geq$").replace("–", "--")
+        out.append(s)
+    return "% GERADO por scripts/build_manuscript.py a partir de research/literature. Não editar à mão.\n" + "\n".join(out).strip() + "\n"
+
+
 def main_tex(lang: str) -> str:
     title = {"en": "An Adaptive Multi-Objective Robust Optimization Framework for Token-Efficient AI Coding Agents Using Combined-Array Response Surface Methodology",
              "pt": "Um framework adaptativo de otimização multiobjetivo robusta para eficiência de tokens em agentes de programação baseados em inteligência artificial utilizando metodologia de superfície de resposta com arranjos combinados"}[lang]
@@ -86,7 +118,11 @@ def main_tex(lang: str) -> str:
     body = []
     for i, s in enumerate(SECTIONS[lang], 1):
         body.append(f"\\section{{{s}}}")
-        if s in ("Experimental Design", "Planejamento experimental", "Benchmark Characterization", "Caracterização dos benchmarks"):
+        if s in ("Literature Review", "Revisão da literatura"):
+            body.append(r"\input{generated_literature.tex}")
+        elif s in ("Research Gap", "Lacuna de pesquisa"):
+            body.append(r"\input{generated_gap.tex}")
+        elif s in ("Experimental Design", "Planejamento experimental", "Benchmark Characterization", "Caracterização dos benchmarks"):
             body.append(r"\input{generated_methods.tex}" if "Design" in s or "Planejamento" in s else r"\input{../../reports/tables/T01_benchmarks.tex}")
         elif i in DATA_DEPENDENT:
             body.append(pend)
@@ -98,7 +134,7 @@ def main_tex(lang: str) -> str:
     return "\n".join([r"\documentclass[11pt]{article}", r"\usepackage[utf8]{inputenc}", r"\usepackage{booktabs,graphicx,amsmath,xcolor}",
                       r"\newcommand{\pending}[1]{\textcolor{red}{[PENDING] #1}}", f"\\title{{{title}}}", r"\author{\pending{authors}}", r"\begin{document}", r"\maketitle",
                       r"\begin{abstract}" + pend + r"\end{abstract}", *body,
-                      r"\bibliographystyle{plain}", r"% \bibliography{../bibliography/references} -- only verified entries (section 44)", r"\end{document}"]) + "\n"
+                      r"\bibliographystyle{plain}", r"\bibliography{../bibliography/references}", r"\end{document}"]) + "\n"
 
 
 def main() -> int:
@@ -108,6 +144,9 @@ def main() -> int:
         out.mkdir(parents=True, exist_ok=True)
         (out / "main.tex").write_text(main_tex(lang), encoding="utf-8", newline="\n")
         (out / "generated_methods.tex").write_text(methods_fragment(lang, x), encoding="utf-8", newline="\n")
+        suf = "_en" if lang == "en" else ""
+        (out / "generated_literature.tex").write_text(md_to_tex((LIT / f"literature_review{suf}.md").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+        (out / "generated_gap.tex").write_text(md_to_tex((LIT / f"research_gap{suf}.md").read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
     (M / "bibliography").mkdir(exist_ok=True)
     bib = M / "bibliography" / "references.bib"
     if not bib.exists():

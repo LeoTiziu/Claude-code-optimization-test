@@ -1,0 +1,19 @@
+{
+  "final": null,
+  "stages": {
+    "T01": {
+      "readiness": 1,
+      "build_checks": {
+        "build": {
+          "ok": true,
+          "returncode": 0,
+          "stderr": ""
+        },
+        "dist_cli_exists": {
+          "ok": true
+        }
+      }
+    }
+  },
+  "extension": null
+}

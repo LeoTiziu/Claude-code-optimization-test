@@ -10,3 +10,19 @@
 {"kind": "trial_end", "trial_id": "PILOT-05-R1", "ts": "2026-12-15T03:56:02+00:00", "status": "completed", "y1_total": 4400399, "duration_s": 270.69089555740356}
 {"kind": "trial_start", "trial_id": "PILOT-REF-R1", "ts": "2026-12-15T03:56:02+00:00", "session_id": "ebbd8410-8225-5bb6-acdd-76ea0e3e5b8c"}
 {"kind": "trial_end", "trial_id": "PILOT-REF-R1", "ts": "2026-12-15T04:01:01+00:00", "status": "completed", "y1_total": 4175621, "duration_s": 291.37186884880066}
+{"kind": "trial_start", "trial_id": "PILOT-02", "ts": "2026-12-15T04:31:22+00:00", "session_id": "9dcb0041-3389-5ab0-a5a5-00767e546dae"}
+{"kind": "trial_end", "trial_id": "PILOT-02", "ts": "2026-12-15T04:38:39+00:00", "status": "completed", "y1_total": 6076843, "duration_s": 417.57709431648254}
+{"kind": "alert", "trial_id": "PILOT-02", "ts": "2026-12-15T04:38:39+00:00", "reason": "consumo acima do limite por ensaio"}
+{"kind": "trial_start", "trial_id": "PILOT-03", "ts": "2026-12-15T04:38:39+00:00", "session_id": "a4419c12-1f67-566e-a9d8-f8253f539077"}
+{"kind": "trial_end", "trial_id": "PILOT-03", "ts": "2026-12-15T04:45:12+00:00", "status": "completed", "y1_total": 7142643, "duration_s": 375.8954179286957}
+{"kind": "alert", "trial_id": "PILOT-03", "ts": "2026-12-15T04:45:12+00:00", "reason": "consumo acima do limite por ensaio"}
+{"kind": "trial_start", "trial_id": "PILOT-04", "ts": "2026-12-15T04:45:12+00:00", "session_id": "11854685-41a1-500a-9d7d-12e4801360a2"}
+{"kind": "trial_end", "trial_id": "PILOT-04", "ts": "2026-12-15T04:52:14+00:00", "status": "completed", "y1_total": 5281092, "duration_s": 403.26088094711304}
+{"kind": "trial_start", "trial_id": "PILOT-06", "ts": "2026-12-15T04:52:14+00:00", "session_id": "00c92a4b-b969-5f64-9a26-f0fd0a5f335e"}
+{"kind": "trial_end", "trial_id": "PILOT-06", "ts": "2026-12-15T05:01:53+00:00", "status": "completed", "y1_total": 10010125, "duration_s": 556.8806684017181}
+{"kind": "alert", "trial_id": "PILOT-06", "ts": "2026-12-15T05:01:53+00:00", "reason": "consumo acima do limite por ensaio"}
+{"kind": "trial_start", "trial_id": "PILOT-07", "ts": "2026-12-15T05:01:53+00:00", "session_id": "cd1b194a-0036-5889-9f30-334164314a7b"}
+{"kind": "trial_end", "trial_id": "PILOT-07", "ts": "2026-12-15T05:02:48+00:00", "status": "failed", "y1_total": 1441829, "duration_s": 53.37545132637024}
+{"kind": "trial_start", "trial_id": "PILOT-08", "ts": "2026-12-15T05:02:48+00:00", "session_id": "16344740-1c54-535c-b77f-8ce8ae1157ea"}
+{"kind": "trial_end", "trial_id": "PILOT-08", "ts": "2026-12-15T05:10:25+00:00", "status": "completed", "y1_total": 6366173, "duration_s": 440.325820684433}
+{"kind": "alert", "trial_id": "PILOT-08", "ts": "2026-12-15T05:10:25+00:00", "reason": "consumo acima do limite por ensaio"}

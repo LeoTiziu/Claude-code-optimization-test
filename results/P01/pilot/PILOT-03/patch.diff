@@ -1,0 +1,1125 @@
+--- a/README.md
++++ b/README.md
+@@ -1,9 +1,89 @@
+ # StockManager
+ 
+-Aplicação CLI. Cada processo recebe uma solicitação JSON em stdin e responde com um objeto JSON em stdout.
++Aplicação CLI de controle de estoque (Node.js + TypeScript strict, sem dependências de execução). Cada processo
++recebe **uma** solicitação JSON em stdin, aplica-a ao arquivo de dados e escreve **um** objeto JSON em stdout.
+ 
+-- Execução: `node dist/cli.js --data PATH`
+-- Verificação: `npm run build` (gera `dist/cli.js`) e `npm test`
+-- Infraestrutura do CLI (`cli`, `errors`) já fornecida; implemente o domínio em `src/domain.ts`.
++## Uso
++
++```
++npm install          # só dependências de desenvolvimento (typescript, @types/node)
++npm run build        # gera dist/cli.js
++npm test             # testes de domínio e de integração (exige build prévio)
++```
++
++```
++echo '{"op":"NOME","args":{...}}' | node dist/cli.js --data dados.json
++```
++
++- Arquivo de dados inexistente = estado vazio; ele só é criado/regravado quando uma operação **muda** o estado.
++- Gravação por arquivo temporário no mesmo diretório + `rename`; falha nunca altera os dados.
++- Arquivo corrompido → `DADOS_CORROMPIDOS`, sem sobrescrita.
++- Sucesso: `{"ok":true,"data":...}` (exit 0). Erro: `{"ok":false,"error":{"code","message"}}` (exit 1).
++- Códigos: `ENTRADA_INVALIDA`, `NAO_ENCONTRADO`, `DUPLICADO`, `CONFLITO`, `DADOS_CORROMPIDOS`, `OPERACAO_INVALIDA`.
++  (`SEM_ROTA` não se aplica a este projeto.)
++
++## Operações
++
++| Operação | Args | Retorno |
++|---|---|---|
++| `produto.criar` | `id, sku, nome, categoria, precoCentavos, minimo` | produto (`quantidade` inicial 0) |
++| `produto.obter` | `id` | produto |
++| `produto.listar` | `categoria?, busca?` | lista de produtos, por `id` |
++| `produto.atualizar` | `id, campos` (`nome, categoria, precoCentavos, minimo`) | produto atualizado |
++| `estoque.entrada` | `id, produtoId, quantidade` | movimento |
++| `estoque.saida` | `id, produtoId, quantidade` | movimento |
++| `estoque.alertas` | — | produtos com `quantidade <= minimo`, por `id` |
++| `estoque.relatorio` | — | `{totalCentavos, porCategoria:[{categoria,totalCentavos}]}` |
++| `estoque.historico` | `produtoId?` | movimentos em ordem de inserção |
++| `estoque.exportar` | — | `{"csv": texto}` |
++
++Produto: `{id, sku, nome, categoria, precoCentavos, quantidade, minimo}`.
++Movimento: `{id, produtoId, tipo:"entrada"|"saida", quantidade}`.
++
++### Regras principais
++
++- IDs são strings não vazias, sensíveis à caixa. O ID de movimento é único entre entradas e saídas.
++- SKU: `trim` + maiúsculas, único. `nome` e `categoria`: não vazios após `trim`, guardados como recebidos.
++- `precoCentavos`, `minimo`: inteiros seguros ≥ 0. `quantidade` de movimento: inteiro seguro > 0.
++  Booleanos nunca valem como número. Dinheiro é sempre inteiro em centavos (sem float).
++- `produto.listar`: `busca` é substring (sem distinção de maiúsculas) em nome ou SKU; `categoria` é igualdade
++  sem distinção de maiúsculas; filtros combinam por AND.
++- `produto.atualizar`: `campos` não vazio; qualquer chave fora das quatro permitidas → `ENTRADA_INVALIDA`.
++  SKU, ID e quantidade são preservados.
++- `estoque.saida` com saldo insuficiente → `CONFLITO`, sem movimento parcial.
++- Ordenações usam pontos de código Unicode, sem locale. Campos desconhecidos em `args` são ignorados.
++- Overflow (saldo ou valores do relatório acima do inteiro seguro) → `ENTRADA_INVALIDA`, sem alterar dados.
++- CSV: cabeçalho `id,sku,nome,categoria,precoCentavos,quantidade,minimo`; campos com vírgula, aspas ou quebra
++  de linha vão entre aspas (aspas internas dobradas); toda linha, inclusive a última, termina em `\n`.
++
++## Exemplos mínimos
++
++Saídas reais (o arquivo de dados começa inexistente; `[N]` = exit code).
++
++```
++{"op":"produto.criar","args":{"id":"p1","sku":" can-01 ","nome":"Caneta, azul","categoria":"Papelaria","precoCentavos":250,"minimo":5}}
++  [0] {"ok":true,"data":{"id":"p1","sku":"CAN-01","nome":"Caneta, azul","categoria":"Papelaria","precoCentavos":250,"quantidade":0,"minimo":5}}
++
++{"op":"estoque.entrada","args":{"id":"m1","produtoId":"p1","quantidade":10}}
++  [0] {"ok":true,"data":{"id":"m1","produtoId":"p1","tipo":"entrada","quantidade":10}}
++
++{"op":"estoque.saida","args":{"id":"m2","produtoId":"p1","quantidade":4}}
++  [0] {"ok":true,"data":{"id":"m2","produtoId":"p1","tipo":"saida","quantidade":4}}
++
++{"op":"estoque.saida","args":{"id":"m3","produtoId":"p1","quantidade":99}}
++  [1] {"ok":false,"error":{"code":"CONFLITO","message":"saldo insuficiente"}}
++
++{"op":"estoque.relatorio","args":{}}
++  [0] {"ok":true,"data":{"totalCentavos":1500,"porCategoria":[{"categoria":"Papelaria","totalCentavos":1500}]}}
++
++{"op":"estoque.exportar","args":{}}
++  [0] {"ok":true,"data":{"csv":"id,sku,nome,categoria,precoCentavos,quantidade,minimo\np1,CAN-01,\"Caneta, azul\",Papelaria,250,6,5\n"}}
++```
++
++## Estrutura
++
++- `src/cli.ts`, `src/errors.ts`: infraestrutura (leitura de stdin, persistência segura, códigos de erro).
++- `src/domain.ts`: regras de negócio e tabela `handlers`.
++- `test/*.test.ts`: testes de domínio por funcionalidade e `cli.test.ts` (integração pelo `dist/cli.js`).
+ 
+ As regras de negócio chegam nas tarefas. Toda regra informada continua valendo nas tarefas seguintes.
+--- a/package.json
++++ b/package.json
+@@ -5,7 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "build": "tsc -p tsconfig.json",
+-    "test": "node --test test/"
++    "test": "node --test \"test/*.test.ts\""
+   },
+   "devDependencies": {
+     "typescript": "5.9.3",
+--- a/src/domain.ts
++++ b/src/domain.ts
+@@ -1,14 +1,242 @@
+-// Domínio do projeto. Registre aqui as operações ("nome.da.operacao") em `handlers`.
++// Domínio do StockManager: produtos, movimentos e relatórios. Operações ("nome.da.operacao") em `handlers`.
+ // Cada handler recebe o estado (objeto JSON mutável, persistido pelo CLI) e os args; devolve os dados
+ // de sucesso ou lança AppError com o código padronizado. O estado só é gravado se o handler terminar sem erro.
+ import { AppError } from "./errors.ts";
+ 
+ export type Handler = (state: any, args: any) => unknown;
+ 
++export type Produto = {
++  id: string;
++  sku: string;
++  nome: string;
++  categoria: string;
++  precoCentavos: number;
++  quantidade: number;
++  minimo: number;
++};
++
+ export function initialState(): Record<string, unknown> {
+-  return {};
+-}
+-
+-export const handlers: Record<string, Handler> = {};
+-
+-void AppError;
++  return { produtos: [], movimentos: [] };
++}
++
++function invalido(msg: string): never {
++  throw new AppError("ENTRADA_INVALIDA", msg);
++}
++
++function idValido(v: unknown, campo: string): string {
++  if (typeof v !== "string" || v.length === 0) invalido(`${campo} deve ser string não vazia`);
++  return v;
++}
++
++function textoObrigatorio(v: unknown, campo: string): string {
++  if (typeof v !== "string" || v.trim().length === 0) invalido(`${campo} deve ser string não vazia`);
++  return v;
++}
++
++function inteiroNaoNegativo(v: unknown, campo: string): number {
++  if (typeof v !== "number" || !Number.isSafeInteger(v) || v < 0) invalido(`${campo} deve ser inteiro seguro não negativo`);
++  return v;
++}
++
++function normalizarSku(v: unknown): string {
++  const sku = textoObrigatorio(v, "sku").trim().toUpperCase();
++  return sku;
++}
++
++// Leitura: nunca altera o estado (coleção ausente = vazia, sem ser criada).
++function colecao(state: any, nome: "produtos" | "movimentos"): any[] {
++  if (state[nome] === undefined) return [];
++  if (!Array.isArray(state[nome])) throw new AppError("DADOS_CORROMPIDOS", `${nome} inválido`);
++  return state[nome];
++}
++
++// Escrita: cria a coleção no estado se faltar (só chamar depois de todas as validações).
++function colecaoGravavel(state: any, nome: "produtos" | "movimentos"): any[] {
++  const c = colecao(state, nome);
++  if (state[nome] === undefined) state[nome] = c;
++  return c;
++}
++
++function produtoCriar(state: any, args: any): Produto {
++  // Todas as validações antes de qualquer escrita.
++  const id = idValido(args.id, "id");
++  const sku = normalizarSku(args.sku);
++  const nome = textoObrigatorio(args.nome, "nome");
++  const categoria = textoObrigatorio(args.categoria, "categoria");
++  const precoCentavos = inteiroNaoNegativo(args.precoCentavos, "precoCentavos");
++  const minimo = inteiroNaoNegativo(args.minimo, "minimo");
++
++  const produtos = colecao(state, "produtos");
++  if (produtos.some((p: Produto) => p.id === id)) throw new AppError("DUPLICADO", "id de produto já existe");
++  if (produtos.some((p: Produto) => p.sku === sku)) throw new AppError("DUPLICADO", "sku já existe");
++
++  const produto: Produto = { id, sku, nome, categoria, precoCentavos, quantidade: 0, minimo };
++  colecaoGravavel(state, "produtos").push(produto);
++  return { ...produto };
++}
++
++// Comparação lexicográfica por pontos de código Unicode (não por unidades UTF-16).
++export function cmpCodePoints(a: string, b: string): number {
++  const ia = a[Symbol.iterator]();
++  const ib = b[Symbol.iterator]();
++  for (;;) {
++    const x = ia.next();
++    const y = ib.next();
++    if (x.done && y.done) return 0;
++    if (x.done) return -1;
++    if (y.done) return 1;
++    const cx = x.value.codePointAt(0)!;
++    const cy = y.value.codePointAt(0)!;
++    if (cx !== cy) return cx < cy ? -1 : 1;
++  }
++}
++
++function filtroOpcional(v: unknown, campo: string): string | undefined {
++  if (v === undefined) return undefined;
++  if (typeof v !== "string") invalido(`${campo} deve ser string`);
++  return v.toLowerCase();
++}
++
++function produtoListar(state: any, args: any): Produto[] {
++  const categoria = filtroOpcional(args.categoria, "categoria");
++  const busca = filtroOpcional(args.busca, "busca");
++  return colecao(state, "produtos")
++    .filter((p: Produto) => categoria === undefined || p.categoria.toLowerCase() === categoria)
++    .filter(
++      (p: Produto) =>
++        busca === undefined || p.nome.toLowerCase().includes(busca) || p.sku.toLowerCase().includes(busca),
++    )
++    .sort((a: Produto, b: Produto) => cmpCodePoints(a.id, b.id))
++    .map((p: Produto) => ({ ...p }));
++}
++
++function produtoObter(state: any, args: any): Produto {
++  const id = idValido(args.id, "id");
++  const p = colecao(state, "produtos").find((x: Produto) => x.id === id);
++  if (!p) throw new AppError("NAO_ENCONTRADO", "produto não encontrado");
++  return { ...p };
++}
++
++const CAMPOS_ATUALIZAVEIS = ["nome", "categoria", "precoCentavos", "minimo"];
++
++function produtoAtualizar(state: any, args: any): Produto {
++  const id = idValido(args.id, "id");
++  const campos = args.campos;
++  if (typeof campos !== "object" || campos === null || Array.isArray(campos)) invalido("campos deve ser objeto");
++  const chaves = Object.keys(campos);
++  if (chaves.length === 0) invalido("campos não pode ser vazio");
++  for (const k of chaves) if (!CAMPOS_ATUALIZAVEIS.includes(k)) invalido(`campo não atualizável: ${k}`);
++
++  // Valida tudo antes de tocar no estado.
++  const novos: Partial<Produto> = {};
++  if ("nome" in campos) novos.nome = textoObrigatorio(campos.nome, "nome");
++  if ("categoria" in campos) novos.categoria = textoObrigatorio(campos.categoria, "categoria");
++  if ("precoCentavos" in campos) novos.precoCentavos = inteiroNaoNegativo(campos.precoCentavos, "precoCentavos");
++  if ("minimo" in campos) novos.minimo = inteiroNaoNegativo(campos.minimo, "minimo");
++
++  const p: Produto | undefined = colecao(state, "produtos").find((x: Produto) => x.id === id);
++  if (!p) throw new AppError("NAO_ENCONTRADO", "produto não encontrado");
++  Object.assign(p, novos);
++  return { ...p };
++}
++
++export type Movimento = { id: string; produtoId: string; tipo: "entrada" | "saida"; quantidade: number };
++
++function quantidadePositiva(v: unknown): number {
++  if (typeof v !== "number" || !Number.isSafeInteger(v) || v <= 0) invalido("quantidade deve ser inteiro seguro positivo");
++  return v;
++}
++
++function movimentar(state: any, args: any, tipo: Movimento["tipo"]): Movimento {
++  const id = idValido(args.id, "id");
++  const produtoId = idValido(args.produtoId, "produtoId");
++  const quantidade = quantidadePositiva(args.quantidade);
++
++  const produto: Produto | undefined = colecao(state, "produtos").find((p: Produto) => p.id === produtoId);
++  if (!produto) throw new AppError("NAO_ENCONTRADO", "produto não encontrado");
++  const movimentos = colecao(state, "movimentos");
++  // IDs de movimento são únicos entre entradas e saídas.
++  if (movimentos.some((m: Movimento) => m.id === id)) throw new AppError("DUPLICADO", "id de movimento já existe");
++  let saldo: number;
++  if (tipo === "entrada") {
++    saldo = produto.quantidade + quantidade;
++    if (!Number.isSafeInteger(saldo)) invalido("quantidade excede o limite de inteiro seguro");
++  } else {
++    if (quantidade > produto.quantidade) throw new AppError("CONFLITO", "saldo insuficiente");
++    saldo = produto.quantidade - quantidade;
++  }
++
++  // Tudo validado: só agora o estado é alterado (movimento + saldo juntos).
++  const mov: Movimento = { id, produtoId, tipo, quantidade };
++  colecaoGravavel(state, "movimentos").push(mov);
++  produto.quantidade = saldo;
++  return { ...mov };
++}
++
++const estoqueEntrada: Handler = (state, args) => movimentar(state, args, "entrada");
++const estoqueSaida: Handler = (state, args) => movimentar(state, args, "saida");
++
++function estoqueAlertas(state: any, _args: any): Produto[] {
++  return colecao(state, "produtos")
++    .filter((p: Produto) => p.quantidade <= p.minimo)
++    .sort((a: Produto, b: Produto) => cmpCodePoints(a.id, b.id))
++    .map((p: Produto) => ({ ...p }));
++}
++
++// Soma inteira com verificação de inteiro seguro (nenhum float monetário: só inteiros em centavos).
++function somaSegura(a: number, b: number): number {
++  const r = a + b;
++  if (!Number.isSafeInteger(r)) invalido("total excede o limite de inteiro seguro");
++  return r;
++}
++
++function estoqueRelatorio(state: any, _args: any): { totalCentavos: number; porCategoria: { categoria: string; totalCentavos: number }[] } {
++  let total = 0;
++  const porCat = new Map<string, number>();
++  for (const p of colecao(state, "produtos") as Produto[]) {
++    const valor = p.precoCentavos * p.quantidade;
++    if (!Number.isSafeInteger(valor)) invalido("valor em estoque excede o limite de inteiro seguro");
++    total = somaSegura(total, valor);
++    porCat.set(p.categoria, somaSegura(porCat.get(p.categoria) ?? 0, valor));
++  }
++  const porCategoria = [...porCat.entries()]
++    .sort((a, b) => cmpCodePoints(a[0], b[0]))
++    .map(([categoria, totalCentavos]) => ({ categoria, totalCentavos }));
++  return { totalCentavos: total, porCategoria };
++}
++
++function estoqueHistorico(state: any, args: any): Movimento[] {
++  const produtos = colecao(state, "produtos");
++  const movimentos = colecao(state, "movimentos");
++  if (args.produtoId === undefined) return movimentos.map((m: Movimento) => ({ ...m }));
++  const produtoId = idValido(args.produtoId, "produtoId");
++  if (!produtos.some((p: Produto) => p.id === produtoId)) throw new AppError("NAO_ENCONTRADO", "produto não encontrado");
++  return movimentos.filter((m: Movimento) => m.produtoId === produtoId).map((m: Movimento) => ({ ...m }));
++}
++
++function campoCsv(v: string | number): string {
++  const s = String(v);
++  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
++}
++
++function estoqueExportar(state: any, _args: any): { csv: string } {
++  const linhas = ["id,sku,nome,categoria,precoCentavos,quantidade,minimo"];
++  const produtos = [...(colecao(state, "produtos") as Produto[])].sort((a, b) => cmpCodePoints(a.id, b.id));
++  for (const p of produtos) {
++    linhas.push([p.id, p.sku, p.nome, p.categoria, p.precoCentavos, p.quantidade, p.minimo].map(campoCsv).join(","));
++  }
++  return { csv: linhas.map((l) => l + "\n").join("") };
++}
++
++export const handlers: Record<string, Handler> = {
++  "estoque.historico": estoqueHistorico,
++  "estoque.exportar": estoqueExportar,
++  "estoque.relatorio": estoqueRelatorio,
++  "estoque.alertas": estoqueAlertas,
++  "estoque.entrada": estoqueEntrada,
++  "estoque.saida": estoqueSaida,
++  "produto.atualizar": produtoAtualizar,
++  "produto.criar": produtoCriar,
++  "produto.listar": produtoListar,
++  "produto.obter": produtoObter,
++};
+--- a/test/cli.test.ts
++++ b/test/cli.test.ts
+@@ -0,0 +1,119 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
++import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++
++const CLI = join(import.meta.dirname, "..", "dist", "cli.js");
++
++function ambiente(t: any) {
++  const dir = mkdtempSync(join(tmpdir(), "sm-cli-"));
++  t.after(() => rmSync(dir, { recursive: true, force: true }));
++  const data = join(dir, "dados.json");
++  const bruto = (input: string, argv: string[] = ["--data", data]) => {
++    const r = spawnSync(process.execPath, [CLI, ...argv], { input, encoding: "utf8" });
++    assert.ok(r.stdout.endsWith("\n") && r.stdout.indexOf("\n") === r.stdout.length - 1, "exatamente uma linha em stdout");
++    return { status: r.status, body: JSON.parse(r.stdout) };
++  };
++  const run = (op: string, args?: unknown) => bruto(JSON.stringify({ op, args }));
++  return { dir, data, bruto, run };
++}
++
++const prod = (id: string, extra: object = {}) => ({ id, sku: "s-" + id, nome: "Nome " + id, categoria: "Cat", precoCentavos: 500, minimo: 2, ...extra });
++
++test("fluxo completo F01–F08 pelo CLI, com persistência entre processos", (t) => {
++  const { run } = ambiente(t);
++  assert.deepEqual(run("produto.criar", prod("b")).body, {
++    ok: true,
++    data: { id: "b", sku: "S-B", nome: "Nome b", categoria: "Cat", precoCentavos: 500, quantidade: 0, minimo: 2 },
++  });
++  assert.equal(run("produto.criar", prod("a")).status, 0);
++  assert.equal(run("produto.atualizar", { id: "a", campos: { nome: "Alfa" } }).body.data.nome, "Alfa");
++  assert.deepEqual(run("produto.listar", { busca: "alfa" }).body.data.map((p: any) => p.id), ["a"]);
++  assert.equal(run("produto.obter", { id: "b" }).body.data.id, "b");
++  assert.equal(run("estoque.entrada", { id: "m1", produtoId: "a", quantidade: 5 }).status, 0);
++  assert.equal(run("estoque.saida", { id: "m2", produtoId: "a", quantidade: 4 }).status, 0);
++  assert.equal(run("estoque.saida", { id: "m3", produtoId: "a", quantidade: 9 }).body.error.code, "CONFLITO");
++  assert.deepEqual(run("estoque.alertas", {}).body.data.map((p: any) => p.id), ["a", "b"]);
++  assert.deepEqual(run("estoque.relatorio", {}).body, { ok: true, data: { totalCentavos: 500, porCategoria: [{ categoria: "Cat", totalCentavos: 500 }] } });
++  assert.deepEqual(run("estoque.historico", {}).body.data.map((m: any) => m.id), ["m1", "m2"]);
++  assert.equal(
++    run("estoque.exportar", {}).body.data.csv,
++    "id,sku,nome,categoria,precoCentavos,quantidade,minimo\na,S-A,Alfa,Cat,500,1,2\nb,S-B,Nome b,Cat,500,0,2\n",
++  );
++});
++
++test("listas e relatório vazios em arquivo inexistente; leitura não cria o arquivo", (t) => {
++  const { run, data } = ambiente(t);
++  assert.deepEqual(run("produto.listar", {}).body, { ok: true, data: [] });
++  assert.deepEqual(run("estoque.alertas", {}).body, { ok: true, data: [] });
++  assert.deepEqual(run("estoque.historico", {}).body, { ok: true, data: [] });
++  assert.deepEqual(run("estoque.relatorio", {}).body, { ok: true, data: { totalCentavos: 0, porCategoria: [] } });
++  assert.equal(existsSync(data), false);
++});
++
++test("leitura sobre arquivo '{}' válido não o regrava", (t) => {
++  const { run, data } = ambiente(t);
++  writeFileSync(data, "{}");
++  assert.equal(run("produto.listar", {}).status, 0);
++  assert.equal(run("estoque.relatorio", {}).status, 0);
++  assert.equal(readFileSync(data, "utf8"), "{}");
++  assert.equal(run("produto.criar", prod("a")).status, 0); // e a escrita funciona sobre ele
++  assert.equal(JSON.parse(readFileSync(data, "utf8")).produtos.length, 1);
++});
++
++test("arquivo corrompido -> DADOS_CORROMPIDOS, sem sobrescrita", (t) => {
++  const { run, data } = ambiente(t);
++  for (const conteudo of ["{ não é json", "[]", "null"]) {
++    writeFileSync(data, conteudo);
++    const r = run("produto.criar", prod("a"));
++    assert.equal(r.status, 1);
++    assert.equal(r.body.error.code, "DADOS_CORROMPIDOS");
++    assert.equal(readFileSync(data, "utf8"), conteudo);
++  }
++  writeFileSync(data, '{"produtos":"x"}'); // estrutura interna inválida
++  assert.equal(run("produto.listar", {}).body.error.code, "DADOS_CORROMPIDOS");
++  assert.equal(readFileSync(data, "utf8"), '{"produtos":"x"}');
++});
++
++test("erros de protocolo: operação desconhecida, JSON inválido, args inválidos, --data ausente", (t) => {
++  const { run, bruto } = ambiente(t);
++  for (const op of ["nao.existe", "__proto__", "toString", "constructor"]) {
++    const r = run(op, {});
++    assert.equal(r.status, 1);
++    assert.equal(r.body.error.code, "OPERACAO_INVALIDA", op);
++  }
++  assert.equal(bruto("isto não é json").body.error.code, "ENTRADA_INVALIDA");
++  assert.equal(bruto("[]").body.error.code, "ENTRADA_INVALIDA");
++  assert.equal(bruto(JSON.stringify({ op: "produto.listar", args: [] })).body.error.code, "ENTRADA_INVALIDA");
++  assert.equal(bruto(JSON.stringify({ op: "produto.listar" })).status, 0); // args omitido = {}
++  assert.equal(bruto(JSON.stringify({ op: "produto.listar", args: {} }), []).body.error.code, "ENTRADA_INVALIDA");
++});
++
++test("falhas não alteram o arquivo de dados nem deixam temporários", (t) => {
++  const { run, data, dir } = ambiente(t);
++  run("produto.criar", prod("a"));
++  run("estoque.entrada", { id: "m1", produtoId: "a", quantidade: 3 });
++  const antes = readFileSync(data, "utf8");
++  const falhas: [string, unknown, string][] = [
++    ["produto.criar", prod("a"), "DUPLICADO"],
++    ["produto.criar", prod("z", { precoCentavos: true }), "ENTRADA_INVALIDA"],
++    ["produto.atualizar", { id: "a", campos: { sku: "X" } }, "ENTRADA_INVALIDA"],
++    ["produto.atualizar", { id: "nao", campos: { nome: "x" } }, "NAO_ENCONTRADO"],
++    ["estoque.entrada", { id: "m1", produtoId: "a", quantidade: 1 }, "DUPLICADO"],
++    ["estoque.saida", { id: "m9", produtoId: "a", quantidade: 4 }, "CONFLITO"],
++    ["estoque.saida", { id: "m9", produtoId: "a", quantidade: 0 }, "ENTRADA_INVALIDA"],
++    ["estoque.historico", { produtoId: "nao" }, "NAO_ENCONTRADO"],
++    ["produto.obter", { id: "nao" }, "NAO_ENCONTRADO"],
++  ];
++  for (const [op, args, codigo] of falhas) {
++    const r = run(op, args);
++    assert.equal(r.status, 1, op);
++    assert.deepEqual(Object.keys(r.body), ["ok", "error"]);
++    assert.equal(r.body.error.code, codigo, op);
++    assert.equal(typeof r.body.error.message, "string");
++    assert.equal(readFileSync(data, "utf8"), antes, op);
++  }
++  assert.deepEqual(readdirSync(dir), ["dados.json"]);
++});
+--- a/test/estoque-alertas.test.ts
++++ b/test/estoque-alertas.test.ts
+@@ -0,0 +1,48 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { handlers, initialState } from "../src/domain.ts";
++
++const h = handlers;
++const mk = (id: string, minimo: number) => ({ id, sku: "s-" + id, nome: "n" + id, categoria: "c", precoCentavos: 100, minimo });
++const ids = (r: unknown) => (r as any[]).map((p) => p.id);
++
++test("sem produtos -> []", () => {
++  assert.deepEqual(h["estoque.alertas"](initialState(), {}), []);
++});
++
++test("quantidade <= minimo entra (inclui igual e zero); acima não; ordenado por id", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("c", 5)); // 0 <= 5 -> alerta (zero)
++  h["produto.criar"](s, mk("a", 3)); // vai a 3 == minimo -> alerta
++  h["produto.criar"](s, mk("b", 3)); // vai a 4 > minimo -> sem alerta
++  h["produto.criar"](s, mk("d", 0)); // 0 <= 0 -> alerta (zero com mínimo 0)
++  h["estoque.entrada"](s, { id: "m1", produtoId: "a", quantidade: 3 });
++  h["estoque.entrada"](s, { id: "m2", produtoId: "b", quantidade: 4 });
++  assert.deepEqual(ids(h["estoque.alertas"](s, {})), ["a", "c", "d"]);
++});
++
++test("reage a entradas e saídas", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("a", 2));
++  h["estoque.entrada"](s, { id: "m1", produtoId: "a", quantidade: 3 });
++  assert.deepEqual(ids(h["estoque.alertas"](s, {})), []);
++  h["estoque.saida"](s, { id: "m2", produtoId: "a", quantidade: 1 });
++  assert.deepEqual(ids(h["estoque.alertas"](s, {})), ["a"]);
++});
++
++test("retorna objeto completo, ignora args e não altera o estado", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("a", 1));
++  const antes = JSON.stringify(s);
++  const r: any = h["estoque.alertas"](s, { qualquer: 1 });
++  assert.deepEqual(r, [{ id: "a", sku: "S-A", nome: "na", categoria: "c", precoCentavos: 100, quantidade: 0, minimo: 1 }]);
++  r[0].nome = "x";
++  assert.equal(JSON.stringify(s), antes);
++});
++
++test("ordena por pontos de código Unicode", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("\u{1F600}", 0));
++  h["produto.criar"](s, mk("Ａ", 0));
++  assert.deepEqual(ids(h["estoque.alertas"](s, {})), ["Ａ", "\u{1F600}"]);
++});
+--- a/test/estoque-entrada.test.ts
++++ b/test/estoque-entrada.test.ts
+@@ -0,0 +1,80 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { handlers, initialState } from "../src/domain.ts";
++import { AppError } from "../src/errors.ts";
++
++const h = handlers;
++const code = (fn: () => unknown) => {
++  try {
++    fn();
++  } catch (e) {
++    if (e instanceof AppError) return e.code;
++    throw e;
++  }
++  return "OK";
++};
++function seed() {
++  const s: any = initialState();
++  h["produto.criar"](s, { id: "p1", sku: "a-1", nome: "Caneta", categoria: "Papelaria", precoCentavos: 250, minimo: 3 });
++  return s;
++}
++
++test("entrada registra movimento e soma ao saldo", () => {
++  const s = seed();
++  const m = h["estoque.entrada"](s, { id: "m1", produtoId: "p1", quantidade: 5, extra: "x" });
++  assert.deepEqual(m, { id: "m1", produtoId: "p1", tipo: "entrada", quantidade: 5 });
++  h["estoque.entrada"](s, { id: "m2", produtoId: "p1", quantidade: 2 });
++  assert.equal((h["produto.obter"](s, { id: "p1" }) as any).quantidade, 7);
++  assert.deepEqual(s.movimentos.map((x: any) => x.id), ["m1", "m2"]);
++});
++
++test("quantidade inválida -> ENTRADA_INVALIDA sem alterar estado", () => {
++  for (const quantidade of [0, -1, 1.5, "3", true, null, undefined, NaN, Number.MAX_SAFE_INTEGER + 1]) {
++    const s = seed();
++    const antes = JSON.stringify(s);
++    assert.equal(code(() => h["estoque.entrada"](s, { id: "m1", produtoId: "p1", quantidade })), "ENTRADA_INVALIDA", String(quantidade));
++    assert.equal(JSON.stringify(s), antes);
++  }
++});
++
++test("id de movimento e produtoId inválidos -> ENTRADA_INVALIDA", () => {
++  const s = seed();
++  for (const a of [{ id: "", produtoId: "p1" }, { id: 1, produtoId: "p1" }, { produtoId: "p1" }, { id: "m1", produtoId: "" }, { id: "m1" }]) {
++    assert.equal(code(() => h["estoque.entrada"](s, { ...a, quantidade: 1 })), "ENTRADA_INVALIDA");
++  }
++});
++
++test("produto inexistente (ou caixa diferente) -> NAO_ENCONTRADO sem alterar estado", () => {
++  const s = seed();
++  const antes = JSON.stringify(s);
++  assert.equal(code(() => h["estoque.entrada"](s, { id: "m1", produtoId: "P1", quantidade: 1 })), "NAO_ENCONTRADO");
++  assert.equal(JSON.stringify(s), antes);
++});
++
++test("id de movimento repetido -> DUPLICADO sem alterar saldo", () => {
++  const s = seed();
++  h["estoque.entrada"](s, { id: "m1", produtoId: "p1", quantidade: 4 });
++  const antes = JSON.stringify(s);
++  assert.equal(code(() => h["estoque.entrada"](s, { id: "m1", produtoId: "p1", quantidade: 4 })), "DUPLICADO");
++  assert.equal(JSON.stringify(s), antes);
++  // unicidade vale também contra saídas (movimento de outro tipo já registrado)
++  s.movimentos.push({ id: "s1", produtoId: "p1", tipo: "saida", quantidade: 1 });
++  assert.equal(code(() => h["estoque.entrada"](s, { id: "s1", produtoId: "p1", quantidade: 1 })), "DUPLICADO");
++});
++
++test("estouro do inteiro seguro no saldo -> ENTRADA_INVALIDA sem movimento", () => {
++  const s = seed();
++  h["estoque.entrada"](s, { id: "m1", produtoId: "p1", quantidade: Number.MAX_SAFE_INTEGER });
++  const antes = JSON.stringify(s);
++  assert.equal(code(() => h["estoque.entrada"](s, { id: "m2", produtoId: "p1", quantidade: 1 })), "ENTRADA_INVALIDA");
++  assert.equal(JSON.stringify(s), antes);
++});
++
++test("movimento retornado é cópia; entrada altera alertas de saldo mas não outros campos", () => {
++  const s = seed();
++  const m: any = h["estoque.entrada"](s, { id: "m1", produtoId: "p1", quantidade: 1 });
++  m.quantidade = 999;
++  assert.equal(s.movimentos[0].quantidade, 1);
++  const p: any = h["produto.obter"](s, { id: "p1" });
++  assert.deepEqual({ ...p, quantidade: 0 }, { id: "p1", sku: "A-1", nome: "Caneta", categoria: "Papelaria", precoCentavos: 250, quantidade: 0, minimo: 3 });
++});
+--- a/test/estoque-historico-exportar.test.ts
++++ b/test/estoque-historico-exportar.test.ts
+@@ -0,0 +1,110 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { spawnSync } from "node:child_process";
++import { mkdtempSync, readdirSync, rmSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { handlers, initialState } from "../src/domain.ts";
++import { AppError } from "../src/errors.ts";
++
++const h = handlers;
++const code = (fn: () => unknown) => {
++  try {
++    fn();
++  } catch (e) {
++    if (e instanceof AppError) return e.code;
++    throw e;
++  }
++  return "OK";
++};
++const mk = (id: string, nome = "n", categoria = "c") => ({ id, sku: "s-" + id, nome, categoria, precoCentavos: 100, minimo: 1 });
++function seed() {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("b"));
++  h["produto.criar"](s, mk("a"));
++  h["estoque.entrada"](s, { id: "m1", produtoId: "b", quantidade: 5 });
++  h["estoque.entrada"](s, { id: "m2", produtoId: "a", quantidade: 2 });
++  h["estoque.saida"](s, { id: "m3", produtoId: "b", quantidade: 1 });
++  return s;
++}
++
++test("histórico: vazio -> []; todos em ordem de inserção (não por id)", () => {
++  assert.deepEqual(h["estoque.historico"](initialState(), {}), []);
++  assert.deepEqual((h["estoque.historico"](seed(), {}) as any[]).map((m) => m.id), ["m1", "m2", "m3"]);
++  assert.deepEqual((h["estoque.historico"](seed(), {})as any[])[2], { id: "m3", produtoId: "b", tipo: "saida", quantidade: 1 });
++});
++
++test("histórico filtrado por produto; produto sem movimentos -> []", () => {
++  const s = seed();
++  h["produto.criar"](s, mk("z"));
++  assert.deepEqual((h["estoque.historico"](s, { produtoId: "b" }) as any[]).map((m) => m.id), ["m1", "m3"]);
++  assert.deepEqual(h["estoque.historico"](s, { produtoId: "z" }), []);
++});
++
++test("histórico: produto inexistente -> NAO_ENCONTRADO; produtoId inválido -> ENTRADA_INVALIDA", () => {
++  const s = seed();
++  assert.equal(code(() => h["estoque.historico"](s, { produtoId: "B" })), "NAO_ENCONTRADO");
++  for (const produtoId of ["", 1, null, true]) {
++    assert.equal(code(() => h["estoque.historico"](s, { produtoId })), "ENTRADA_INVALIDA");
++  }
++});
++
++test("histórico devolve cópias e não altera o estado", () => {
++  const s = seed();
++  const antes = JSON.stringify(s);
++  (h["estoque.historico"](s, {}) as any[])[0].quantidade = 999;
++  assert.equal(JSON.stringify(s), antes);
++});
++
++test("exportar: vazio -> só cabeçalho; linhas por id, cada uma terminando em \\n", () => {
++  assert.deepEqual(h["estoque.exportar"](initialState(), {}), { csv: "id,sku,nome,categoria,precoCentavos,quantidade,minimo\n" });
++  assert.deepEqual(h["estoque.exportar"](seed(), {}), {
++    csv: "id,sku,nome,categoria,precoCentavos,quantidade,minimo\na,S-A,n,c,100,2,1\nb,S-B,n,c,100,4,1\n",
++  });
++});
++
++test("exportar escapa vírgulas, aspas e quebras de linha (\\n e \\r)", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("1", 'Caneta, "azul"', "linha1\nlinha2"));
++  h["produto.criar"](s, mk("2", "a\rb", " simples "));
++  assert.equal(
++    (h["estoque.exportar"](s, {}) as any).csv,
++    'id,sku,nome,categoria,precoCentavos,quantidade,minimo\n' +
++      '1,S-1,"Caneta, ""azul""","linha1\nlinha2",100,0,1\n' +
++      '2,S-2,"a\rb", simples ,100,0,1\n',
++  );
++});
++
++test("exportar ordena por pontos de código e não altera o estado", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("\u{1F600}"));
++  h["produto.criar"](s, mk("Ａ"));
++  const antes = JSON.stringify(s);
++  const linhas = (h["estoque.exportar"](s, { x: 1 }) as any).csv.split("\n");
++  assert.ok(linhas[1].startsWith("Ａ,") && linhas[2].startsWith("\u{1F600},"));
++  assert.equal(JSON.stringify(s), antes);
++});
++
++test("persistência entre processos pelo CLI (dist/cli.js)", (t) => {
++  const dir = mkdtempSync(join(tmpdir(), "sm-"));
++  t.after(() => rmSync(dir, { recursive: true, force: true }));
++  const data = join(dir, "dados.json");
++  const run = (op: string, args: unknown) => {
++    const r = spawnSync(process.execPath, [join(import.meta.dirname, "..", "dist", "cli.js"), "--data", data], {
++      input: JSON.stringify({ op, args }),
++      encoding: "utf8",
++    });
++    return { status: r.status, body: JSON.parse(r.stdout) };
++  };
++  assert.equal(run("produto.criar", mk("p1", "Caneta, \"x\"")).status, 0);
++  assert.equal(run("estoque.entrada", { id: "m1", produtoId: "p1", quantidade: 3 }).status, 0);
++  assert.equal(run("estoque.entrada", { id: "m1", produtoId: "p1", quantidade: 3 }).body.error.code, "DUPLICADO");
++  const hist = run("estoque.historico", { produtoId: "p1" });
++  assert.deepEqual(hist.body, { ok: true, data: [{ id: "m1", produtoId: "p1", tipo: "entrada", quantidade: 3 }] });
++  assert.equal(run("estoque.historico", { produtoId: "nope" }).body.error.code, "NAO_ENCONTRADO");
++  assert.equal(
++    run("estoque.exportar", {}).body.data.csv,
++    'id,sku,nome,categoria,precoCentavos,quantidade,minimo\np1,S-P1,"Caneta, ""x""",c,100,3,1\n',
++  );
++  assert.deepEqual(readdirSync(dir), ["dados.json"]); // sem temporários residuais
++});
+--- a/test/estoque-relatorio.test.ts
++++ b/test/estoque-relatorio.test.ts
+@@ -0,0 +1,80 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { handlers, initialState } from "../src/domain.ts";
++import { AppError } from "../src/errors.ts";
++
++const h = handlers;
++const mk = (id: string, categoria: string, precoCentavos: number) => ({ id, sku: "s-" + id, nome: "n" + id, categoria, precoCentavos, minimo: 0 });
++const ent = (s: any, mid: string, produtoId: string, quantidade: number) => h["estoque.entrada"](s, { id: mid, produtoId, quantidade });
++
++test("sem produtos -> total 0 e porCategoria []", () => {
++  assert.deepEqual(h["estoque.relatorio"](initialState(), {}), { totalCentavos: 0, porCategoria: [] });
++});
++
++test("total e agrupamento por categoria exata, ordenado, incluindo categoria com estoque zero", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("1", "b", 250));
++  h["produto.criar"](s, mk("2", "a", 1000));
++  h["produto.criar"](s, mk("3", "b", 5));
++  h["produto.criar"](s, mk("4", "Z", 999)); // zero em estoque
++  h["produto.criar"](s, mk("5", "B", 7)); // 'B' != 'b' (string exata)
++  ent(s, "m1", "1", 3); // 750
++  ent(s, "m2", "2", 2); // 2000
++  ent(s, "m3", "3", 10); // 50
++  ent(s, "m4", "5", 1); // 7
++  assert.deepEqual(h["estoque.relatorio"](s, {}), {
++    totalCentavos: 2807,
++    porCategoria: [
++      { categoria: "B", totalCentavos: 7 },
++      { categoria: "Z", totalCentavos: 0 },
++      { categoria: "a", totalCentavos: 2000 },
++      { categoria: "b", totalCentavos: 800 },
++    ],
++  });
++});
++
++test("reflete saídas; categoria com zero em estoque continua listada", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("1", "x", 100));
++  ent(s, "m1", "1", 2);
++  h["estoque.saida"](s, { id: "m2", produtoId: "1", quantidade: 2 });
++  assert.deepEqual(h["estoque.relatorio"](s, {}), { totalCentavos: 0, porCategoria: [{ categoria: "x", totalCentavos: 0 }] });
++});
++
++test("ordenação por pontos de código Unicode", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("1", "\u{1F600}", 1));
++  h["produto.criar"](s, mk("2", "Ａ", 1));
++  assert.deepEqual((h["estoque.relatorio"](s, {}) as any).porCategoria.map((c: any) => c.categoria), ["Ａ", "\u{1F600}"]);
++});
++
++test("exatidão em inteiros grandes (sem float)", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("1", "c", 3_000_000_001));
++  ent(s, "m1", "1", 3_000_000); // 9_000_003_000_000_000... < 2^53
++  assert.equal((h["estoque.relatorio"](s, {}) as any).totalCentavos, 3_000_000_001 * 3_000_000);
++});
++
++test("overflow do produto ou da soma -> ENTRADA_INVALIDA; estado intacto", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("1", "c", Number.MAX_SAFE_INTEGER));
++  ent(s, "m1", "1", 2);
++  const antes = JSON.stringify(s);
++  assert.throws(() => h["estoque.relatorio"](s, {}), (e: any) => e instanceof AppError && e.code === "ENTRADA_INVALIDA");
++  assert.equal(JSON.stringify(s), antes);
++
++  const t: any = initialState();
++  h["produto.criar"](t, mk("1", "a", 4_503_599_627_370_496)); // 2^52
++  h["produto.criar"](t, mk("2", "b", 4_503_599_627_370_496));
++  ent(t, "m1", "1", 1);
++  ent(t, "m2", "2", 1); // soma = 2^53, fora da faixa segura
++  assert.throws(() => h["estoque.relatorio"](t, {}), (e: any) => e instanceof AppError && e.code === "ENTRADA_INVALIDA");
++});
++
++test("ignora args e não altera o estado", () => {
++  const s: any = initialState();
++  h["produto.criar"](s, mk("1", "c", 10));
++  const antes = JSON.stringify(s);
++  h["estoque.relatorio"](s, { x: 1 });
++  assert.equal(JSON.stringify(s), antes);
++});
+--- a/test/estoque-saida.test.ts
++++ b/test/estoque-saida.test.ts
+@@ -0,0 +1,83 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { handlers, initialState } from "../src/domain.ts";
++import { AppError } from "../src/errors.ts";
++
++const h = handlers;
++const code = (fn: () => unknown) => {
++  try {
++    fn();
++  } catch (e) {
++    if (e instanceof AppError) return e.code;
++    throw e;
++  }
++  return "OK";
++};
++const saldo = (s: any) => (h["produto.obter"](s, { id: "p1" }) as any).quantidade;
++function seed(inicial = 10) {
++  const s: any = initialState();
++  h["produto.criar"](s, { id: "p1", sku: "a-1", nome: "Caneta", categoria: "Papelaria", precoCentavos: 250, minimo: 3 });
++  if (inicial > 0) h["estoque.entrada"](s, { id: "e0", produtoId: "p1", quantidade: inicial });
++  return s;
++}
++
++test("saída registra movimento e subtrai do saldo", () => {
++  const s = seed();
++  const m = h["estoque.saida"](s, { id: "m1", produtoId: "p1", quantidade: 4, extra: 1 });
++  assert.deepEqual(m, { id: "m1", produtoId: "p1", tipo: "saida", quantidade: 4 });
++  assert.equal(saldo(s), 6);
++  assert.deepEqual(s.movimentos.map((x: any) => [x.id, x.tipo]), [["e0", "entrada"], ["m1", "saida"]]);
++});
++
++test("saída do saldo exato leva a zero; uma unidade a mais -> CONFLITO sem alterar estado", () => {
++  const s = seed();
++  const antes = JSON.stringify(s);
++  assert.equal(code(() => h["estoque.saida"](s, { id: "m1", produtoId: "p1", quantidade: 11 })), "CONFLITO");
++  assert.equal(JSON.stringify(s), antes);
++  h["estoque.saida"](s, { id: "m1", produtoId: "p1", quantidade: 10 });
++  assert.equal(saldo(s), 0);
++  assert.equal(code(() => h["estoque.saida"](s, { id: "m2", produtoId: "p1", quantidade: 1 })), "CONFLITO");
++  assert.equal(s.movimentos.length, 2);
++});
++
++test("saída em produto sem estoque -> CONFLITO", () => {
++  const s = seed(0);
++  assert.equal(code(() => h["estoque.saida"](s, { id: "m1", produtoId: "p1", quantidade: 1 })), "CONFLITO");
++  assert.deepEqual(s.movimentos, []);
++});
++
++test("quantidade inválida -> ENTRADA_INVALIDA sem alterar estado", () => {
++  for (const quantidade of [0, -1, 1.5, "3", true, null, undefined, NaN, Number.MAX_SAFE_INTEGER + 1]) {
++    const s = seed();
++    const antes = JSON.stringify(s);
++    assert.equal(code(() => h["estoque.saida"](s, { id: "m1", produtoId: "p1", quantidade })), "ENTRADA_INVALIDA", String(quantidade));
++    assert.equal(JSON.stringify(s), antes);
++  }
++});
++
++test("ids inválidos -> ENTRADA_INVALIDA; produto inexistente -> NAO_ENCONTRADO", () => {
++  const s = seed();
++  for (const a of [{ id: "", produtoId: "p1" }, { id: 1, produtoId: "p1" }, { produtoId: "p1" }, { id: "m1", produtoId: 2 }, { id: "m1" }]) {
++    assert.equal(code(() => h["estoque.saida"](s, { ...a, quantidade: 1 })), "ENTRADA_INVALIDA");
++  }
++  assert.equal(code(() => h["estoque.saida"](s, { id: "m1", produtoId: "P1", quantidade: 1 })), "NAO_ENCONTRADO");
++});
++
++test("id de movimento é único entre entradas e saídas -> DUPLICADO", () => {
++  const s = seed();
++  const antes = JSON.stringify(s);
++  assert.equal(code(() => h["estoque.saida"](s, { id: "e0", produtoId: "p1", quantidade: 1 })), "DUPLICADO");
++  assert.equal(JSON.stringify(s), antes);
++  h["estoque.saida"](s, { id: "m1", produtoId: "p1", quantidade: 1 });
++  assert.equal(code(() => h["estoque.entrada"](s, { id: "m1", produtoId: "p1", quantidade: 1 })), "DUPLICADO");
++  assert.equal(code(() => h["estoque.saida"](s, { id: "m1", produtoId: "p1", quantidade: 1 })), "DUPLICADO");
++  assert.equal(saldo(s), 9);
++});
++
++test("saída preserva os demais campos do produto", () => {
++  const s = seed();
++  h["estoque.saida"](s, { id: "m1", produtoId: "p1", quantidade: 3 });
++  assert.deepEqual(h["produto.obter"](s, { id: "p1" }), {
++    id: "p1", sku: "A-1", nome: "Caneta", categoria: "Papelaria", precoCentavos: 250, quantidade: 7, minimo: 3,
++  });
++});
+--- a/test/produto-atualizar.test.ts
++++ b/test/produto-atualizar.test.ts
+@@ -0,0 +1,80 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { handlers, initialState } from "../src/domain.ts";
++import { AppError } from "../src/errors.ts";
++
++const h = handlers;
++const code = (fn: () => unknown) => {
++  try {
++    fn();
++  } catch (e) {
++    if (e instanceof AppError) return e.code;
++    throw e;
++  }
++  return "OK";
++};
++function seed() {
++  const s: any = initialState();
++  h["produto.criar"](s, { id: "p1", sku: "a-1", nome: "Caneta", categoria: "Papelaria", precoCentavos: 250, minimo: 3 });
++  s.produtos[0].quantidade = 7; // simula saldo existente
++  return s;
++}
++
++test("atualiza campos permitidos, preserva id, sku e quantidade", () => {
++  const s = seed();
++  const r = h["produto.atualizar"](s, { id: "p1", campos: { nome: " Novo ", categoria: "X", precoCentavos: 0, minimo: 9 } });
++  assert.deepEqual(r, { id: "p1", sku: "A-1", nome: " Novo ", categoria: "X", precoCentavos: 0, quantidade: 7, minimo: 9 });
++  assert.deepEqual(s.produtos[0], r);
++});
++
++test("atualização parcial mantém os demais campos", () => {
++  const s = seed();
++  const r: any = h["produto.atualizar"](s, { id: "p1", campos: { minimo: 1 } });
++  assert.equal(r.minimo, 1);
++  assert.equal(r.nome, "Caneta");
++});
++
++test("chaves fora da lista (id, sku, quantidade, extras) -> ENTRADA_INVALIDA sem alterar nada", () => {
++  for (const k of ["id", "sku", "quantidade", "foo"]) {
++    const s = seed();
++    const antes = JSON.stringify(s);
++    assert.equal(code(() => h["produto.atualizar"](s, { id: "p1", campos: { nome: "Y", [k]: 1 } })), "ENTRADA_INVALIDA", k);
++    assert.equal(JSON.stringify(s), antes);
++  }
++});
++
++test("campos ausente, vazio ou de tipo errado -> ENTRADA_INVALIDA", () => {
++  const s = seed();
++  for (const campos of [undefined, {}, null, [], "nome", 5]) {
++    assert.equal(code(() => h["produto.atualizar"](s, { id: "p1", campos })), "ENTRADA_INVALIDA");
++  }
++});
++
++test("valores inválidos não alteram estado, mesmo com outro campo válido antes", () => {
++  const invalidos: any[] = [
++    { nome: "" }, { nome: "  " }, { nome: 1 }, { categoria: null },
++    { precoCentavos: -1 }, { precoCentavos: 1.5 }, { precoCentavos: true }, { precoCentavos: "1" },
++    { minimo: -1 }, { minimo: false }, { minimo: Number.MAX_SAFE_INTEGER + 1 },
++  ];
++  for (const inv of invalidos) {
++    const s = seed();
++    const antes = JSON.stringify(s);
++    assert.equal(code(() => h["produto.atualizar"](s, { id: "p1", campos: { nome: "Bom", ...inv } })), "ENTRADA_INVALIDA", JSON.stringify(inv));
++    assert.equal(JSON.stringify(s), antes);
++  }
++});
++
++test("id inválido -> ENTRADA_INVALIDA; inexistente (ou caixa diferente) -> NAO_ENCONTRADO", () => {
++  const s = seed();
++  for (const id of ["", 1, undefined, null]) {
++    assert.equal(code(() => h["produto.atualizar"](s, { id, campos: { nome: "Y" } })), "ENTRADA_INVALIDA");
++  }
++  assert.equal(code(() => h["produto.atualizar"](s, { id: "P1", campos: { nome: "Y" } })), "NAO_ENCONTRADO");
++});
++
++test("atualização é visível em produto.obter e produto.listar", () => {
++  const s = seed();
++  h["produto.atualizar"](s, { id: "p1", campos: { categoria: "Nova" } });
++  assert.equal((h["produto.obter"](s, { id: "p1" }) as any).categoria, "Nova");
++  assert.equal((h["produto.listar"](s, { categoria: "nova" }) as any[]).length, 1);
++});
+--- a/test/produto-consulta.test.ts
++++ b/test/produto-consulta.test.ts
+@@ -0,0 +1,80 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { handlers, initialState } from "../src/domain.ts";
++import { AppError } from "../src/errors.ts";
++
++const h = handlers;
++const code = (fn: () => unknown) => {
++  try {
++    fn();
++  } catch (e) {
++    if (e instanceof AppError) return e.code;
++    throw e;
++  }
++  return "OK";
++};
++const mk = (id: string, sku: string, nome: string, categoria: string) => ({
++  id, sku, nome, categoria, precoCentavos: 100, minimo: 1,
++});
++function seed() {
++  const s = initialState();
++  h["produto.criar"](s, mk("b2", "k-2", "Caneta Azul", "Papelaria"));
++  h["produto.criar"](s, mk("a1", "x-1", "Grampeador", "papelaria"));
++  h["produto.criar"](s, mk("c3", "CANE-9", "Cabo USB", "Informática"));
++  return s;
++}
++const ids = (r: any) => (r as any[]).map((p) => p.id);
++
++test("listar sem filtros ordena por id; vazio retorna []", () => {
++  assert.deepEqual(h["produto.listar"](initialState(), {}), []);
++  assert.deepEqual(ids(h["produto.listar"](seed(), {})), ["a1", "b2", "c3"]);
++});
++
++test("categoria por igualdade sem distinção de maiúsculas (não é substring)", () => {
++  const s = seed();
++  assert.deepEqual(ids(h["produto.listar"](s, { categoria: "PAPELARIA" })), ["a1", "b2"]);
++  assert.deepEqual(ids(h["produto.listar"](s, { categoria: "papel" })), []);
++});
++
++test("busca em nome ou SKU, sem distinção de maiúsculas", () => {
++  const s = seed();
++  assert.deepEqual(ids(h["produto.listar"](s, { busca: "cane" })), ["b2", "c3"]); // nome de b2, SKU de c3
++  assert.deepEqual(ids(h["produto.listar"](s, { busca: "X-1" })), ["a1"]);
++});
++
++test("filtros combinam por AND", () => {
++  assert.deepEqual(ids(h["produto.listar"](seed(), { categoria: "papelaria", busca: "cane" })), ["b2"]);
++});
++
++test("filtro com tipo errado -> ENTRADA_INVALIDA", () => {
++  const s = seed();
++  for (const a of [{ categoria: 1 }, { busca: true }, { busca: null }, { categoria: [] }]) {
++    assert.equal(code(() => h["produto.listar"](s, a)), "ENTRADA_INVALIDA");
++  }
++});
++
++test("ordenação por pontos de código, não UTF-16", () => {
++  const s = initialState();
++  h["produto.criar"](s, mk("\u{1F600}", "s1", "n", "c")); // U+1F600 (par substituto)
++  h["produto.criar"](s, mk("Ａ", "s2", "n", "c")); // U+FF21
++  h["produto.criar"](s, mk("B", "s3", "n", "c"));
++  assert.deepEqual(ids(h["produto.listar"](s, {})), ["B", "Ａ", "\u{1F600}"]);
++});
++
++test("listar devolve cópias e não altera o estado", () => {
++  const s = seed();
++  const antes = JSON.stringify(s);
++  (h["produto.listar"](s, {}) as any[])[0].nome = "alterado";
++  assert.equal(JSON.stringify(s), antes);
++});
++
++test("obter: sucesso, id sensível à caixa, inexistente e inválido", () => {
++  const s = seed();
++  assert.deepEqual(h["produto.obter"](s, { id: "b2" }), {
++    id: "b2", sku: "K-2", nome: "Caneta Azul", categoria: "Papelaria", precoCentavos: 100, quantidade: 0, minimo: 1,
++  });
++  assert.equal(code(() => h["produto.obter"](s, { id: "B2" })), "NAO_ENCONTRADO");
++  for (const id of ["", 5, undefined, null, true]) {
++    assert.equal(code(() => h["produto.obter"](s, { id })), "ENTRADA_INVALIDA");
++  }
++});
+--- a/test/produto-criar.test.ts
++++ b/test/produto-criar.test.ts
+@@ -0,0 +1,59 @@
++import { test } from "node:test";
++import assert from "node:assert/strict";
++import { handlers, initialState } from "../src/domain.ts";
++import { AppError } from "../src/errors.ts";
++
++const base = { id: "p1", sku: " ab-1 ", nome: "Caneta", categoria: "Papelaria", precoCentavos: 250, minimo: 3 };
++const criar = (s: any, a: any) => handlers["produto.criar"](s, a);
++const code = (fn: () => unknown) => {
++  try {
++    fn();
++  } catch (e) {
++    if (e instanceof AppError) return e.code;
++    throw e;
++  }
++  return "OK";
++};
++
++test("cria produto, normaliza SKU, quantidade 0, ignora campos extras", () => {
++  const s = initialState();
++  const r = criar(s, { ...base, quantidade: 99, extra: 1 });
++  assert.deepEqual(r, { id: "p1", sku: "AB-1", nome: "Caneta", categoria: "Papelaria", precoCentavos: 250, quantidade: 0, minimo: 3 });
++  assert.deepEqual((s as any).produtos[0], r);
++});
++
++test("nome e categoria guardados como recebidos", () => {
++  const r: any = criar(initialState(), { ...base, nome: "  Caneta  " });
++  assert.equal(r.nome, "  Caneta  ");
++});
++
++test("duplicidade de id e de SKU normalizado", () => {
++  const s = initialState();
++  criar(s, base);
++  assert.equal(code(() => criar(s, { ...base, sku: "X" })), "DUPLICADO");
++  assert.equal(code(() => criar(s, { ...base, id: "p2", sku: "ab-1" })), "DUPLICADO");
++  assert.equal(code(() => criar(s, { ...base, id: "P1", sku: "Z" })), "OK"); // id sensível à caixa
++  assert.equal((s as any).produtos.length, 2);
++});
++
++test("entradas inválidas -> ENTRADA_INVALIDA sem alterar estado", () => {
++  const casos: any[] = [
++    { ...base, id: "" }, { ...base, id: 1 }, { ...base, id: undefined },
++    { ...base, sku: "   " }, { ...base, sku: 5 },
++    { ...base, nome: " " }, { ...base, categoria: "" }, { ...base, categoria: null },
++    { ...base, precoCentavos: -1 }, { ...base, precoCentavos: 1.5 }, { ...base, precoCentavos: true },
++    { ...base, precoCentavos: "10" }, { ...base, precoCentavos: Number.MAX_SAFE_INTEGER + 1 },
++    { ...base, minimo: -1 }, { ...base, minimo: false }, { ...base, minimo: undefined },
++  ];
++  for (const c of casos) {
++    const s = initialState();
++    assert.equal(code(() => criar(s, c)), "ENTRADA_INVALIDA", JSON.stringify(c));
++    assert.deepEqual((s as any).produtos, []);
++  }
++});
++
++test("zero e inteiro seguro máximo são aceitos", () => {
++  const r: any = criar(initialState(), { ...base, precoCentavos: 0, minimo: Number.MAX_SAFE_INTEGER });
++  assert.equal(r.precoCentavos, 0);
++  assert.equal(r.minimo, Number.MAX_SAFE_INTEGER);
++});

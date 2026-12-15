@@ -7,3 +7,10 @@ date,source,query_or_url,target,outcome
 2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=Response+Surface+Methodology+Process+and+Product+Optimization+Using+Designed+Experiments+Myers+Montgomery+Anderson-Cook&rows=5,Myers Montgomery Anderson-Cook (book),FETCH FAILED HTTP 429 (retry)
 2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=Design+and+Analysis+of+Experiments+Montgomery&filter=type:book&rows=5,Montgomery DAE (book),NO MATCH for author (record found is Dean & Voss 10.1007/b97673); try publisher page or ISBN
 2026-12-14,NIST web page,https://www.itl.nist.gov/div898/handbook/,NIST/SEMATECH e-Handbook,title verified; no version/date on page
+2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=Vining+Myers+1990+Combining+Taguchi+and+Response+Surface+Philosophies&rows=3,Vining & Myers (retry),match 10.1080/00224065.1990.11979204
+2026-12-14,Crossref REST API,https://api.crossref.org/works?query.bibliographic=Response+Surface+Methodology+Process+and+Product+Optimization+Using+Designed+Experiments&filter=type:book&rows=5,Myers Montgomery Anderson-Cook (book; retry),NO MATCH in top 5 books
+2026-12-14,Crossref REST API,https://api.crossref.org/works?query.author=Montgomery&query.bibliographic=Design+and+Analysis+of+Experiments&rows=5,Montgomery DAE (book),NO MATCH: only book reviews (e.g. 10.2307/2529326); book record not found
+2026-12-14,arXiv API,https://export.arxiv.org/api/query?search_query=ti:LLMLingua&max_results=5,LLMLingua,match 2310.05736 and 2403.12968
+2026-12-14,arXiv API,https://export.arxiv.org/api/query?search_query=ti:CAPO+AND+ti:prompt&max_results=5,CAPO,match 2504.16005 (Cost-Aware Prompt Optimization); also 2608.16068 and 2605.18869 (different works)
+2026-12-14,arXiv API,https://export.arxiv.org/api/query?search_query=ti:%22Complexity+Trap%22&max_results=5,The Complexity Trap,match 2508.21433
+2026-12-14,arXiv API,https://export.arxiv.org/api/query?search_query=ti:%22More+with+Less%22+AND+abs:agent&max_results=5,More with Less,AMBIGUOUS: 2609.38885 and 2611.34617 (5 of 16 results shown)

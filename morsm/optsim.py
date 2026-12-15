@@ -146,11 +146,11 @@ def true_surfaces(anc: dict, lv: dict, X: np.ndarray, c: float):
     return muY, varY, muQ, varQ
 
 
-def choose(muY, varY, muQ, varQ):
-    """Mínimo de mu + lambda sigma sujeito a muQ - z95 sigmaQ >= QMIN. Devolve índice e valores (None se inviável)."""
+def choose(muY, varY, muQ, varQ, region=None):
+    """Mínimo de mu + lambda sigma sujeito a muQ - z95 sigmaQ >= QMIN [e x na região]. Devolve índice e valores (None se inviável)."""
     J = muY + LAMBDA * np.sqrt(np.maximum(varY, 0))
     g = QMIN - (muQ - Z95 * np.sqrt(np.maximum(varQ, 0)))
-    ok = g <= 0
+    ok = (g <= 0) if region is None else (g <= 0) & region
     if not ok.any():
         return None, J, g
     k = int(np.flatnonzero(ok)[np.argmin(J[ok])])
@@ -187,7 +187,10 @@ def log_surfaces(beta, sigma2: float, cols, mats: dict, c: float):
 
 
 def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: int = 41, lv: dict | None = None,
-             anc: dict | None = None, keep_first: bool = False) -> dict:
+             anc: dict | None = None, keep_first: bool = False, rho: float | None = None,
+             y1_models: tuple = Y1_MODELS) -> dict:
+    """rho: restrição esférica x'x <= rho^2 (D25), imposta igualmente à verdade e à estimativa; None = quadrado do CAD."""
+    variants = [f"{m}|{q}" for m in y1_models for q in Q_STRATEGIES]
     anc = anc or pilot_anchors()
     lv = lv or plan._levels()
     cad = load_cad()
@@ -201,7 +204,10 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
     # verdade: ótimo na mesma grade, para os dois níveis de c (c sem efeito na verdade)
     tsurf = {c: true_surfaces(anc, lv, X, c) for c in (-1.0, 1.0)}
     tsurf = {c: (s[0] / 1e6, s[1] / 1e12, s[2], s[3]) for c, s in tsurf.items()}
-    tchoice = {c: choose(*s) for c, s in tsurf.items()}
+    region = None if rho is None else (X ** 2).sum(axis=1) <= rho ** 2 + 1e-12
+    tcube = {c: choose(*s) for c, s in tsurf.items()}
+    Jcube = min(tcube[c][1][tcube[c][0]] for c in tcube if tcube[c][0] is not None)
+    tchoice = {c: choose(*s, region=region) for c, s in tsurf.items()}
     Jstar = min(tchoice[c][1][tchoice[c][0]] for c in tchoice if tchoice[c][0] is not None)
     cstar = min((c for c in tchoice if tchoice[c][0] is not None), key=lambda c: tchoice[c][1][tchoice[c][0]])
     xstar = X[tchoice[cstar][0]]
@@ -213,7 +219,7 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
     Xg = {c: spec_lin.matrix({"x1": X[:, 0], "x2": X[:, 1], "z1": 0 * X[:, 0], "z2": 0 * X[:, 0], "c": c + 0 * X[:, 0]} | zero)
           for c in (-1.0, 1.0)}
     rng = np.random.default_rng(seed)
-    reps, first = {v: [] for v in VARIANTS}, None
+    reps, first = {v: [] for v in variants}, None
     coefs_rep = []
     for _ in range(n_rep):
         y = y_mean * (1 + cv * rng.standard_normal(len(y_mean)))
@@ -234,7 +240,7 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
             for tag, f, sp in (("full", fl, spec_log), ("reduced", flr, slr)):
                 ysurf["log_blockx2", tag, c] = log_surfaces(f.beta, f.sigma2, [col_of[t] for t in sp.terms], mats, c)
         r2 = {"linear_17": fy.diagnostics["R2_pred"], "log_blockx2": fl.diagnostics["R2_pred"]}
-        for var in VARIANTS:
+        for var in variants:
             ym, qs = var.split("|")
             tag = "reduced" if qs == "reduced_models" else "full"
             best = None
@@ -244,7 +250,7 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
                 vQ = vQ + mq[tag].sigma2
                 if qs == "with_parameter_uncertainty":   # margem: variância do estimador da média de Q na grade
                     vQ = vQ + np.einsum("ni,ij,nj->n", Xg[c], fq.cov_beta, Xg[c])
-                k, J, _ = choose(muY, vY, muQ, vQ)
+                k, J, _ = choose(muY, vY, muQ, vQ, region=region)
                 if k is not None and (best is None or J[k] < best[2]):
                     best = (c, k, J[k])
             if best is None:
@@ -254,7 +260,7 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
             _, Jt, gt = tchoice[c]
             mqt, vqt = tsurf[c][2][k], tsurf[c][3][k]
             reps[var].append({"feasible_estimate": True, "x1": float(X[k, 0]), "x2": float(X[k, 1]), "c": c,
-                              "regret_pct": float(100 * (Jt[k] - Jstar) / Jstar), "true_feasible": bool(gt[k] <= 1e-9),
+                              "regret_pct": float(100 * (Jt[k] - Jstar) / Jstar), "regret_vs_cube_pct": float(100 * (Jt[k] - Jcube) / Jcube), "true_feasible": bool(gt[k] <= 1e-9),
                               "true_P_Q_ge_qmin": float(stats.norm.sf((QMIN - mqt) / np.sqrt(vqt))),
                               "J_pred_error_pct": float(100 * (Jhat - Jt[k]) / Jt[k]),
                               "R2_pred_Y1": r2[ym], "R2_pred_Q": fq.diagnostics["R2_pred"]})
@@ -264,7 +270,7 @@ def simulate(n_rep: int = 500, cv: float = 0.05, seed: int = 20261215, n_grid: i
     coefs = {t: {"true_population": true_coef[t], "noise_free_fit_on_CAD": nf.coef()[t],
                  "mean": float(np.mean([r[t] for r in coefs_rep])), "sd": float(np.std([r[t] for r in coefs_rep], ddof=1))} for t in terms}
     return {
-        "data_class": "simulated", "cv": cv, "n_rep": n_rep, "seed": seed, "grid": n_grid,
+        "data_class": "simulated", "cv": cv, "rho": rho, "true_optimum_cube_J_Mtokens": float(Jcube), "n_rep": n_rep, "seed": seed, "grid": n_grid,
         "true_optimum": {"x1": float(xstar[0]), "x2": float(xstar[1]), "c": cstar, "J_Mtokens": float(Jstar),
                          "x1_natural": float(_nat(lv["x1"], xstar[0])), "x2_natural": float(_nat(lv["x2"], xstar[1])),
                          "true_P_Q_ge_qmin": float(stats.norm.sf((QMIN - tsurf[cstar][2][tchoice[cstar][0]]) / np.sqrt(tsurf[cstar][3][tchoice[cstar][0]])))},
@@ -301,6 +307,8 @@ def _summary(reps: list[dict], n_rep: int) -> dict:
     return {"share_feasible_estimate": len(ok) / n_rep,
             "share_true_feasible": len(feas) / len(ok),
             "true_P_Q_ge_qmin": {"median": float(np.median(p)), "p10": float(np.quantile(p, 0.1)), "min": float(p.min())},
+            "regret_vs_cube_pct_among_true_feasible": ({"median": float(np.median([r["regret_vs_cube_pct"] for r in feas])),
+                                                        "p90": float(np.quantile([r["regret_vs_cube_pct"] for r in feas], 0.9))} if feas else None),
             "regret_pct_among_true_feasible": ({"median": float(np.median(reg)), "p90": float(np.quantile(reg, 0.9)),
                                                 "share_below_2pct": float(np.mean(reg < 2.0))} if len(reg) else None),
             "x2_chosen": {"median": float(np.median([r["x2"] for r in ok])), "p10": float(np.quantile([r["x2"] for r in ok], 0.1)),

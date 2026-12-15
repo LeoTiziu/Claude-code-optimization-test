@@ -67,3 +67,24 @@ Modelos de Y1: **linear 17** = 17 coeficientes + blocos (antes); **ln + bloco ×
 
 A diferença entre a coluna verdadeira e o ajuste sem ruído é viés de especificação: o efeito de X2 e dos pacotes escala com o número de requisições de cada projeto (interações bloco x fator), termos fora do modelo de 17 coeficientes. O modelo ln + bloco × X2 (D24) representa esse efeito multiplicativo.
 
+## Restrição esférica x'x ≤ ρ² (D25)
+
+Mesma restrição imposta à verdade e à estimativa; modelo de Y1 ln + bloco × X2; CV 5 %. O arrependimento é medido contra o ótimo verdadeiro no quadrado do CAD (o que a restrição custa ou ganha).
+
+| ρ | Ótimo verdadeiro na região (x1; x2; J, M tokens) | Estratégia para Q | Ótimo estimado viável na verdade | P(Q ≥ 95) verdadeira, mediana (p10) | Arrependimento vs quadrado entre os viáveis, mediana (p90) | x1 escolhido, mediana |
+|---|---|---|---|---|---|---|
+| quadrado | -1,00; 0,45; 6,440 | plug-in | 24 % | 0,929 (0,859) | 1,6 % (3,5 %) | -0,75 |
+| quadrado | -1,00; 0,45; 6,440 | margem de incerteza dos coeficientes | 32 % | 0,940 (0,859) | 1,7 % (3,8 %) | -0,75 |
+| quadrado | -1,00; 0,45; 6,440 | modelos reduzidos | 37 % | 0,940 (0,881) | 1,2 % (3,5 %) | -1,00 |
+| 1,0 | -0,85; 0,45; 6,452 | plug-in | 24 % | 0,929 (0,859) | 1,5 % (4,0 %) | -0,60 |
+| 1,0 | -0,85; 0,45; 6,452 | margem de incerteza dos coeficientes | 30 % | 0,940 (0,859) | 1,9 % (3,8 %) | -0,65 |
+| 1,0 | -0,85; 0,45; 6,452 | modelos reduzidos | 37 % | 0,940 (0,881) | 1,4 % (3,8 %) | -0,90 |
+| 1,1 | -1,00; 0,45; 6,440 | plug-in | 23 % | 0,929 (0,859) | 1,4 % (3,8 %) | -0,70 |
+| 1,1 | -1,00; 0,45; 6,440 | margem de incerteza dos coeficientes | 30 % | 0,940 (0,859) | 1,6 % (3,8 %) | -0,70 |
+| 1,1 | -1,00; 0,45; 6,440 | modelos reduzidos | 36 % | 0,940 (0,881) | 1,3 % (3,6 %) | -1,00 |
+| 1,2 | -1,00; 0,45; 6,440 | plug-in | 24 % | 0,929 (0,859) | 1,5 % (3,4 %) | -0,75 |
+| 1,2 | -1,00; 0,45; 6,440 | margem de incerteza dos coeficientes | 32 % | 0,940 (0,859) | 1,7 % (3,6 %) | -0,75 |
+| 1,2 | -1,00; 0,45; 6,440 | modelos reduzidos | 36 % | 0,940 (0,881) | 1,2 % (3,5 %) | -1,00 |
+
+A violação da restrição de qualidade (L20) acontece ao longo de x2, na fronteira de Q, dentro da esfera; a esfera só corta o canto de x1. Por isso a restrição esférica não corrige L20 e, com ρ = 1, ainda exclui o ótimo verdadeiro.
+

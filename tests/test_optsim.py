@@ -49,6 +49,16 @@ def test_log_model_represents_cost_truth_better_than_linear():
     assert r["noise_free_fit_R2"]["log_blockx2"] > 0.999 > r["noise_free_fit_R2"]["linear_17"]
 
 
+def test_sphere_constraint_is_applied_to_truth_and_estimate():
+    from morsm import optimize
+    g = optimize.ball_constraint(1.0)
+    assert g([1.0, 0.0]) == 0.0 and g([1.0, 1.0]) > 0 > g([0.5, 0.5])
+    r = optsim.simulate(n_rep=3, cv=0.05, seed=5, n_grid=21, rho=1.0, y1_models=("log_blockx2",))
+    t = r["true_optimum"]
+    assert t["x1"] ** 2 + t["x2"] ** 2 <= 1.0 + 1e-9 and t["J_Mtokens"] >= r["true_optimum_cube_J_Mtokens"]
+    assert all(k.startswith("log_blockx2|") for k in r["variants"])
+
+
 def test_simulation_is_labeled_and_reproducible():
     r1 = optsim.simulate(n_rep=4, cv=0.05, seed=3, n_grid=21)
     r2 = optsim.simulate(n_rep=4, cv=0.05, seed=3, n_grid=21)

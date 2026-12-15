@@ -12,13 +12,13 @@
     "08_compaction_monitor": "done: consolidação, aderência, economia por limite; extensão T11-T15 no executor",
     "09_math_models": "done (validação sintética)",
     "10_experimental_design": "done: CAD 64 corridas (critério D, D19) e plano piloto de 8 ensaios; níveis de X1/Z1 recalibrados após o piloto (D23)",
-    "11_optimization": "done (validação sintética); D23: teste de recuperação no CAD com verdade ancorada no piloto (reports/simulation), achados L20/L21; D24: Y1 modelado em ln com blocos e bloco x X2 (L21 mitigado)",
+    "11_optimization": "done (validação sintética); D23: teste de recuperação no CAD com verdade ancorada no piloto (reports/simulation), achados L20/L21; D24: Y1 modelado em ln com blocos e bloco x X2 (L21 mitigado); D25: restrição esférica testada e não adotada",
     "12_module_validation": "done: 104 testes; CAD revisado (D19); dashboard; esqueleto do manuscrito",
     "13_pilot_budget": "partial: 8 ensaios concluídos (Q=100 em todos), PILOT-07 interrompido (L19); orçamento de 50 M praticamente esgotado"
   },
   "real_trials_completed": 9,
   "tokens_consumed_by_experiments": 49381621,
-  "tests": {"framework": "125 passed", "benchmarks": "8/8 PASS (320 casos)"},
+  "tests": {"framework": "126 passed", "benchmarks": "8/8 PASS (320 casos)"},
   "blockers": ["isolamento real (L06)", "nova autorização de orçamento com tetos por projeto", "teto de qualidade (Q=100 em todos os ensaios)", "mecanismo de contexto a medir (L13)", "--max-turns: num_turns acima de X2 em tarefas concluídas (L14 parcial)"],
   "auto_resume": "regra em CLAUDE.md; rotina CronCreate de sessão (hora cheia + 17 min)",
   "repository": "https://github.com/LeoTiziu/Claude-code-optimization-test"

@@ -149,6 +149,12 @@ def chance_constraint_normal(muQ: Objective, varQ: Objective, qmin: float, alpha
     return lambda x: qmin - (muQ(x) - z * np.sqrt(max(varQ(x), 0.0)))
 
 
+def ball_constraint(rho: float):
+    """Região esférica em unidades codificadas: x'x <= rho^2, como g(x) <= 0. Só com justificativa (seção 26 do
+    prompt mestre: a região de busca padrão é a do delineamento; aqui, D25)."""
+    return lambda x: float(np.dot(np.asarray(x, float), np.asarray(x, float)) - rho ** 2)
+
+
 def empirical_cvar(samples, alpha: float = 0.9) -> float:
     s = np.sort(np.asarray(samples, float))
     k = int(np.ceil(alpha * len(s)))

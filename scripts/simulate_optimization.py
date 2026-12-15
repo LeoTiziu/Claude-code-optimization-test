@@ -21,6 +21,7 @@ from morsm import optsim, plan  # noqa: E402
 
 OUT = ROOT / "reports" / "simulation"
 SIM = ROOT / "data" / "simulated"
+RHOS = (None, 1.0, 1.1, 1.2)   # None = quadrado do CAD; 1.1 ~ raio do ótimo verdadeiro (sqrt(1,2025))
 OLD_LEVELS = {"x1": [2000, 6000, 10000], "z1": [5000, 25000, 45000]}   # níveis provisórios de 2026-12-14 (antes do D23)
 
 
@@ -38,12 +39,16 @@ def main() -> int:
     cost = {"new_levels": optsim.campaign_cost(anc, lv_new), "old_levels": optsim.campaign_cost(anc, lv_old)}
     runs = [optsim.simulate(n_rep=a.reps, cv=cv, keep_first=(cv == optsim.ASSUMPTIONS["residual_cv_tokens"][0]))
             for cv in optsim.ASSUMPTIONS["residual_cv_tokens"]]
+    # D25: restrição esférica x'x <= rho^2 (avaliada como remédio para L20), modelo de Y1 adotado (D24), CV 5 %
+    sphere = [optsim.simulate(n_rep=a.reps, cv=0.05, rho=rho, y1_models=("log_blockx2",)) for rho in RHOS]
+    for s in sphere:
+        s.pop("first_replicate")
     first = runs[0].pop("first_replicate")
     for r in runs[1:]:
         r.pop("first_replicate")
     rep = {"data_class": "simulated", "decision": "D23", "levels": {"new": lv_new, "old": lv_old},
            "pilot_anchors": anc, "assumptions": optsim.ASSUMPTIONS, "predicted_campaign_cost_tokens": cost,
-           "monte_carlo": runs,
+           "monte_carlo": runs, "sphere_constraint_scan": sphere,
            "caveat": "Verdade de Y1 extrapolada de 8 ensaios (n = 1 por configuração); verdade de Q hipotética. "
                      "Testa o encadeamento ajuste -> superfícies robustas -> otimização, não o efeito real dos fatores."}
     OUT.mkdir(parents=True, exist_ok=True)
@@ -119,7 +124,22 @@ def _md(rep: dict) -> str:
         L.append(f"| {t} | {_f(c['true_population'], 3)} | {_f(c['noise_free_fit_on_CAD'], 3)} | {_f(c['mean'], 3)} | {_f(c['sd'], 3)} |")
     L += ["", "A diferença entre a coluna verdadeira e o ajuste sem ruído é viés de especificação: o efeito de X2 e dos pacotes "
           "escala com o número de requisições de cada projeto (interações bloco x fator), termos fora do modelo de 17 coeficientes. "
-          "O modelo ln + bloco × X2 (D24) representa esse efeito multiplicativo.", ""]
+          "O modelo ln + bloco × X2 (D24) representa esse efeito multiplicativo.", "",
+          "## Restrição esférica x'x ≤ ρ² (D25)", "",
+          "Mesma restrição imposta à verdade e à estimativa; modelo de Y1 ln + bloco × X2; CV 5 %. "
+          "O arrependimento é medido contra o ótimo verdadeiro no quadrado do CAD (o que a restrição custa ou ganha).", "",
+          "| ρ | Ótimo verdadeiro na região (x1; x2; J, M tokens) | Estratégia para Q | Ótimo estimado viável na verdade | P(Q ≥ 95) verdadeira, mediana (p10) | Arrependimento vs quadrado entre os viáveis, mediana (p90) | x1 escolhido, mediana |",
+          "|---|---|---|---|---|---|---|"]
+    for s in rep["sphere_constraint_scan"]:
+        t = s["true_optimum"]
+        for v, st in s["variants"].items():
+            rc = st["regret_vs_cube_pct_among_true_feasible"]
+            L.append(f"| {'quadrado' if s['rho'] is None else _f(s['rho'], 1)} | {_f(t['x1'])}; {_f(t['x2'])}; {_f(t['J_Mtokens'], 3)} | "
+                     f"{names[v.split('|')[1]]} | {_f(100 * st['share_true_feasible'], 0)} % | "
+                     f"{_f(st['true_P_Q_ge_qmin']['median'], 3)} ({_f(st['true_P_Q_ge_qmin']['p10'], 3)}) | "
+                     f"{(_f(rc['median'], 1) + ' % (' + _f(rc['p90'], 1) + ' %)') if rc else '—'} | {_f(st['x1_chosen_median'])} |")
+    L += ["", "A violação da restrição de qualidade (L20) acontece ao longo de x2, na fronteira de Q, dentro da esfera; a esfera só "
+          "corta o canto de x1. Por isso a restrição esférica não corrige L20 e, com ρ = 1, ainda exclui o ótimo verdadeiro.", ""]
     return "\n".join(L) + "\n"
 
 

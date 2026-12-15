@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "experiment" / "design"
 PROJECTS_A = ["stockmanager", "schedulemanager", "dataanalyzer", "routeoptimizer"]
 XS, ZS, C = ["x1", "x2"], ["z1", "z2"], "c"
+# níveis com que o piloto foi planejado e executado (níveis provisórios de 2026-12-14); registro histórico
+PILOT_LEVELS = {"x1_low": 2000, "x2_center": 12, "z1_center": 25000, "z2_center": 0.25}
 
 
 def _levels() -> dict:
@@ -118,15 +120,15 @@ def pilot_plan() -> list[dict]:
     """8 ensaios: 2 por projeto do grupo A; convencional (M0) x candidata de baixo consumo; ruído no centro.
     Ordem aleatória fixada por semente. Não é evidência confirmatória."""
     rng = np.random.default_rng(20261214)
-    lv = _levels()
+    lv = PILOT_LEVELS   # níveis do piloto já executado: congelados, não seguem a recalibração dos YAML (D23)
     conv = {"config": "M0_conventional", "x1_tokens": None, "x2_max_turns": None, "c1_policy": "default",
             "note": "Claude Code padrão: sem contexto adicional e sem limite de turnos"}
-    low = {"config": "candidate_low", "x1_tokens": lv["x1"][0], "x2_max_turns": lv["x2"][1], "c1_policy": "default",
+    low = {"config": "candidate_low", "x1_tokens": lv["x1_low"], "x2_max_turns": lv["x2_center"], "c1_policy": "default",
            "note": "X1 baixo, X2 central; compactação padrão (early_structured inviável sem contexto longo, L02)"}
     trials = []
     for p in PROJECTS_A:
         for cfg in rng.permutation([conv, low]).tolist():
-            trials.append({"slug": p, **cfg, "z1_tokens": lv["z1"][1], "z2_pct": lv["z2"][1] * 100})
+            trials.append({"slug": p, **cfg, "z1_tokens": lv["z1_center"], "z2_pct": lv["z2_center"] * 100})
     order = rng.permutation(len(trials))
     out = [{"run_id": f"PILOT-{k + 1:02d}", "execution_order": k + 1, **trials[i]} for k, i in enumerate(order)]
     # sonda de referência (L05/L13): sem pacote de contexto, para medir o contexto-base da 1a requisição

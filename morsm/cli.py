@@ -17,7 +17,7 @@ STATIC_DIR = ROOT / "models" / "static"
 AUTH_DIR = ROOT / "config" / "authorizations"
 LEDGER = ROOT / "data" / "raw" / "budget_ledger.jsonl"
 
-SAFE_CONFIG = {"mode": "safe", "x1_context_tokens": 6000, "x2_max_tool_calls": None, "c1_compaction": "default",
+SAFE_CONFIG = {"mode": "safe", "x1_context_tokens": 2000, "x2_max_tool_calls": None, "c1_compaction": "default",
                "basis": "configuração conservadora (padrão do agente, contexto central); NÃO derivada de modelo"}
 
 

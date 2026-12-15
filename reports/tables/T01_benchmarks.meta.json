@@ -1,7 +1,7 @@
 {
   "table": "T01_benchmarks",
   "generator": "scripts/make_static_artifacts.py",
-  "inputs_sha256_prefix": "47149ae5de33a681",
+  "inputs_sha256_prefix": "185f4b81380200b6",
   "inputs": [
     "reports\\validation\\benchmark_validation.json"
   ],

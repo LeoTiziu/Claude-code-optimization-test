@@ -5,7 +5,7 @@ quantitative:
   X1:
     name: Orçamento de contexto adicional
     unit: tokens (estimados; observado = tokens de cache da 1a requisição)
-    levels: {low: 2000, center: 6000, high: 10000}
+    levels: {low: 1000, center: 2000, high: 3000}   # D23: recalibrado após o piloto (antes 2000/6000/10000); centro = nível executado no piloto
     controllability: approximate
     mechanism: bloco 'CONTEXTO ADICIONAL' montado por morsm.context_pack e entregue como CLAUDE.md do workspace (D15, L13)
   X2:

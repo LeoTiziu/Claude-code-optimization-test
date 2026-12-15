@@ -1,7 +1,7 @@
-<!-- {"table": "T02_controllable_factors", "generator": "scripts/make_static_artifacts.py", "inputs_sha256_prefix": "a9e986df6bab7b90", "inputs": ["config\\factors.yaml"], "data_kind": "design/config (sem resultados experimentais)"} -->
+<!-- {"table": "T02_controllable_factors", "generator": "scripts/make_static_artifacts.py", "inputs_sha256_prefix": "e903a403ad9a0ba7", "inputs": ["config\\factors.yaml"], "data_kind": "design/config (sem resultados experimentais)"} -->
 | Code | Factor | Low / levels | Center | High | Controllability | Unit |
 |---|---|---|---|---|---|---|
-| X1 | Orçamento de contexto adicional | 2000 | 6000 | 10000 | approximate | tokens (estimados; observado = tokens de cache da 1a requisição) |
+| X1 | Orçamento de contexto adicional | 1000 | 2000 | 3000 | approximate | tokens (estimados; observado = tokens de cache da 1a requisição) |
 | X2 | Limite de iterações | 6 | 12 | 18 | approximate | turnos agênticos por tarefa (--max-turns; documentado, a confirmar no piloto, L14) |
 | X3 | Tamanho-alvo do prompt | 150 | 450 | 750 | direct | tokens |
 | X4 | Tamanho-alvo da resposta final | 100 | 300 | 500 | approximate | tokens |

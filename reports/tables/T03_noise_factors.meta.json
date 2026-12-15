@@ -1,7 +1,7 @@
 {
   "table": "T03_noise_factors",
   "generator": "scripts/make_static_artifacts.py",
-  "inputs_sha256_prefix": "a378c2d1338577a4",
+  "inputs_sha256_prefix": "a82ad6b858c118be",
   "inputs": [
     "config\\noise.yaml"
   ],

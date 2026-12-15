@@ -11,6 +11,8 @@ Proposta do piloto para decisão: `reports/pilot_proposal.md` (sugestão: autori
 - **[usuário]** Nova autorização de orçamento (`config/authorizations/pilot.json` ou da próxima fase) com os tetos por ensaio desejados (`max_tokens_per_trial_by_project`, ex. P02 ≈ 10 M observado).
 - **[usuário]** Benchmarks mais difíceis ou mais tarefas: todos os ensaios concluídos atingiram Q=100 (teto de qualidade).
 
+**Níveis recalibrados e otimização testada com dados simulados (D23):** X1 1000/2000/3000, Z1 5000/15000/25000; relatório em `reports/simulation/optimization_recovery.md` (`scripts/simulate_optimization.py`). Achados a decidir no protocolo v1 **[usuário]**: o ótimo estimado viola a restrição de qualidade verdadeira na maioria das réplicas (L20: corridas de confirmação + margem) e há viés por interações bloco × fator (L21: log(Y1) ou termos bloco × X2).
+
 ## Bloqueadores do piloto
 1. **[usuário]** Isolamento real (L06): iniciar o Docker (e decidir a imagem/credenciais) ou criar usuário do Windows dedicado. Hoje só há workspace fora do repositório + negação de leitura + hook.
 2. **[usuário]** Autorização única do orçamento do piloto: copiar `config/authorizations/pilot.example.json` para `pilot.json`, ajustar os tetos e trocar `authorized` para `true`.

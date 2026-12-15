@@ -1,0 +1,136 @@
+{
+ "nome": "sim_rep0_Q",
+ "modo": "regressao",
+ "uso": "otimizacao",
+ "data": "2026-12-15T08:43:32",
+ "veredito": "APTO COM RESSALVAS para otimizacao",
+ "n_erros": 0,
+ "n_avisos": 1,
+ "resumo": {
+  "data": "2026-12-15T08:43:32",
+  "n": 64,
+  "p": 20,
+  "fatores": [
+   "x1",
+   "x2",
+   "z1",
+   "z2",
+   "c",
+   "blkP01",
+   "blkP02",
+   "blkP03"
+  ],
+  "resposta": "Q",
+  "log": false,
+  "modelo": "termos:x1,x2,x1^2,x2^2,x1*x2,z1,z2,x1*z1,x1*z2,x2*z1,x2*z2,c,c*x1,c*x2,c*z1,c*z2,blkP01,blkP02,blkP03",
+  "ajuste": "OLS (sem pesos)",
+  "codificacao": {
+   "x1": [
+    0.0,
+    1.0
+   ],
+   "x2": [
+    0.0,
+    1.0
+   ],
+   "z1": [
+    0.0,
+    1.0
+   ],
+   "z2": [
+    0.0,
+    1.0
+   ],
+   "c": [
+    0.0,
+    1.0
+   ],
+   "blkP01": [
+    0.0,
+    1.0
+   ],
+   "blkP02": [
+    0.0,
+    1.0
+   ],
+   "blkP03": [
+    0.0,
+    1.0
+   ]
+  },
+  "R2": 0.9189898735927388,
+  "R2_ponderado": null,
+  "R2_ajustado": 0.8840082280986942,
+  "R2_pred": 0.8273948556316326,
+  "LOO_indefinidos": 0,
+  "s2": 4.027050817050215,
+  "gl": 44,
+  "falta_de_ajuste": {
+   "df_pe": 3,
+   "df_lof": 41,
+   "F": 0.4270169213835133,
+   "p": 0.9127428159958789,
+   "ss_pe": 25.920550288982465
+  },
+  "shapiro_p": 0.6137380014950561,
+  "breusch_pagan_p": 0.7996778947072151,
+  "box_cox": [
+   0.4700000000000002,
+   -1.99,
+   2.0
+  ],
+  "termos_nao_significativos": [
+   "x1",
+   "x1²",
+   "x1·x2",
+   "z1",
+   "x1·z2",
+   "x2·z1",
+   "c",
+   "x2·c",
+   "z1·c",
+   "z2·c",
+   "blkP03"
+  ],
+  "termos_reduzido": [
+   "constante",
+   "x1",
+   "x2",
+   "x2²",
+   "z1",
+   "z2",
+   "x1·z1",
+   "x2·z2",
+   "c",
+   "x1·c",
+   "blkP01",
+   "blkP02"
+  ],
+  "R2_pred_reduzido": 0.8229606321134402
+ },
+ "achados": [
+  {
+   "severidade": "INFO",
+   "codigo": "TERMOS_FIXOS",
+   "achado": "termos informados pelo usuário",
+   "evidencia": "o R² de predição trata os termos como fixados antes de ver os dados",
+   "consequencia": "se os termos foram escolhidos com estes mesmos dados, o R² de predição é otimista",
+   "sugestao": "informe o modelo de partida com --selecao-de para refazer a seleção em cada dobra do LOO"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "SEM_CONFIRMACAO",
+   "achado": "nenhum ponto externo de validação foi informado",
+   "evidencia": "--externos ausente",
+   "consequencia": "o ótimo previsto não foi testado fora dos dados do ajuste",
+   "sugestao": "rode corridas de confirmação no ótimo, com critério (PI95, limiar de resolução) registrado antes"
+  }
+ ],
+ "testes_sugeridos": [
+  "Registrar, antes das corridas, o critério de confirmação de cada ótimo (PI95 e limiar de resolução) e confirmar o ótimo do modelo FINAL, não de uma versão anterior.",
+  "Comparar o ótimo e a frente de Pareto entre especificações alternativas do modelo (sensibilidade).",
+  "Verificar se o ótimo está na fronteira da região ensaiada; se estiver, declarar o risco de extrapolação.",
+  "Reportar R², R² ajustado, R² de predição (LOO com reajuste de pesos e seleção) e falta de ajuste no texto."
+ ],
+ "justificativa": null
+}

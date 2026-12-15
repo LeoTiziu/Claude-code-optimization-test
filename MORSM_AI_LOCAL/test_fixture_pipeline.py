@@ -27,7 +27,14 @@ with tempfile.TemporaryDirectory() as d:
  import shutil,fake_backend; shutil.copytree(run.DATA,Path(d)/'data'); shutil.copytree(Path.cwd()/'historico',Path(d)/'historico'); run.ROOT=Path(d);run.DATA=Path(d)/'data'
  run.check_frozen=lambda s:None  # fixture only: no protocol freeze in a temporary tree
  for stage in run.STAGES:
-  run.Backend=(lambda device,offline:fake_backend.make(4096)) if stage=='01' else FakeBackend
+  def fake01b(device,offline):
+   b=fake_backend.make(4096)
+   def gen(s,seed,cap,T=None,p=1.,k=0):
+    t=next(t for t in tasks if t['text']==s);x=b.prefix(s);y=b.tok.encode(t['target'])+[b.eos[0]]
+    return dict(response=t['target'],input_ids=x,output_ids=y,prompt_tokens=len(x),output_tokens=len(y),output_content_tokens=len(y)-1,total_tokens=len(x)+len(y),
+                eos=True,truncated=False,stop_reason='eos',seconds=0.,H_raw_first=1.,H_policy_first=0.,pmax=.9,margin=.5,greedy_score_max_delta=0.,positions=[])
+   b.generate=gen;return b
+  run.Backend={'01':lambda device,offline:fake_backend.make(4096),'01B':fake01b}.get(stage,FakeBackend)
   tasks=run.read('corpus_'+stage)
   a=types.SimpleNamespace(stage=stage,run_id='fixture',offline=True,pilot=False,max_seconds=0)
   retry,error=run.execute(a,'cpu');assert error is None,(stage,error)

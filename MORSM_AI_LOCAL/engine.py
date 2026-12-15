@@ -39,6 +39,18 @@ def policy(logits,unmapped,T=None,p=1.,k=0):
         order=np.argsort(-q,kind='stable');cum=np.cumsum(q[order]);keep=np.r_[True,cum[:-1]<p];q[order[~keep]]=0;q/=q.sum()
     return q
 
+GREEDY_SCORE_TOL=1e-3  # |processed score - raw logit| on mapped IDs (protocol 01B-local-1.0.0)
+def check_greedy(z,sc,kid,unmapped):
+    """Greedy policy audit: HF processed scores must equal raw logits on mapped IDs (no repetition penalty or other
+    processor), be -inf on unmapped IDs (suppression), and the emitted token must be the masked argmax (first on ties)."""
+    z=np.asarray(z,dtype=np.float64);sc=np.asarray(sc,dtype=np.float64);m=np.ones(len(z),bool);m[list(unmapped)]=False
+    if not np.all(np.isneginf(sc[~m])):raise ValueError('Unmapped IDs not suppressed in scores')
+    d=float(np.max(np.abs(sc[m]-z[m])))
+    if d>GREEDY_SCORE_TOL:raise ValueError(f'Processed scores differ from raw logits ({d}): unexpected logits processor')
+    zm=np.where(m,z,-np.inf)
+    if int(np.argmax(zm))!=int(kid):raise ValueError(f'Greedy token {kid} is not the masked argmax {int(np.argmax(zm))}')
+    return d
+
 class Backend:
     def __init__(self,device,local_only=False):
         import torch,transformers,psutil
@@ -132,22 +144,26 @@ class Backend:
         if len(ids)+cap>4096:raise ValueError('Context cap')
         x=t.tensor([ids],device=self.device);t.manual_seed(seed)
         if self.device=='cuda':t.cuda.manual_seed_all(seed)
-        cfg=GenerationConfig(max_new_tokens=cap,do_sample=T is not None,num_beams=1,temperature=T if T is not None else 1.,top_p=p if T is not None else 1.,top_k=k if T is not None else 0,eos_token_id=self.eos,pad_token_id=self.pad,suppress_tokens=self.unmapped,use_cache=True,return_dict_in_generate=True,output_logits=True,output_scores=True)
+        cfg=GenerationConfig(max_new_tokens=cap,do_sample=T is not None,num_beams=1,temperature=T,top_p=p if T is not None else None,top_k=k if T is not None else None,eos_token_id=self.eos,pad_token_id=self.pad,suppress_tokens=self.unmapped,use_cache=True,return_dict_in_generate=True,output_logits=True,output_scores=True)
         self.sync();start=time.perf_counter()
         try:
-            with t.inference_mode():o=self.model.generate(input_ids=x,attention_mask=t.ones_like(x),generation_config=cfg)
+            # use_model_defaults=False: never let the checkpoint's generation_config.json (repetition_penalty 1.1, T 0.7,
+            # top_p 0.8, top_k 20) silently replace explicit values; check_greedy/policy checks below would also catch it.
+            with t.inference_mode():o=self.model.generate(input_ids=x,attention_mask=t.ones_like(x),generation_config=cfg,use_model_defaults=False)
             self.sync()
         except RuntimeError as e:
             if self.device=='cuda' and self.is_device_failure(e):raise BackendUnavailable(str(e)) from e
             raise
         elapsed=time.perf_counter()-start;y=o.sequences[0,len(ids):].tolist()
         if not y or len(y)>cap or set(y)&set(self.unmapped) or len(o.logits)!=len(y) or len(o.scores)!=len(y):raise ValueError('Invalid output evidence')
-        rows=[]
+        rows=[];gds=[]
         for j,kid in enumerate(y):
-            z=o.logits[j][0].float().cpu().numpy();pr=softmax(z);actual=softmax(o.scores[j][0].float().cpu().numpy()) if T is not None else policy(z,self.unmapped)
+            z=o.logits[j][0].float().cpu().numpy();pr=softmax(z);sc=o.scores[j][0].float().cpu().numpy()
+            if T is None:gds.append(check_greedy(z,sc,kid,self.unmapped));actual=policy(z,self.unmapped)
+            else:actual=softmax(sc)
             independent=policy(z,self.unmapped,T,p,k);delta=float(np.max(np.abs(actual-independent)));best=np.partition(pr,-2)[-2:];
             if actual[kid]<=0 or delta>2e-4:raise ValueError(f'Policy disagreement at token {j}: {delta}')
             rows.append(dict(position=j+1,token_id=kid,H_raw=entropy(pr),H_policy=entropy(actual),S_raw=float(-math.log2(pr[kid])),S_policy=float(-math.log2(actual[kid])),pmax=float(best.max()),margin=float(best.max()-best.min()),unmapped_mass=float(pr[self.unmapped].sum()),filter_delta=delta))
         eos=y[-1] in self.eos
         if not eos and len(y)!=cap:raise ValueError('Unexpected stop before cap')
-        first=rows[0];return dict(response=self.tok.decode(y[:-1] if eos else y,skip_special_tokens=False,clean_up_tokenization_spaces=False),input_ids=ids,output_ids=y,prompt_tokens=len(ids),output_tokens=len(y),output_content_tokens=len(y)-int(eos),total_tokens=len(ids)+len(y),eos=eos,truncated=not eos,seconds=elapsed,H_raw_first=first['H_raw'],H_policy_first=first['H_policy'],pmax=first['pmax'],margin=first['margin'],H_raw_mean=float(np.mean([r['H_raw'] for r in rows])),H_policy_mean=float(np.mean([r['H_policy'] for r in rows])),surprisal_raw_sum=sum(r['S_raw'] for r in rows),surprisal_policy_sum=sum(r['S_policy'] for r in rows),filter_delta=max(r['filter_delta'] for r in rows),positions=rows)
+        first=rows[0];return dict(response=self.tok.decode(y[:-1] if eos else y,skip_special_tokens=False,clean_up_tokenization_spaces=False),input_ids=ids,output_ids=y,prompt_tokens=len(ids),output_tokens=len(y),output_content_tokens=len(y)-int(eos),total_tokens=len(ids)+len(y),eos=eos,truncated=not eos,stop_reason='eos' if eos else 'length_cap',greedy_score_max_delta=max(gds) if gds else None,seconds=elapsed,H_raw_first=first['H_raw'],H_policy_first=first['H_policy'],pmax=first['pmax'],margin=first['margin'],H_raw_mean=float(np.mean([r['H_raw'] for r in rows])),H_policy_mean=float(np.mean([r['H_policy'] for r in rows])),surprisal_raw_sum=sum(r['S_raw'] for r in rows),surprisal_policy_sum=sum(r['S_policy'] for r in rows),filter_delta=max(r['filter_delta'] for r in rows),positions=rows)

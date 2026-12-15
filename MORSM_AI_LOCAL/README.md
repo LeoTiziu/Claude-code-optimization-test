@@ -42,6 +42,10 @@ Ambiente usado: venv Python 3.11 em `%LOCALAPPDATA%\morsm_ai\venv` (fora do OneD
 & $py run.py 01 --run-id local_v1 --device auto
 & $py run.py 01 --report-only runs\local_v1\01_cuda   # regenera relatório a partir das evidências
 & $py exportar_entrega.py 01 runs/local_v1/01_cuda    # cópias verificadas em entregas/PASSO_01/
+# Passo 01-B (após decisions/01.md): protocolo 01B-local-1.0.0, ver PROTOCOL_01B.md
+& $py local_setup.py freeze 01B
+& $py run.py 01B --run-id local_v1 --device auto
+& $py exportar_entrega.py 01B runs/local_v1/01B_cuda
 ```
 
 `entregas/PASSO_<etapa>/` contém só os relatórios de entrega (relatório final, `REPORT_FOR_REVIEW.md`, adendos e figuras), copiados e conferidos por SHA-256 (`MANIFESTO.json`). A fonte das evidências continua em `runs/`.

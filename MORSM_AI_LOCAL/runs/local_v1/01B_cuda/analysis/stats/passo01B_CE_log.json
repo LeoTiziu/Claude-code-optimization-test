@@ -1,0 +1,95 @@
+{
+ "nome": "passo01B_CE_log",
+ "modo": "regressao",
+ "uso": "triagem",
+ "data": "2026-12-15T17:17:25",
+ "veredito": "INAPTO para triagem sem correção",
+ "n_erros": 1,
+ "n_avisos": 2,
+ "resumo": {
+  "data": "2026-12-15T17:17:25",
+  "n": 32,
+  "p": 7,
+  "fatores": [
+   "L",
+   "S",
+   "R"
+  ],
+  "resposta": "CE",
+  "log": true,
+  "modelo": "interacao",
+  "ajuste": "OLS (sem pesos)",
+  "codificacao": {
+   "L": [
+    0.0,
+    1.0
+   ],
+   "S": [
+    0.0,
+    1.0
+   ],
+   "R": [
+    0.0,
+    1.0
+   ]
+  },
+  "R2": 0.05385062922219497,
+  "R2_ponderado": null,
+  "R2_ajustado": -0.17322521976447836,
+  "R2_pred": -0.5501711290823559,
+  "LOO_indefinidos": 0,
+  "s2": 6.578618211379141,
+  "gl": 25,
+  "falta_de_ajuste": {
+   "df_pe": 24,
+   "df_lof": 1,
+   "F": 0.01871039162432195,
+   "p": 0.8923410019491751,
+   "ss_pe": 164.33733795316178
+  },
+  "shapiro_p": 0.00043364395586290445,
+  "breusch_pagan_p": 0.9723012921452212,
+  "termos_nao_significativos": [
+   "L",
+   "S",
+   "R",
+   "L·S",
+   "L·R",
+   "S·R"
+  ]
+ },
+ "achados": [
+  {
+   "severidade": "ERRO",
+   "codigo": "R2PRED_NEGATIVO",
+   "achado": "o R² de predição é negativo",
+   "evidencia": "R² pred = −0,550 (R² = 0,054)",
+   "consequencia": "o modelo prevê corridas novas pior que a média simples; previsões, intervalos e ótimos não têm base",
+   "sugestao": "não use o modelo para decidir; investigue corridas influentes, pesos, transformação e termos"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "GAP_R2",
+   "achado": "grande diferença entre o R² ajustado e o de predição",
+   "evidencia": "R² aj. = −0,173; R² pred = −0,550 (diferença 0,377; limiar heurístico 0,2)",
+   "consequencia": "sobreajuste ou poucas corridas muito influentes",
+   "sugestao": "examine alavancagem e Cook; teste o modelo reduzido"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "NAO_NORMAL",
+   "achado": "resíduos não normais (Shapiro–Wilk)",
+   "evidencia": "p = < 0,001",
+   "consequencia": "intervalos e testes t ficam aproximados",
+   "sugestao": "transforme a resposta (Box–Cox) ou use bootstrap"
+  }
+ ],
+ "testes_sugeridos": [
+  "Testar o modelo reduzido por eliminação hierárquica (--reduzir); termos com p > 0,10: L, S, R, L·S, L·R, S·R.",
+  "Reportar R², R² ajustado, R² de predição (LOO com reajuste de pesos e seleção) e falta de ajuste no texto."
+ ],
+ "justificativa": {
+  "texto": "O modelo agrupado L,S,R (32 ensaios) nao e usado no Passo 01-B para decidir, otimizar ou estimar efeitos. O protocolo calcula contrastes fatoriais por familia (bloco) e os relata apenas descritivamente (media, DP, minimo e maximo entre 4 familias). O R2 de predicao negativo, mantido com ln(CE), decorre da heterogeneidade entre familias (CE media de 0,011 em F02 a 3,50 em F07), nao modelada sem o termo de bloco; com 8 ensaios por familia o modelo por familia e saturado. Conclusao: nenhuma inferencia sobre CE a partir de modelo ajustado; o tema volta na RSM (Passo 03) com replicacao e bloco.",
+  "data": "2026-12-15T17:17:41"
+ }
+}

@@ -1,0 +1,21 @@
+verificacao,estado,detalhe
+Identidade tokenizer/modelo (151936; 271 não mapeados; EOS 151645/151643),OK,"{""vocab_head"": 151936, ""unmapped_count"": 271, ""eos"": [151645, 151643]}"
+SHA-256 do chat template,OK,cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f
+6000 sequências sintéticas,OK,6000
+54000 estimativas (3 métricas × 3 métodos),OK,54000
+Identidade MSE = viés² + Var_pop,OK,máx. desvio 3.55e-15
+"Verdade Markov H(B|A) = −0,7 log2 0,7 − 0,3 log2(0,3/(K−1))",OK,"{""2"": 0.881291, ""4"": 1.35678, ""8"": 1.723497, ""32"": 2.36755}"
+Estimativas não truncadas; plug-in nunca negativo além da tolerância,OK,0 casos; tolerância 1e-10
+Permutações: 48 textos × 1000,OK,48
+84 textos tokenizados; roundtrip exato,OK,84; 84
+Gerações válidas 84/84,OK,
+Contabilidade: total = entrada + saída; conteúdo = saída − EOS,OK,
+Truncamento (sem EOS) nunca é sucesso,OK,24 truncadas
+F01 ambígua sem semântica atribuída; F01 e F11 fora do denominador,OK,
+Política gulosa: scores = logits crus nos IDs mapeados; não mapeados −∞; token = argmax,OK,máx. |Δ| 0
+84 pontuações de referência; concatenação = tokenização conjunta,OK,84/84
+Teacher forcing: log-softmax ≤ 1e−3 bits e causalidade ≤ 1e−2,OK,4.18e-06; 0.00351
+Prompt da geração = prompt da pontuação,OK,
+Sem intent órfão,OK,
+"Reconciliação com o 01 local: 24 casos, mesmos tokens de prompt e alvo",OK,24 casos; máx. |ΔCE| 0
+Figuras PNG+SVG com conteúdo verificado,OK,7/7

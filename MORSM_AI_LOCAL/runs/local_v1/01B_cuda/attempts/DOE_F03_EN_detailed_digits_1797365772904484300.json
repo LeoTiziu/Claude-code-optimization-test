@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "DOE_F03_EN_detailed_digits",
+    "task_id": "DOE_F03_EN_detailed_digits",
+    "family": "F03",
+    "style": "detailed",
+    "language": "EN",
+    "representation": "digits",
+    "source": "factorial",
+    "phase": "generation",
+    "seed": 1144511190,
+    "rep": 0,
+    "cap": 48,
+    "pilot": true,
+    "temperature": null
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T20:16:13Z"
+}

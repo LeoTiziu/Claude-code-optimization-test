@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 01B-local-1.0.0 — auditoria e complementação para o Passo 01-B
+- `engine.generate`: `use_model_defaults=False`; parâmetros de amostragem `None` no modo guloso; `check_greedy` (scores = logits nos IDs mapeados, −∞ nos não mapeados, argmax mascarado); `stop_reason`; `greedy_score_max_delta`.
+- `analysis_core`: simulação com semente por sequência, diagnósticos (K_obs, ocupação, singleton, N/K²), `markov_truth`, MCSE e tolerância na fração fora de faixa; versão do starter preservada como `synthetic_v0`.
+- `step01b.py` (novo): permutações com Bonferroni e Holm, diagnósticos literais, tabela de desfechos com ND explícito, contrastes pareados do corpus original, reconciliação com o 01 local, fatorial 2³ com checagem de balanceamento e codificação, 7 figuras com contagem de marcas, relatório, resumo e ZIP.
+- `run.py`/`local_setup.py`: 01-B exige protocolo congelado; `freeze 01B`.
+- Testes: fórmulas dos estimadores, verdade Markov e viés plug-in, p-valor de permutação e Holm, auditoria gulosa, sinal do fatorial; fixture do 01-B atualizada.
+
 ## Organização — pasta de entregas
 - `exportar_entrega.py` (novo) e `entregas/PASSO_01/`: cópias verificadas por SHA-256 dos relatórios de entrega e das figuras; o ZIP de evidências fica em `runs/` e é referenciado no manifesto. Nenhuma alteração de evidência ou análise.
 

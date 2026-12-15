@@ -1,0 +1,116 @@
+{
+ "nome": "passo01B_CE",
+ "modo": "regressao",
+ "uso": "triagem",
+ "data": "2026-12-15T17:17:17",
+ "veredito": "INAPTO para triagem sem correção",
+ "n_erros": 1,
+ "n_avisos": 4,
+ "resumo": {
+  "data": "2026-12-15T17:17:17",
+  "n": 32,
+  "p": 7,
+  "fatores": [
+   "L",
+   "S",
+   "R"
+  ],
+  "resposta": "CE",
+  "log": false,
+  "modelo": "interacao",
+  "ajuste": "OLS (sem pesos)",
+  "codificacao": {
+   "L": [
+    0.0,
+    1.0
+   ],
+   "S": [
+    0.0,
+    1.0
+   ],
+   "R": [
+    0.0,
+    1.0
+   ]
+  },
+  "R2": 0.21735356262333527,
+  "R2_ponderado": null,
+  "R2_ajustado": 0.029518417652935725,
+  "R2_pred": -0.2822879229979274,
+  "LOO_indefinidos": 0,
+  "s2": 4.00509594625835,
+  "gl": 25,
+  "falta_de_ajuste": {
+   "df_pe": 24,
+   "df_lof": 1,
+   "F": 4.550590788150544e-05,
+   "p": 0.9946734264581489,
+   "ss_pe": 100.12720880731123
+  },
+  "shapiro_p": 0.10919893670297431,
+  "breusch_pagan_p": 0.014065139331841918,
+  "box_cox": [
+   0.10000000000000009,
+   -0.08000000000000007,
+   0.28000000000000025
+  ],
+  "termos_nao_significativos": [
+   "L",
+   "R",
+   "L·S",
+   "L·R",
+   "S·R"
+  ]
+ },
+ "achados": [
+  {
+   "severidade": "ERRO",
+   "codigo": "R2PRED_NEGATIVO",
+   "achado": "o R² de predição é negativo",
+   "evidencia": "R² pred = −0,282 (R² = 0,217)",
+   "consequencia": "o modelo prevê corridas novas pior que a média simples; previsões, intervalos e ótimos não têm base",
+   "sugestao": "não use o modelo para decidir; investigue corridas influentes, pesos, transformação e termos"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "GAP_R2",
+   "achado": "grande diferença entre o R² ajustado e o de predição",
+   "evidencia": "R² aj. = 0,030; R² pred = −0,282 (diferença 0,312; limiar heurístico 0,2)",
+   "consequencia": "sobreajuste ou poucas corridas muito influentes",
+   "sugestao": "examine alavancagem e Cook; teste o modelo reduzido"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "RESIDUO_ALTO",
+   "achado": "resíduos estudentizados externos acima de 2,5 sem significância de Bonferroni",
+   "evidencia": "linha 24: 2,77; linha 25: 3,02",
+   "consequencia": "possíveis corridas atípicas",
+   "sugestao": "verifique essas corridas"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "HETEROCEDASTICIDADE",
+   "achado": "variância dos resíduos depende dos fatores (Breusch–Pagan)",
+   "evidencia": "LM = 15,94; p = 0,014",
+   "consequencia": "PI95 uniforme fica errado em parte da região",
+   "sugestao": "use pesos (WLS) ou transforme a resposta"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "TRANSFORMACAO",
+   "achado": "o intervalo de Box–Cox não contém λ = 1",
+   "evidencia": "λ = 0,10 (IC95 −0,08 a 0,28)",
+   "consequencia": "a escala original não estabiliza a variância",
+   "sugestao": "ajuste na escala sugerida (λ ≈ 0: logaritmo)"
+  }
+ ],
+ "testes_sugeridos": [
+  "Ajustar por WLS com pesos fixados a priori (incerteza registrada de cada corrida) e comparar o R² de predição.",
+  "Testar o modelo reduzido por eliminação hierárquica (--reduzir); termos com p > 0,10: L, R, L·S, L·R, S·R.",
+  "Reportar R², R² ajustado, R² de predição (LOO com reajuste de pesos e seleção) e falta de ajuste no texto."
+ ],
+ "justificativa": {
+  "texto": "O modelo agrupado L,S,R (32 ensaios) nao e usado no Passo 01-B para decidir, otimizar ou estimar efeitos. O protocolo calcula contrastes fatoriais por familia (bloco) e os relata apenas descritivamente (media, DP, minimo e maximo entre 4 familias). O R2 de predicao negativo, mantido com ln(CE), decorre da heterogeneidade entre familias (CE media de 0,011 em F02 a 3,50 em F07), nao modelada sem o termo de bloco; com 8 ensaios por familia o modelo por familia e saturado. Conclusao: nenhuma inferencia sobre CE a partir de modelo ajustado; o tema volta na RSM (Passo 03) com replicacao e bloco.",
+  "data": "2026-12-15T17:17:40"
+ }
+}

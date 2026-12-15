@@ -129,5 +129,43 @@ def test_historical_tables():
 def test_plan01_subset():
     p=plan('01');assert sorted({r['family'] for r in p})==['F01','F02','F04','F05','F07','F10'] and all(r['phase']=='probe' for r in p)
 
+import step01b
+from analysis_core import _metrics, markov_truth
+from engine import check_greedy
+
+def test_estimators_formulas():
+    x=np.array([0,1,0,1,1]);k=2;H=lambda c:entropy(np.asarray(c,float)/np.sum(c))
+    p=_metrics(x,k,'plugin');assert p[0]==pytest.approx(H([2,3]))
+    # joint pairs (0,1),(1,0),(0,1),(1,1): counts [[0,2],[1,1]], n=4; A marginal [2,2], B marginal [1,3]
+    assert p[1]==pytest.approx(H([2,1,1])-H([2,2])) and p[2]==pytest.approx(H([2,2])+H([1,3])-H([2,1,1]))
+    mm=_metrics(x,k,'miller_madow');c=lambda K,n:(K-1)/(2*n*math.log(2))
+    assert mm[0]==pytest.approx(H([2,3])+c(2,5)) and mm[1]==pytest.approx(H([2,1,1])+c(3,4)-(H([2,2])+c(2,4)))
+    dh=_metrics(x,k,'dirichlet_half');j=np.array([[0,2],[1,1]])+.5
+    assert dh[0]==pytest.approx(H([2.5,3.5])) and dh[1]==pytest.approx(H(j.ravel())-H(j.sum(1)))  # joint prior on K^2 cells
+def test_markov_truth():
+    assert markov_truth(2)==pytest.approx(-.7*math.log2(.7)-.3*math.log2(.3))
+    assert markov_truth(32)==pytest.approx(-.7*math.log2(.7)-.3*math.log2(.3/31))
+    d=synthetic(reps=1);g=d[(d.structure=='markov')&(d.N==10000)&(d.method=='plugin')&(d.metric=='Hcond')]
+    s=g[g.K<=8];assert np.allclose(s.value,s.truth,atol=.05)   # large N/K^2: plug-in close to the analytic truth
+    w=g[g.K==32].iloc[0];assert w.value<w.truth              # N/K^2 ~ 9.8: known downward plug-in bias
+    assert d.seed.nunique()==60                     # one generator per sequence
+def test_permutation_p_and_holm():
+    rows=[dict(id='A',family='F',language='PT',style='concise',raw_ids=[0,1]*30,**empirical([0,1]*30)),
+          dict(id='B',family='F',language='EN',style='concise',raw_ids=list(range(30)),**empirical(list(range(30))))]
+    d=step01b.permutations(rows,{'A','B'},B=200).set_index('id')
+    assert d.loc['B','p_lower']==1 and d.loc['A','p_lower']==pytest.approx(1/201)
+    assert d.loc['A','p_bonferroni']==pytest.approx(2/201) and d.loc['A','p_holm']==pytest.approx(2/201) and d.loc['B','p_holm']==1
+def test_check_greedy():
+    z=np.array([1.,3.,2.,9.]);sc=z.copy();sc[3]=-np.inf
+    assert check_greedy(z,sc,1,[3])==0          # argmax among mapped IDs, unmapped 3 ignored
+    with pytest.raises(ValueError):check_greedy(z,sc,2,[3])
+    pen=sc.copy();pen[1]/=1.1
+    with pytest.raises(ValueError):check_greedy(z,pen,1,[3])   # e.g. repetition penalty
+    with pytest.raises(ValueError):check_greedy(z,z,1,[3])     # unmapped not suppressed
+def test_factorial_sign():
+    rows=[dict(family='F',language=l,style=s,representation=r,y=10+3*(1 if l=='PT' else -1)) for l in ('EN','PT') for s in ('concise','detailed') for r in ('digits','words')]
+    e=factorial(pd.DataFrame(rows),['language','style','representation'],['family'],['y']).set_index('term').effect
+    assert e['language']==pytest.approx(6) and abs(e.drop('language')).max()==pytest.approx(0)
+
 def test_synthetic_small():
     d=synthetic(reps=2);assert len(d)==60*2*9;z=summarise_synthetic(d);assert np.allclose(z.MSE,z.bias**2+z.variance)

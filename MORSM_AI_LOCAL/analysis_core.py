@@ -25,7 +25,40 @@ def empirical(ids):
                 # Plug-in Hcond is structurally 0 when every context occurs once; that is a support limit, not predictability.
                 Hcond_support_limited=bool(ctx) and sc==len(ctx),
                 repeated_2gram=repeated_ngram(ids,2),repeated_3gram=repeated_ngram(ids,3))
+MARKOV_STAY=.7
+def markov_truth(k,q=MARKOV_STAY):
+    """MAT-03.2: H(B|A) = -q log2 q - (1-q) log2((1-q)/(K-1)) for the symmetric stationary chain."""
+    return -q*math.log2(q)-(1-q)*math.log2((1-q)/(k-1))
 def synthetic(seed=20261216,reps=100):
+    """MAT-03.2/03.1: 60 conditions x reps sequences; plug-in, Miller-Madow (K_obs per entropy, same N-1 pairs),
+    Dirichlet 1/2 (marginal prior for H0; K^2-cell prior for the joint, marginals derived from the smoothed joint).
+    Each sequence has its own generator default_rng([seed, condition_index, rep]) so any sequence is reproducible alone."""
+    rows=[]
+    for ci,(n,k,structure) in enumerate(itertools.product([30,120,500,2000,10000],[2,4,8,32],['iid','periodic','markov'])):
+        q=MARKOV_STAY;truthc=math.log2(k) if structure=='iid' else 0 if structure=='periodic' else markov_truth(k)
+        for rep in range(reps):
+            rng=np.random.default_rng([seed,ci,rep])
+            if structure=='iid':x=rng.integers(k,size=n)
+            elif structure=='periodic':x=(np.arange(n)+rng.integers(k))%k
+            else:
+                # Stationary uniform start; stay with prob q, otherwise move uniformly to one of the K-1 other states.
+                steps=rng.integers(1,k,size=n-1);steps[rng.random(n-1)<q]=0;x=(np.r_[rng.integers(k),steps].cumsum())%k
+            jc=np.bincount(x[:-1]*k+x[1:],minlength=k*k).reshape(k,k);ctx=jc.sum(1)
+            diag=dict(seed=f'{seed}-{ci}-{rep}',K_obs=int((np.bincount(x,minlength=k)>0).sum()),occupied_pairs=int((jc>0).sum()),
+                      singleton_contexts=int((ctx==1).sum()),N_per_K2=n/k**2)
+            for method in ['plugin','miller_madow','dirichlet_half']:
+                for metric,val,truth in zip(['H0','Hcond','MI'],_metrics(x,k,method),[math.log2(k),truthc,math.log2(k)-truthc]):
+                    rows.append(dict(N=n,K=k,structure=structure,rep=rep,method=method,metric=metric,value=float(val),truth=truth,**diag))
+    return pd.DataFrame(rows)
+def _metrics(x,k,method):
+    c=np.bincount(x,minlength=k).astype(float);j=np.bincount(x[:-1]*k+x[1:],minlength=k*k).reshape(k,k).astype(float)
+    def h(a):
+        a=np.asarray(a).ravel();n=a.sum();obs=(a>0).sum();hh=entropy(a/n)
+        return hh+(obs-1)/(2*n*np.log(2)) if method=='miller_madow' else hh
+    if method=='dirichlet_half':c=c+.5;j=j+.5
+    hh=h(j);ha=h(j.sum(1));hb=h(j.sum(0));return h(c),hh-ha,ha+hb-hh
+def synthetic_v0(seed=20261216,reps=100):
+    """Starter version (single RNG stream), kept for traceability; not used by the 01B protocol."""
     rng=np.random.default_rng(seed);rows=[]
     def metrics(x,k,method):
         c=np.bincount(x,minlength=k);j=np.bincount(x[:-1]*k+x[1:],minlength=k*k).reshape(k,k)
@@ -47,9 +80,15 @@ def synthetic(seed=20261216,reps=100):
             for method in ['plugin','miller_madow','dirichlet_half']:
                 for metric,val,truth in zip(['H0','Hcond','MI'],metrics(x,k,method),[math.log2(k),truthc,math.log2(k)-truthc]):rows.append(dict(N=n,K=k,structure=structure,rep=rep,method=method,metric=metric,value=float(val),truth=truth))
     return pd.DataFrame(rows)
+RANGE_TOL=1e-10  # floating-point tolerance for the [0, log2 K] range check; estimates are never truncated
 def summarise_synthetic(d):
-    d=d.copy();d['err']=d.value-d.truth;d['sq']=d.err**2;d['outside']=(d.value<0)|(d.value>np.log2(d.K)+1e-10)
-    z=d.groupby(['N','K','structure','method','metric','truth']).agg(n=('value','size'),mean=('value','mean'),bias=('err','mean'),MSE=('sq','mean'),variance=('value',lambda v:v.var(ddof=0)),out_of_range=('outside','mean')).reset_index();z['RMSE']=np.sqrt(z.MSE);return z
+    """MAT-03.3: bias, Var_pop (divisor R), MSE = bias^2 + Var_pop, RMSE, MCSE = s_(R-1)/sqrt(R), out-of-range fraction."""
+    d=d.copy();d['err']=d.value-d.truth;d['sq']=d.err**2;d['outside']=(d.value<-RANGE_TOL)|(d.value>np.log2(d.K)+RANGE_TOL)
+    agg=dict(n=('value','size'),mean=('value','mean'),bias=('err','mean'),MSE=('sq','mean'),variance=('value',lambda v:v.var(ddof=0)),
+             mcse=('value',lambda v:v.std(ddof=1)/np.sqrt(len(v)) if len(v)>1 else np.nan),out_of_range=('outside','mean'))
+    for c in ('K_obs','occupied_pairs','singleton_contexts','N_per_K2'):
+        if c in d:agg[c]=(c,'mean')
+    z=d.groupby(['N','K','structure','method','metric','truth']).agg(**agg).reset_index();z['RMSE']=np.sqrt(z.MSE);return z
 
 def policies(d,keys,block):
     rows=[]

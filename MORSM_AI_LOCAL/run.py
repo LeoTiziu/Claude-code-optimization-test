@@ -45,6 +45,8 @@ def eval_repair(c,d):
     ok=bool(a['normalized_success'] and b['semantic_ok'] is True);return dict(a,public_pass=a['tests_passed'],confirmation_pass=b['tests_passed'],confirmation_details=b['details'],regression_count=reg,semantic_ok=(a['semantic_ok'] and b['semantic_ok']) if a['semantic_ok'] is not None and b['semantic_ok'] is not None else None,normalized_success=ok,success=ok and not a['removed_fence'])
 
 def precompute(stage,b,folder,tasks):
+    if stage=='01B':
+        import step01b;return step01b.precompute(b,folder,tasks)
     if stage=='01':
         import step01
         table=step01.tokenization(b,list(tasks.values()));freeze(folder/'tokenization.json',table)
@@ -85,6 +87,8 @@ def table_md(d):
 def report(stage,folder,records,planned,error):
     if stage=='01':
         import step01;return step01.report(folder,records,planned,error,ROOT)
+    if stage=='01B':
+        import step01b;return step01b.report(folder,records,planned,error,ROOT)
     import matplotlib
     matplotlib.use('Agg');import matplotlib.pyplot as plt
     d=pd.DataFrame(records);d.to_csv(folder/'records.csv',index=False);expected=len(planned);complete=len(records)==expected and not error
@@ -160,15 +164,15 @@ class Lock:
 
 def execute(args,device):
     stage=args.stage;folder=ROOT/'runs'/args.run_id/(stage+'_'+device);folder.mkdir(parents=True,exist_ok=True)
-    if stage=='01':check_frozen(stage)
+    if stage in ('01','01B'):check_frozen(stage)
     (folder/'attempts').mkdir(exist_ok=True)
     with Lock(folder,getattr(args,'recover_lock',False)):return _execute(args,device,stage,folder)
 def _execute(args,device,stage,folder):
     planned=plan(stage);freeze(folder/'plan.json',planned)
     if (folder/'traceback.txt').exists():os.replace(folder/'traceback.txt',folder/'attempts'/f'traceback_previous_session_{time.time_ns()}.txt')
     signature=source_signature();freeze(folder/'source_hashes.json',signature)
-    if stage=='01':
-        for n in ('FROZEN_01.json','ENVIRONMENT.json'):
+    if stage in ('01','01B'):
+        for n in (f'FROZEN_{stage}.json','ENVIRONMENT.json'):
             q=ROOT/'protocol'/n
             if q.exists() and not (folder/('protocol_'+n)).exists():atomic(folder/('protocol_'+n),load(q))  # snapshot at campaign start
     tasks={t.get('id',t.get('case_id')):t for t in read('corpus_'+stage)};records=[];err=None;backend=None;retry_cpu=False;started=time.monotonic()
@@ -214,7 +218,8 @@ def _execute(args,device,stage,folder):
                         tests=read('code_tests_02B').get(r['family']) if stage=='02B' and r['phase']=='code' else None;v.update(evaluate(t,v['response'],v['eos'],tests));
                         if tests is not None:
                             diag=json.dumps(dict(diagnostic=v['diagnostic'],tests=v['details']),ensure_ascii=False);v['feedback_text']=diag;v['feedback_tokens_hypothetical']=len(b.tok.encode(diag,add_special_tokens=False))
-                        if stage=='01B':v['reference_probe']=b.probe(t['text'],t['target'])
+                        if stage=='01B':
+                            import step01b;v['reference_probe']=b.probe(t['text'],t['target']);v.update(step01b.extra(t,v,b),scope=t.get('scope'))
                 atomic(p,v);atomic(intent,dict(status='completed',run=r,device=device,utc=utc()));records.append(v)
                 print(f'{stage} {len(records)}/{len(planned)} {r["run_id"]}',flush=True)
             except BaseException:atomic(intent,dict(status='failed',run=r,device=device,utc=utc(),traceback=traceback.format_exc()));raise

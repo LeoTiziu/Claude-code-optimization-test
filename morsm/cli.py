@@ -107,7 +107,23 @@ def cmd_experiment(a) -> int:
         if not f.exists():
             return _pending(f"execução real exige {f} com authorized=true criado pelo usuário")
         auth = budget.Authorization.load(f)
-        return _pending("isolamento real (L06) ainda não resolvido: execução real bloqueada até o usuário decidir Docker ou usuário dedicado")
+        led = budget.Ledger(LEDGER, auth)
+        done = []
+        for s in _pilot_specs():
+            if led.done(s.run_id):
+                continue
+            try:
+                led.check_can_start(s.run_id)
+            except budget.BudgetError as e:
+                _print({"mode": "execute", "stopped": str(e), "completed_now": done})
+                return 0
+            r = runner.run_trial(s, led, dry_run=False)   # isolamento de host: calibração (decisão do usuário, L06)
+            res = r["result"]
+            done.append({"trial": s.run_id, "slug": s.slug, "status": r["status"], "result_dir": r["result_dir"],
+                         "tokens_total": res["usage"]["tokens_total"], "tasks_correct": res["responses"]["tasks_correct"],
+                         "quality_pct": res["responses"]["quality_pct"]})
+        _print({"mode": "execute", "completed_now": done})
+        return 0
     led = budget.Ledger(LEDGER, auth)
     out = []
     for s in _pilot_specs():

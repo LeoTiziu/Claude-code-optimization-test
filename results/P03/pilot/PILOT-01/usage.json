@@ -1,0 +1,14 @@
+{
+  "n_requests": 31,
+  "complete": true,
+  "input_tokens": 82,
+  "cache_creation_input_tokens": 156462,
+  "cache_read_input_tokens": 3960684,
+  "output_tokens": 32912,
+  "Y1_total": 4150140,
+  "Y1_uncached": 189456,
+  "sidechain_requests": 0,
+  "models": [
+    "claude-sonnet-5-5"
+  ]
+}

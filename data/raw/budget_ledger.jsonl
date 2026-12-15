@@ -1,0 +1,2 @@
+{"kind": "trial_start", "trial_id": "PILOT-01", "ts": "2026-12-15T03:02:18+00:00", "session_id": "768730df-5432-580d-bcdb-4739eb56567b"}
+{"kind": "trial_end", "trial_id": "PILOT-01", "ts": "2026-12-15T03:06:42+00:00", "status": "completed", "y1_total": 4150140, "duration_s": 256.3724720478058}

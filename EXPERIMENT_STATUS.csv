@@ -1,5 +1,5 @@
 phase,planned_runs,completed_runs,data_class,authorized,notes
-pilot,8,0,pilot,no,aguardando isolamento real (L06) e autorizacao de orcamento do usuario
+pilot,8,1,pilot,yes (1 ensaio),PILOT-01 concluido no host (calibracao); demais aguardam nova autorizacao
 modeling_cad,64,0,modeling,no,depende do piloto
 external_static,96,0,external_validation,no,depende do congelamento do Static; grupo B reservado
 adaptive,48,0,adaptive_learning,no,depende da validacao Static

@@ -1,0 +1,654 @@
+--- a/README.md
++++ b/README.md
+@@ -1,9 +1,64 @@
+ # DataAnalyzer
+ 
+-Aplicação CLI. Cada processo recebe uma solicitação JSON em stdin e responde com um objeto JSON em stdout.
++Aplicação CLI (Python 3, somente biblioteca padrão). Cada processo recebe uma solicitação JSON em stdin e
++responde com exatamente um objeto JSON em stdout, seguido de newline.
+ 
+ - Execução: `python -m app.cli --data PATH`
+ - Verificação: `python -m unittest discover -s tests`
+-- Infraestrutura do CLI (`cli`, `errors`) já fornecida; implemente o domínio em `app/domain.py`.
++- Estado: JSON em `PATH` (arquivo inexistente = estado vazio; arquivo corrompido = `DADOS_CORROMPIDOS`, sem
++  sobrescrita). A gravação só ocorre após o sucesso da operação, via arquivo temporário e `os.replace`.
++- Código: `app/cli.py` e `app/errors.py` (infraestrutura fornecida); `app/domain.py` (operações).
+ 
+-As regras de negócio chegam nas tarefas. Toda regra informada continua valendo nas tarefas seguintes.
++## Protocolo
++
++Entrada: `{"op":"nome.da.operacao","args":{...}}`.
++Sucesso (exit 0): `{"ok":true,"data":...}`. Erro esperado (exit 1):
++`{"ok":false,"error":{"code":"CODIGO","message":"..."}}`, com `ENTRADA_INVALIDA`, `NAO_ENCONTRADO`,
++`DUPLICADO`, `DADOS_CORROMPIDOS` ou `OPERACAO_INVALIDA`. Campos desconhecidos em `args` são ignorados.
++
++## Operações
++
++Valores numéricos: texto aparado que casa `^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$` e é finito.
++Ausente: campo vazio ou `NA` (após `trim`, sem distinção de caixa).
++
++| Operação | Args | Resposta |
++|---|---|---|
++| `dados.importar` | `id`, `csv` | `{id, colunas, linhas}` (`linhas` = número de linhas de dados) |
++| `dados.validar` | `id`, `colunas` | `{valido, colunasAusentes}` |
++| `dados.ausentes` | `id` | `[{coluna, ausentes}]` |
++| `dados.limpar` | `id`, `colunas`, `modo` (`remover`\|`media`) | `{linhas, removidas, preenchidas}` |
++| `dados.estatisticas` | `id`, `coluna` | `{n, media, mediana, min, max, desvioPadraoAmostral}` |
++| `dados.extremos` | `id`, `coluna`, `limiar` (> 0) | índices de linha 0-based |
++| `dados.agrupar` | `id`, `chave`, `coluna` | `[{chave, n, media, soma}]` |
++| `dados.exportar` | `id` | `{"csv": texto}` |
++
++## Exemplos mínimos
++
++```
++echo {"op":"dados.importar","args":{"id":"d1","csv":"g,v\nx,1\nx,NA\ny,5\n"}} | python -m app.cli --data dados.json
++{"ok": true, "data": {"id": "d1", "colunas": ["g", "v"], "linhas": 3}}
++
++echo {"op":"dados.ausentes","args":{"id":"d1"}} | python -m app.cli --data dados.json
++{"ok": true, "data": [{"coluna": "g", "ausentes": 0}, {"coluna": "v", "ausentes": 1}]}
++
++echo {"op":"dados.agrupar","args":{"id":"d1","chave":"g","coluna":"v"}} | python -m app.cli --data dados.json
++{"ok": true, "data": [{"chave": "x", "n": 1, "media": 1.0, "soma": 1.0}, {"chave": "y", "n": 1, "media": 5.0, "soma": 5.0}]}
++
++echo {"op":"dados.limpar","args":{"id":"d1","colunas":["v"],"modo":"media"}} | python -m app.cli --data dados.json
++{"ok": true, "data": {"linhas": 3, "removidas": 0, "preenchidas": 1}}
++
++echo {"op":"dados.exportar","args":{"id":"d1"}} | python -m app.cli --data dados.json
++{"ok": true, "data": {"csv": "g,v\nx,1\nx,3.0\ny,5\n"}}
++
++echo {"op":"dados.importar","args":{"id":"d1","csv":"a\n1\n"}} | python -m app.cli --data dados.json
++{"ok": false, "error": {"code": "DUPLICADO", "message": "dataset já existe"}}
++```
++
++(Nos exemplos, o quoting do `echo` é o de shells POSIX; no `cmd` do Windows, use um arquivo ou `python -c`.)
++
++## Decisões onde o contrato é aberto
++
++- `colunas: []` em `validar` é válido (`valido: true`); em `limpar` deve ser não vazia.
++- `limpar` modo `remover` aceita colunas de texto; a exigência de coluna numérica vale só para `media`.
++- Médias e somas são calculadas em aritmética exata (`Fraction`) e convertidas para `float` no final.
++- Em dataset de uma coluna, `null` é exportado como `""` (linha em branco seria ignorada na reimportação).
+--- a/app/domain.py
++++ b/app/domain.py
+@@ -2,12 +2,284 @@
+ 
+ Cada handler recebe o estado (dict mutável, persistido pelo CLI) e os args; devolve os dados de sucesso ou
+ levanta AppError com o código padronizado. O estado só é gravado se o handler terminar sem erro.
++
++Estado: {"datasets": {id: {"colunas": [str], "linhas": [[str | None]]}}}
+ """
+-from .errors import AppError  # noqa: F401
++import csv
++import decimal
++import io
++import math
++import re
++from fractions import Fraction
++
++from .errors import AppError
+ 
+ 
+ def initial_state():
+-    return {}
+-
+-
+-handlers = {}
++    return {"datasets": {}}
++
++
++def _datasets(state):
++    ds = state.get("datasets")
++    if not isinstance(ds, dict):
++        raise AppError("DADOS_CORROMPIDOS", "formato inesperado")
++    return ds
++
++
++def _texto_obrigatorio(args, nome):
++    v = args.get(nome)
++    if not isinstance(v, str) or not v.strip():
++        raise AppError("ENTRADA_INVALIDA", "%s deve ser texto não vazio" % nome)
++    return v
++
++
++def _valor(campo):
++    t = campo.strip()
++    if t == "" or t.lower() == "na":
++        return None
++    return campo
++
++
++def _parse_csv(texto):
++    try:
++        registros = [r for r in csv.reader(io.StringIO(texto, newline=""), strict=True) if r]
++    except csv.Error:
++        raise AppError("ENTRADA_INVALIDA", "CSV malformado")
++    if not registros:
++        raise AppError("ENTRADA_INVALIDA", "CSV sem cabeçalho")
++    colunas = registros[0]
++    if any(c == "" for c in colunas):
++        raise AppError("ENTRADA_INVALIDA", "cabeçalho vazio")
++    if len(set(colunas)) != len(colunas):
++        raise AppError("ENTRADA_INVALIDA", "cabeçalho duplicado")
++    linhas = []
++    for r in registros[1:]:
++        if len(r) != len(colunas):
++            raise AppError("ENTRADA_INVALIDA", "linha com largura incorreta")
++        linhas.append([_valor(c) for c in r])
++    return colunas, linhas
++
++
++def dados_importar(state, args):
++    id_ = _texto_obrigatorio(args, "id")
++    texto = args.get("csv")
++    if not isinstance(texto, str):
++        raise AppError("ENTRADA_INVALIDA", "csv deve ser texto")
++    ds = _datasets(state)
++    if id_ in ds:
++        raise AppError("DUPLICADO", "dataset já existe")
++    colunas, linhas = _parse_csv(texto)
++    ds[id_] = {"colunas": colunas, "linhas": linhas}
++    return {"id": id_, "colunas": list(colunas), "linhas": len(linhas)}
++
++
++def dados_validar(state, args):
++    id_ = _texto_obrigatorio(args, "id")
++    colunas = args.get("colunas")
++    if not isinstance(colunas, list) or any(not isinstance(c, str) for c in colunas):
++        raise AppError("ENTRADA_INVALIDA", "colunas deve ser lista de textos")
++    ds = _datasets(state)
++    if id_ not in ds:
++        raise AppError("NAO_ENCONTRADO", "dataset inexistente")
++    existentes = set(ds[id_]["colunas"])
++    ausentes = [c for c in colunas if c not in existentes]
++    return {"valido": not ausentes, "colunasAusentes": ausentes}
++
++
++def dados_ausentes(state, args):
++    id_ = _texto_obrigatorio(args, "id")
++    ds = _datasets(state)
++    if id_ not in ds:
++        raise AppError("NAO_ENCONTRADO", "dataset inexistente")
++    d = ds[id_]
++    return [{"coluna": c, "ausentes": sum(1 for r in d["linhas"] if r[i] is None)}
++            for i, c in enumerate(d["colunas"])]
++
++
++_NUM = re.compile(r"[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?", re.ASCII)
++
++
++def _numero(texto):
++    """Fraction exata se `texto` é numérico finito (texto aparado casa a regex); senão None."""
++    t = texto.strip()
++    if not _NUM.fullmatch(t):
++        return None
++    f = float(t)
++    if not math.isfinite(f):
++        return None
++    if f == 0.0:
++        return Fraction(0)  # evita expandir expoentes absurdos (ex.: 1e-999999999); erro < 1e-308
++    return Fraction(t)
++
++
++def dados_limpar(state, args):
++    id_ = _texto_obrigatorio(args, "id")
++    colunas = args.get("colunas")
++    if (not isinstance(colunas, list) or not colunas
++            or any(not isinstance(c, str) for c in colunas)):
++        raise AppError("ENTRADA_INVALIDA", "colunas deve ser lista não vazia de textos")
++    modo = args.get("modo")
++    if modo not in ("remover", "media"):
++        raise AppError("ENTRADA_INVALIDA", "modo deve ser remover ou media")
++    ds = _datasets(state)
++    if id_ not in ds:
++        raise AppError("NAO_ENCONTRADO", "dataset inexistente")
++    d = ds[id_]
++    nomes = d["colunas"]
++    for c in colunas:
++        if c not in nomes:
++            raise AppError("ENTRADA_INVALIDA", "coluna inexistente")
++    idx = sorted({nomes.index(c) for c in colunas})
++    linhas = d["linhas"]
++    if modo == "remover":
++        novas = [r for r in linhas if all(r[i] is not None for i in idx)]
++        removidas, preenchidas = len(linhas) - len(novas), 0
++    else:
++        medias = {}
++        for i in idx:
++            valores = []
++            for r in linhas:
++                if r[i] is None:
++                    continue
++                v = _numero(r[i])
++                if v is None:
++                    raise AppError("ENTRADA_INVALIDA", "coluna não numérica")
++                valores.append(v)
++            if not valores:
++                raise AppError("ENTRADA_INVALIDA", "coluna sem valores para média")
++            medias[i] = repr(float(sum(valores) / len(valores)))
++        novas, preenchidas, removidas = [], 0, 0
++        for r in linhas:
++            r = list(r)
++            for i in idx:
++                if r[i] is None:
++                    r[i] = medias[i]
++                    preenchidas += 1
++            novas.append(r)
++    d["linhas"] = novas
++    return {"linhas": len(novas), "removidas": removidas, "preenchidas": preenchidas}
++
++
++def _coluna_numerica(d, nome):
++    """Valores numéricos (Fraction) da coluna, ignorando null; ENTRADA_INVALIDA se algum não for numérico."""
++    if not isinstance(nome, str) or nome not in d["colunas"]:
++        raise AppError("ENTRADA_INVALIDA", "coluna inexistente")
++    return [v for _, v in _coluna_indexada(d, nome)]
++
++
++def _coluna_indexada(d, nome):
++    """Pares (índice da linha, Fraction) dos valores não nulos; valida como `_coluna_numerica`."""
++    if not isinstance(nome, str) or nome not in d["colunas"]:
++        raise AppError("ENTRADA_INVALIDA", "coluna inexistente")
++    i = d["colunas"].index(nome)
++    pares = []
++    for k, r in enumerate(d["linhas"]):
++        if r[i] is None:
++            continue
++        v = _numero(r[i])
++        if v is None:
++            raise AppError("ENTRADA_INVALIDA", "valor não numérico ou não finito")
++        pares.append((k, v))
++    return pares
++
++
++def _desvio_amostral(valores, media):
++    var = sum((v - media) ** 2 for v in valores) / (len(valores) - 1)
++    ctx = decimal.Context(prec=60, Emax=decimal.MAX_EMAX, Emin=decimal.MIN_EMIN)
++    q = ctx.divide(decimal.Decimal(var.numerator), decimal.Decimal(var.denominator))
++    return float(ctx.sqrt(q))
++
++
++def dados_estatisticas(state, args):
++    id_ = _texto_obrigatorio(args, "id")
++    ds = _datasets(state)
++    if id_ not in ds:
++        raise AppError("NAO_ENCONTRADO", "dataset inexistente")
++    valores = _coluna_numerica(ds[id_], args.get("coluna"))
++    n = len(valores)
++    if n == 0:
++        return {"n": 0, "media": None, "mediana": None, "min": None, "max": None,
++                "desvioPadraoAmostral": None}
++    ordem = sorted(valores)
++    media = sum(valores) / n
++    mediana = ordem[n // 2] if n % 2 else (ordem[n // 2 - 1] + ordem[n // 2]) / 2
++    return {"n": n, "media": float(media), "mediana": float(mediana),
++            "min": float(ordem[0]), "max": float(ordem[-1]),
++            "desvioPadraoAmostral": _desvio_amostral(valores, media) if n > 1 else None}
++
++
++def dados_extremos(state, args):
++    id_ = _texto_obrigatorio(args, "id")
++    lim = args.get("limiar")
++    if (isinstance(lim, bool) or not isinstance(lim, (int, float))
++            or (isinstance(lim, float) and not math.isfinite(lim)) or lim <= 0):
++        raise AppError("ENTRADA_INVALIDA", "limiar deve ser número finito positivo")
++    ds = _datasets(state)
++    if id_ not in ds:
++        raise AppError("NAO_ENCONTRADO", "dataset inexistente")
++    d = ds[id_]
++    if not isinstance(args.get("coluna"), str) or args["coluna"] not in d["colunas"]:
++        raise AppError("ENTRADA_INVALIDA", "coluna inexistente")
++    pares = _coluna_indexada(d, args["coluna"])
++    n = len(pares)
++    if n < 2:
++        return []
++    media = sum(v for _, v in pares) / n
++    var = sum((v - media) ** 2 for _, v in pares) / (n - 1)
++    if var == 0:
++        return []
++    # |v-media|/s > limiar  <=>  (v-media)^2 > limiar^2 * s^2 (comparação exata, sem raiz)
++    corte = Fraction(lim) ** 2 * var
++    return [k for k, v in pares if (v - media) ** 2 > corte]
++
++
++def dados_agrupar(state, args):
++    id_ = _texto_obrigatorio(args, "id")
++    ds = _datasets(state)
++    if id_ not in ds:
++        raise AppError("NAO_ENCONTRADO", "dataset inexistente")
++    d = ds[id_]
++    chave = args.get("chave")
++    if not isinstance(chave, str) or chave not in d["colunas"]:
++        raise AppError("ENTRADA_INVALIDA", "chave inexistente")
++    valores = dict(_coluna_indexada(d, args.get("coluna")))
++    ic = d["colunas"].index(chave)
++    grupos = {}
++    for k, r in enumerate(d["linhas"]):
++        g = grupos.setdefault(r[ic], [])
++        if k in valores:
++            g.append(valores[k])
++    ordem = sorted(g for g in grupos if g is not None) + ([None] if None in grupos else [])
++    saida = []
++    for g in ordem:
++        vs = grupos[g]
++        soma = sum(vs, Fraction(0))
++        saida.append({"chave": g, "n": len(vs),
++                      "media": float(soma / len(vs)) if vs else None, "soma": float(soma)})
++    return saida
++
++
++def dados_exportar(state, args):
++    id_ = _texto_obrigatorio(args, "id")
++    ds = _datasets(state)
++    if id_ not in ds:
++        raise AppError("NAO_ENCONTRADO", "dataset inexistente")
++    d = ds[id_]
++    buf = io.StringIO(newline="")
++    w = csv.writer(buf, lineterminator="\n")
++    w.writerow(d["colunas"])
++    for r in d["linhas"]:
++        w.writerow(["" if v is None else v for v in r])
++    return {"csv": buf.getvalue()}
++
++
++handlers = {
++    "dados.importar": dados_importar,
++    "dados.exportar": dados_exportar,
++    "dados.agrupar": dados_agrupar,
++    "dados.extremos": dados_extremos,
++    "dados.estatisticas": dados_estatisticas,
++    "dados.limpar": dados_limpar,
++    "dados.ausentes": dados_ausentes,
++    "dados.validar": dados_validar,
++}
+--- a/tests/test_importar.py
++++ b/tests/test_importar.py
+@@ -0,0 +1,289 @@
++import json
++import os
++import subprocess
++import sys
++import tempfile
++import unittest
++
++from app.cli import run
++from app.domain import handlers, initial_state
++from app.errors import AppError
++
++
++def imp(state, id_, csv):
++    return handlers["dados.importar"](state, {"id": id_, "csv": csv})
++
++
++class Importar(unittest.TestCase):
++    def test_basico_e_nulos(self):
++        s = initial_state()
++        r = imp(s, "a", "x,y\n1,NA\n, na \n3,4\n")
++        self.assertEqual(r, {"id": "a", "colunas": ["x", "y"], "linhas": 3})
++        self.assertEqual(s["datasets"]["a"]["linhas"], [["1", None], [None, None], ["3", "4"]])
++
++    def test_nan_nao_e_ausente_e_texto_preservado(self):
++        s = initial_state()
++        imp(s, "a", "x\n NAN \n")
++        self.assertEqual(s["datasets"]["a"]["linhas"], [[" NAN "]])
++
++    def test_rfc4180(self):
++        s = initial_state()
++        imp(s, "a", 'x,y\r\n"a,b","c""d"\r\n"l1\nl2",z\r\n')
++        self.assertEqual(s["datasets"]["a"]["linhas"], [["a,b", 'c"d'], ["l1\nl2", "z"]])
++
++    def test_so_cabecalho_e_linhas_em_branco(self):
++        s = initial_state()
++        self.assertEqual(imp(s, "a", "x,y\n\n\n")["linhas"], 0)
++        self.assertEqual(imp(s, "b", "x\nNA\n\n1\n")["linhas"], 2)
++
++    def test_invalidos_nao_alteram_estado(self):
++        for csv in ["", "\n\n", "x,\n1,2\n", "x,x\n1,2\n", "x,y\n1\n", "x,y\n1,2,3\n", 'x\n"abc\n']:
++            s = initial_state()
++            with self.assertRaises(AppError) as c:
++                imp(s, "a", csv)
++            self.assertEqual(c.exception.code, "ENTRADA_INVALIDA", csv)
++            self.assertEqual(s, initial_state())
++
++    def test_args_invalidos(self):
++        for args in [{}, {"id": "", "csv": "x\n"}, {"id": " ", "csv": "x\n"}, {"id": 1, "csv": "x\n"},
++                     {"id": True, "csv": "x\n"}, {"id": "a"}, {"id": "a", "csv": None}]:
++            with self.assertRaises(AppError) as c:
++                handlers["dados.importar"](initial_state(), args)
++            self.assertEqual(c.exception.code, "ENTRADA_INVALIDA")
++
++    def test_duplicado_e_caixa(self):
++        s = initial_state()
++        imp(s, "a", "x\n1\n")
++        with self.assertRaises(AppError) as c:
++            imp(s, "a", "y\n2\n")
++        self.assertEqual(c.exception.code, "DUPLICADO")
++        imp(s, "A", "y\n2\n")
++
++    def test_validar(self):
++        s = initial_state()
++        imp(s, "a", "x,y\n1,2\n")
++        v = handlers["dados.validar"]
++        self.assertEqual(v(s, {"id": "a", "colunas": ["y", "x"]}), {"valido": True, "colunasAusentes": []})
++        self.assertEqual(v(s, {"id": "a", "colunas": ["z", "x", "w"]}),
++                         {"valido": False, "colunasAusentes": ["z", "w"]})
++        self.assertEqual(v(s, {"id": "a", "colunas": []}), {"valido": True, "colunasAusentes": []})
++        self.assertEqual(v(s, {"id": "a", "colunas": ["X"]})["colunasAusentes"], ["X"])
++
++    def test_ausentes(self):
++        s = initial_state()
++        imp(s, "a", "b,a,c\n1,NA,\n,,x\n3,,y\n")
++        imp(s, "v", "p,q\n")
++        f = handlers["dados.ausentes"]
++        self.assertEqual(f(s, {"id": "a"}), [{"coluna": "b", "ausentes": 1},
++                                             {"coluna": "a", "ausentes": 3},
++                                             {"coluna": "c", "ausentes": 1}])
++        self.assertEqual(f(s, {"id": "v"}), [{"coluna": "p", "ausentes": 0}, {"coluna": "q", "ausentes": 0}])
++        for args, code in [({}, "ENTRADA_INVALIDA"), ({"id": 3}, "ENTRADA_INVALIDA"),
++                           ({"id": "z"}, "NAO_ENCONTRADO")]:
++            with self.assertRaises(AppError) as c:
++                f(s, args)
++            self.assertEqual(c.exception.code, code)
++
++    def test_limpar_remover(self):
++        s = initial_state()
++        imp(s, "a", "x,y,t\n1,,a\n,2,\n3,4,c\n")
++        r = handlers["dados.limpar"](s, {"id": "a", "colunas": ["x", "t"], "modo": "remover"})
++        self.assertEqual(r, {"linhas": 2, "removidas": 1, "preenchidas": 0})
++        self.assertEqual(s["datasets"]["a"]["linhas"], [["1", None, "a"], ["3", "4", "c"]])
++
++    def test_limpar_media(self):
++        s = initial_state()
++        imp(s, "a", "x,y\n1,\n,2\n 2 ,NA\n")
++        r = handlers["dados.limpar"](s, {"id": "a", "colunas": ["x", "y", "x"], "modo": "media"})
++        self.assertEqual(r, {"linhas": 3, "removidas": 0, "preenchidas": 3})
++        rows = s["datasets"]["a"]["linhas"]
++        self.assertEqual([float(rows[1][0]), float(rows[0][1]), float(rows[2][1])], [1.5, 2.0, 2.0])
++        self.assertEqual(rows[2][0], " 2 ")
++
++    def test_limpar_erros_nao_alteram(self):
++        s = initial_state()
++        imp(s, "a", "x,t,z,w\n1,a,,1e999\n,b,,2\n")
++        antes = json.dumps(s, sort_keys=True)
++        f = handlers["dados.limpar"]
++        casos = [({"id": "a", "colunas": ["x", "q"], "modo": "media"}, "ENTRADA_INVALIDA"),
++                 ({"id": "a", "colunas": ["x", "t"], "modo": "media"}, "ENTRADA_INVALIDA"),
++                 ({"id": "a", "colunas": ["x", "z"], "modo": "media"}, "ENTRADA_INVALIDA"),
++                 ({"id": "a", "colunas": ["w"], "modo": "media"}, "ENTRADA_INVALIDA"),
++                 ({"id": "a", "colunas": ["q"], "modo": "remover"}, "ENTRADA_INVALIDA"),
++                 ({"id": "a", "colunas": [], "modo": "remover"}, "ENTRADA_INVALIDA"),
++                 ({"id": "a", "colunas": ["x"], "modo": "outro"}, "ENTRADA_INVALIDA"),
++                 ({"id": "a", "colunas": ["x"]}, "ENTRADA_INVALIDA"),
++                 ({"id": "z", "colunas": ["x"], "modo": "media"}, "NAO_ENCONTRADO")]
++        for args, code in casos:
++            with self.assertRaises(AppError) as c:
++                f(s, args)
++            self.assertEqual(c.exception.code, code, args)
++            self.assertEqual(json.dumps(s, sort_keys=True), antes)
++
++    def test_estatisticas(self):
++        s = initial_state()
++        imp(s, "a", "x,t,e,u\n2,a,,5\n4,b,,\n4,c,,\n4,d,,\n5,e,,\n5,f,,\n7,g,,\n9,h,,\n")
++        f = handlers["dados.estatisticas"]
++        r = f(s, {"id": "a", "coluna": "x"})
++        self.assertEqual((r["n"], r["media"], r["mediana"], r["min"], r["max"]), (8, 5.0, 4.5, 2.0, 9.0))
++        self.assertAlmostEqual(r["desvioPadraoAmostral"], (32 / 7) ** 0.5, places=12)
++        self.assertEqual(f(s, {"id": "a", "coluna": "u"}),
++                         {"n": 1, "media": 5.0, "mediana": 5.0, "min": 5.0, "max": 5.0,
++                          "desvioPadraoAmostral": None})
++        self.assertEqual(f(s, {"id": "a", "coluna": "e"}),
++                         {"n": 0, "media": None, "mediana": None, "min": None, "max": None,
++                          "desvioPadraoAmostral": None})
++
++    def test_estatisticas_erros(self):
++        s = initial_state()
++        imp(s, "a", "x,t,w\n1,a,1e999\n2,3,2\n")
++        f = handlers["dados.estatisticas"]
++        for args, code in [({"id": "a", "coluna": "t"}, "ENTRADA_INVALIDA"),
++                           ({"id": "a", "coluna": "w"}, "ENTRADA_INVALIDA"),
++                           ({"id": "a", "coluna": "q"}, "ENTRADA_INVALIDA"),
++                           ({"id": "a"}, "ENTRADA_INVALIDA"),
++                           ({"coluna": "x"}, "ENTRADA_INVALIDA"),
++                           ({"id": "z", "coluna": "x"}, "NAO_ENCONTRADO")]:
++            with self.assertRaises(AppError) as c:
++                f(s, args)
++            self.assertEqual(c.exception.code, code, args)
++
++    def test_extremos(self):
++        s = initial_state()
++        imp(s, "a", "x,k\n1,1\n,2\n1,3\n1,4\n1,5\n1,6\n1,7\n1,8\n1,9\n100,10\n")
++        f = handlers["dados.extremos"]
++        self.assertEqual(f(s, {"id": "a", "coluna": "x", "limiar": 2}), [9])
++        self.assertEqual(f(s, {"id": "a", "coluna": "x", "limiar": 3.5}), [])
++        self.assertEqual(f(s, {"id": "a", "coluna": "k", "limiar": 1}), [0, 1, 8, 9])
++        # n=2: |v-media|/s = 1/sqrt(2) para ambos; fronteira exata
++        imp(s, "b", "x\n0\n2\n")
++        self.assertEqual(f(s, {"id": "b", "coluna": "x", "limiar": 0.5}), [0, 1])
++        self.assertEqual(f(s, {"id": "b", "coluna": "x", "limiar": 1}), [])
++        imp(s, "c", "x\n3\n3\nNA\n")
++        self.assertEqual(f(s, {"id": "c", "coluna": "x", "limiar": 1}), [])
++        imp(s, "d", "x\n5\n")
++        self.assertEqual(f(s, {"id": "d", "coluna": "x", "limiar": 1}), [])
++
++    def test_extremos_erros(self):
++        s = initial_state()
++        imp(s, "a", "x,t\n1,a\n2,b\n")
++        f = handlers["dados.extremos"]
++        base = {"id": "a", "coluna": "x", "limiar": 1}
++        for mod in [{"limiar": 0}, {"limiar": -1}, {"limiar": True}, {"limiar": "1"},
++                    {"limiar": float("nan")}, {"limiar": float("inf")}, {"coluna": "q"},
++                    {"coluna": "t"}, {"coluna": 1}]:
++            with self.assertRaises(AppError) as c:
++                f(s, dict(base, **mod))
++            self.assertEqual(c.exception.code, "ENTRADA_INVALIDA", mod)
++        with self.assertRaises(AppError) as c:
++            f(s, {"id": "a", "coluna": "x"})
++        self.assertEqual(c.exception.code, "ENTRADA_INVALIDA")
++        with self.assertRaises(AppError) as c:
++            f(s, dict(base, id="z"))
++        self.assertEqual(c.exception.code, "NAO_ENCONTRADO")
++
++    def test_agrupar(self):
++        s = initial_state()
++        imp(s, "a", "g,v\nb,1\n,10\na,2\nb,\nB,4\na,3.5\nb,NA\n,\nc,\n")
++        r = handlers["dados.agrupar"](s, {"id": "a", "chave": "g", "coluna": "v"})
++        self.assertEqual(r, [{"chave": "B", "n": 1, "media": 4.0, "soma": 4.0},
++                             {"chave": "a", "n": 2, "media": 2.75, "soma": 5.5},
++                             {"chave": "b", "n": 1, "media": 1.0, "soma": 1.0},
++                             {"chave": "c", "n": 0, "media": None, "soma": 0.0},
++                             {"chave": None, "n": 1, "media": 10.0, "soma": 10.0}])
++        imp(s, "v", "g,v\n")
++        self.assertEqual(handlers["dados.agrupar"](s, {"id": "v", "chave": "g", "coluna": "v"}), [])
++
++    def test_agrupar_erros(self):
++        s = initial_state()
++        imp(s, "a", "g,v,t\nx,1,a\n")
++        f = handlers["dados.agrupar"]
++        for args in [{"id": "a", "chave": "q", "coluna": "v"}, {"id": "a", "chave": "g", "coluna": "q"},
++                     {"id": "a", "chave": "g", "coluna": "t"}, {"id": "a", "coluna": "v"},
++                     {"id": "a", "chave": "g"}, {"id": "a", "chave": 1, "coluna": "v"}]:
++            with self.assertRaises(AppError) as c:
++                f(s, args)
++            self.assertEqual(c.exception.code, "ENTRADA_INVALIDA", args)
++        with self.assertRaises(AppError) as c:
++            f(s, {"id": "z", "chave": "g", "coluna": "v"})
++        self.assertEqual(c.exception.code, "NAO_ENCONTRADO")
++
++    def test_exportar(self):
++        s = initial_state()
++        imp(s, "a", 'x,"y,z"\r\n1,NA\r\n"a""b","l1\nl2"\r\n,\r\n')
++        r = handlers["dados.exportar"](s, {"id": "a"})
++        self.assertEqual(r, {"csv": 'x,"y,z"\n1,\n"a""b","l1\nl2"\n,\n'})
++        imp(s, "v", "p,q\n")
++        self.assertEqual(handlers["dados.exportar"](s, {"id": "v"}), {"csv": "p,q\n"})
++        for args, code in [({}, "ENTRADA_INVALIDA"), ({"id": "z"}, "NAO_ENCONTRADO")]:
++            with self.assertRaises(AppError) as c:
++                handlers["dados.exportar"](s, args)
++            self.assertEqual(c.exception.code, code)
++
++    def test_exportar_reimporta_igual(self):
++        s = initial_state()
++        textos = ['x\nNA\n"a\rb"\n', 'x,y\n" a ",\n"q""",\n', 'h\n"1,5"\n']
++        for i, t in enumerate(textos):
++            imp(s, "o%d" % i, t)
++            out = handlers["dados.exportar"](s, {"id": "o%d" % i})["csv"]
++            imp(s, "r%d" % i, out)
++            self.assertEqual(s["datasets"]["r%d" % i], s["datasets"]["o%d" % i])
++        self.assertEqual(handlers["dados.exportar"](s, {"id": "o0"})["csv"], 'x\n""\n"a\rb"\n')
++
++    def test_persistencia_entre_processos(self):
++        raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++        with tempfile.TemporaryDirectory() as d:
++            p = os.path.join(d, "d.json")
++
++            def chamar(op, args):
++                r = subprocess.run([sys.executable, "-m", "app.cli", "--data", p], cwd=raiz,
++                                   input=json.dumps({"op": op, "args": args}), capture_output=True,
++                                   text=True, encoding="utf-8")
++                self.assertTrue(r.stdout.endswith("\n"))
++                return r.returncode, json.loads(r.stdout)
++
++            self.assertEqual(chamar("dados.importar", {"id": "a", "csv": "x,y\n1,\n2,3\n"})[0], 0)
++            self.assertEqual(chamar("dados.limpar", {"id": "a", "colunas": ["y"], "modo": "remover"})[0], 0)
++            code, body = chamar("dados.exportar", {"id": "a"})
++            self.assertEqual((code, body), (0, {"ok": True, "data": {"csv": "x,y\n2,3\n"}}))
++            self.assertEqual(chamar("dados.exportar", {"id": "b"})[1]["error"]["code"], "NAO_ENCONTRADO")
++            with open(p, "w", encoding="utf-8") as f:
++                f.write("{corrompido")
++            code, body = chamar("dados.exportar", {"id": "a"})
++            self.assertEqual((code, body["error"]["code"]), (1, "DADOS_CORROMPIDOS"))
++            with open(p, encoding="utf-8") as f:
++                self.assertEqual(f.read(), "{corrompido")
++
++    def test_numero_regex_e_limites(self):
++        from app.domain import _numero
++        for ok in ["1", "+1.", "-.5", " 2e3 ", "1E-2", "0", "1e-999999999"]:
++            self.assertIsNotNone(_numero(ok), ok)
++        for ruim in ["", "abc", "1e", ".", "٣", "1,5", "NAN", "inf", "1e999", "0x10", "1_0", "1\n2"]:
++            self.assertIsNone(_numero(ruim), ruim)
++
++    def test_validar_erros(self):
++        s = initial_state()
++        imp(s, "a", "x\n1\n")
++        v = handlers["dados.validar"]
++        for args in [{}, {"id": "a"}, {"id": "a", "colunas": "x"}, {"id": "a", "colunas": [1]},
++                     {"id": "a", "colunas": [True]}, {"id": "", "colunas": []}]:
++            with self.assertRaises(AppError) as c:
++                v(s, args)
++            self.assertEqual(c.exception.code, "ENTRADA_INVALIDA")
++        with self.assertRaises(AppError) as c:
++            v(s, {"id": "b", "colunas": ["x"]})
++        self.assertEqual(c.exception.code, "NAO_ENCONTRADO")
++
++    def test_cli_persiste(self):
++        with tempfile.TemporaryDirectory() as d:
++            p = os.path.join(d, "d.json")
++            req = json.dumps({"op": "dados.importar", "args": {"id": "a", "csv": "x\n1\n", "extra": 1}})
++            self.assertEqual(run(["--data", p], req)[0], 0)
++            code, body = run(["--data", p], req)
++            self.assertEqual((code, body["error"]["code"]), (1, "DUPLICADO"))
++            with open(p, encoding="utf-8") as f:
++                self.assertEqual(list(json.load(f)["datasets"]["a"]), ["colunas", "linhas"])
++
++
++if __name__ == "__main__":
++    unittest.main()

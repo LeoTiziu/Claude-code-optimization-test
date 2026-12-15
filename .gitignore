@@ -12,3 +12,7 @@ data/*.db-journal
 data/raw/otel/
 .env
 *.key
+
+# PDFs baixados para leitura (licencas variam; nao redistribuir)
+research/literature/pdfs/
+.indice_local/

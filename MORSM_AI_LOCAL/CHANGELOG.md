@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Organização — pasta de entregas
+- `exportar_entrega.py` (novo) e `entregas/PASSO_01/`: cópias verificadas por SHA-256 dos relatórios de entrega e das figuras; o ZIP de evidências fica em `runs/` e é referenciado no manifesto. Nenhuma alteração de evidência ou análise.
+
 ## 01-analysis-1.0.2 — alinhamento com `MORSM_AI_REFERENCIAL_MATEMATICO_v1_0.md` (somente relatório)
 - O referencial foi adicionado ao projeto durante a sessão, depois do congelamento do protocolo `01-local-1.0.0` e da campanha. Conferência MAT-01/MAT-02: identidades, alinhamento e unidades já coincidiam; faltavam itens de relato.
 - Acrescentados: R_g do MAT-01.2 (`R_MAT01`, sinal R > 0 = redução) ao lado do `pct` original, média de razões versus razão de totais, N/K², p_max e margem por posição (derivados do top-5 da cabeça completa já salvo), política de empate do rank, declaração de EOS e tabela de rastreabilidade MAT-XX ↔ implementação ↔ teste. Referencial incluído no ZIP.

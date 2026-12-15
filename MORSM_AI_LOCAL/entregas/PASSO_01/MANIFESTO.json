@@ -1,0 +1,117 @@
+{
+  "etapa": "01",
+  "origem": "runs/local_v1/01_cuda",
+  "zip_evidencias": [
+    {
+      "arquivo": "runs/local_v1/01_cuda/EVIDENCIAS_PASSO_01_local_v1_01_cuda.zip",
+      "sha256": "549d7273b1f9492c2558f8c2740cd152e53b99bc12cec7f18d2ce5534acd8dd3"
+    }
+  ],
+  "arquivos": [
+    {
+      "arquivo": "MORSM_AI_PASSO_01_RELATORIO_FINAL.md",
+      "sha256": "f5b9cb35f59678f56aab8d0455c14e105f4ea88c4ea0754aeb08744c4979d2a2",
+      "bytes": 132185
+    },
+    {
+      "arquivo": "REPORT_FOR_REVIEW.md",
+      "sha256": "51707412c7c2529efeabd8276ab9e073c1da4b6977918c755771c2c166a3aee0",
+      "bytes": 5525
+    },
+    {
+      "arquivo": "ADENDO_ANALISE_ESTATISTICA.md",
+      "sha256": "cad234effbe94e3ec62881d157866061543192fe9e4bf5ed0a3bf019e3db4a8f",
+      "bytes": 1938
+    },
+    {
+      "arquivo": "figures/F01_token_anatomy.png",
+      "sha256": "d3c28c09e7ce57aee3bf172707495576cf5be936c7df4ef5dc5088dae94a7c8b",
+      "bytes": 101434
+    },
+    {
+      "arquivo": "figures/F01_token_anatomy.svg",
+      "sha256": "38d76bc9d4dcbeef99bf40863e03e1ccda4b32ae38c6be6b38a76c19ce5bcdc2",
+      "bytes": 126805
+    },
+    {
+      "arquivo": "figures/F02_tokens_by_family.png",
+      "sha256": "81487c2d8e3970b542ba74c9afdc0471b8bf87924af70677b57f4b3173ae5055",
+      "bytes": 27150
+    },
+    {
+      "arquivo": "figures/F02_tokens_by_family.svg",
+      "sha256": "db82972e51dd724b11566a72513a81fc2fd26fc50eba869952579b4d4d43abac",
+      "bytes": 41852
+    },
+    {
+      "arquivo": "figures/F03_ratios.png",
+      "sha256": "a34224ac609ee71c241eb2ac0dd406367586e7692bff9d2edcc7602ebe612a31",
+      "bytes": 52638
+    },
+    {
+      "arquivo": "figures/F03_ratios.svg",
+      "sha256": "3b90e15afb0b84c1b15c06c042a69aa600e5f978110eb9156a39ed14b98be17d",
+      "bytes": 49179
+    },
+    {
+      "arquivo": "figures/F04_empirical_entropy.png",
+      "sha256": "62dd865f995a106574b188cb49b6a97e10d67fb84fdacc0f840b2cd6c212b607",
+      "bytes": 45752
+    },
+    {
+      "arquivo": "figures/F04_empirical_entropy.svg",
+      "sha256": "388c3b5a0ba30a05f348004a129204928e58dea34f06b3b3f21705114b08691e",
+      "bytes": 43819
+    },
+    {
+      "arquivo": "figures/F05_transition_matrices.png",
+      "sha256": "b62f5858914f4c0028606b06a6bf7343947c22dd45d4a2ebd7a8849e72500518",
+      "bytes": 102513
+    },
+    {
+      "arquivo": "figures/F05_transition_matrices.svg",
+      "sha256": "3ac826d4bde535d5e1344ce98b57eaef547c521fc0b8cd29174d535725bc449f",
+      "bytes": 92717
+    },
+    {
+      "arquivo": "figures/F06_conditional_entropy.png",
+      "sha256": "6699c93abb5724aaee8185f9bf57df2d39821fe964a383f967f0449993de7236",
+      "bytes": 29208
+    },
+    {
+      "arquivo": "figures/F06_conditional_entropy.svg",
+      "sha256": "b6f6b72ecd6b5e0dfe030d24cf0c3ce1fe4c9e9cbbd9894656bfb43520cbc1d5",
+      "bytes": 41890
+    },
+    {
+      "arquivo": "figures/F07_next_token_distribution.png",
+      "sha256": "9e46eba3a5abe80835089fb66a7f0556af0a3efccb7777f21b0f27748e913097",
+      "bytes": 103304
+    },
+    {
+      "arquivo": "figures/F07_next_token_distribution.svg",
+      "sha256": "c53bf22e81bd2582e5f5fdc3475b78d84a7e75bc4175aca8bef64d2938e38510",
+      "bytes": 145300
+    },
+    {
+      "arquivo": "figures/F08_predictive_surprisal.png",
+      "sha256": "8b86403b8d1e2c98f737dfb1dd0c5d2511cf1fbf31628e5f84af3967856674fe",
+      "bytes": 101072
+    },
+    {
+      "arquivo": "figures/F08_predictive_surprisal.svg",
+      "sha256": "01162e51e6cde61068d70b970f029271c2c8b4ec5ace08ad4c8877164576dc36",
+      "bytes": 74640
+    },
+    {
+      "arquivo": "figures/F09_paired_CE_PPL.png",
+      "sha256": "ecb0f32775a6629bf23dd8ff4fed933e73fc61b1779803c66689386c461fe76d",
+      "bytes": 88079
+    },
+    {
+      "arquivo": "figures/F09_paired_CE_PPL.svg",
+      "sha256": "edac72feb78297c700988e7d8838ade59c480dbf4734bae070721e7db2a59b0b",
+      "bytes": 44858
+    }
+  ]
+}

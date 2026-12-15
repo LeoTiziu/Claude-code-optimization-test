@@ -1,6 +1,6 @@
 {
   "updated": "2026-12-15",
-  "current_phase": "FASE 13 (piloto): 8 ensaios concluídos; executor corrigido (D22: L19 resolvido, L18 mitigado); aguardando nova autorização de orçamento",
+  "current_phase": "Protocolo v1.1: G0 aprovado, G1 parcial (isolamento L06 pendente); D27-D31; aguardando decisões e autorização do minipiloto",
   "phases": {
     "01_environment": "done",
     "02_structure_protocol": "partial: protocolo v0 em rascunho; D01-D19 em DECISIONS.md; revisão bibliográfica: entregáveis locais feitos (26 verificadas, 20 fichas, revisão narrativa, lacuna v0, .bib 25)",
@@ -14,12 +14,23 @@
     "10_experimental_design": "done: CAD 64 corridas (critério D, D19) e plano piloto de 8 ensaios; níveis de X1/Z1 recalibrados após o piloto (D23)",
     "11_optimization": "done (validação sintética); D23: teste de recuperação no CAD com verdade ancorada no piloto (reports/simulation), achados L20/L21; D24: Y1 modelado em ln com blocos e bloco x X2 (L21 mitigado); D25: restrição esférica testada e não adotada; D26: elipse de Bonferroni 95 % testada (99 % sem ponto viável com 64 corridas)",
     "12_module_validation": "done: 104 testes; CAD revisado (D19); dashboard; esqueleto do manuscrito",
-    "13_pilot_budget": "partial: 8 ensaios concluídos (Q=100 em todos), PILOT-07 interrompido (L19); orçamento de 50 M praticamente esgotado"
+    "13_pilot_budget": "partial: 8 ensaios concluídos (Q=100 em todos), PILOT-07 interrompido (L19); orçamento de 50 M praticamente esgotado",
+    "14_protocol_v1_1": "partial: auditoria G0, custo equivalente (D27), qualidade discreta (D28), momentos na escala original (D29), simulação L20 v1.1 (D30), revisão do erro puro (D31); portaria de modelos e extensões de benchmarks pendentes"
   },
   "real_trials_completed": 9,
   "tokens_consumed_by_experiments": 49381621,
-  "tests": {"framework": "127 passed", "benchmarks": "8/8 PASS (320 casos)"},
-  "blockers": ["isolamento real (L06)", "nova autorização de orçamento com tetos por projeto", "teto de qualidade (Q=100 em todos os ensaios)", "mecanismo de contexto a medir (L13)", "--max-turns: num_turns acima de X2 em tarefas concluídas (L14 parcial)"],
+  "tests": {
+    "framework": "149 passed",
+    "benchmarks": "8/8 PASS (320 casos)"
+  },
+  "blockers": [
+    "isolamento real (L06): Docker ativo, contêiner não implementado; decisão do usuário sobre mecanismo e autenticação",
+    "autorização por bloco do minipiloto (B1-B5; saldo 618.379 tokens não cobre nenhum bloco)",
+    "teto de qualidade (L23): modelo de sucesso not_estimable",
+    "L20: decidir abstenção vs mais informação vs p_min antes de dados confirmatórios",
+    "erro puro de 3 g.l. no CAD (L22); revisão do DOE após o minipiloto"
+  ],
   "auto_resume": "regra em CLAUDE.md; rotina CronCreate de sessão (hora cheia + 17 min)",
-  "repository": "https://github.com/LeoTiziu/Claude-code-optimization-test"
+  "repository": "https://github.com/LeoTiziu/Claude-code-optimization-test",
+  "tokens_remaining_authorized": 618379
 }

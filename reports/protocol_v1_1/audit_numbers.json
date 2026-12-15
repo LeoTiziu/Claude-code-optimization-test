@@ -1,0 +1,198 @@
+{
+ "reconciliation": {
+  "pairs": [
+   {
+    "project": "P01",
+    "baseline_run": "PILOT-03",
+    "candidate_run": "PILOT-08",
+    "baseline_tokens": 7142643,
+    "candidate_tokens": 6366173,
+    "saving_pct": 10.870905909759175,
+    "baseline_usd_5m": 1.4964954,
+    "candidate_usd_5m": 1.5418668
+   },
+   {
+    "project": "P03",
+    "baseline_run": "PILOT-05-R1",
+    "candidate_run": "PILOT-01",
+    "baseline_tokens": 4400399,
+    "candidate_tokens": 4150140,
+    "saving_pct": 5.6871888208319294,
+    "baseline_usd_5m": 1.0732816,
+    "candidate_usd_5m": 1.1165074
+   },
+   {
+    "project": "P04",
+    "baseline_run": "PILOT-02",
+    "candidate_run": "PILOT-04",
+    "baseline_tokens": 6076843,
+    "candidate_tokens": 5281092,
+    "saving_pct": 13.094809261980275,
+    "baseline_usd_5m": 1.490778,
+    "candidate_usd_5m": 1.3899103
+   }
+  ],
+  "baseline_total": 17619885,
+  "candidate_total": 15797405,
+  "aggregate_saving_pct": 10.343313818450007,
+  "aggregate_saving_usd_5m_pct": 0.3021877551221574,
+  "p02_note": "PILOT-07 (P02, baixo consumo) interrompido em T01 (error_max_turns, executor anterior a D22): par P02 incompleto; não substituído",
+  "tokens_all_attempts": 49381621,
+  "authorized": 50000000,
+  "remaining": 618379,
+  "non_completed_attempts": [
+   {
+    "run_id": "PILOT-07",
+    "status": "failed",
+    "tokens": 1441829
+   },
+   {
+    "run_id": "PILOT-05",
+    "status": "blocked",
+    "tokens": 336756
+   },
+   {
+    "run_id": "PILOT-REF",
+    "status": "blocked",
+    "tokens": 0
+   }
+  ],
+  "tokens_non_completed": 1778585,
+  "operational_note": "visão operacional: as tentativas não concluídas consumiram orçamento e entram no custo total da campanha; não entram na comparação de pares, que exige o mesmo workload concluído nas duas condições"
+ },
+ "budget": {
+  "usd_per_token_5m": 2.3407075921972332e-07,
+  "usd_per_token_1h": 2.6681525943922746e-07,
+  "mean_tokens_per_run": 6203916.428571428,
+  "min_tokens_per_run": 4150140.0,
+  "max_tokens_per_run": 10010125.0,
+  "n_runs_basis": 7,
+  "remaining_authorized": 618379,
+  "break_even": "pending: sem economia confirmada (seção 18); N* não calculado"
+ },
+ "design": {
+  "n_runs": 64,
+  "distinct_treatments_ignoring_block": 44,
+  "distinct_treatments_with_block": 61,
+  "df_pure_error_ignoring_block": 20,
+  "df_pure_error_with_block": 3,
+  "replicated_points_with_block": [
+   {
+    "x1": 1.0,
+    "x2": -1.0,
+    "z1": -1.0,
+    "z2": -1.0,
+    "c": -1.0,
+    "project": "P04",
+    "copies": 2
+   },
+   {
+    "x1": -1.0,
+    "x2": -1.0,
+    "z1": -1.0,
+    "z2": -1.0,
+    "c": 1.0,
+    "project": "P02",
+    "copies": 2
+   },
+   {
+    "x1": -1.0,
+    "x2": 0.0,
+    "z1": -1.0,
+    "z2": 1.0,
+    "c": 1.0,
+    "project": "P01",
+    "copies": 2
+   }
+  ],
+  "models": {
+   "lin_17+blocks (Q, Y1 linear)": {
+    "p": 20,
+    "rank": 20,
+    "df_resid": 44,
+    "condition_number": 7.092721817636638,
+    "max_VIF": 1.6235040528485332,
+    "pred_var_over_sigma2": {
+     "max_all_region": 0.4006553504398349,
+     "mean_all_region": 0.2703416533427408,
+     "max_at_Z0": 0.27160268284270483,
+     "max_at_Z_extremes": 0.4006553504398349,
+     "max_c_minus1": 0.3952893345503386,
+     "max_c_plus1": 0.4006553504398349
+    },
+    "se_over_sigma_control_x_noise": {
+     "x1:z1": 0.13787078827187282,
+     "x1:z2": 0.13787832010602874,
+     "x2:z1": 0.1408302041498521,
+     "x2:z2": 0.14169493459631877,
+     "c:z1": 0.12667239869945018,
+     "c:z2": 0.1287093990936393
+    }
+   },
+   "log_17+blocks+blockxX2 (ln Y1, D24)": {
+    "p": 23,
+    "rank": 23,
+    "df_resid": 41,
+    "condition_number": 7.2456154050760375,
+    "max_VIF": 2.031559107206599,
+    "pred_var_over_sigma2": {
+     "max_all_region": 0.6166519509254024,
+     "mean_all_region": 0.3179891932079994,
+     "max_at_Z0": 0.42897704623007993,
+     "max_at_Z_extremes": 0.6166519509254024,
+     "max_c_minus1": 0.6144974102591958,
+     "max_c_plus1": 0.6166519509254024
+    },
+    "se_over_sigma_control_x_noise": {
+     "x1:z1": 0.15699005679650996,
+     "x1:z2": 0.14783112216413766,
+     "x2:z1": 0.1420333115606419,
+     "x2:z2": 0.14337328552610057,
+     "c:z1": 0.13000920065582525,
+     "c:z2": 0.1320222187382576
+    }
+   }
+  },
+  "archived_vs_recomputed": {
+   "distinct_points": [
+    44,
+    44
+   ],
+   "df_pure_error": [
+    20,
+    20
+   ],
+   "condition_number": [
+    7.092721817636638,
+    7.092721817636638
+   ],
+   "max_VIF": [
+    1.6235040528485332,
+    1.6235040528485332
+   ]
+  }
+ },
+ "math": {
+  "D24_optimized_variance": "var_Z da média sobre projetos (sigma_Z)",
+  "at_true_optimum_S1": {
+   "x": [
+    1.0,
+    0.16666666666666666,
+    -1.0
+   ],
+   "var_total": 3.4526802578848623,
+   "var_Z_D24_definition": 0.35273118957479443,
+   "share_of_total": {
+    "var_residual": 0.02666889346314211,
+    "var_Z_within_project": 0.10910091580085474,
+    "var_between_projects": 0.8642301907360032
+   }
+  },
+  "hessian_mu_T_original_scale": [
+   "indefinite"
+  ],
+  "hessian_var_T_original_scale": [
+   "indefinite"
+  ]
+ }
+}

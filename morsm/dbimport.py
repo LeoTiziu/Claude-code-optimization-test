@@ -10,7 +10,7 @@ import json
 import sqlite3
 from pathlib import Path
 
-from . import bench, db, results
+from . import bench, costs, db, quality, results
 
 PHASE_CLASS = {"pilot": "pilot", "modeling": "modeling", "static_validation": "external_validation",
                "adaptive_validation": "adaptive_learning", "transfer": "real", "local_fixture": "fixture"}
@@ -47,6 +47,27 @@ def import_results(con: sqlite3.Connection, root: Path = results.RESULTS) -> dic
                     (res["run_id"], u["tokens_total"], (u["tokens_total"] - u["tokens_cache_read"]) if u["tokens_total"] is not None and u["tokens_cache_read"] is not None else None,
                      r["cost_usd"], r["cost_kind"], r["elapsed_seconds"]))
         tel = d / "telemetry.jsonl"
+        events = [json.loads(l) for l in tel.read_text(encoding="utf-8").splitlines() if l.strip()] if tel.exists() else []
+        if events:   # protocolo v1.1 (D27): indicadores paralelos; Y1 histórico intocado
+            tm = costs.run_metrics(events, r["tasks_correct"])
+            con.execute("INSERT OR IGNORE INTO token_metrics VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (res["run_id"], tm["tokens_processed"], tm["tokens_without_cache_read"], tm["tokens_input"], tm["tokens_cache_create"],
+                         tm["tokens_cache_read"], tm["tokens_output"], tm["tokens_equivalent_input_5m"], tm["tokens_equivalent_input_1h"],
+                         tm["api_cost_equivalent_usd_5m"], tm["api_cost_equivalent_usd_1h"], tm["pricing"]["table"], tm["plan_usage_observed"],
+                         tm["requests_unique"], tm["tokens_per_request"], tm["tasks_correct"], tm["tokens_per_correct_task"],
+                         tm["final_response_tokens"], "v1"))
+        for ver, tfile, rfile in (("v1", "tests.csv", "result.json"), ("v2", "tests_v2.csv", "result_v2.json")):
+            if (d / tfile).exists() and (d / rfile).exists():
+                rows = list(csv.DictReader(open(d / tfile, encoding="utf-8")))
+                rd = json.loads((d / rfile).read_text(encoding="utf-8"))["responses"]["readiness"]
+                qq = quality.quality_from_tests(rows, rd)
+                if qq.get("status") == "not_observed":
+                    continue
+                b = lambda v: None if v is None else int(v)
+                con.execute("INSERT OR IGNORE INTO quality_v11 VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                            (res["run_id"], ver, qq["quality_requirement_pct"], qq["quality_case_pct_executed"], qq["quality_case_pct_operational"],
+                             qq["execution_coverage"], b(qq["critical_pass"]), b(qq["workload_success"]), quality.WORKLOAD_SUCCESS_RULE["version"],
+                             qq["retention_pct"], b(qq["readiness"])))
         if tel.exists():
             for line in tel.read_text(encoding="utf-8").splitlines():
                 e = json.loads(line)

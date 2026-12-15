@@ -2,6 +2,12 @@
 
 Regra de retomada automática: ver CLAUDE.md. Itens marcados **[usuário]** dependem de decisão ou autorização humana; os demais são locais e podem avançar sozinhos.
 
+## Protocolo v1.1 (2026-12-15)
+Fase local G0/G1 feita (D27–D31; `reports/protocol_v1_1/`). Pendências locais em `reports/protocol_v1_1/next_actions.md` (portaria de modelos, extensões de manutenção de 2 benchmarks A, revisão do DOE na região inteira, texto de métodos do manuscrito, testes negativos de isolamento).
+- **[usuário]** Isolamento (L06): Docker ou usuário dedicado, e autenticação dentro dele.
+- **[usuário]** Autorização por bloco do minipiloto (`reports/protocol_v1_1/minipilot_proposal.md`).
+- **[usuário]** L20: aceitar abstenção, ampliar informação perto da fronteira ou rever p_min; congelar WS-v1, Δ, perfil de ruído e regra de escolha.
+
 ## Feito (sessão 2, 2026-12-14)
 Pacote de prompts v1.0 integrado: 8 benchmarks CLI (320 casos, 35 críticos, 33 mutantes, retenção R01–R04), contratos públicos + esclarecimentos, tarefas T01–T10, pacotes de contexto X1/Z1/Z2, executor v2 com snapshot por tarefa e avaliação por estágio, resultados no schema do pacote, experiments.csv, modo fixture. 89 testes passando.
 

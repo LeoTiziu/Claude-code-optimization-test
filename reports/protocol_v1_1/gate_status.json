@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-15",
+  "note": "Gate local aprovado não equivale a autorização de orçamento. G2-G5 só fecham com experimentos realizados.",
+  "G0_audit": {
+    "status": "passed",
+    "items": {
+      "inventory_pilot_reconciliation_budget": "done: audit_baseline.md (49.381.621 tokens; saldo 618.379; economia agregada dos 3 pares 10,34 % em Y1)",
+      "existing_tests": "done: 127 passed antes das mudanças; benchmarks 8/8 PASS",
+      "evaluator_versions_preserved_and_rescored": "done: v1 preservado; todos os snapshots concluídos reavaliados com v2"
+    }
+  },
+  "G1_local_corrections": {
+    "status": "partial",
+    "items": {
+      "telemetry_reconciled_equivalent_cost": "done (D27)",
+      "qreq_qcase_success_probabilistic_model": "done (D28); modelo de sucesso not_estimable com os dados reais",
+      "moments_variance_covariance_hessians_lnY1": "done (D29)",
+      "discrete_domain_no_solution_handling": "done (simv11)",
+      "new_simulations_l20_procedures": "done (D30): mitigada em simulação ao custo de alta abstenção",
+      "isolation_negative_tests_budget_recovery": "NOT PASSED: isolamento não implementado (L06); orçamento projetado; testes negativos pendentes",
+      "framework_test_report": "done: ver audit_baseline.md"
+    },
+    "blocker": "isolamento (L06) depende de decisão do usuário sobre mecanismo e autenticação"
+  },
+  "G2_minipilot_release": {"status": "pending_user", "items": {"matrix_and_budget": "proposta em minipilot_proposal.md (sem matriz exata)", "written_authorization": "ausente", "executable_interventions_isolation": "isolamento não aprovado"}},
+  "G3_doe_release": {"status": "not_started"},
+  "G4_candidate_static": {"status": "not_started"},
+  "G5_validation_adaptive_article": {"status": "not_started"}
+}

@@ -81,8 +81,39 @@ CREATE TABLE IF NOT EXISTS adaptive_updates (
 """
 
 
+# Migrações versionadas (PRAGMA user_version). Nunca renomeiam colunas existentes nem Y1-Y8; só acrescentam.
+MIGRATIONS = [
+    # 1 (protocolo v1.1, D27/D28): indicadores paralelos de consumo e qualidade com suporte discreto
+    """
+    CREATE TABLE IF NOT EXISTS token_metrics (
+      trial_id TEXT PRIMARY KEY REFERENCES trials,
+      tokens_processed INTEGER, tokens_without_cache_read INTEGER,
+      tokens_input INTEGER, tokens_cache_create INTEGER, tokens_cache_read INTEGER, tokens_output INTEGER,
+      tokens_equivalent_input_5m REAL, tokens_equivalent_input_1h REAL,
+      api_cost_equivalent_usd_5m REAL, api_cost_equivalent_usd_1h REAL, pricing_table TEXT,
+      plan_usage_observed REAL, requests_unique INTEGER, tokens_per_request REAL,
+      tasks_correct INTEGER, tokens_per_correct_task REAL, final_response_tokens INTEGER,
+      evaluator_version TEXT);
+    CREATE TABLE IF NOT EXISTS quality_v11 (
+      trial_id TEXT REFERENCES trials, evaluator_version TEXT NOT NULL,
+      quality_requirement_pct REAL, quality_case_pct_executed REAL, quality_case_pct_operational REAL,
+      execution_coverage REAL, critical_pass INTEGER, workload_success INTEGER, workload_success_rule TEXT,
+      retention_pct REAL, readiness INTEGER, PRIMARY KEY (trial_id, evaluator_version));
+    """,
+]
+
+
+def migrate(con: sqlite3.Connection) -> int:
+    v = con.execute("PRAGMA user_version").fetchone()[0]
+    for i, sql in enumerate(MIGRATIONS[v:], start=v + 1):
+        con.executescript(sql)
+        con.execute(f"PRAGMA user_version = {i}")
+    return con.execute("PRAGMA user_version").fetchone()[0]
+
+
 def connect(path: Path | str) -> sqlite3.Connection:
     con = sqlite3.connect(str(path))
     con.execute("PRAGMA foreign_keys = ON")
     con.executescript(SCHEMA)
+    migrate(con)
     return con

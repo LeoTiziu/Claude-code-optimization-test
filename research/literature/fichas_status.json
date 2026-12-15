@@ -42,5 +42,53 @@
  "baltes2025guidelines": [
   "VERIFICADO",
   "VERIFICADO"
+ ],
+ "jiang2023llmlingua": [
+  "VERIFICADO",
+  "VERIFICADO"
+ ],
+ "pan2024llmlingua2": [
+  "VERIFICADO",
+  "VERIFICADO"
+ ],
+ "zehle2025capo": [
+  "VERIFICADO",
+  "VERIFICADO",
+  "VERIFICADO"
+ ],
+ "dixit2026focus": [
+  "VERIFICADO",
+  "VERIFICADO"
+ ],
+ "zhao2026pairing": [
+  "VERIFICADO",
+  "VERIFICADO"
+ ],
+ "jimenez2023swebench": [
+  "VERIFICADO",
+  "VERIFICADO"
+ ],
+ "wagner2024guidelines": [
+  "VERIFICADO",
+  "VERIFICADO"
+ ],
+ "vazquez2025factorial": [
+  "VERIFICADO"
+ ],
+ "zhang2025swebenchlive": [
+  "VERIFICADO",
+  "VERIFICADO"
+ ],
+ "zhu2026swecontext": [
+  "VERIFICADO",
+  "VERIFICADO"
+ ],
+ "li2026morewithless": [
+  "VERIFICADO",
+  "VERIFICADO"
+ ],
+ "asgari2026morewithless": [
+  "VERIFICADO",
+  "VERIFICADO"
  ]
 }

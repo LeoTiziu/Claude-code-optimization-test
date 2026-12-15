@@ -204,6 +204,222 @@
     }
    ],
    "relacao": "Lista de verificação para o manuscrito (versão do modelo, configuração, traços de sessão, baseline com LLM aberto, limitações específicas). O MORSM-AI não tem baseline com LLM aberto: registrar como ameaça. Página do preprint arXiv; a versão publicada pode ter outra paginação."
+  },
+  {
+   "key": "jiang2023llmlingua",
+   "pdf": "jiang2023llmlingua.pdf",
+   "objetivo": "Comprimir prompts em níveis (grosso a fino) para acelerar a inferência de LLMs.",
+   "claims": [
+    {
+     "claim": "Controlador de orçamento aloca taxas de compressão diferentes a partes do prompt.",
+     "page": 3,
+     "quote": "we introduce a budget controller to dynam- ically allocate different compression ratios to var- ious components in prompts"
+    },
+    {
+     "claim": "Há queda notável de desempenho em compressões excessivas (25x–30x no GSM8K).",
+     "page": 9,
+     "quote": "notable per- formance drop when trying to achieve exces- sively high compression ratios such as 25x-30x on GSM8K"
+    }
+   ],
+   "relacao": "Compressão de prompt antes da chamada: reduz entrada, não otimiza a configuração do agente; referência para o fator X1 (quanto contexto adicional) e para o limite em que compressão vira perda de qualidade. Páginas do preprint arXiv; a versão publicada (EMNLP 2023) tem outra paginação."
+  },
+  {
+   "key": "pan2024llmlingua2",
+   "pdf": "pan2024llmlingua2.pdf",
+   "objetivo": "Compressão de prompt independente de tarefa por destilação de dados.",
+   "claims": [
+    {
+     "claim": "Usa destilação de dados a partir de um LLM (GPT-4) para comprimir prompts sem perder informação crucial.",
+     "page": 2,
+     "quote": "We propose a data distillation procedure to derive knowledge from an LLM (GPT-4) to compress the prompts without losing crucial information"
+    },
+    {
+     "claim": "Aponta que a entropia de informação pode ser métrica subótima de compressão.",
+     "page": 1,
+     "quote": "information entropy may be a suboptimal compression metric"
+    }
+   ],
+   "relacao": "Mesma linha de LLMLingua (redução de entrada); não trata agentes em sessões longas nem variância de consumo."
+  },
+  {
+   "key": "zehle2025capo",
+   "pdf": "zehle2025capo.pdf",
+   "objetivo": "Otimização de prompts com consciência de custo.",
+   "claims": [
+    {
+     "claim": "Integra racing e otimização multiobjetivo, com o comprimento do prompt como objetivo adicional via penalidade.",
+     "page": 2,
+     "quote": "incorporating prompt length as an additional objective through a penalty"
+    },
+    {
+     "claim": "Há troca entre prompts longos e número de passos dentro do mesmo orçamento.",
+     "page": 29,
+     "quote": "long prompts consume significant portions of the budget and therefore permit fewer steps within the same budget constraints"
+    },
+    {
+     "claim": "Usa teste t pareado no racing para eliminar prompts piores.",
+     "page": 29,
+     "quote": "paired t-test for racing"
+    }
+   ],
+   "relacao": "Precedente de otimização multiobjetivo com custo e de teste estatístico pareado na seleção; otimiza o prompt de uma tarefa, não a configuração de um agente nem a robustez a ruído."
+  },
+  {
+   "key": "dixit2026focus",
+   "pdf": "dixit2026focus.pdf",
+   "objetivo": "Compressão de contexto de agentes sem treino, preservando decisões futuras.",
+   "claims": [
+    {
+     "claim": "O histórico de interação cresce linearmente com o tamanho da tarefa, com custo de inferência quadrático.",
+     "page": 1,
+     "quote": "LLM agents accumulate interaction histories that grow linearly with task length, causing quadratic inference cost scaling"
+    },
+    {
+     "claim": "Reformula compressão como preservação causal de decisões, não redução de redundância.",
+     "page": 9,
+     "quote": "We reformulate context compression as a decision-preserving causal abstraction problem, rather than a redundancy reduction task"
+    }
+   ],
+   "relacao": "Política de compactação alternativa (C1); critério de preservação de decisões dialoga com a retenção (Y4). Preprint sob revisão."
+  },
+  {
+   "key": "zhao2026pairing",
+   "pdf": "zhao2026pairing.pdf",
+   "objetivo": "Comparar de forma controlada pares harness–modelo em agentes de programação leves.",
+   "claims": [
+    {
+     "claim": "Leaderboards reportam configurações fixas, não comparações controladas entre pares.",
+     "page": 1,
+     "quote": "existing leaderboards primarily report fixed harness–model configurations rather than controlled comparisons across alternative pairings"
+    },
+    {
+     "claim": "Tokens cobrados por tarefa resolvida variam mais de 20 vezes entre harnesses.",
+     "page": 1,
+     "quote": "charged tokens per resolved task vary by more than 20-fold"
+    }
+   ],
+   "relacao": "Evidência de grande variação de consumo por tarefa resolvida conforme a configuração (análogo ao CTC do MORSM-AI) e de que a escolha da configuração é decisão central; motiva tratar o modelo/harness (C4) como fator ou bloco."
+  },
+  {
+   "key": "jimenez2023swebench",
+   "pdf": "jimenez2023swebench.pdf",
+   "objetivo": "Benchmark de resolução de issues reais do GitHub por modelos de linguagem.",
+   "claims": [
+    {
+     "claim": "Publicado como artigo de conferência no ICLR 2024 (cabeçalho do PDF).",
+     "page": 1,
+     "quote": "Published as a conference paper at ICLR 2024"
+    },
+    {
+     "claim": "2.294 problemas de engenharia de software de issues reais em 12 repositórios Python.",
+     "page": 1,
+     "quote": "2,294 software engi- neering problems drawn from real GitHub issues and corresponding pull requests across 12 popular Python repositories"
+    }
+   ],
+   "relacao": "Benchmark de referência da área; os benchmarks do MORSM-AI são menores e controlados (estado inicial congelado, casos independentes, requisitos distribuídos), o que é necessário para DOE mas limita a validade externa."
+  },
+  {
+   "key": "wagner2024guidelines",
+   "pdf": "wagner2024guidelines.pdf",
+   "objetivo": "Propor diretrizes de avaliação para estudos empíricos com LLMs.",
+   "claims": [
+    {
+     "claim": "O desempenho reportado pode mudar com o tempo mesmo com versão conhecida, sobretudo em modelos comerciais.",
+     "page": 1,
+     "quote": "the reported performance for the studied tasks can change over time, especially for commercial models that evolve beyond version identiﬁers"
+    },
+    {
+     "claim": "Não relatar parâmetros afeta a reprodutibilidade.",
+     "page": 1,
+     "quote": "not reporting the parameter settings impacts the reproducibility of the research"
+    }
+   ],
+   "relacao": "Fundamenta registrar versão do agente, parâmetros e bloco temporal em cada ensaio e não prometer reprodução idêntica (já previsto no MORSM-AI)."
+  },
+  {
+   "key": "vazquez2025factorial",
+   "pdf": "vazquez2025factorial.pdf",
+   "objetivo": "Avaliar LLMs na construção de fatoriais fracionados de dois níveis.",
+   "claims": [
+    {
+     "claim": "LLMs constroem delineamentos ótimos de 8, 16 e 32 corridas com até oito fatores.",
+     "page": 1,
+     "quote": "the LLMs can effectively construct optimal 8-, 16-, and 32-run designs with up to eight factors"
+    }
+   ],
+   "relacao": "LLM como ferramenta de DOE, não DOE de LLM; fora do escopo direto (fora da .bib)."
+  },
+  {
+   "key": "zhang2025swebenchlive",
+   "pdf": "zhang2025swebenchlive.pdf",
+   "objetivo": "Benchmark de resolução de issues continuamente atualizado e resistente a contaminação.",
+   "claims": [
+    {
+     "claim": "Benchmark resistente a contaminação, reprodutível e continuamente atualizável.",
+     "page": 3,
+     "quote": "a contamination-resistant, reproducible, and continuously updat- able benchmark"
+    },
+    {
+     "claim": "Modelos podem estar sobreajustados a benchmarks estáticos como o SWE-bench.",
+     "page": 3,
+     "quote": "existing models may be overfitting to static benchmarks like SWE-bench"
+    }
+   ],
+   "relacao": "Ameaça à validade relevante para o MORSM-AI: benchmarks fixos podem ser contaminados; os 8 benchmarks do MORSM-AI são novos e privados ao laboratório, mas precisam de controle de vazamento entre ensaios (isolamento, L06)."
+  },
+  {
+   "key": "zhu2026swecontext",
+   "pdf": "zhu2026swecontext.pdf",
+   "objetivo": "Benchmark para reaproveitamento de experiência entre tarefas relacionadas por agentes de programação.",
+   "claims": [
+    {
+     "claim": "Benchmarks atuais tratam as tarefas como independentes e não avaliam o reaproveitamento de experiência.",
+     "page": 1,
+     "quote": "They largely treat tasks as independent and do not assess whether agents can reuse previous experience across related problems"
+    },
+    {
+     "claim": "Propõe avaliar variação de acurácia, tempo de solução com contexto e eficiência em tokens.",
+     "page": 2,
+     "quote": "task accuracy variation, context aware solving time, and token efficiency"
+    }
+   ],
+   "relacao": "Relaciona-se com o workload sequencial do MORSM-AI (T01–T10 na mesma sessão) e com X1 (contexto adicional relevante); trata reaproveitamento entre tarefas, não configuração ótima nem robustez."
+  },
+  {
+   "key": "li2026morewithless",
+   "pdf": "li2026morewithless.pdf",
+   "objetivo": "Treinar agentes de programação eficientes em tokens por aprendizado por reforço hierárquico.",
+   "claims": [
+    {
+     "claim": "Métodos de inferência que manipulam contexto ou limitam interações arriscam descartar informação relevante.",
+     "page": 1,
+     "quote": "overlooking the risk of discarding task-relevant information"
+    },
+    {
+     "claim": "Para uma mesma tarefa há caminhos de resolução com menos tokens (variação de eficiência).",
+     "page": 2,
+     "quote": "for a given task, it is possible to achieve successful resolution through a more efficient reasoning path with fewer tokens"
+    }
+   ],
+   "relacao": "Atua no treino do modelo (fora do alcance de um usuário de agente comercial); apoia a premissa do MORSM-AI de que o consumo varia para a mesma tarefa e de que limitar contexto ou interações pode custar qualidade (restrição de não inferioridade). Candidato a More with Less do prompt mestre (identidade não confirmada)."
+  },
+  {
+   "key": "asgari2026morewithless",
+   "pdf": "asgari2026morewithless.pdf",
+   "objetivo": "Seleção de casos de teste em caixa-preta para reduzir o custo de avaliar agentes.",
+   "claims": [
+    {
+     "claim": "Mudanças de modelo, prompt, scaffold, ferramentas ou ambiente exigem testes repetidos de sistemas agênticos.",
+     "page": 1,
+     "quote": "changes to the model, prompt, scaffold, tools, or execution environment require repeated testing"
+    },
+    {
+     "claim": "Com 20% do orçamento, a seleção reduziu o custo de avaliação em 79% com erro absoluto de 0,8 ponto percentual na taxa de sucesso.",
+     "page": 18,
+     "quote": "The absolute error in Success Rate estimation is 0.8 percentage points in both cases"
+    }
+   ],
+   "relacao": "Relevante para o custo da própria pesquisa (seção 43 do prompt mestre): avaliar agentes é caro e repetido; o MORSM-AI avalia com casos locais determinísticos sem chamadas de IA. Candidato a More with Less do prompt mestre (identidade não confirmada)."
   }
  ]
 }

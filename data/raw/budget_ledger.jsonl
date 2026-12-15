@@ -1,2 +1,8 @@
 {"kind": "trial_start", "trial_id": "PILOT-01", "ts": "2026-12-15T03:02:18+00:00", "session_id": "768730df-5432-580d-bcdb-4739eb56567b"}
 {"kind": "trial_end", "trial_id": "PILOT-01", "ts": "2026-12-15T03:06:42+00:00", "status": "completed", "y1_total": 4150140, "duration_s": 256.3724720478058}
+{"kind": "trial_start", "trial_id": "PILOT-05", "ts": "2026-12-15T03:23:11+00:00", "session_id": "643dbd77-30d2-5d73-9852-db9db67fd294"}
+{"kind": "trial_end", "trial_id": "PILOT-05", "ts": "2026-12-15T03:23:42+00:00", "status": "failed", "y1_total": 336756, "duration_s": 30.431100368499756}
+{"kind": "trial_start", "trial_id": "PILOT-REF", "ts": "2026-12-15T03:23:42+00:00", "session_id": "ab66ec32-8c30-530f-a4e0-d15fd25dec09"}
+{"kind": "trial_end", "trial_id": "PILOT-REF", "ts": "2026-12-15T03:23:44+00:00", "status": "failed", "y1_total": 0, "duration_s": 2.6099324226379395}
+{"kind": "reclassify", "trial_id": "PILOT-05", "ts": "2026-12-15T03:33:07+00:00", "status": "blocked", "reason": "saída da CLI: You ve hit your 5-hour limit (limite de uso da assinatura); não é falha do agente"}
+{"kind": "reclassify", "trial_id": "PILOT-REF", "ts": "2026-12-15T03:33:07+00:00", "status": "blocked", "reason": "saída da CLI: You ve hit your 5-hour limit (limite de uso da assinatura); não é falha do agente"}

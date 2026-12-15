@@ -1,0 +1,21 @@
+{
+  "final": null,
+  "stages": {
+    "T01": {
+      "readiness": 1,
+      "build_checks": {
+        "compileall": {
+          "ok": true,
+          "returncode": 0,
+          "stderr": ""
+        },
+        "import": {
+          "ok": true,
+          "returncode": 0,
+          "stderr": ""
+        }
+      }
+    }
+  },
+  "extension": null
+}

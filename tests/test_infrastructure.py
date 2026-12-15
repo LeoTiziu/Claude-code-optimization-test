@@ -249,3 +249,20 @@ def test_each_request_is_assigned_to_exactly_one_task():
     starts = [t0, t0 + dt.timedelta(seconds=10), t0 + dt.timedelta(seconds=20)]
     ev = [t0 + dt.timedelta(seconds=s) for s in (1, 9.999, 10, 10.5, 25)] + [t0 - dt.timedelta(seconds=1), None]
     assert runner.assign_to_tasks(ev, starts) == [0, 0, 1, 1, 2, None, None]
+
+def test_usage_limit_is_detected_and_blocked_trials_do_not_use_a_slot(tmp_path):
+    assert runner.usage_limited({"is_error": True, "result": "You've hit your 5-hour limit · resets 12:30am"})
+    assert not runner.usage_limited({"is_error": True, "result": "Error: tests failed"})
+    assert not runner.usage_limited({"is_error": False, "result": "usage limit discussed in README"})
+    a = tmp_path / "a.json"
+    a.write_text(json.dumps({"authorized": True, "phase": "pilot", "max_trials": 2, "max_total_tokens": 10**7, "max_tokens_per_trial": 10**6,
+                             "max_wall_minutes_per_trial": 1, "authorized_by": "fixture", "authorized_utc": "x"}), encoding="utf-8")
+    led = budget.Ledger(tmp_path / "l.jsonl", budget.Authorization.load(a))
+    led.record("trial_end", "t1", status="completed", y1_total=100)
+    led.record("trial_end", "t2", status="failed", y1_total=50)
+    led.record("reclassify", "t2", status="blocked", reason="limite de uso")
+    c = led.consumed()
+    assert c["trials"] == 1 and c["blocked"] == 1 and c["tokens"] == 150
+    led.check_can_start("t3")          # vaga liberada pelo bloqueado
+    with pytest.raises(budget.BudgetError):
+        led.check_can_start("t2")      # run_id bloqueado nunca é reutilizado

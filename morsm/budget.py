@@ -46,11 +46,24 @@ class Ledger:
             return []
         return [json.loads(l) for l in self.path.read_text(encoding="utf-8").splitlines() if l.strip()]
 
+    def status_of(self) -> dict[str, str]:
+        """Status final por ensaio: trial_end, corrigido por entradas 'reclassify' posteriores (log append-only)."""
+        st: dict[str, str] = {}
+        for x in self.entries():
+            if x["kind"] in ("trial_end", "reclassify"):
+                st[x["trial_id"]] = x.get("status", "completed")
+        return st
+
     def consumed(self) -> dict:
+        """Ensaios 'blocked' (interrompidos pelo limite de uso do serviço) não ocupam vaga da autorização,
+        mas seus tokens contam no orçamento consumido."""
+        st = self.status_of()
         e = [x for x in self.entries() if x["kind"] == "trial_end"]
         tok = [x.get("y1_total") for x in e]
-        return {"trials": len(e), "tokens": sum(t for t in tok if t is not None),
-                "trials_missing_tokens": sum(t is None for t in tok)}
+        counted = [x for x in e if st.get(x["trial_id"]) != "blocked"]
+        return {"trials": len(counted), "tokens": sum(t for t in tok if t is not None),
+                "trials_missing_tokens": sum(x.get("y1_total") is None for x in counted),
+                "blocked": sum(1 for s in st.values() if s == "blocked")}
 
     def done(self, trial_id: str) -> bool:
         return any(x["kind"] == "trial_end" and x["trial_id"] == trial_id for x in self.entries())

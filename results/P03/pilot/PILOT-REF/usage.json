@@ -1,0 +1,14 @@
+{
+  "n_requests": 1,
+  "complete": true,
+  "input_tokens": 0,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "output_tokens": 0,
+  "Y1_total": 0,
+  "Y1_uncached": 0,
+  "sidechain_requests": 0,
+  "models": [
+    "<synthetic>"
+  ]
+}

@@ -113,13 +113,26 @@ def cmd_experiment(a) -> int:
             if a.trial and s.run_id not in a.trial:
                 continue
             if led.done(s.run_id):
-                continue
+                st = led.status_of()
+                if not (getattr(a, "rerun_blocked", False) and st.get(s.run_id) == "blocked"):
+                    continue
+                import dataclasses
+                n = 1
+                while led.done(f"{s.run_id}-R{n}") and st.get(f"{s.run_id}-R{n}") == "blocked":
+                    n += 1
+                if led.done(f"{s.run_id}-R{n}"):
+                    continue
+                s = dataclasses.replace(s, run_id=f"{s.run_id}-R{n}")   # nova tentativa vinculada à bloqueada
             try:
                 led.check_can_start(s.run_id)
             except budget.BudgetError as e:
                 _print({"mode": "execute", "stopped": str(e), "completed_now": done})
                 return 0
-            r = runner.run_trial(s, led, dry_run=False)   # isolamento de host: calibração (decisão do usuário, L06)
+            try:
+                r = runner.run_trial(s, led, dry_run=False)   # isolamento de host: calibração (decisão do usuário, L06)
+            except runner.ServiceLimitReached as e:
+                _print({"mode": "execute", "stopped": str(e), "completed_now": done})
+                return 3
             res = r["result"]
             done.append({"trial": s.run_id, "slug": s.slug, "status": r["status"], "result_dir": r["result_dir"],
                          "tokens_total": res["usage"]["tokens_total"], "tasks_correct": res["responses"]["tasks_correct"],
@@ -210,6 +223,7 @@ def main(argv=None) -> int:
     s.add_argument("--phase", default="pilot")
     s.add_argument("--execute", action="store_true")
     s.add_argument("--trial", nargs="*", help="run_ids do plano a executar (padrão: ordem do plano)")
+    s.add_argument("--rerun-blocked", action="store_true", help="repete com novo run_id (-R1, -R2...) ensaios bloqueados pelo limite de uso")
     s.set_defaults(f=cmd_experiment)
     s = sub.add_parser("resume")
     s.add_argument("--phase", default="pilot")

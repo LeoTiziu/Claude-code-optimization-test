@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -159,6 +160,17 @@ def _ts(s: str | None):
         return None
 
 
+USAGE_LIMIT = re.compile(r"hit your .{0,40}limit|usage limit|out of usage credits|rate limit", re.I)
+
+
+class ServiceLimitReached(bmod.BudgetError):
+    """Limite de uso do serviço atingido: a campanha para (seção 49); o ensaio fica 'blocked'."""
+
+
+def usage_limited(out: dict) -> bool:
+    return bool(out.get("is_error")) and bool(USAGE_LIMIT.search(str(out.get("result", ""))))
+
+
 def assign_to_tasks(event_times: list, starts: list) -> list[int | None]:
     """Índice da tarefa de cada evento: a última iniciada antes (ou no instante) do evento. Cada evento entra em
     exatamente uma tarefa; evento anterior à primeira tarefa fica sem tarefa (None). As chamadas são sequenciais."""
@@ -255,6 +267,9 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
         snap_trees[tid] = snaps / tid
         task_rows.append({"task_id": tid, "returncode": rc, "num_turns": out.get("num_turns"), "is_error": out.get("is_error"),
                           "duration_ms": out.get("duration_ms"), "start_utc": start.isoformat(timespec="microseconds"), "end_utc": end.isoformat(timespec="microseconds")})
+        if usage_limited(out):
+            status = "blocked"   # limite de uso do serviço: critério de parada da campanha (seção 49), não falha do agente
+            break
         if rc != 0:
             status = "failed"
             break
@@ -336,6 +351,8 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
     if not fixture:
         y1 = res["usage"]["tokens_total"]
         ledger.record("trial_end", spec.run_id, status=status, y1_total=y1, duration_s=elapsed)
+        if status == "blocked":
+            raise ServiceLimitReached(f"{spec.run_id}: limite de uso do serviço atingido; campanha interrompida (resultado em {rdir})")
         if y1 is None:
             raise bmod.BudgetError("telemetria ausente: campanha interrompida (seção 49)")
         if y1 > ledger.auth.max_tokens_per_trial:

@@ -3,7 +3,7 @@
   "current_phase": "FASE 12 concluída; bloqueado antes da FASE 13 (orçamento piloto) e do isolamento real",
   "phases": {
     "01_environment": "done",
-    "02_structure_protocol": "partial: protocolo v0 em rascunho; D01-D19 em DECISIONS.md; revisão bibliográfica em andamento (26 fontes verificadas, 19 na .bib, 8 fichas com 21 trechos conferidos)",
+    "02_structure_protocol": "partial: protocolo v0 em rascunho; D01-D19 em DECISIONS.md; revisão bibliográfica em andamento (26 fontes verificadas, 19 na .bib, 8 fichas com 21 trechos conferidos; lacuna v0)",
     "03_benchmarks": "done: 8/8 (P01-P04 grupo A, P05-P08 grupo B preparado; resultados do B reservados)",
     "04_independent_tests": "done: 320 casos de aceitação + 32 de retenção congelados (MANIFEST.sha256)",
     "05_benchmark_validation": "done: referências Q=100, starters Q=0, 33 mutantes detectados (reports/validation/benchmark_validation.json)",
@@ -18,7 +18,7 @@
   },
   "real_trials_completed": 0,
   "tokens_consumed_by_experiments": 0,
-  "tests": {"framework": "106 passed", "benchmarks": "8/8 PASS (320 casos)"},
+  "tests": {"framework": "107 passed", "benchmarks": "8/8 PASS (320 casos)"},
   "blockers": ["isolamento real (L06)", "autorização do piloto", "mecanismo de contexto a medir (L13)", "--max-turns a confirmar (L14)"],
   "auto_resume": "regra em CLAUDE.md; rotina CronCreate de sessão (hora cheia + 17 min)",
   "repository": "https://github.com/LeoTiziu/Claude-code-optimization-test"

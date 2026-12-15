@@ -7,7 +7,9 @@ Pacote de prompts v1.0 integrado: 8 benchmarks CLI (320 casos, 35 críticos, 33 
 
 Proposta do piloto para decisão: `reports/pilot_proposal.md` (sugestão: autorizar primeiro 1 ensaio).
 
-**Piloto em andamento:** 1/3 ensaios válidos (PILOT-01). PILOT-05 e PILOT-REF bloqueados pelo limite de uso da assinatura; **[usuário]** repetir após o reset com `.venv\Scripts\python.exe -m morsm.cli experiment --phase pilot --execute --trial PILOT-05 PILOT-REF --rerun-blocked`.
+**Piloto (2026-12-15):** 8 ensaios concluídos (todos 10/10, Q=100) e PILOT-07 interrompido por `error_max_turns`; 49,38 M de 50 M tokens usados. Executor corrigido (D22): tarefa truncada no `--max-turns` não encerra mais o ensaio (L19) e o teto por ensaio é aplicado entre tarefas, com teto por projeto opcional (L18).
+- **[usuário]** Nova autorização de orçamento (`config/authorizations/pilot.json` ou da próxima fase) com os tetos por ensaio desejados (`max_tokens_per_trial_by_project`, ex. P02 ≈ 10 M observado).
+- **[usuário]** Benchmarks mais difíceis ou mais tarefas: todos os ensaios concluídos atingiram Q=100 (teto de qualidade).
 
 ## Bloqueadores do piloto
 1. **[usuário]** Isolamento real (L06): iniciar o Docker (e decidir a imagem/credenciais) ou criar usuário do Windows dedicado. Hoje só há workspace fora do repositório + negação de leitura + hook.

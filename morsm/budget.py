@@ -25,14 +25,20 @@ class Authorization:
     max_wall_minutes_per_trial: float
     authorized_by: str
     authorized_utc: str
+    max_tokens_per_trial_by_project: dict[str, int] | None = None   # teto por projeto (L18); ausente = teto geral
 
     @classmethod
     def load(cls, path: Path) -> "Authorization":
         d = json.loads(Path(path).read_text(encoding="utf-8"))
         if d.get("authorized") is not True:
             raise BudgetError(f"{path}: 'authorized' não é true")
+        by_proj = {k: int(v) for k, v in (d.get("max_tokens_per_trial_by_project") or {}).items()}
         return cls(d["phase"], int(d["max_trials"]), int(d["max_total_tokens"]), int(d["max_tokens_per_trial"]),
-                   float(d["max_wall_minutes_per_trial"]), d["authorized_by"], d["authorized_utc"])
+                   float(d["max_wall_minutes_per_trial"]), d["authorized_by"], d["authorized_utc"], by_proj or None)
+
+    def cap_for(self, project_id: str | None = None) -> int:
+        """Teto de tokens de um ensaio do projeto: o valor por projeto, se houver, senão o geral."""
+        return (self.max_tokens_per_trial_by_project or {}).get(project_id, self.max_tokens_per_trial)
 
 
 class Ledger:
@@ -68,7 +74,7 @@ class Ledger:
     def done(self, trial_id: str) -> bool:
         return any(x["kind"] == "trial_end" and x["trial_id"] == trial_id for x in self.entries())
 
-    def check_can_start(self, trial_id: str) -> None:
+    def check_can_start(self, trial_id: str, project_id: str | None = None) -> None:
         if self.auth is None:
             raise BudgetError("sem autorização de orçamento para esta fase: apenas dry-run")
         c = self.consumed()
@@ -76,7 +82,7 @@ class Ledger:
             raise BudgetError("ensaio anterior sem tokens registrados: falha de telemetria interrompe a campanha")
         if c["trials"] >= self.auth.max_trials:
             raise BudgetError(f"limite de ensaios atingido ({self.auth.max_trials})")
-        if c["tokens"] + self.auth.max_tokens_per_trial > self.auth.max_total_tokens:
+        if c["tokens"] + self.auth.cap_for(project_id) > self.auth.max_total_tokens:
             raise BudgetError("orçamento total de tokens não comporta mais um ensaio no limite por ensaio")
         if self.done(trial_id):
             raise BudgetError(f"ensaio {trial_id} já concluído (retomada pula ensaios concluídos)")

@@ -267,6 +267,68 @@ def test_usage_limit_is_detected_and_blocked_trials_do_not_use_a_slot(tmp_path):
     with pytest.raises(budget.BudgetError):
         led.check_can_start("t2")      # run_id bloqueado nunca é reutilizado
 
+def _fake_cli(monkeypatch, tmp_path, outputs, y1_line_tokens):
+    """Simula a CLI sem IA: cada chamada 'claude -p' devolve o próximo JSON de 'outputs'; o resto do subprocess é real."""
+    import subprocess as sp
+    real, calls = sp.run, []
+
+    def fake(cmd, *a, **kw):
+        if cmd and cmd[0] == "claude":
+            if "--version" in cmd:
+                return sp.CompletedProcess(cmd, 0, "fake-cli", "")
+            o = outputs[min(len(calls), len(outputs) - 1)]
+            calls.append(cmd)
+            return sp.CompletedProcess(cmd, o.get("rc", 0), json.dumps(o["out"]), "")
+        return real(cmd, *a, **kw)
+    monkeypatch.setattr(runner.subprocess, "run", fake)
+    tr = tmp_path / "transcript.jsonl"
+    rec = json.loads(_assistant("r1", "m1", y1_line_tokens, 0, 0, 0))
+    rec["timestamp"] = "2999-01-01T00:00:00Z"   # depois do início de qualquer tarefa: atribuído à última iniciada
+    tr.write_text(json.dumps(rec) + "\n", encoding="utf-8")
+    monkeypatch.setattr(runner, "find_transcript", lambda sid: tr)
+    return calls
+
+
+def _auth(tmp_path, **kw):
+    d = {"authorized": True, "phase": "pilot", "max_trials": 5, "max_total_tokens": 10**7, "max_tokens_per_trial": 10**6,
+         "max_wall_minutes_per_trial": 30, "authorized_by": "fixture", "authorized_utc": "x", **kw}
+    a = tmp_path / "auth.json"
+    a.write_text(json.dumps(d), encoding="utf-8")
+    return budget.Authorization.load(a)
+
+
+def test_max_turns_truncates_task_and_trial_continues(tmp_path, monkeypatch):
+    monkeypatch.setenv("MORSM_WORKSPACES", str(tmp_path / "runs"))
+    ok = {"out": {"type": "result", "subtype": "success", "is_error": False, "num_turns": 3}}
+    hit = {"rc": 1, "out": {"type": "result", "subtype": "error_max_turns", "is_error": True, "num_turns": 13}}
+    calls = _fake_cli(monkeypatch, tmp_path, [hit] + [ok] * 9, 100)
+    led = budget.Ledger(tmp_path / "l.jsonl", _auth(tmp_path))
+    r = runner.run_trial(_spec("T-trunc"), led, dry_run=False, results_root=tmp_path / "results")
+    assert len(calls) == 10 and r["status"] == "completed"           # L19: segue até T10
+    rows = (Path(r["result_dir"]) / "tasks.csv").read_text(encoding="utf-8").splitlines()
+    assert "truncated" in rows[0] and len(rows) == 11
+    assert any("truncadas no --max-turns" in n and "T01" in n for n in r["result"]["notes"])
+    assert led.status_of()["T-trunc"] == "completed"
+    fail = {"rc": 1, "out": {"type": "result", "subtype": "error_during_execution", "is_error": True}}
+    calls = _fake_cli(monkeypatch, tmp_path, [fail], 100)
+    r = runner.run_trial(_spec("T-fail"), led, dry_run=False, results_root=tmp_path / "results")
+    assert len(calls) == 1 and r["status"] == "failed"               # outro erro continua encerrando o ensaio
+
+
+def test_per_project_cap_stops_trial_between_tasks(tmp_path, monkeypatch):
+    monkeypatch.setenv("MORSM_WORKSPACES", str(tmp_path / "runs"))
+    auth = _auth(tmp_path, max_tokens_per_trial_by_project={"P01": 1000})
+    assert auth.cap_for("P01") == 1000 and auth.cap_for("P02") == 10**6
+    ok = {"out": {"type": "result", "subtype": "success", "is_error": False, "num_turns": 3}}
+    calls = _fake_cli(monkeypatch, tmp_path, [ok], 1500)
+    led = budget.Ledger(tmp_path / "l.jsonl", auth)
+    r = runner.run_trial(_spec("T-cap"), led, dry_run=False, results_root=tmp_path / "results")
+    assert len(calls) == 1 and r["status"] == "partial"              # L18: corte após T01, não ao fim do ensaio
+    assert any("teto por ensaio após T01" in n for n in r["result"]["notes"])
+    alerts = [x for x in led.entries() if x["kind"] == "alert"]
+    assert alerts[0]["after_task"] == "T01" and alerts[0]["cap"] == 1000 and alerts[0]["y1_so_far"] == 1500
+
+
 def test_one_of_and_envelope_expectations():
     from morsm.cases import ONE_OF, check_response, match
     assert match(ONE_OF(["a", "b"], 2), 2) and match(ONE_OF(["a", "b"], 2), ["a", "b"]) and not match(ONE_OF(["a", "b"], 2), 3)

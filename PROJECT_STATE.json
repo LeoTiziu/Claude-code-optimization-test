@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-14",
-  "current_phase": "Itens locais concluídos; bloqueado antes da FASE 13 (isolamento real e autorização do piloto)",
+  "updated": "2026-12-15",
+  "current_phase": "FASE 13 (piloto): 8 ensaios concluídos; executor corrigido (D22: L19 resolvido, L18 mitigado); aguardando nova autorização de orçamento",
   "phases": {
     "01_environment": "done",
     "02_structure_protocol": "partial: protocolo v0 em rascunho; D01-D19 em DECISIONS.md; revisão bibliográfica: entregáveis locais feitos (26 verificadas, 20 fichas, revisão narrativa, lacuna v0, .bib 25)",
@@ -8,18 +8,18 @@
     "04_independent_tests": "done: 320 casos de aceitação + 32 de retenção congelados (MANIFEST.sha256)",
     "05_benchmark_validation": "done: referências Q=100, starters Q=0, 33 mutantes detectados (reports/validation/benchmark_validation.json)",
     "06_telemetry": "done (transcript dedup; OTLP parser não validado em dados reais)",
-    "07_runner": "done: dry-run + fixture; execução real bloqueada por isolamento e autorização",
+    "07_runner": "done: dry-run + fixture + execução real no host; D22: tarefa truncada no --max-turns continua, teto por ensaio entre tarefas (por projeto opcional)",
     "08_compaction_monitor": "done: consolidação, aderência, economia por limite; extensão T11-T15 no executor",
     "09_math_models": "done (validação sintética)",
     "10_experimental_design": "done: CAD 64 corridas (Ds) e plano piloto de 8 ensaios",
     "11_optimization": "done (validação sintética)",
     "12_module_validation": "done: 104 testes; CAD revisado (D19); dashboard; esqueleto do manuscrito",
-    "13_pilot_budget": "pending: requer autorização do usuário (config/authorizations/pilot.json)"
+    "13_pilot_budget": "partial: 8 ensaios concluídos (Q=100 em todos), PILOT-07 interrompido (L19); orçamento de 50 M praticamente esgotado"
   },
   "real_trials_completed": 9,
   "tokens_consumed_by_experiments": 49381621,
-  "tests": {"framework": "116 passed", "benchmarks": "8/8 PASS (320 casos)"},
-  "blockers": ["isolamento real (L06)", "autorização do piloto", "mecanismo de contexto a medir (L13)", "--max-turns a confirmar (L14)"],
+  "tests": {"framework": "118 passed", "benchmarks": "8/8 PASS (320 casos)"},
+  "blockers": ["isolamento real (L06)", "nova autorização de orçamento com tetos por projeto", "teto de qualidade (Q=100 em todos os ensaios)", "mecanismo de contexto a medir (L13)", "--max-turns: num_turns acima de X2 em tarefas concluídas (L14 parcial)"],
   "auto_resume": "regra em CLAUDE.md; rotina CronCreate de sessão (hora cheia + 17 min)",
   "repository": "https://github.com/LeoTiziu/Claude-code-optimization-test"
 }

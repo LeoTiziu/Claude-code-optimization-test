@@ -171,6 +171,20 @@ def usage_limited(out: dict) -> bool:
     return bool(out.get("is_error")) and bool(USAGE_LIMIT.search(str(out.get("result", ""))))
 
 
+def max_turns_hit(out: dict) -> bool:
+    """A CLI parou a tarefa no --max-turns (X2): tarefa truncada, não falha do ensaio (L19)."""
+    return out.get("subtype") == "error_max_turns"
+
+
+def tokens_so_far(session_id: str) -> int | None:
+    """Y1 acumulado da sessão até agora (transcript deduplicado); None se a telemetria não estiver disponível."""
+    tr = find_transcript(session_id)
+    if tr is None:
+        return None
+    events, _ = telemetry.parse_transcript(tr)
+    return telemetry.aggregate(events).get("Y1_total")
+
+
 def assign_to_tasks(event_times: list, starts: list) -> list[int | None]:
     """Índice da tarefa de cada evento: a última iniciada antes (ou no instante) do evento. Cada evento entra em
     exatamente uma tarefa; evento anterior à primeira tarefa fica sem tarefa (None). As chamadas são sequenciais."""
@@ -215,7 +229,7 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
     if not dry_run and not fixture:
         if ledger is None:
             raise bmod.BudgetError("execução real exige ledger com autorização")
-        ledger.check_can_start(spec.run_id)
+        ledger.check_can_start(spec.run_id, meta_info["id"])
 
     ws = prepare_workspace(spec, starter)
     meta = workspace_root() / spec.run_id / "meta"
@@ -239,7 +253,8 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
     snaps = meta / "snapshots"
     env = {**os.environ, "MORSM_TRIAL_LOG": str(meta / "hooks.jsonl"), "MORSM_PROTECTED_PATHS": os.pathsep.join(str(p) for p in PROTECTED)}
     t0 = time.time()
-    status, task_rows, windows = "completed", [], {}
+    status, task_rows, windows, stop_notes = "completed", [], {}, []
+    cap = None if fixture else ledger.auth.cap_for(meta_info["id"])
     if not fixture:
         ledger.record("trial_start", spec.run_id, session_id=session_id)
     snap_trees: dict[str, Path] = {}
@@ -265,14 +280,23 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
         end = dt.datetime.now(dt.timezone.utc)
         windows[tid] = (start, end)
         snap_trees[tid] = snaps / tid
+        truncated = max_turns_hit(out)
         task_rows.append({"task_id": tid, "returncode": rc, "num_turns": out.get("num_turns"), "is_error": out.get("is_error"),
+                          "truncated": truncated,
                           "duration_ms": out.get("duration_ms"), "start_utc": start.isoformat(timespec="microseconds"), "end_utc": end.isoformat(timespec="microseconds")})
         if usage_limited(out):
             status = "blocked"   # limite de uso do serviço: critério de parada da campanha (seção 49), não falha do agente
             break
-        if rc != 0:
+        if rc != 0 and not truncated:   # tarefa truncada no --max-turns segue para a próxima (L19); o avaliador julga o snapshot
             status = "failed"
             break
+        if cap is not None and i + 1 < len(tasks):   # teto por ensaio aplicado entre tarefas (L18)
+            y_now = tokens_so_far(session_id)
+            if y_now is not None and y_now >= cap:
+                status = "partial"
+                stop_notes.append(f"interrompido pelo teto por ensaio após {tid}: Y1 acumulado {y_now} >= {cap}")
+                ledger.record("alert", spec.run_id, reason="teto por ensaio atingido; ensaio interrompido", after_task=tid, y1_so_far=y_now, cap=cap)
+                break
     elapsed = time.time() - t0
 
     usage = events = None
@@ -308,7 +332,10 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
                                "long_context_extension": spec.long_context},
            "project_features": pf, "raw_path": str(rdir.relative_to(root.parent)) if _inside(rdir, root.parent) else str(rdir),
            "timestamp_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
-    notes = ["execução sem agente: snapshots de árvore fixture"] if fixture else []
+    notes = (["execução sem agente: snapshots de árvore fixture"] if fixture else []) + stop_notes
+    trunc = [r["task_id"] for r in task_rows if r["truncated"]]
+    if trunc:
+        notes.append(f"tarefas truncadas no --max-turns (X2={spec.x2_max_turns}): {', '.join(trunc)}")
     if ext:
         notes.append(f"extensão de contexto longo até {ext['snapshot']}: Q={ext['Q']}, regressões vs T10={ext['regressions_vs_T10']}")
     # tokens por tarefa: cada requisição entra em exatamente uma tarefa (L17); a soma tem de bater com o total
@@ -355,8 +382,8 @@ def run_trial(spec: TrialSpec, ledger: bmod.Ledger | None = None, dry_run: bool 
             raise ServiceLimitReached(f"{spec.run_id}: limite de uso do serviço atingido; campanha interrompida (resultado em {rdir})")
         if y1 is None:
             raise bmod.BudgetError("telemetria ausente: campanha interrompida (seção 49)")
-        if y1 > ledger.auth.max_tokens_per_trial:
-            ledger.record("alert", spec.run_id, reason="consumo acima do limite por ensaio")
+        if y1 > cap:   # a última tarefa pode ultrapassar o teto: o corte só acontece entre tarefas
+            ledger.record("alert", spec.run_id, reason="consumo acima do limite por ensaio", y1_total=y1, cap=cap)
     if not keep_workspace:
         shutil.rmtree(workspace_root() / spec.run_id, ignore_errors=True)
     return {"status": status, "result": res, "result_dir": str(rdir)}

@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F06_PT_detailed",
+    "task_id": "F06_PT_detailed",
+    "family": "F06",
+    "style": "detailed",
+    "language": "PT",
+    "representation": "as_original",
+    "source": "original",
+    "phase": "generation",
+    "seed": 610224841,
+    "rep": 0,
+    "cap": 48,
+    "pilot": true,
+    "temperature": null
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T20:44:23Z"
+}

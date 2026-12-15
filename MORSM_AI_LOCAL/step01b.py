@@ -9,7 +9,17 @@ from analysis_core import empirical, synthetic, summarise_synthetic, factorial, 
 from step01 import (tokenization, md, fmt, summ, boot_ci, paired, family_level, attempts_table, sha, jread, section_file,
                     C1, C2, C3)
 
-ANALYSIS_VERSION='01B-analysis-1.0.0'
+ANALYSIS_VERSION='01B-analysis-1.1.0'  # 1.1.0: recommendations of MORSM_AI_PARECER_01_AUTORIZACAO_01B.md
+REFERENCE_01='runs/local_v1/01_{device}'  # frozen source for the 24-probe reconciliation (Passo 01 is not repeated)
+NUM_WORDS={'PT':{'dois':'2','quatro':'4','cinco':'5','seis':'6','dezessete':'17','dezoito':'18'},
+           'EN':{'two':'2','four':'4','five':'5','six':'6','seventeen':'17','eighteen':'18'}}
+# Engineer's per-family content review (declared before the campaign; human review still pending).
+REVIEW={'F01':('ambiguous_reference','Condicional sem SKU concreto nem estado de duplicação; sem semântica atribuída; fora do denominador.'),
+        'F01C':('explicit_instance','Instância explícita (SKU ABC existente, entrada " abc "); condição nova, não substitui F01.'),
+        'F02':('preliminary_equivalence','Emitir CONFLITO não prova que o saldo ficou inalterado; avalia só o contrato de saída.'),
+        'F10':('mixed_premise','Concise: condicional sem premissa ("se os testes falharam"); detailed: afirma a falha. Sensibilidade sem F10 concise.'),
+        'F11':('acknowledgment_only','Confirmação textual sem requisito anterior explícito; não mede retenção; fora do denominador.')}
+SENSITIVITY_EXCLUDE={'F10_PT_concise','F10_EN_concise'}  # conditional_without_premise: secondary analysis only
 SIM_SEED=20261216;SIM_REPS=100;PERM_SEED=20261216;PERM_B=1000;PERM_M=48
 LEVELS={'language':('EN','PT'),'style':('concise','detailed'),'representation':('digits','words')}  # (-1, +1)
 
@@ -48,7 +58,15 @@ def extra(t,v,b):
                 p_EOS_after_reference=p['p_EOS_after_reference'],first_surprisal=p['positions'][0]['surprisal'],
                 first_p=p['positions'][0]['p_target'],target_tokens=p['target_tokens'],probe_prompt_tokens=p['prompt_tokens'],
                 probe_concat_matches_joint=p['concat_matches_joint'],probe_logsoftmax_delta=p['logsoftmax_max_delta_bits'],
-                probe_causal_delta=p['causal_prefix_max_delta_prob'])
+                probe_causal_delta=p['causal_prefix_max_delta_prob'],**first_position(p['positions']))
+
+def first_position(pos):
+    """Parecer 01 §3.6: separate the first target position from the rest. CE_rest is ND (None) for one-token targets;
+    first_share is ND when S_seq = 0. p_max and margin use the stored full-head top-5 at position 1."""
+    s=[q['surprisal'] for q in pos];S=float(np.sum(s));tp=pos[0]['top_probs']
+    return dict(H_first=pos[0]['H_pred'],pmax_first=tp[0],margin_first=tp[0]-tp[1],S_first=s[0],
+                S_rest=float(np.sum(s[1:])) if len(s)>1 else None,CE_rest=float(np.mean(s[1:])) if len(s)>1 else None,
+                first_share=s[0]/S if S>0 else None)
 
 # ---------------------------------------------------------------- analyses
 def outcome_table(d,keys):
@@ -61,8 +79,82 @@ def outcome_table(d,keys):
             format_ok=int(e.format_ok.sum()),strict_success=int(e.success.sum()),normalized_success=int(e.normalized_success.sum()),
             strict_rate_lower_bound=e.success.mean() if len(e) else None,   # ND counted as non-success (explicit)
             strict_rate_known=(e.success.sum()/known.sum()) if known.sum() else None,
+            # MAT-06.2 semantic: n = c + e + d; p_demonstrated = c/n; logical bound [c/n, (c+d)/n] (not a CI); p_cond = c/(c+e)
+            sem_p_demonstrated=(e.semantic_ok==True).sum()/len(e) if len(e) else None,
+            sem_p_upper=((e.semantic_ok==True).sum()+(~known).sum())/len(e) if len(e) else None,
+            sem_p_cond=(e.semantic_ok==True).sum()/known.sum() if known.sum() else None,
             mean_prompt=g.prompt_tokens.mean(),mean_output=g.output_tokens.mean(),mean_total=g.total_tokens.mean(),mean_CE=g.CE.mean()))
     return pd.DataFrame(rows)
+
+def audit_corpus(corpus):
+    """Parecer 01 §3.3: structural audit of the frozen 01-B corpus (no text is changed)."""
+    import re
+    rows=[];chk={}
+    src=pd.Series([t['source'] for t in corpus]).value_counts().to_dict();chk['counts_48_4_32']=src=={'original':48,'factorial':32,'corrected':4}
+    fac=[t for t in corpus if t['source']=='factorial'];fams=sorted({t['family'] for t in fac});chk['factorial_families']=fams==['F02','F03','F07','F08']
+    cells={(t['family'],t['language'],t['style'],t['representation']) for t in fac};chk['factorial_balanced_32_cells']=len(cells)==32==len(fac)
+    chk['target_constant_within_family']=all(len({t['target'] for t in corpus if t['family']==f})==1 for f in {t['family'] for t in corpus})
+    by={(t['family'],t['language'],t['style'],t['representation']):t for t in fac}
+    for (f,l,s,r),t in sorted(by.items()):
+        if r!='words':continue
+        w=t['text']
+        for word,dig in NUM_WORDS[l].items():w=re.sub(rf'\b{word}\b',dig,w)
+        dg=by[(f,l,s,'digits')]['text'];rows.append(dict(family=f,language=l,style=s,words_id=t['id'],digits_id=by[(f,l,s,'digits')]['id'],
+                                                       equal_after_numeral_substitution=w==dg,same_target=t['target']==by[(f,l,s,'digits')]['target']))
+    eq=pd.DataFrame(rows);chk['digits_words_equivalent_16_pairs']=len(eq)==16 and bool(eq.equal_after_numeral_substitution.all() and eq.same_target.all())
+    rev=pd.DataFrame([dict(family=f,classificacao=REVIEW.get(f,('preliminary_equivalence',''))[0],
+                           nota=REVIEW.get(f,('','Revisão humana independente pendente.'))[1] or 'Revisão humana independente pendente.',
+                           textos=sum(t['family']==f for t in corpus),scope=sorted({t['scope'] for t in corpus if t['family']==f})) for f in sorted({t['family'] for t in corpus})])
+    return chk,eq,rev
+
+def sign_test(x):
+    """Exact two-sided sign test on paired differences (zeros dropped); exploratory, not confirmatory."""
+    from scipy.stats import binomtest
+    x=pd.Series(x,dtype=float).dropna();x=x[x!=0]
+    return float(binomtest(int((x>0).sum()),len(x),.5).pvalue) if len(x) else None
+
+NO_PCT={'CE','CE_rest','first_surprisal','S_first','H_first','format_ok','success'}  # denominators near zero or binary: no %
+def family_contrasts(pairs):
+    """family_level + explicit direction, paired sign test; % suppressed where the denominator can be ~0 (parecer §2)."""
+    f=family_level(pairs);sp=[]
+    for r in f.itertuples():
+        g=pairs[(pairs.contrast==r.contrast)&(pairs.metric==r.metric)].groupby('family')['diff'].mean();sp.append(sign_test(g.values))
+    f['sign_test_p_two_sided']=sp;f['direction']=f.contrast.str.replace('-',' − ',regex=False)
+    for c in ('pct_mean','R_mean_of_ratios','R_ratio_of_totals'):f.loc[f.metric.isin(NO_PCT),c]=None
+    return f
+
+def ledger(planned,folder,d):
+    """MAT-12: N_plan = N_valid + N_failed + N_pending + N_invalid (mutually exclusive per planned run)."""
+    att=attempts_table(folder) if (folder/'attempts').exists() else pd.DataFrame();valid=set(d.run_id) if len(d) else set();rows=[]
+    for r in planned:
+        a=att[att.run_id==r['run_id']] if len(att) else att
+        st='valid' if r['run_id'] in valid else 'failed' if len(a) and (a.status=='failed').any() else 'invalid' if len(a) else 'pending'
+        rows.append(dict(run_id=r['run_id'],state=st,attempts=len(a)))
+    x=pd.DataFrame(rows);c=x.state.value_counts().to_dict()
+    return x,dict(N_plan=len(planned),N_valid=c.get('valid',0),N_failed=c.get('failed',0),N_pending=c.get('pending',0),N_invalid=c.get('invalid',0))
+
+def revisit_01(root,device):
+    """Parecer 01 §2: versioned re-analysis of the PRESERVED Passo 01 evidence (read-only; no new inference)."""
+    src=root/REFERENCE_01.format(device=device)
+    if not (src/'tokenization.json').exists():return {}
+    tok=pd.DataFrame(jread(src/'tokenization.json'));pr=pd.DataFrame([jread(p) for p in sorted((src/'raw').glob('*.json'))]);out={}
+    tot=tok.groupby(['language','style'])[['N','chat_tokens']].sum().reset_index();out['totals']=tot
+    def red(a,b,col):return 100*(1-a[col].sum()/b[col].sum())
+    T=lambda **k:tok[np.logical_and.reduce([tok[c]==v for c,v in k.items()])]
+    out['ratio_of_totals']=pd.DataFrame([dict(comparacao=n,raw_R=red(a,b,'N'),rendered_R=red(a,b,'chat_tokens')) for n,a,b in [
+        ('EN vs PT (referência PT)',T(language='EN'),T(language='PT')),('concise vs detailed (referência detailed)',T(style='concise'),T(style='detailed')),
+        ('EN concise vs PT detailed',T(language='EN',style='concise'),T(language='PT',style='detailed'))]])
+    ov=tok.template_overhead.sum();out['overhead']=dict(overhead_total=int(ov),chat_total=int(tok.chat_tokens.sum()),share=ov/tok.chat_tokens.sum())
+    S=[q['surprisal'] for p in pr.positions for q in p];F=[p[0]['surprisal'] for p in pr.positions];M=[p[0]['surprisal'] for p in pr.positions if len(p)>1]
+    SM=[q['surprisal'] for p in pr.positions if len(p)>1 for q in p]
+    out['first_share']=dict(all_targets=float(np.sum(F)/np.sum(S)),multitoken_targets=float(np.sum(M)/np.sum(SM)),positions=len(S))
+    rows=[]
+    for metric,df,col in [('N',tok,'N'),('CE',pr,'CE')]:
+        for factor,a,b,within in [('style','concise','detailed','language'),('language','PT','EN','style')]:
+            p=paired(df,factor,a,b,['family',within],[col],'id' if 'id' in df else 'run_id');g=p.groupby('family')['diff'].mean()
+            rows.append(dict(metric=metric,direction=f'{a} − {b}',families=len(g),mean_paired_diff=g.mean(),median=g.median(),n_neg=int((g<0).sum()),n_pos=int((g>0).sum()),
+                             sign_test_p_two_sided=sign_test(g.values),pairs=len(p)))
+    out['sign_tests']=pd.DataFrame(rows);return out
 
 def factorial_effects(d):
     f=d[d.source=='factorial'].copy()
@@ -80,7 +172,7 @@ def factorial_effects(d):
     return eff,s
 
 def reconcile(root,run_id,device,d):
-    src=root/'runs'/run_id/f'01_{device}'/'raw'
+    src=root/REFERENCE_01.format(device=device)/'raw'  # frozen reference, independent of this campaign's run_id
     if not src.exists():return pd.DataFrame(),f'{src} ausente'
     rows=[]
     for p in sorted(src.glob('*.json')):
@@ -191,18 +283,29 @@ def report(folder,records,planned,error,root,run_id=None,device=None):
         for c in ('eligible','success','normalized_success','format_ok','eos','truncated'):d[c]=d[c].astype(bool)
         d['semantic_ok']=d.semantic_ok.astype(object).where(d.semantic_ok.notna(),None)
         out['outcomes']=outcome_table(d,['source','language','style']);out['outcomes_family']=outcome_table(d,['family'])
+        out['outcomes_total']=outcome_table(d.assign(conjunto='primário (congelado)'),['conjunto'])
+        out['sensitivity_F10']=outcome_table(d[~d.run_id.isin(SENSITIVITY_EXCLUDE)].assign(conjunto='sensibilidade: sem F10 concise'),['conjunto'])
+        out['ledger'],out['ledger_counts']=ledger(planned,folder,d)
+        S=d.S_seq.sum();mt=d[d.target_tokens>1]
+        out['first_position']=pd.DataFrame([dict(conjunto='84 referências',textos=len(d),share_first_of_total_surprisal=d.S_first.sum()/S if S else None,
+                                                 multitoken_targets=len(mt),share_first_multitoken=mt.S_first.sum()/mt.S_seq.sum() if len(mt) and mt.S_seq.sum() else None,
+                                                 CE_rest_ND=int(d.CE_rest.isna().sum()),mean_S_first=d.S_first.mean(),mean_CE_rest_multitoken=mt.CE_rest.mean() if len(mt) else None)])
         o=d[d.source=='original'].copy()
         for c in ('format_ok','success','normalized_success'):o[c]=o[c].astype(float)
-        M=['prompt_tokens','output_tokens','total_tokens','CE','first_surprisal']
+        M=['prompt_tokens','output_tokens','total_tokens','CE','S_first','CE_rest','H_first','pmax_first']
         pp=pd.concat([paired(o,'style','concise','detailed',['family','language'],M,'run_id'),paired(o,'language','PT','EN',['family','style'],M,'run_id')],ignore_index=True)
         oe=o[o.eligible==1.0] if o.eligible.dtype!=bool else o[o.eligible]
         ps=pd.concat([paired(oe,'style','concise','detailed',['family','language'],['format_ok','success'],'run_id'),paired(oe,'language','PT','EN',['family','style'],['format_ok','success'],'run_id')],ignore_index=True)
-        out['orig_pairs']=pd.concat([pp,ps],ignore_index=True);out['orig_family']=family_level(out['orig_pairs'])
+        out['orig_pairs']=pd.concat([pp,ps],ignore_index=True);out['orig_family']=family_contrasts(out['orig_pairs'])
         out['reconcile'],rsrc=reconcile(root,run_id,device,d)
         if len(d[d.source=='factorial']):eff,out['factorial_summary']=factorial_effects(d);eff.to_csv(rep/'factorial_effects.csv',index=False)
         d.drop(columns=['reference_probe','input_ids','output_ids','positions'],errors='ignore').to_csv(rep/'generations.csv',index=False)
         pos=pd.DataFrame([dict(run_id=r.run_id,**q) for r in d.itertuples() for q in r.reference_probe['positions']]);pos.to_csv(rep/'probe_positions.csv',index=False)
         out['probe_positions']=pos
+    corpus=jread(root/'data'/'corpus_01B.json');audit_chk,out['audit_numerals'],out['family_review']=audit_corpus(corpus)
+    rv=revisit_01(root,device)
+    for k in ('totals','ratio_of_totals','sign_tests'):
+        if k in rv:out['revisit01_'+k]=rv[k]
     for k,v in out.items():
         if isinstance(v,pd.DataFrame) and k not in ('probe_positions',):v.to_csv(rep/(k+'.csv'),index=False)
     made=figures(folder,ss,perm,d,eff) if len(ss) and len(perm) else []
@@ -240,6 +343,13 @@ def report(folder,records,planned,error,root,run_id=None,device=None):
         C('Sem intent órfão',len(att)==0 or not (att.status=='started').any())
         r=out.get('reconcile',pd.DataFrame())
         if len(r):C('Reconciliação com o 01 local: 24 casos, mesmos tokens de prompt e alvo',len(r)==24 and bool((r.prompt_tokens_01==r.prompt_tokens_01B).all() and (r.target_tokens_01==r.target_tokens_01B).all()),f'{len(r)} casos; máx. |ΔCE| {r.delta_CE.abs().max():.3g}')
+    for k,v in audit_chk.items():C(f'Auditoria do corpus: {k}',bool(v))
+    if len(d):
+        lc=out['ledger_counts'];C('MAT-12: N_plan = N_valid + N_failed + N_pending + N_invalid',lc['N_plan']==lc['N_valid']+lc['N_failed']+lc['N_pending']+lc['N_invalid'],json.dumps(lc))
+        C('CE_rest = ND exatamente quando o alvo tem 1 token',bool((d.CE_rest.isna()==(d.target_tokens==1)).all()),f'{int(d.CE_rest.isna().sum())} ND')
+        C('Decomposição S_seq = S_first + S_rest (multitoken)',bool(np.allclose(d[d.target_tokens>1].S_seq,d[d.target_tokens>1].S_first+d[d.target_tokens>1].S_rest,rtol=0,atol=1e-9)))
+        C('Sensibilidade sem F10 concise: 2 textos excluídos só na análise secundária',len(d)-int(out['sensitivity_F10'].planned.iloc[0])==len(SENSITIVITY_EXCLUDE))
+    if rv:C('Retomada do Passo 01: evidência preservada lida (24 probes, 48 textos)',len(rv['sign_tests'])==4,REFERENCE_01.format(device=device))
     C('Figuras PNG+SVG com conteúdo verificado',len(made)>=7,f'{len(made)}/7')
     chk=pd.DataFrame(chk);chk.to_csv(rep/'integrity_checks.csv',index=False);failures=int((chk.estado=='FALHA').sum())
     status='COMPUTACIONAL_COMPLETO' if complete and failures==0 else 'PARCIAL' if not complete else 'COMPLETO_COM_FALHAS_DE_VERIFICACAO'
@@ -262,7 +372,10 @@ def report(folder,records,planned,error,root,run_id=None,device=None):
         dict(codigo='MAT-02.4',equacao='S_seq, CE, PPL, P(ref) = 2^−S_seq, BPB',implementacao='engine.Backend.probe',teste='test_probe_alignment_ce_ppl'),
         dict(codigo='MAT-04.3',equacao='geração gulosa: argmax mascarado; H_policy = 0',implementacao='engine.check_greedy',teste='test_check_greedy'),
         dict(codigo='MAT-05.1',equacao='Effect_A = 2·(1/2^k)·Σ Ȳ_c s_A,c',implementacao='analysis_core.factorial',teste='test_factorial_sign'),
-        dict(codigo='MAT-06.2',equacao='sucesso estrito, pós-normalização, ND, limite inferior',implementacao='evaluators.evaluate; step01b.outcome_table',teste='test_normalization; contabilidade')]))
+        dict(codigo='MAT-06.2',equacao='S_strict, S_norm; n = c + e + d; p_dem = c/n; [c/n, (c+d)/n]; p_cond = c/(c+e)',implementacao='evaluators.evaluate; step01b.outcome_table',teste='test_evaluator_cases; test_outcome_bounds'),
+        dict(codigo='MAT-06.1/12',equacao='T_tot = T_in + T_out (EOS incluído); N_plan = N_valid + N_failed + N_pending + N_invalid',implementacao='engine.generate; step01b.ledger',teste='test_ledger; verificação no relatório'),
+        dict(codigo='Parecer 01 §3.6',equacao='S_first, S_rest, CE_rest (ND se L = 1), H_first, p_max, M, participação da 1ª posição',implementacao='step01b.first_position',teste='test_first_position')]))
+    A('**Divergências registradas antes do congelamento (01B-local-1.1.0 vs histórico e vs 1.0.0):** ver `PROTOCOL_01B.md` §Divergências e `CHANGELOG.md`. Recomendações do parecer incorporadas como análise e validação; plano, corpus, sementes, cap e modelo inalterados.')
     A('## 2. Rastreabilidade, hardware e perfil efetivo')
     fz=root/'protocol'/'FROZEN_01B.json'
     if fz.exists():f=jread(fz);A(f"Protocolo congelado `protocol/FROZEN_01B.json` (SHA-256 `{sha(fz)}`), versão `{f.get('protocol_version')}`; pytest: código {f.get('pytest',{}).get('exit_code')} — `{f.get('pytest',{}).get('summary')}`.")
@@ -274,8 +387,10 @@ def report(folder,records,planned,error,root,run_id=None,device=None):
     A(table([dict(item='gerações + pontuações',planejado=expected,concluido=len(d),completed=st.get('completed',0),failed=st.get('failed',0),orfaos=st.get('started',0)),
              dict(item='sequências sintéticas',planejado=6000,concluido=sim.groupby(['N','K','structure','rep']).ngroups if len(sim) else 0,completed=None,failed=None,orfaos=None),
              dict(item='textos permutados',planejado=48,concluido=len(perm),completed=None,failed=None,orfaos=None)]))
+    if 'ledger_counts' in out:A('Contabilidade MAT-12 por corrida planejada (categorias mutuamente exclusivas): '+', '.join(f'{k} = {v}' for k,v in out['ledger_counts'].items())+'.')
     A('Bloqueio/traceback:\n\n```text\n'+(error or 'Nenhum')+'\n```')
     A('## 4. Verificações de integridade\n\n'+md(chk))
+    A('## 4.1 Auditoria do corpus 01-B (parecer §3.3)\n\nEquivalência algarismos ↔ palavras: o texto `words` com os numerais substituídos por algarismos (regra de palavra inteira; dicionário declarado em `step01b.NUM_WORDS`) deve ser idêntico ao texto `digits` da mesma família, idioma e estilo.\n\n'+md(out['audit_numerals'])+'\n\nRevisão de conteúdo por família (revisão do engenheiro, declarada antes da campanha; a revisão humana independente continua pendente; nenhum texto foi alterado ou excluído do plano):\n\n'+md(out['family_review']))
     A('# Parte A — Resultados sintéticos (não são inferências do Qwen)')
     if len(ss):
         A('## 5. Simulação de estimadores')
@@ -288,22 +403,29 @@ def report(folder,records,planned,error,root,run_id=None,device=None):
     A('# Parte B — Inferência real do Qwen')
     if len(d):
         A('## 7. Revisão dos alvos e elegibilidade')
-        A(table([dict(familia='F01',escopo='ambiguous_reference',tratamento='sem semântica atribuída; fora do denominador'),dict(familia='F01C',escopo='short_answer_contract',tratamento='instância explícita; condição nova, não substitui F01'),
-                 dict(familia='F11',escopo='acknowledgment_only',tratamento='confirmação apenas; fora do denominador; não mede retenção'),dict(familia='demais',escopo='short_answer_contract',tratamento='equivalência preliminar; revisão humana pendente')]))
+        A('Denominador primário congelado: F01 (ambígua) e F11 (confirmação) fora; demais famílias elegíveis, incluindo F10. A família F10 concise é condicional sem premissa (parecer §2) e entra apenas na análise de **sensibilidade** abaixo, decidida antes da campanha; nenhum caso desfavorável é removido do conjunto primário.')
         A('## 8. Geração gulosa e pontuação da referência')
-        A('Por fonte × idioma × estilo (contagens; `strict_rate_lower_bound` conta ND como não sucesso; `strict_rate_known` usa só semântica conhecida):\n\n'+md(out['outcomes']))
+        A('Conjunto primário e sensibilidade (MAT-06.2: `sem_p_demonstrated` = c/n; intervalo lógico [c/n, (c+d)/n], não IC; `sem_p_cond` = c/(c+e) exclui ND e pode sofrer seleção; sucesso estrito sobre todos os elegíveis, ND como não demonstrado):\n\n'+md(pd.concat([out['outcomes_total'],out['sensitivity_F10']],ignore_index=True)))
+        A('Por fonte × idioma × estilo:\n\n'+md(out['outcomes']))
         A('Por família:\n\n'+md(out['outcomes_family']))
-        A('Contrastes pareados no corpus original (unidade = família; tokens e CE nas 12 famílias; formato e sucesso só nas elegíveis; R_MAT01 > 0 = redução de a em relação a b):\n\n'+md(out['orig_family']))
+        A('Primeira posição versus restante da referência (parecer §3.6; CE_rest = ND quando o alvo tem 1 token):\n\n'+md(out['first_position']))
+        A('Contrastes pareados no corpus original (unidade = família; direção explícita a − b; tokens e métricas da referência nas 12 famílias; formato e sucesso só nas elegíveis; teste de sinais bilateral exato sobre as diferenças por família, exploratório; percentuais suprimidos para CE, surpresa, entropia e taxas, cujos denominadores podem ser próximos de zero; R_MAT01 > 0 = redução de a em relação a b; o δ de Cliff não é usado porque não preserva o pareamento):\n\n'+md(out['orig_family']))
         r=out['reconcile']
         A('## 9. Reconciliação com o Passo 01 local'+(f' (`{rsrc}`)' if len(r) else ''))
         A(md(r) if len(r) else f'_ND: {rsrc}._')
         A('Mesma revisão, mesmo perfil e mesma passagem de teacher forcing: diferenças devem ser nulas ou de arredondamento; registrar, não forçar coincidência.')
+        if rv:
+            A('## 9.1 Retomada das ressalvas do Passo 01 (reanálise versionada da evidência preservada; sem nova inferência)')
+            A(f"Fonte: `{REFERENCE_01.format(device=device)}` (somente leitura). Totais de tokens por idioma × estilo:\n\n"+md(rv['totals'])+'\n\nRazão de totais (R = 100·(1 − ΣT_a/ΣT_b); não é redução de tokens de uma interação nem de custo por sucesso):\n\n'+md(rv['ratio_of_totals']))
+            o=rv['overhead'];A(f"Overhead do template: {o['overhead_total']} de {o['chat_total']} tokens de entrada agregados ({100*o['share']:.2f} %); valor deste template, não generalizável a Claude Code.")
+            fs=rv['first_share'];A(f"Participação da 1ª posição na surpresa agregada das {fs['positions']} posições: {100*fs['all_targets']:.2f} % (todos os alvos); {100*fs['multitoken_targets']:.2f} % (só alvos multitoken).")
+            A('Testes de sinais pareados por família (direção explícita; bilateral exato; exploratório; corrige a ambiguidade de ordem de grupos do adendo anterior, cujo analisador ordenou EN antes de PT):\n\n'+md(rv['sign_tests']))
         if len(eff):
             A('## 10. Fatorial 2³ (4 famílias × 8 células)')
             A('Resumo entre famílias (n = 4; DP entre famílias; descritivo):\n\n'+md(out['factorial_summary']))
             A('Efeitos por família:\n\n'+md(eff))
         A('## 11. Registros individuais')
-        A(md(d[['run_id','family','language','style','source','representation','scope','prompt_tokens','output_tokens','output_content_tokens','total_tokens','eos','stop_reason','response','exact_literal','exact_trimmed','first_matches_reference','format_ok','semantic_ok','eligible','success','normalized_success','removed_fence','CE','PPL','S_seq','H_pred_mean','p_reference','p_EOS_after_reference','first_surprisal','first_p','target_tokens','H_raw_first','pmax','margin','greedy_score_max_delta','seconds']]))
+        A(md(d[['run_id','family','language','style','source','representation','scope','prompt_tokens','output_tokens','output_content_tokens','total_tokens','eos','stop_reason','response','exact_literal','exact_trimmed','first_matches_reference','format_ok','semantic_ok','eligible','success','normalized_success','removed_fence','CE','PPL','S_seq','H_pred_mean','p_reference','p_EOS_after_reference','first_surprisal','first_p','target_tokens','S_first','S_rest','CE_rest','first_share','H_first','pmax_first','margin_first','H_raw_first','pmax','margin','greedy_score_max_delta','seconds']]))
         A('Evidência por posição-alvo da referência:\n\n'+md(out['probe_positions'][['run_id','position','target_id','token_piece','p_target','surprisal','H_pred','rank','top_ids','top_probs','remaining_mass','unmapped_mass']]))
     A('## 12. Figuras')
     for i,n in enumerate([n for n in FIGS if n in made],1):
@@ -320,6 +442,7 @@ def report(folder,records,planned,error,root,run_id=None,device=None):
     inv=[dict(arquivo=str(p.relative_to(folder)).replace('\\','/'),bytes=p.stat().st_size,sha256=sha(p)) for p in sorted(folder.rglob('*')) if p.is_file() and not p.name.startswith(('MORSM_AI_PASSO_','REPORT_FOR_REVIEW','EVIDENCIAS_')) and p.name!='.lock']
     A(md(pd.DataFrame(inv)))
     rp=folder/'MORSM_AI_PASSO_01B_RELATORIO_FINAL.md';rp.write_text('\n\n'.join(T)+'\n',encoding='utf-8')
+    out['_revisit']=rv
     review(folder,status,recommendation,chk,out,ss,perm,d,error,rp)
     z=evidence_zip(folder,root);print('Relatório:',rp);print('ZIP:',z);return status,recommendation
 
@@ -333,11 +456,17 @@ def review(folder,status,recommendation,chk,out,ss,perm,d,error,rp):
     if len(ss):A('## Parte A — menor RMSE por cenário (contagem descritiva)\n'+md(out['best_rmse'].groupby(['metric','method']).size().unstack(fill_value=0).reset_index()))
     if len(perm):A(f"Permutações: p nominal ≤ 0,05 em {int((perm.p_lower<=.05).sum())}/48; Bonferroni {int((perm.p_bonferroni<=.05).sum())}/48; Holm {int((perm.p_holm<=.05).sum())}/48.")
     if len(d):
-        o=out['outcomes'];A('## Parte B — gerações\n'+md(o[['source','language','style','planned','eligible','EOS','truncated','semantic_known','semantic_correct','semantic_ND','strict_success','normalized_success','mean_total','mean_CE']]))
+        q=pd.concat([out['outcomes_total'],out['sensitivity_F10']],ignore_index=True)
+        A('## Parte B — conjunto primário e sensibilidade\n'+md(q[['conjunto','planned','eligible','EOS','truncated','semantic_correct','semantic_ND','sem_p_demonstrated','sem_p_upper','sem_p_cond','strict_success','normalized_success']]))
+        A('## Primeira posição da referência\n'+md(out['first_position']))
+        f=out['orig_family'];A('## Contrastes pareados no corpus original (família = unidade)\n'+md(f[f.metric.isin(['total_tokens','CE','S_first','success'])][['direction','metric','n','mean','median','n_neg','n_pos','sign_test_p_two_sided','R_ratio_of_totals']]))
+        o=out['outcomes'];A('## Parte B — por fonte, idioma e estilo\n'+md(o[['source','language','style','planned','eligible','EOS','truncated','semantic_known','semantic_correct','semantic_ND','strict_success','normalized_success','mean_total','mean_CE']]))
         if 'factorial_summary' in out:
             f=out['factorial_summary'];A('## Fatorial 2³ — efeitos médios entre 4 famílias\n'+md(f[f.metric.isin(['total_tokens','CE','success'])]))
         r=out.get('reconcile',pd.DataFrame())
         if len(r):A(f'Reconciliação com o Passo 01 local: {len(r)} casos; máx. |ΔCE| {r.delta_CE.abs().max():.3g} bits/token.')
+    rv=out.get('_revisit') or {}
+    if rv:A('## Retomada das ressalvas do Passo 01 (somente leitura)\n'+md(rv['ratio_of_totals'])+'\n\n'+md(rv['sign_tests'])+f"\n\nParticipação da 1ª posição na surpresa do 01: {100*rv['first_share']['all_targets']:.2f} % (todos), {100*rv['first_share']['multitoken_targets']:.2f} % (multitoken).")
     A('## Bloqueio\n```text\n'+(error or 'Nenhum')+'\n```')
     A('## Limitações principais\n- Corpus 01-B reconstruído do relatório histórico; equivalência semântica pendente.\n- 4 famílias no fatorial, uma geração gulosa por célula: efeitos descritivos, sem réplica para erro puro.\n- O vencedor de RMSE depende de N, K e estrutura; nenhum estimador universal.\n- ND (resposta com texto extra, truncada ou ambígua) não é erro; o limite inferior conta ND como não sucesso.')
     A('## Perguntas ao avaliador\n1. Os denominadores (elegíveis, ND) estão corretos?\n2. Há confundimento entre representação numérica e idioma/estilo?\n3. Decisão: avançar ao Passo 02, complementar, corrigir ou interromper?')

@@ -1,0 +1,31 @@
+verificacao,estado,detalhe
+Identidade tokenizer/modelo (151936; 271 não mapeados; EOS 151645/151643),OK,"{""vocab_head"": 151936, ""unmapped_count"": 271, ""eos"": [151645, 151643]}"
+SHA-256 do chat template,OK,cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f
+6000 sequências sintéticas,OK,6000
+54000 estimativas (3 métricas × 3 métodos),OK,54000
+Identidade MSE = viés² + Var_pop,OK,máx. desvio 3.55e-15
+"Verdade Markov H(B|A) = −0,7 log2 0,7 − 0,3 log2(0,3/(K−1))",OK,"{""2"": 0.881291, ""4"": 1.35678, ""8"": 1.723497, ""32"": 2.36755}"
+Estimativas não truncadas; plug-in nunca negativo além da tolerância,OK,0 casos; tolerância 1e-10
+Permutações: 48 textos × 1000,OK,48
+84 textos tokenizados; roundtrip exato,OK,84; 84
+Gerações válidas 84/84,OK,
+Contabilidade: total = entrada + saída; conteúdo = saída − EOS,OK,
+Truncamento (sem EOS) nunca é sucesso,OK,24 truncadas
+F01 ambígua sem semântica atribuída; F01 e F11 fora do denominador,OK,
+Política gulosa: scores = logits crus nos IDs mapeados; não mapeados −∞; token = argmax,OK,máx. |Δ| 0
+84 pontuações de referência; concatenação = tokenização conjunta,OK,84/84
+Teacher forcing: log-softmax ≤ 1e−3 bits e causalidade ≤ 1e−2,OK,4.18e-06; 0.00351
+Prompt da geração = prompt da pontuação,OK,
+Sem intent órfão,OK,
+"Reconciliação com o 01 local: 24 casos, mesmos tokens de prompt e alvo",OK,24 casos; máx. |ΔCE| 0
+Auditoria do corpus: counts_48_4_32,OK,
+Auditoria do corpus: factorial_families,OK,
+Auditoria do corpus: factorial_balanced_32_cells,OK,
+Auditoria do corpus: target_constant_within_family,OK,
+Auditoria do corpus: digits_words_equivalent_16_pairs,OK,
+MAT-12: N_plan = N_valid + N_failed + N_pending + N_invalid,OK,"{""N_plan"": 84, ""N_valid"": 84, ""N_failed"": 0, ""N_pending"": 0, ""N_invalid"": 0}"
+CE_rest = ND exatamente quando o alvo tem 1 token,OK,24 ND
+Decomposição S_seq = S_first + S_rest (multitoken),OK,
+Sensibilidade sem F10 concise: 2 textos excluídos só na análise secundária,OK,
+"Retomada do Passo 01: evidência preservada lida (24 probes, 48 textos)",OK,runs/local_v1/01_cuda
+Figuras PNG+SVG com conteúdo verificado,OK,7/7

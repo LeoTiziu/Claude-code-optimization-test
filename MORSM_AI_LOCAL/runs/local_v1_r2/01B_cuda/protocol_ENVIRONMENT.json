@@ -1,0 +1,107 @@
+{
+  "hardware": {
+    "utc": "2026-12-15T20:43:35Z",
+    "os": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "cpu_physical": 24,
+    "cpu_logical": 24,
+    "ram_total_bytes": 33752997888,
+    "ram_available_bytes": 16164364288,
+    "disk_free_bytes": 62018764800,
+    "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "executable": "C:\\Users\\leona\\AppData\\Local\\morsm_ai\\venv\\Scripts\\python.exe",
+    "nvidia_smi": "NVIDIA GeForce RTX 5070 Laptop GPU, 8151 MiB, 1179 MiB, 621.24, 12.0",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "cuda_available": true,
+    "cpu_threads_torch": 24,
+    "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "capability": [
+      12,
+      0
+    ],
+    "vram_free_bytes": 7353663488,
+    "vram_total_bytes": 8518369280,
+    "cudnn": 92400,
+    "arch_list": [
+      "sm_75",
+      "sm_80",
+      "sm_86",
+      "sm_90",
+      "sm_100",
+      "sm_120"
+    ]
+  },
+  "git": {
+    "head": "4d15842c233def3ef0cf0990d0648360cc04db16",
+    "dirty_entries": 11
+  },
+  "pip_freeze_sha256": "c9287300094aea837fc47a07f34b3b6ff79ca188abaf4fd1596ed21954204d12",
+  "hf_home": null,
+  "model_files": [
+    {
+      "arquivo": "config.json",
+      "bytes_historico": 660,
+      "bytes_local": 660,
+      "sha256_referencia": "88f9a17863c05fb313515d2ff74b1098e0c35579f99068e32beda00618508ae0",
+      "origem_referencia": "Colab histórico",
+      "sha256_local": "88f9a17863c05fb313515d2ff74b1098e0c35579f99068e32beda00618508ae0",
+      "confere": true
+    },
+    {
+      "arquivo": "generation_config.json",
+      "bytes_historico": 242,
+      "bytes_local": 242,
+      "sha256_referencia": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+      "origem_referencia": "Colab histórico",
+      "sha256_local": "1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1",
+      "confere": true
+    },
+    {
+      "arquivo": "merges.txt",
+      "bytes_historico": 1671839,
+      "bytes_local": 1671839,
+      "sha256_referencia": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "origem_referencia": "Colab histórico",
+      "sha256_local": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "confere": true
+    },
+    {
+      "arquivo": "model.safetensors",
+      "bytes_historico": 3087467144,
+      "bytes_local": 3087467144,
+      "sha256_referencia": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8",
+      "origem_referencia": "Hub LFS (revisão fixa)",
+      "sha256_local": "c1b9b30e907950516ba3c646bdf570d8084c25a6410a0cdca80cf04b11bc13a8",
+      "confere": true
+    },
+    {
+      "arquivo": "tokenizer.json",
+      "bytes_historico": 7031645,
+      "bytes_local": 7031645,
+      "sha256_referencia": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "origem_referencia": "Colab histórico",
+      "sha256_local": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "confere": true
+    },
+    {
+      "arquivo": "tokenizer_config.json",
+      "bytes_historico": 7305,
+      "bytes_local": 7305,
+      "sha256_referencia": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+      "origem_referencia": "Colab histórico",
+      "sha256_local": "959e7f1d9a1b7641a6d6ce05ca97b75c7894fcb66cbe5a040406458fb1128ee4",
+      "confere": true
+    },
+    {
+      "arquivo": "vocab.json",
+      "bytes_historico": 2776833,
+      "bytes_local": 2776833,
+      "sha256_referencia": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "origem_referencia": "Colab histórico",
+      "sha256_local": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+      "confere": true
+    }
+  ]
+}

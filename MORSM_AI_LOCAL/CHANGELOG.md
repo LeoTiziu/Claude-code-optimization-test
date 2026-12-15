@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 01B-local-1.1.0 / 01B-analysis-1.1.0 — recomendações do parecer do Passo 01
+- Parecer `MORSM_AI_PARECER_01_AUTORIZACAO_01B.md` e confirmação humana registrados em `decisions/01.md`. Nova campanha `local_v1_r2`; a campanha 1.0.0 é preservada.
+- `step01b.py`: auditoria do corpus e revisão por família; sensibilidade sem F10 concise; primeira posição × restante (CE_rest ND para 1 token); MAT-06.2 (p_demonstrado, intervalo lógico, p_cond); MAT-12 (ledger); contrastes com direção, teste de sinais e sem percentuais de CE; retomada somente leitura do Passo 01; fonte fixa da reconciliação.
+- Testes novos: casos do avaliador (espaçamento JSON, ordem, bool, equivalência numérica, formato sqrt, substring, truncamento, cerca, caixa), limites MAT-06.2, primeira posição, teste de sinais, auditoria do corpus, ledger.
+- Plano, corpus, sementes, cap, modelo e motor de inferência inalterados em relação à 1.0.0.
+
 ## 01B-local-1.0.0 — auditoria e complementação para o Passo 01-B
 - `engine.generate`: `use_model_defaults=False`; parâmetros de amostragem `None` no modo guloso; `check_greedy` (scores = logits nos IDs mapeados, −∞ nos não mapeados, argmax mascarado); `stop_reason`; `greedy_score_max_delta`.
 - `analysis_core`: simulação com semente por sequência, diagnósticos (K_obs, ocupação, singleton, N/K²), `markov_truth`, MCSE e tolerância na fração fora de faixa; versão do starter preservada como `synthetic_v0`.

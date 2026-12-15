@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F02_PT_concise",
+    "task_id": "F02_PT_concise",
+    "family": "F02",
+    "style": "concise",
+    "language": "PT",
+    "representation": "as_original",
+    "source": "original",
+    "phase": "generation",
+    "seed": 1464252221,
+    "rep": 0,
+    "cap": 48,
+    "pilot": true,
+    "temperature": null
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T20:44:15Z"
+}

@@ -1,0 +1,65 @@
+{
+ "nome": "passo01B_r2_fatorial_total_tokens",
+ "modo": "regressao",
+ "uso": "triagem",
+ "data": "2026-12-15T17:45:44",
+ "veredito": "APTO para triagem (nenhum problema detectado pelos testes automáticos)",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-15T17:45:44",
+  "n": 32,
+  "p": 7,
+  "fatores": [
+   "L",
+   "S",
+   "R"
+  ],
+  "resposta": "total_tokens",
+  "log": true,
+  "modelo": "interacao",
+  "ajuste": "OLS (sem pesos)",
+  "codificacao": {
+   "L": [
+    0.0,
+    1.0
+   ],
+   "S": [
+    0.0,
+    1.0
+   ],
+   "R": [
+    0.0,
+    1.0
+   ]
+  },
+  "R2": 0.6975784981283726,
+  "R2_ponderado": null,
+  "R2_ajustado": 0.624997337679182,
+  "R2_pred": 0.5045126113335259,
+  "LOO_indefinidos": 0,
+  "s2": 0.028275693494027306,
+  "gl": 25,
+  "falta_de_ajuste": {
+   "df_pe": 24,
+   "df_lof": 1,
+   "F": 0.5996415525935916,
+   "p": 0.44627686543424067,
+   "ss_pe": 0.6896611099045744
+  },
+  "shapiro_p": 0.3563586677306023,
+  "breusch_pagan_p": 0.051031356685865975,
+  "termos_nao_significativos": [
+   "R",
+   "L·S",
+   "L·R",
+   "S·R"
+  ]
+ },
+ "achados": [],
+ "testes_sugeridos": [
+  "Testar o modelo reduzido por eliminação hierárquica (--reduzir); termos com p > 0,10: R, L·S, L·R, S·R.",
+  "Reportar R², R² ajustado, R² de predição (LOO com reajuste de pesos e seleção) e falta de ajuste no texto."
+ ],
+ "justificativa": null
+}

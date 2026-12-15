@@ -1,0 +1,41 @@
+# MORSM-AI — Parecer técnico e autorização para o Passo 01-B
+
+Data: 2026-12-15
+Campanha avaliada: `local_v1/01_cuda`, análise `01-analysis-1.0.2`.
+SHA-256 do relatório submetido: `f5b9cb35f59678f56aab8d0455c14e105f4ea88c4ea0754aeb08744c4979d2a2`.
+Parecer técnico: **PASS COM RESSALVAS**. Recomenda-se autorizar somente o Passo 01-B. A aprovação humana é registrada pelo responsável pelo projeto; não fabricar sua assinatura.
+
+## 1. Evidências e escopo
+- 48 textos, 12 controles sintéticos, 24 probes reais, 72 posições-alvo, sem geração livre. Relatório registra 39 testes aprovados, zero falhas e zero intents órfãos.
+- 48/48 IDs de texto e 72/72 IDs-alvo coincidem com o histórico; |delta CE| mediana 0,000773, máximo 0,0239 bits/token. Não combinar campanhas nem exigir igualdade bit a bit entre GPUs.
+- SHA do Markdown submetido foi conferido contra REPORT_FOR_REVIEW. As tabelas foram recalculadas a partir dos registros publicados; arquivos brutos NPZ, código local atualizado, logs e ZIP integral de evidências não foram auditados nesta avaliação.
+- Não repetir o Passo 01. Preservar dados, protocolo, análise e hashes. Alterações de análise devem ser versionadas, sem reescrever evidências.
+
+## 2. Resultados verificáveis e limites
+- Totais de tokens crus/renderizados: EN conciso 187/535; EN detalhado 310/658; PT conciso 249/597; PT detalhado 458/806 (12 textos em cada grupo).
+- 29 tokens de overhead por prompt nesse template; 1392/2596 = 53,62% da entrada agregada. Não generalizar o valor para Claude Code.
+- Razão de totais, usando PT como referência: EN reduz tokens crus em 29,70% e renderizados em 14,97%. Conciso versus detalhado reduz 43,23% e 22,68%, respectivamente. EN conciso versus PT detalhado: 59,17% e 33,62%. Não são reduções de tokens totais de uma interação nem de custo por sucesso.
+- Contrastes de comprimento consistentes nas 12 famílias. Diferenças médias de estilo por idioma: 10,25 tokens em EN, 17,4167 em PT; diferença de diferenças = 7,1667 tokens, exploratória. O estilo também altera algarismos/palavras e redação; não atribuir tudo ao idioma/estilo isoladamente.
+- H0 é invariante à permutação do histograma e limitada por log2(N), não necessariamente crescente para toda sequência. Spearman H0×N=0,960398. Hcond empírica é limitada por esparsidade; média singleton 0,927, 12/48 com todos os contextos singleton. Não interpretar MI alta ou Hcond zero como compreensão ou redundância semântica.
+- CE: conciso−detalhado = −0,71583 bits/token (bootstrap descritivo −4,62577 a 2,55359); PT−EN = −0,0130339 (−0,945401 a 0,706224). Não há evidência de superioridade geral de estilo/idioma em previsibilidade da referência. Cerca de 99,05% da surpresa agregada das 72 posições ocorre na primeira posição (98,81% considerando apenas os alvos multítoken). Não equivale a sucesso funcional.
+- Adendo: t pareado de CE estilo tem aviso de não normalidade, e n=6. Usar diferenças pareadas e sinais; teste de sinais bilateral exploratório p=0,6875 para ambos os contrastes CE; p=0,0004883 para os dois contrastes N. Não converter em confirmação populacional. Cliff delta convencional não preserva pareamento; se reportado, identificar estimando, complementar com efeito pareado e diferenças brutas. Inversão de sinal nos contrastes de idioma do adendo decorre presumivelmente da ordem dos grupos: conferir e explicitar a direção PT−EN. Não usar percentuais de CE com denominadores próximos de zero como evidência de ganho.
+- Revisão de conteúdo: corpus de 48 textos no ZIP original tem SHA coincidente com o corpus declarado no relatório. F01 é condicional sem SKU concreto/estado de duplicação; F10 tem versões condicionais e versões que assumem falha já ocorrida; F11 é confirmação textual sem requisito anterior explícito. Preservar originais; sinalizar, não declarar equivalência funcional universal. F01C explícito para avaliação operacional. Nas demais famílias, preservar dados e contratos; registrar revisão por família e não inferir que mera emissão do código prova mudança de estado (ex. F02).
+
+## 3. Instruções ao Claude Code: executar somente 01-B
+1. Ler `CLAUDE.md`, `prompts/PASSO_01_E_01B.md`, o referencial matemático (MAT-01/02/03/05/06/12/21) e os relatórios de 01/01-B históricos. Registrar este parecer em `decisions/01.md` com hash do relatório e confirmação humana. Não executar 02.
+2. Manter Qwen2.5-Coder-1.5B-Instruct, revisão congelada `2e1fd397ee46e1388853d2af2c993145b0f1098a`, template, perfil real, sementes e evidências. GPU prioritária; fallback CPU somente por erro de hardware, em perfil separado. Smoke fora da campanha. Registrar divergências antes de congelar o protocolo 01B.
+3. Auditar corpus 01B: 48 originais + 4 F01C + 32 do fatorial 2³ (idioma, estilo, representação numérica), verificando quatro famílias e equivalência de requisitos. Preservar originais e declarar casos não avaliáveis/ambíguos (F01, F11 para retenção, verificar F10). Qualidade estrita, operacional normalizada e equivalência separadas; desconhecido não é sucesso. Não eliminar casos desfavoráveis retrospectivamente.
+4. Simular 60 condições N={30,120,500,2000,10000}, K={2,4,8,32}, três processos (IID uniforme, periódico com fase aleatória, Markov simétrico estacionário com diagonal 0,7); 100 replicações = 6000 sequências. Comparar plug-in, Miller–Madow e Dirichlet conforme protocolo, total 54 mil estimativas para H0/Hcond/MI. Usar verdade analítica correspondente à distribuição de transições, marginais derivadas do mesmo conjunto de N−1 pares; distinguir H0 da sequência completa. Hcond verdadeira: log2 K para IID, 0 para periódico, −0,7 log2 0,7 −0,3 log2(0,3/(K−1)) para Markov; MI verdadeira = log2 K − Hcond. MM e Dirichlet não são garantidamente ótimos para pares sobrepostos ou esparsos. Documentar suporte e prior conjunto/marginal; não truncar valores negativos. Reportar viés, variância populacional, MSE, RMSE, MCSE, ocupação, singleton e fração fora de faixa; conferir MSE=viés²+variância populacional.
+5. Permutar IDs dentro de cada um dos 48 textos, 1000 vezes = 48000 permutações, fixando histograma. Declarar estatística e cauda antes da análise, usar correção +1, ajustar multiplicidade conforme protocolo. Não interpretar permutações como textos semanticamente equivalentes ou usar o resultado como medida direta de qualidade.
+6. Executar 84 probes de teacher forcing e 84 gerações livres greedy com cap 48 conforme plano congelado. Checar EOS, truncamento, contabilidade exata, normalização restrita, correção semântica e contrato. Reconciliar os 24 probes repetidos com o 01 (sem forçar números iguais). Separar previsibilidade da primeira posição, CE restante quando há mais de um token, surpresa total, entropia inicial, pmax e margem. CE restante = ND quando alvo tem um token. Não transformar uma geração greedy por texto em estimativa de variância estocástica.
+7. DOE 2³: contrastes principais e interações por família, com codificação e sinais declarados; efeitos = 2 média(Y × sinal). Não tratar famílias, condições, tokens e posições como réplicas intercambiáveis; reconhecer ausência de erro puro dentro de uma célula greedy. Não concluir superioridade geral por menor CE ou entropia. Não iniciar RSM, nem DOE de misturas nesta etapa.
+8. Gerar relatórios, gráficos e evidências; validar os totais de execução, hashes, checkpoints e testes de unidade. Acrescentar testes para avaliadores semânticos, estimadores, alinhamento, contabilização e casos ND. Separar controles sintéticos de inferência real. Informar qualquer divergência de plano, falha ou decisão metodológica.
+9. Entregar `MORSM_AI_PASSO_01B_RELATORIO_FINAL.md`, `REPORT_FOR_REVIEW.md`, adendo estatístico se necessário, PNG/SVG, registros CSV/JSON e ZIP de evidências. Encerrar após 01-B e aguardar nova avaliação. Não executar 02 automaticamente.
+
+Comando de referência (utilizar o interpretador do venv local e confirmar CLI atual):
+
+```powershell
+python run.py 01B --run-id local_v1 --device auto
+```
+
+Ajustes acima são propostas de análise e validação para o próximo protocolo; qualquer mudança experimental precisa ser registrada antes da campanha. O gate não afirma generalização para Claude Code, equivalência semântica total, qualidade funcional ou ganho real de agente.

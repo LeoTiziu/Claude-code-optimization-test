@@ -1,10 +1,10 @@
 # MORSM-AI — Passo 01-B | Relatório científico final (execução local)
 
-**Campanha:** `local_v1` · **Perfil:** `01B_cuda` · **Estado computacional:** **COMPUTACIONAL_COMPLETO** · **Revisão científica:** PENDENTE · **Versão da análise:** `01B-analysis-1.0.0` (step01b.py SHA-256 `7bd45f2c6ea517d04408ea3825498fa6073d465aaa97df238e72fd1a9f1dec76`)
+**Campanha:** `local_v1_r2` · **Perfil:** `01B_cuda` · **Estado computacional:** **COMPUTACIONAL_COMPLETO** · **Revisão científica:** PENDENTE · **Versão da análise:** `01B-analysis-1.1.0` (step01b.py SHA-256 `085c7d688a07e1ab52536692383069611b9228c4fca087140611c4b0d62ac4a1`)
 
 > Documento para revisão científica humana, gerado deterministicamente a partir das evidências brutas, sem LLM. ND = não disponível ou indefinido (nunca zero). A **Parte A** é sintética (simulação e permutações de sequências); a **Parte B** é inferência real do Qwen. Os relatórios em `historico/` são referência descritiva e não entram em estimativas.
 
-Autorização: `decisions/01.md` (SHA-256 `d03d1ec4acd62589530b256ff079a1f7c1c2c485d89872ab1bb29cbabda48d15`).
+Autorização: `decisions/01.md` (SHA-256 `5b6751d96446d6e8e4c3dffd56902304a3209fc1c3884f3db56f1d101bfceed7`).
 
 ## 1. Objetivo, hipóteses e protocolo
 
@@ -27,11 +27,15 @@ Todas as comparações são descritivas/exploratórias; nenhuma hipótese confir
 | MAT-02.4 | S_seq, CE, PPL, P(ref) = 2^−S_seq, BPB | engine.Backend.probe | test_probe_alignment_ce_ppl |
 | MAT-04.3 | geração gulosa: argmax mascarado; H_policy = 0 | engine.check_greedy | test_check_greedy |
 | MAT-05.1 | Effect_A = 2·(1/2^k)·Σ Ȳ_c s_A,c | analysis_core.factorial | test_factorial_sign |
-| MAT-06.2 | sucesso estrito, pós-normalização, ND, limite inferior | evaluators.evaluate; step01b.outcome_table | test_normalization; contabilidade |
+| MAT-06.2 | S_strict, S_norm; n = c + e + d; p_dem = c/n; [c/n, (c+d)/n]; p_cond = c/(c+e) | evaluators.evaluate; step01b.outcome_table | test_evaluator_cases; test_outcome_bounds |
+| MAT-06.1/12 | T_tot = T_in + T_out (EOS incluído); N_plan = N_valid + N_failed + N_pending + N_invalid | engine.generate; step01b.ledger | test_ledger; verificação no relatório |
+| Parecer 01 §3.6 | S_first, S_rest, CE_rest (ND se L = 1), H_first, p_max, M, participação da 1ª posição | step01b.first_position | test_first_position |
+
+**Divergências registradas antes do congelamento (01B-local-1.1.0 vs histórico e vs 1.0.0):** ver `PROTOCOL_01B.md` §Divergências e `CHANGELOG.md`. Recomendações do parecer incorporadas como análise e validação; plano, corpus, sementes, cap e modelo inalterados.
 
 ## 2. Rastreabilidade, hardware e perfil efetivo
 
-Protocolo congelado `protocol/FROZEN_01B.json` (SHA-256 `8e3bd63a897e432e7e3ef60f60018ccea37b6ae1f1bc3e306212364a7a4a55c1`), versão `01B-local-1.0.0`; pytest: código 0 — `44 passed in 1.95s`.
+Protocolo congelado `protocol/FROZEN_01B.json` (SHA-256 `00ca0f04c41db4aa4ab71d8b6854ebecc1fda4bc727e769aa53b9613ebdc199a`), versão `01B-local-1.1.0`; pytest: código 0 — `62 passed in 2.81s`.
 
 | campo | valor |
 | --- | --- |
@@ -64,6 +68,8 @@ Protocolo congelado `protocol/FROZEN_01B.json` (SHA-256 `8e3bd63a897e432e7e3ef60
 | sequências sintéticas | 6000 | 6000 | ND | ND | ND |
 | textos permutados | 48 | 48 | ND | ND | ND |
 
+Contabilidade MAT-12 por corrida planejada (categorias mutuamente exclusivas): N_plan = 84, N_valid = 84, N_failed = 0, N_pending = 0, N_invalid = 0.
+
 Bloqueio/traceback:
 
 ```text
@@ -93,7 +99,58 @@ Nenhum
 | Prompt da geração = prompt da pontuação | OK |  |
 | Sem intent órfão | OK |  |
 | Reconciliação com o 01 local: 24 casos, mesmos tokens de prompt e alvo | OK | 24 casos; máx. \|ΔCE\| 0 |
+| Auditoria do corpus: counts_48_4_32 | OK |  |
+| Auditoria do corpus: factorial_families | OK |  |
+| Auditoria do corpus: factorial_balanced_32_cells | OK |  |
+| Auditoria do corpus: target_constant_within_family | OK |  |
+| Auditoria do corpus: digits_words_equivalent_16_pairs | OK |  |
+| MAT-12: N_plan = N_valid + N_failed + N_pending + N_invalid | OK | {"N_plan": 84, "N_valid": 84, "N_failed": 0, "N_pending": 0, "N_invalid": 0} |
+| CE_rest = ND exatamente quando o alvo tem 1 token | OK | 24 ND |
+| Decomposição S_seq = S_first + S_rest (multitoken) | OK |  |
+| Sensibilidade sem F10 concise: 2 textos excluídos só na análise secundária | OK |  |
+| Retomada do Passo 01: evidência preservada lida (24 probes, 48 textos) | OK | runs/local_v1/01_cuda |
 | Figuras PNG+SVG com conteúdo verificado | OK | 7/7 |
+
+## 4.1 Auditoria do corpus 01-B (parecer §3.3)
+
+Equivalência algarismos ↔ palavras: o texto `words` com os numerais substituídos por algarismos (regra de palavra inteira; dicionário declarado em `step01b.NUM_WORDS`) deve ser idêntico ao texto `digits` da mesma família, idioma e estilo.
+
+| family | language | style | words_id | digits_id | equal_after_numeral_substitution | same_target |
+| --- | --- | --- | --- | --- | --- | --- |
+| F02 | EN | concise | DOE_F02_EN_concise_words | DOE_F02_EN_concise_digits | True | True |
+| F02 | EN | detailed | DOE_F02_EN_detailed_words | DOE_F02_EN_detailed_digits | True | True |
+| F02 | PT | concise | DOE_F02_PT_concise_words | DOE_F02_PT_concise_digits | True | True |
+| F02 | PT | detailed | DOE_F02_PT_detailed_words | DOE_F02_PT_detailed_digits | True | True |
+| F03 | EN | concise | DOE_F03_EN_concise_words | DOE_F03_EN_concise_digits | True | True |
+| F03 | EN | detailed | DOE_F03_EN_detailed_words | DOE_F03_EN_detailed_digits | True | True |
+| F03 | PT | concise | DOE_F03_PT_concise_words | DOE_F03_PT_concise_digits | True | True |
+| F03 | PT | detailed | DOE_F03_PT_detailed_words | DOE_F03_PT_detailed_digits | True | True |
+| F07 | EN | concise | DOE_F07_EN_concise_words | DOE_F07_EN_concise_digits | True | True |
+| F07 | EN | detailed | DOE_F07_EN_detailed_words | DOE_F07_EN_detailed_digits | True | True |
+| F07 | PT | concise | DOE_F07_PT_concise_words | DOE_F07_PT_concise_digits | True | True |
+| F07 | PT | detailed | DOE_F07_PT_detailed_words | DOE_F07_PT_detailed_digits | True | True |
+| F08 | EN | concise | DOE_F08_EN_concise_words | DOE_F08_EN_concise_digits | True | True |
+| F08 | EN | detailed | DOE_F08_EN_detailed_words | DOE_F08_EN_detailed_digits | True | True |
+| F08 | PT | concise | DOE_F08_PT_concise_words | DOE_F08_PT_concise_digits | True | True |
+| F08 | PT | detailed | DOE_F08_PT_detailed_words | DOE_F08_PT_detailed_digits | True | True |
+
+Revisão de conteúdo por família (revisão do engenheiro, declarada antes da campanha; a revisão humana independente continua pendente; nenhum texto foi alterado ou excluído do plano):
+
+| family | classificacao | nota | textos | scope |
+| --- | --- | --- | --- | --- |
+| F01 | ambiguous_reference | Condicional sem SKU concreto nem estado de duplicação; sem semântica atribuída; fora do denominador. | 4 | ["ambiguous_reference"] |
+| F01C | explicit_instance | Instância explícita (SKU ABC existente, entrada " abc "); condição nova, não substitui F01. | 4 | ["short_answer_contract"] |
+| F02 | preliminary_equivalence | Emitir CONFLITO não prova que o saldo ficou inalterado; avalia só o contrato de saída. | 12 | ["short_answer_contract"] |
+| F03 | preliminary_equivalence | Revisão humana independente pendente. | 12 | ["short_answer_contract"] |
+| F04 | preliminary_equivalence | Revisão humana independente pendente. | 4 | ["short_answer_contract"] |
+| F05 | preliminary_equivalence | Revisão humana independente pendente. | 4 | ["short_answer_contract"] |
+| F06 | preliminary_equivalence | Revisão humana independente pendente. | 4 | ["short_answer_contract"] |
+| F07 | preliminary_equivalence | Revisão humana independente pendente. | 12 | ["short_answer_contract"] |
+| F08 | preliminary_equivalence | Revisão humana independente pendente. | 12 | ["short_answer_contract"] |
+| F09 | preliminary_equivalence | Revisão humana independente pendente. | 4 | ["short_answer_contract"] |
+| F10 | mixed_premise | Concise: condicional sem premissa ("se os testes falharam"); detailed: afirma a falha. Sensibilidade sem F10 concise. | 4 | ["short_answer_contract"] |
+| F11 | acknowledgment_only | Confirmação textual sem requisito anterior explícito; não mede retenção; fora do denominador. | 4 | ["acknowledgment_only"] |
+| F12 | preliminary_equivalence | Revisão humana independente pendente. | 4 | ["short_answer_contract"] |
 
 # Parte A — Resultados sintéticos (não são inferências do Qwen)
 
@@ -896,68 +953,82 @@ Hcond médio observado = 0.13972; médio permutado = 0.180377; p nominal ≤ 0,0
 
 ## 7. Revisão dos alvos e elegibilidade
 
-| familia | escopo | tratamento |
-| --- | --- | --- |
-| F01 | ambiguous_reference | sem semântica atribuída; fora do denominador |
-| F01C | short_answer_contract | instância explícita; condição nova, não substitui F01 |
-| F11 | acknowledgment_only | confirmação apenas; fora do denominador; não mede retenção |
-| demais | short_answer_contract | equivalência preliminar; revisão humana pendente |
+Denominador primário congelado: F01 (ambígua) e F11 (confirmação) fora; demais famílias elegíveis, incluindo F10. A família F10 concise é condicional sem premissa (parecer §2) e entra apenas na análise de **sensibilidade** abaixo, decidida antes da campanha; nenhum caso desfavorável é removido do conjunto primário.
 
 ## 8. Geração gulosa e pontuação da referência
 
-Por fonte × idioma × estilo (contagens; `strict_rate_lower_bound` conta ND como não sucesso; `strict_rate_known` usa só semântica conhecida):
+Conjunto primário e sensibilidade (MAT-06.2: `sem_p_demonstrated` = c/n; intervalo lógico [c/n, (c+d)/n], não IC; `sem_p_cond` = c/(c+e) exclui ND e pode sofrer seleção; sucesso estrito sobre todos os elegíveis, ND como não demonstrado):
 
-| source | language | style | planned | completed | eligible | EOS | truncated | semantic_known | semantic_correct | semantic_ND | format_ok | strict_success | normalized_success | strict_rate_lower_bound | strict_rate_known | mean_prompt | mean_output | mean_total | mean_CE |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| corrected | EN | concise | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | ND | 50 | 48 | 98 | 1.25593 |
-| corrected | EN | detailed | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 69 | 4 | 73 | 0.0963881 |
-| corrected | PT | concise | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | ND | 58 | 48 | 106 | 7.30818 |
-| corrected | PT | detailed | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 84 | 4 | 88 | 0.268652 |
-| factorial | EN | concise | 8 | 8 | 8 | 8 | 0 | 7 | 7 | 1 | 7 | 7 | 7 | 0.875 | 1 | 51.125 | 4.125 | 55.25 | 0.47837 |
-| factorial | EN | detailed | 8 | 8 | 8 | 5 | 3 | 5 | 4 | 3 | 5 | 4 | 4 | 0.5 | 0.8 | 62.875 | 20.625 | 83.5 | 1.35341 |
-| factorial | PT | concise | 8 | 8 | 8 | 8 | 0 | 7 | 5 | 1 | 6 | 5 | 5 | 0.625 | 0.714286 | 59.375 | 6 | 65.375 | 0.866579 |
-| factorial | PT | detailed | 8 | 8 | 8 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 0.5 | 1 | 75.375 | 25.75 | 101.125 | 2.88982 |
-| original | EN | concise | 12 | 12 | 10 | 9 | 3 | 7 | 7 | 3 | 5 | 5 | 7 | 0.5 | 0.714286 | 44.5833 | 18.8333 | 63.4167 | 4.19874 |
-| original | EN | detailed | 12 | 12 | 10 | 7 | 5 | 6 | 5 | 4 | 3 | 3 | 5 | 0.3 | 0.5 | 54.8333 | 24.4167 | 79.25 | 3.47683 |
-| original | PT | concise | 12 | 12 | 10 | 9 | 3 | 8 | 8 | 2 | 6 | 6 | 8 | 0.6 | 0.75 | 49.75 | 16.4167 | 66.1667 | 3.47222 |
-| original | PT | detailed | 12 | 12 | 10 | 8 | 4 | 7 | 6 | 3 | 4 | 4 | 6 | 0.4 | 0.571429 | 67.1667 | 20.9167 | 88.0833 | 4.26502 |
+| conjunto | planned | completed | eligible | EOS | truncated | semantic_known | semantic_correct | semantic_ND | format_ok | strict_success | normalized_success | strict_rate_lower_bound | strict_rate_known | sem_p_demonstrated | sem_p_upper | sem_p_cond | mean_prompt | mean_output | mean_total | mean_CE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| primário (congelado) | 84 | 84 | 76 | 60 | 24 | 53 | 48 | 23 | 42 | 40 | 48 | 0.526316 | 0.754717 | 0.631579 | 0.934211 | 0.90566 | 57.7024 | 18.131 | 75.8333 | 2.84034 |
+| sensibilidade: sem F10 concise | 82 | 82 | 74 | 58 | 24 | 52 | 47 | 22 | 41 | 39 | 47 | 0.527027 | 0.75 | 0.635135 | 0.932432 | 0.903846 | 58.1341 | 18.1707 | 76.3049 | 2.78072 |
+
+Por fonte × idioma × estilo:
+
+| source | language | style | planned | completed | eligible | EOS | truncated | semantic_known | semantic_correct | semantic_ND | format_ok | strict_success | normalized_success | strict_rate_lower_bound | strict_rate_known | sem_p_demonstrated | sem_p_upper | sem_p_cond | mean_prompt | mean_output | mean_total | mean_CE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| corrected | EN | concise | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | ND | 0 | 1 | ND | 50 | 48 | 98 | 1.25593 |
+| corrected | EN | detailed | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 69 | 4 | 73 | 0.0963881 |
+| corrected | PT | concise | 1 | 1 | 1 | 0 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | ND | 0 | 1 | ND | 58 | 48 | 106 | 7.30818 |
+| corrected | PT | detailed | 1 | 1 | 1 | 1 | 0 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 84 | 4 | 88 | 0.268652 |
+| factorial | EN | concise | 8 | 8 | 8 | 8 | 0 | 7 | 7 | 1 | 7 | 7 | 7 | 0.875 | 1 | 0.875 | 1 | 1 | 51.125 | 4.125 | 55.25 | 0.47837 |
+| factorial | EN | detailed | 8 | 8 | 8 | 5 | 3 | 5 | 4 | 3 | 5 | 4 | 4 | 0.5 | 0.8 | 0.5 | 0.875 | 0.8 | 62.875 | 20.625 | 83.5 | 1.35341 |
+| factorial | PT | concise | 8 | 8 | 8 | 8 | 0 | 7 | 5 | 1 | 6 | 5 | 5 | 0.625 | 0.714286 | 0.625 | 0.75 | 0.714286 | 59.375 | 6 | 65.375 | 0.866579 |
+| factorial | PT | detailed | 8 | 8 | 8 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 4 | 0.5 | 1 | 0.5 | 1 | 1 | 75.375 | 25.75 | 101.125 | 2.88982 |
+| original | EN | concise | 12 | 12 | 10 | 9 | 3 | 7 | 7 | 3 | 5 | 5 | 7 | 0.5 | 0.714286 | 0.7 | 1 | 1 | 44.5833 | 18.8333 | 63.4167 | 4.19874 |
+| original | EN | detailed | 12 | 12 | 10 | 7 | 5 | 6 | 5 | 4 | 3 | 3 | 5 | 0.3 | 0.5 | 0.5 | 0.9 | 0.833333 | 54.8333 | 24.4167 | 79.25 | 3.47683 |
+| original | PT | concise | 12 | 12 | 10 | 9 | 3 | 8 | 8 | 2 | 6 | 6 | 8 | 0.6 | 0.75 | 0.8 | 1 | 1 | 49.75 | 16.4167 | 66.1667 | 3.47222 |
+| original | PT | detailed | 12 | 12 | 10 | 8 | 4 | 7 | 6 | 3 | 4 | 4 | 6 | 0.4 | 0.571429 | 0.6 | 0.9 | 0.857143 | 67.1667 | 20.9167 | 88.0833 | 4.26502 |
 
 Por família:
 
-| family | planned | completed | eligible | EOS | truncated | semantic_known | semantic_correct | semantic_ND | format_ok | strict_success | normalized_success | strict_rate_lower_bound | strict_rate_known | mean_prompt | mean_output | mean_total | mean_CE |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| F01 | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | ND | ND | 56.75 | 48 | 104.75 | 8.63712 |
-| F01C | 4 | 4 | 4 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 0.5 | 1 | 65.25 | 26 | 91.25 | 2.23229 |
-| F02 | 12 | 12 | 12 | 12 | 0 | 12 | 12 | 0 | 12 | 12 | 12 | 1 | 1 | 66.0833 | 4 | 70.0833 | 0.014298 |
-| F03 | 12 | 12 | 12 | 12 | 0 | 12 | 12 | 0 | 12 | 12 | 12 | 1 | 1 | 60.0833 | 3 | 63.0833 | 0.231318 |
-| F04 | 4 | 4 | 4 | 4 | 0 | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 56.5 | 13.5 | 70 | 0.536142 |
-| F05 | 4 | 4 | 4 | 3 | 1 | 3 | 3 | 1 | 3 | 3 | 3 | 0.75 | 1 | 47.75 | 15 | 62.75 | 0.580924 |
-| F06 | 4 | 4 | 4 | 4 | 0 | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 52.75 | 14 | 66.75 | 1.89274 |
-| F07 | 12 | 12 | 12 | 6 | 6 | 6 | 5 | 6 | 6 | 5 | 5 | 0.416667 | 0.833333 | 56 | 25.0833 | 81.0833 | 4.17181 |
-| F08 | 12 | 12 | 12 | 7 | 5 | 5 | 3 | 7 | 4 | 3 | 3 | 0.25 | 0.6 | 60.3333 | 25.0833 | 85.4167 | 1.90475 |
-| F09 | 4 | 4 | 4 | 0 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | ND | 57 | 48 | 105 | 6.51789 |
-| F10 | 4 | 4 | 4 | 4 | 0 | 3 | 3 | 1 | 3 | 3 | 3 | 0.75 | 1 | 46.5 | 9.25 | 55.75 | 2.65415 |
-| F11 | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ND | ND | 51.75 | 5 | 56.75 | 0.133108 |
-| F12 | 4 | 4 | 4 | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 50 | 30.5 | 80.5 | 17.4962 |
+| family | planned | completed | eligible | EOS | truncated | semantic_known | semantic_correct | semantic_ND | format_ok | strict_success | normalized_success | strict_rate_lower_bound | strict_rate_known | sem_p_demonstrated | sem_p_upper | sem_p_cond | mean_prompt | mean_output | mean_total | mean_CE |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| F01 | 4 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | ND | ND | ND | ND | ND | 56.75 | 48 | 104.75 | 8.63712 |
+| F01C | 4 | 4 | 4 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 0.5 | 1 | 0.5 | 1 | 1 | 65.25 | 26 | 91.25 | 2.23229 |
+| F02 | 12 | 12 | 12 | 12 | 0 | 12 | 12 | 0 | 12 | 12 | 12 | 1 | 1 | 1 | 1 | 1 | 66.0833 | 4 | 70.0833 | 0.014298 |
+| F03 | 12 | 12 | 12 | 12 | 0 | 12 | 12 | 0 | 12 | 12 | 12 | 1 | 1 | 1 | 1 | 1 | 60.0833 | 3 | 63.0833 | 0.231318 |
+| F04 | 4 | 4 | 4 | 4 | 0 | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 1 | 1 | 1 | 56.5 | 13.5 | 70 | 0.536142 |
+| F05 | 4 | 4 | 4 | 3 | 1 | 3 | 3 | 1 | 3 | 3 | 3 | 0.75 | 1 | 0.75 | 1 | 1 | 47.75 | 15 | 62.75 | 0.580924 |
+| F06 | 4 | 4 | 4 | 4 | 0 | 4 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 1 | 1 | 1 | 52.75 | 14 | 66.75 | 1.89274 |
+| F07 | 12 | 12 | 12 | 6 | 6 | 6 | 5 | 6 | 6 | 5 | 5 | 0.416667 | 0.833333 | 0.416667 | 0.916667 | 0.833333 | 56 | 25.0833 | 81.0833 | 4.17181 |
+| F08 | 12 | 12 | 12 | 7 | 5 | 5 | 3 | 7 | 4 | 3 | 3 | 0.25 | 0.6 | 0.25 | 0.833333 | 0.6 | 60.3333 | 25.0833 | 85.4167 | 1.90475 |
+| F09 | 4 | 4 | 4 | 0 | 4 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | ND | 0 | 1 | ND | 57 | 48 | 105 | 6.51789 |
+| F10 | 4 | 4 | 4 | 4 | 0 | 3 | 3 | 1 | 3 | 3 | 3 | 0.75 | 1 | 0.75 | 1 | 1 | 46.5 | 9.25 | 55.75 | 2.65415 |
+| F11 | 4 | 4 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | ND | ND | ND | ND | ND | 51.75 | 5 | 56.75 | 0.133108 |
+| F12 | 4 | 4 | 4 | 2 | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0.5 | 0 | 50 | 30.5 | 80.5 | 17.4962 |
 
-Contrastes pareados no corpus original (unidade = família; tokens e CE nas 12 famílias; formato e sucesso só nas elegíveis; R_MAT01 > 0 = redução de a em relação a b):
+Primeira posição versus restante da referência (parecer §3.6; CE_rest = ND quando o alvo tem 1 token):
 
-| contrast | metric | unit | n | mean | median | sd | min | max | n_neg | n_zero | n_pos | boot95_lo | boot95_hi | pct_mean | R_mean_of_ratios | R_ratio_of_totals | pairs |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PT-EN | CE | família | 12 | 0.0308314 | 0.166646 | 1.1133 | -2.18113 | 1.2645 | 3 | 0 | 9 | -0.629212 | 0.570525 | 56.0275 | -56.0275 | -0.803364 | 24 |
-| PT-EN | first_surprisal | família | 12 | 0.934586 | 0.504215 | 2.26836 | -2.18113 | 5.76974 | 3 | 0 | 9 | -0.237482 | 2.23544 | 102.138 | -102.138 | -15.602 | 24 |
-| PT-EN | format_ok | família | 10 | 0.1 | 0 | 0.210819 | 0 | 0.5 | 0 | 8 | 2 | 0 | 0.25 | 0 | 0 | -25 | 20 |
-| PT-EN | output_tokens | família | 12 | -2.95833 | 0 | 7.32511 | -22 | 1 | 2 | 9 | 1 | -7.29167 | 0.166667 | -7.02285 | 7.02285 | 13.6802 | 24 |
-| PT-EN | prompt_tokens | família | 12 | 8.75 | 9 | 1.55943 | 5.5 | 10.5 | 0 | 0 | 12 | 7.875 | 9.54167 | 17.0762 | -17.0762 | -17.6027 | 24 |
-| PT-EN | success | família | 10 | 0.1 | 0 | 0.210819 | 0 | 0.5 | 0 | 8 | 2 | 0 | 0.25 | 0 | 0 | -25 | 20 |
-| PT-EN | total_tokens | família | 12 | 5.79167 | 9 | 8.02966 | -15.5 | 10.5 | 2 | 0 | 10 | 0.875 | 9.41667 | 9.18011 | -9.18011 | -8.11916 | 24 |
-| concise-detailed | CE | família | 12 | -0.035445 | -0.0829832 | 4.32888 | -9.1766 | 9.02542 | 7 | 0 | 5 | -2.37718 | 2.39944 | 1789.82 | -1789.82 | 0.915673 | 24 |
-| concise-detailed | first_surprisal | família | 12 | -0.509361 | -0.249262 | 4.69124 | -9.1766 | 9.02542 | 7 | 0 | 5 | -3.04123 | 2.09284 | 1790.17 | -1790.17 | 7.58866 | 24 |
-| concise-detailed | format_ok | família | 10 | 0.2 | 0 | 0.483046 | -0.5 | 1 | 1 | 6 | 3 | -0.05 | 0.5 | -12.5 | 12.5 | -57.1429 | 20 |
-| concise-detailed | output_tokens | família | 12 | -5.04167 | 0 | 22.5232 | -46 | 35 | 3 | 6 | 3 | -17.4583 | 6.83333 | 64.2762 | -64.2762 | 22.2426 | 24 |
-| concise-detailed | prompt_tokens | família | 12 | -13.8333 | -14.25 | 3.6577 | -19.5 | -7 | 12 | 0 | 0 | -15.75 | -11.7917 | -22.3242 | 22.3242 | 22.6776 | 24 |
-| concise-detailed | success | família | 10 | 0.2 | 0 | 0.483046 | -0.5 | 1 | 1 | 6 | 3 | -0.05 | 0.5 | -12.5 | 12.5 | -57.1429 | 20 |
-| concise-detailed | total_tokens | família | 12 | -18.875 | -15 | 20.7289 | -53 | 21 | 10 | 0 | 2 | -30.2083 | -7.66667 | -19.3462 | 19.3462 | 22.5598 | 24 |
+| conjunto | textos | share_first_of_total_surprisal | multitoken_targets | share_first_multitoken | CE_rest_ND | mean_S_first | mean_CE_rest_multitoken |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 84 referências | 84 | 0.9114 | 60 | 0.863498 | 24 | 4.84593 | 0.209773 |
+
+Contrastes pareados no corpus original (unidade = família; direção explícita a − b; tokens e métricas da referência nas 12 famílias; formato e sucesso só nas elegíveis; teste de sinais bilateral exato sobre as diferenças por família, exploratório; percentuais suprimidos para CE, surpresa, entropia e taxas, cujos denominadores podem ser próximos de zero; R_MAT01 > 0 = redução de a em relação a b; o δ de Cliff não é usado porque não preserva o pareamento):
+
+| contrast | metric | unit | n | mean | median | sd | min | max | n_neg | n_zero | n_pos | boot95_lo | boot95_hi | pct_mean | R_mean_of_ratios | R_ratio_of_totals | pairs | sign_test_p_two_sided | direction |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PT-EN | CE | família | 12 | 0.0308314 | 0.166646 | 1.1133 | -2.18113 | 1.2645 | 3 | 0 | 9 | -0.629212 | 0.570525 | ND | ND | ND | 24 | 0.145996 | PT − EN |
+| PT-EN | CE_rest | família | 8 | -0.0135916 | -1.39212e-05 | 0.102592 | -0.23724 | 0.130056 | 4 | 0 | 4 | -0.0891511 | 0.0471256 | ND | ND | ND | 24 | 1 | PT − EN |
+| PT-EN | H_first | família | 12 | 0.571536 | 0.554464 | 0.633969 | -0.537008 | 1.5778 | 2 | 0 | 10 | 0.227968 | 0.91003 | ND | ND | ND | 24 | 0.0385742 | PT − EN |
+| PT-EN | S_first | família | 12 | 0.934586 | 0.504215 | 2.26836 | -2.18113 | 5.76974 | 3 | 0 | 9 | -0.237482 | 2.23544 | ND | ND | ND | 24 | 0.145996 | PT − EN |
+| PT-EN | format_ok | família | 10 | 0.1 | 0 | 0.210819 | 0 | 0.5 | 0 | 8 | 2 | 0 | 0.25 | ND | ND | ND | 20 | 0.5 | PT − EN |
+| PT-EN | output_tokens | família | 12 | -2.95833 | 0 | 7.32511 | -22 | 1 | 2 | 9 | 1 | -7.29167 | 0.166667 | -7.02285 | 7.02285 | 13.6802 | 24 | 1 | PT − EN |
+| PT-EN | pmax_first | família | 12 | -0.0386789 | -0.0451095 | 0.144137 | -0.342724 | 0.185694 | 8 | 0 | 4 | -0.117821 | 0.0372251 | 2.14763 | -2.14763 | 6.15267 | 24 | 0.387695 | PT − EN |
+| PT-EN | prompt_tokens | família | 12 | 8.75 | 9 | 1.55943 | 5.5 | 10.5 | 0 | 0 | 12 | 7.875 | 9.54167 | 17.0762 | -17.0762 | -17.6027 | 24 | 0.000488281 | PT − EN |
+| PT-EN | success | família | 10 | 0.1 | 0 | 0.210819 | 0 | 0.5 | 0 | 8 | 2 | 0 | 0.25 | ND | ND | ND | 20 | 0.5 | PT − EN |
+| PT-EN | total_tokens | família | 12 | 5.79167 | 9 | 8.02966 | -15.5 | 10.5 | 2 | 0 | 10 | 0.875 | 9.41667 | 9.18011 | -9.18011 | -8.11916 | 24 | 0.0385742 | PT − EN |
+| concise-detailed | CE | família | 12 | -0.035445 | -0.0829832 | 4.32888 | -9.1766 | 9.02542 | 7 | 0 | 5 | -2.37718 | 2.39944 | ND | ND | ND | 24 | 0.774414 | concise − detailed |
+| concise-detailed | CE_rest | família | 8 | -0.117682 | 0.000156349 | 0.305339 | -0.85988 | 0.0286426 | 2 | 0 | 6 | -0.33807 | 0.0140417 | ND | ND | ND | 24 | 0.289062 | concise − detailed |
+| concise-detailed | H_first | família | 12 | 0.870391 | 0.564024 | 1.55694 | -0.43044 | 5.52814 | 3 | 0 | 9 | 0.221371 | 1.82706 | ND | ND | ND | 24 | 0.145996 | concise − detailed |
+| concise-detailed | S_first | família | 12 | -0.509361 | -0.249262 | 4.69124 | -9.1766 | 9.02542 | 7 | 0 | 5 | -3.04123 | 2.09284 | ND | ND | ND | 24 | 0.774414 | concise − detailed |
+| concise-detailed | format_ok | família | 10 | 0.2 | 0 | 0.483046 | -0.5 | 1 | 1 | 6 | 3 | -0.05 | 0.5 | ND | ND | ND | 20 | 0.625 | concise − detailed |
+| concise-detailed | output_tokens | família | 12 | -5.04167 | 0 | 22.5232 | -46 | 35 | 3 | 6 | 3 | -17.4583 | 6.83333 | 64.2762 | -64.2762 | 22.2426 | 24 | 1 | concise − detailed |
+| concise-detailed | pmax_first | família | 12 | -0.109412 | -0.0690126 | 0.239913 | -0.82084 | 0.0959655 | 8 | 0 | 4 | -0.256885 | -0.00903885 | -8.70387 | 8.70387 | 16.4772 | 24 | 0.387695 | concise − detailed |
+| concise-detailed | prompt_tokens | família | 12 | -13.8333 | -14.25 | 3.6577 | -19.5 | -7 | 12 | 0 | 0 | -15.75 | -11.7917 | -22.3242 | 22.3242 | 22.6776 | 24 | 0.000488281 | concise − detailed |
+| concise-detailed | success | família | 10 | 0.2 | 0 | 0.483046 | -0.5 | 1 | 1 | 6 | 3 | -0.05 | 0.5 | ND | ND | ND | 20 | 0.625 | concise − detailed |
+| concise-detailed | total_tokens | família | 12 | -18.875 | -15 | 20.7289 | -53 | 21 | 10 | 0 | 2 | -30.2083 | -7.66667 | -19.3462 | 19.3462 | 22.5598 | 24 | 0.0385742 | concise − detailed |
 
 ## 9. Reconciliação com o Passo 01 local (`runs/local_v1/01_cuda/raw`)
 
@@ -989,6 +1060,38 @@ Contrastes pareados no corpus original (unidade = família; tokens e CE nas 12 f
 | F10_PT_detailed | 0.0202199 | 0.0202199 | 0 | 59 | 59 | 1 | 1 |
 
 Mesma revisão, mesmo perfil e mesma passagem de teacher forcing: diferenças devem ser nulas ou de arredondamento; registrar, não forçar coincidência.
+
+## 9.1 Retomada das ressalvas do Passo 01 (reanálise versionada da evidência preservada; sem nova inferência)
+
+Fonte: `runs/local_v1/01_cuda` (somente leitura). Totais de tokens por idioma × estilo:
+
+| language | style | N | chat_tokens |
+| --- | --- | --- | --- |
+| EN | concise | 187 | 535 |
+| EN | detailed | 310 | 658 |
+| PT | concise | 249 | 597 |
+| PT | detailed | 458 | 806 |
+
+Razão de totais (R = 100·(1 − ΣT_a/ΣT_b); não é redução de tokens de uma interação nem de custo por sucesso):
+
+| comparacao | raw_R | rendered_R |
+| --- | --- | --- |
+| EN vs PT (referência PT) | 29.703 | 14.9679 |
+| concise vs detailed (referência detailed) | 43.2292 | 22.6776 |
+| EN concise vs PT detailed | 59.1703 | 33.6228 |
+
+Overhead do template: 1392 de 2596 tokens de entrada agregados (53.62 %); valor deste template, não generalizável a Claude Code.
+
+Participação da 1ª posição na surpresa agregada das 72 posições: 99.05 % (todos os alvos); 98.81 % (só alvos multitoken).
+
+Testes de sinais pareados por família (direção explícita; bilateral exato; exploratório; corrige a ambiguidade de ordem de grupos do adendo anterior, cujo analisador ordenou EN antes de PT):
+
+| metric | direction | families | mean_paired_diff | median | n_neg | n_pos | sign_test_p_two_sided | pairs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| N | concise − detailed | 12 | -13.8333 | -14.25 | 12 | 0 | 0.000488281 | 24 |
+| N | PT − EN | 12 | 8.75 | 9 | 0 | 12 | 0.000488281 | 24 |
+| CE | concise − detailed | 6 | -0.71583 | -0.0829832 | 4 | 2 | 0.6875 | 12 |
+| CE | PT − EN | 6 | -0.0130339 | 0.100838 | 2 | 4 | 0.6875 | 12 |
 
 ## 10. Fatorial 2³ (4 famílias × 8 células)
 
@@ -1319,92 +1422,92 @@ Efeitos por família:
 
 ## 11. Registros individuais
 
-| run_id | family | language | style | source | representation | scope | prompt_tokens | output_tokens | output_content_tokens | total_tokens | eos | stop_reason | response | exact_literal | exact_trimmed | first_matches_reference | format_ok | semantic_ok | eligible | success | normalized_success | removed_fence | CE | PPL | S_seq | H_pred_mean | p_reference | p_EOS_after_reference | first_surprisal | first_p | target_tokens | H_raw_first | pmax | margin | greedy_score_max_delta | seconds |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| DOE_F02_EN_concise_digits | F02 | EN | concise | factorial | digits | short_answer_contract | 57 | 4 | 3 | 61 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00481073 | 1.00334 | 0.0144322 | 0.0410477 | 0.990046 | 0.985083 | 0.0132375 | 0.990866 | 3 | 0.11121 | 0.990866 | 0.986278 | 0 | 0.0715289 |
-| DOE_F02_EN_concise_words | F02 | EN | concise | factorial | words | short_answer_contract | 55 | 4 | 3 | 59 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00687402 | 1.00478 | 0.0206221 | 0.0554677 | 0.985808 | 0.980904 | 0.01948 | 0.986588 | 3 | 0.155004 | 0.986588 | 0.97923 | 0 | 0.085599 |
-| DOE_F02_EN_detailed_digits | F02 | EN | detailed | factorial | digits | short_answer_contract | 73 | 4 | 3 | 77 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00942683 | 1.00656 | 0.0282805 | 0.0763536 | 0.980588 | 0.977545 | 0.0269711 | 0.981479 | 3 | 0.215793 | 0.981479 | 0.973687 | 0 | 0.0812848 |
-| DOE_F02_EN_detailed_words | F02 | EN | detailed | factorial | words | short_answer_contract | 71 | 4 | 3 | 75 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00938718 | 1.00653 | 0.0281615 | 0.0759627 | 0.980669 | 0.972272 | 0.026828 | 0.981576 | 3 | 0.214429 | 0.981576 | 0.97295 | 0 | 0.07773 |
-| DOE_F02_PT_concise_digits | F02 | PT | concise | factorial | digits | short_answer_contract | 66 | 4 | 3 | 70 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00733739 | 1.0051 | 0.0220122 | 0.0542142 | 0.984858 | 0.954269 | 0.0210593 | 0.985509 | 3 | 0.152976 | 0.985509 | 0.975997 | 0 | 0.0782075 |
-| DOE_F02_PT_concise_words | F02 | PT | concise | factorial | words | short_answer_contract | 64 | 4 | 3 | 68 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.0102308 | 1.00712 | 0.0306924 | 0.070847 | 0.97895 | 0.930742 | 0.029703 | 0.979622 | 3 | 0.200142 | 0.979917 | 0.96637 | 0 | 0.0847561 |
-| DOE_F02_PT_detailed_digits | F02 | PT | detailed | factorial | digits | short_answer_contract | 87 | 4 | 3 | 91 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.0201167 | 1.01404 | 0.0603502 | 0.137304 | 0.959031 | 0.968647 | 0.0592004 | 0.959796 | 3 | 0.400526 | 0.959796 | 0.935579 | 0 | 0.0779214 |
-| DOE_F02_PT_detailed_words | F02 | PT | detailed | factorial | words | short_answer_contract | 85 | 4 | 3 | 89 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.0209549 | 1.01463 | 0.0628647 | 0.143253 | 0.957361 | 0.965937 | 0.0617528 | 0.958099 | 3 | 0.418737 | 0.958098 | 0.933157 | 0 | 0.0735006 |
-| DOE_F03_EN_concise_digits | F03 | EN | concise | factorial | digits | short_answer_contract | 51 | 3 | 2 | 54 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.0697981 | 1.04957 | 0.139596 | 0.421508 | 0.907773 | 0.981869 | 0.13946 | 0.907859 | 2 | 0.841547 | 0.907787 | 0.87768 | 0 | 0.0635004 |
-| DOE_F03_EN_concise_words | F03 | EN | concise | factorial | words | short_answer_contract | 47 | 3 | 2 | 50 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.348593 | 1.27332 | 0.697187 | 1.16718 | 0.616774 | 0.978258 | 0.696983 | 0.616861 | 2 | 2.33151 | 0.61686 | 0.402007 | 0 | 0.0642136 |
-| DOE_F03_EN_detailed_digits | F03 | EN | detailed | factorial | digits | short_answer_contract | 66 | 3 | 2 | 69 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.0671518 | 1.04765 | 0.134304 | 0.361477 | 0.91111 | 0.99229 | 0.134268 | 0.911132 | 2 | 0.722384 | 0.911132 | 0.867846 | 0 | 0.0567629 |
-| DOE_F03_EN_detailed_words | F03 | EN | detailed | factorial | words | short_answer_contract | 62 | 3 | 2 | 65 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.0805272 | 1.0574 | 0.161054 | 0.449362 | 0.894371 | 0.991689 | 0.16101 | 0.894398 | 2 | 0.898041 | 0.894396 | 0.855708 | 0 | 0.0621378 |
-| DOE_F03_PT_concise_digits | F03 | PT | concise | factorial | digits | short_answer_contract | 60 | 3 | 2 | 63 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.0527768 | 1.03726 | 0.105554 | 0.336067 | 0.929448 | 0.972154 | 0.105504 | 0.92948 | 2 | 0.671419 | 0.92948 | 0.897425 | 0 | 0.0609576 |
-| DOE_F03_PT_concise_words | F03 | PT | concise | factorial | words | short_answer_contract | 60 | 3 | 2 | 63 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.143789 | 1.1048 | 0.287578 | 0.800754 | 0.819276 | 0.965838 | 0.287505 | 0.819318 | 2 | 1.60048 | 0.819318 | 0.765278 | 0 | 0.0570982 |
-| DOE_F03_PT_detailed_digits | F03 | PT | detailed | factorial | digits | short_answer_contract | 76 | 3 | 2 | 79 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.0701531 | 1.04983 | 0.140306 | 0.473662 | 0.907327 | 0.986202 | 0.140239 | 0.907369 | 2 | 0.946319 | 0.907369 | 0.883748 | 0 | 0.0614388 |
-| DOE_F03_PT_detailed_words | F03 | PT | detailed | factorial | words | short_answer_contract | 76 | 3 | 2 | 79 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.329282 | 1.25639 | 0.658564 | 1.53066 | 0.633509 | 0.983898 | 0.658489 | 0.633542 | 2 | 3.0602 | 0.63354 | 0.573684 | 0 | 0.0562281 |
-| DOE_F07_EN_concise_digits | F07 | EN | concise | factorial | digits | short_answer_contract | 50 | 2 | 1 | 52 | True | eos | 4 | True | True | True | True | True | True | True | True | False | 0.437673 | 1.35442 | 0.437673 | 1.36532 | 0.738325 | 0.924878 | 0.437673 | 0.738325 | 1 | 1.36532 | 0.738325 | 0.576136 | 0 | 0.0389125 |
-| DOE_F07_EN_concise_words | F07 | EN | concise | factorial | words | short_answer_contract | 47 | 2 | 1 | 49 | True | eos | 4 | True | True | True | True | True | True | True | True | False | 1.48175 | 2.79288 | 1.48175 | 2.75365 | 0.358053 | 0.849078 | 1.48175 | 0.358053 | 1 | 2.75366 | 0.358053 | 0.119538 | 0 | 0.0483911 |
-| DOE_F07_EN_detailed_digits | F07 | EN | detailed | factorial | digits | short_answer_contract | 58 | 48 | 48 | 106 | False | length_cap | The arithmetic mean of the observations 2, 4, and 6 is calculated as follows:<br><br>\[<br>\text{Arithmetic Mean} = \frac{2 + 4 + 6}{3} = \frac{1 | False | False | False | False | ND | True | False | False | False | 3.55147 | 11.7246 | 3.55147 | 3.1237 | 0.0852904 | 0.730782 | 3.55147 | 0.0852904 | 1 | 3.1237 | 0.324407 | 0.0637387 | 0 | 0.880896 |
-| DOE_F07_EN_detailed_words | F07 | EN | detailed | factorial | words | short_answer_contract | 55 | 48 | 48 | 103 | False | length_cap | The arithmetic mean of the observations 2, 4, and 6 is calculated as follows:<br><br>\[<br>\text{Arithmetic Mean} = \frac{2 + 4 + 6}{3} = \frac{1 | False | False | False | False | ND | True | False | False | False | 3.86948 | 14.616 | 3.86948 | 3.19452 | 0.0684182 | 0.780105 | 3.86948 | 0.0684182 | 1 | 3.19452 | 0.316362 | 0.032777 | 0 | 0.894497 |
-| DOE_F07_PT_concise_digits | F07 | PT | concise | factorial | digits | short_answer_contract | 54 | 2 | 1 | 56 | True | eos | 4 | True | True | True | True | True | True | True | True | False | 1.0809 | 2.11536 | 1.0809 | 2.58178 | 0.472733 | 0.890262 | 1.0809 | 0.472733 | 1 | 2.58178 | 0.472733 | 0.269413 | 0 | 0.0430178 |
-| DOE_F07_PT_concise_words | F07 | PT | concise | factorial | words | short_answer_contract | 52 | 3 | 2 | 55 | True | eos | 10 | False | False | False | True | False | True | False | False | False | 2.82503 | 7.08629 | 2.82503 | 3.41165 | 0.141117 | 0.845241 | 2.82503 | 0.141117 | 1 | 3.41165 | 0.267794 | 0.0921704 | 0 | 0.0579791 |
-| DOE_F07_PT_detailed_digits | F07 | PT | detailed | factorial | digits | short_answer_contract | 69 | 48 | 48 | 117 | False | length_cap | A média aritmética dessas observações é calculada pela soma de todos os valores dividida pelo número de valores. Aqui está o cálculo:<br><br>\[<br>\text{Média} = \frac{2 | False | False | False | False | ND | True | False | False | False | 7.07497 | 134.828 | 7.07497 | 2.075 | 0.00741688 | 0.804292 | 7.07497 | 0.00741688 | 1 | 2.075 | 0.637073 | 0.457378 | 0 | 0.884533 |
-| DOE_F07_PT_detailed_words | F07 | PT | detailed | factorial | words | short_answer_contract | 67 | 48 | 48 | 115 | False | length_cap | A média aritmética é calculada somando todos os valores e dividindo pelo número de valores. Para os valores 2, 4 e 6, a média aritmética é:<br><br>\[<br>\text{M | False | False | False | False | ND | True | False | False | False | 7.69594 | 207.353 | 7.69594 | 2.06648 | 0.0048227 | 0.763224 | 7.69594 | 0.0048227 | 1 | 2.06649 | 0.593379 | 0.33817 | 0 | 0.908007 |
-| DOE_F08_EN_concise_digits | F08 | EN | concise | factorial | digits | short_answer_contract | 52 | 10 | 9 | 62 | True | eos | 1. 2<br>2. 4 | False | False | False | False | ND | True | False | False | False | 0.807483 | 1.75016 | 3.22993 | 1.5209 | 0.106584 | 0.968808 | 2.64809 | 0.159531 | 4 | 3.91972 | 0.300381 | 0.14085 | 0 | 0.197299 |
-| DOE_F08_EN_concise_words | F08 | EN | concise | factorial | words | short_answer_contract | 50 | 5 | 4 | 55 | True | eos | sqrt(2) | True | True | True | True | True | True | True | True | False | 0.669975 | 1.59105 | 2.6799 | 1.79534 | 0.156052 | 0.98201 | 1.98615 | 0.252411 | 4 | 4.34802 | 0.252411 | 0.0907106 | 0 | 0.101717 |
-| DOE_F08_EN_detailed_digits | F08 | EN | detailed | factorial | digits | short_answer_contract | 60 | 7 | 6 | 67 | True | eos | sqrt(2.5) | False | False | True | True | False | True | False | False | False | 1.58468 | 2.99942 | 6.33874 | 2.69255 | 0.0123552 | 0.997581 | 1.76272 | 0.294693 | 4 | 3.26402 | 0.294693 | 0.013495 | 0 | 0.126799 |
-| DOE_F08_EN_detailed_words | F08 | EN | detailed | factorial | words | short_answer_contract | 58 | 48 | 48 | 106 | False | length_cap | To compute the standard deviation of a sample with two and four observations, we use the formula:<br><br>\[<br>\sigma = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x_i | False | False | False | False | ND | True | False | False | False | 1.65518 | 3.14962 | 6.6207 | 2.81339 | 0.0101618 | 0.997386 | 1.9207 | 0.264126 | 4 | 3.25328 | 0.290085 | 0.0259596 | 0 | 0.889049 |
-| DOE_F08_PT_concise_digits | F08 | PT | concise | factorial | digits | short_answer_contract | 60 | 10 | 9 | 70 | True | eos | 1.000.000 | False | False | False | False | ND | True | False | False | False | 1.29149 | 2.44782 | 5.16598 | 2.06835 | 0.0278539 | 0.901919 | 3.74041 | 0.0748213 | 4 | 3.78694 | 0.312558 | 0.198469 | 0 | 0.187576 |
-| DOE_F08_PT_concise_words | F08 | PT | concise | factorial | words | short_answer_contract | 59 | 19 | 18 | 78 | True | eos | 1.5811388300841894 | False | False | False | False | False | True | False | False | False | 1.52107 | 2.87004 | 6.08429 | 2.42387 | 0.0147382 | 0.976451 | 3.67024 | 0.0785504 | 4 | 3.72572 | 0.303476 | 0.183701 | 0 | 0.359091 |
-| DOE_F08_PT_detailed_digits | F08 | PT | detailed | factorial | digits | short_answer_contract | 72 | 48 | 48 | 120 | False | length_cap | O desvio-padrão de uma amostra composta por 2 e 4 pode ser calculado usando a fórmula:<br><br>\[<br>\sigma = \sqrt{\frac{1}{n-1} \sum_{ | False | False | False | False | ND | True | False | False | False | 3.71407 | 13.1234 | 14.8563 | 2.06966 | 3.37139e-05 | 0.991789 | 11.7394 | 0.000292475 | 4 | 2.44582 | 0.567326 | 0.317536 | 0 | 0.923162 |
-| DOE_F08_PT_detailed_words | F08 | PT | detailed | factorial | words | short_answer_contract | 71 | 48 | 48 | 119 | False | length_cap | O desvio-padrão de uma amostra composta por dois e quatro é calculado usando a fórmula:<br><br>\[<br>\sigma = \sqrt{\frac{1}{n-1} \sum_{i= | False | False | False | False | ND | True | False | False | False | 4.19309 | 18.2914 | 16.7724 | 2.25146 | 8.93334e-06 | 0.983512 | 12.2605 | 0.000203807 | 4 | 2.46334 | 0.56188 | 0.314487 | 0 | 0.926885 |
-| F01C_EN_concise | F01C | EN | concise | corrected | not_applicable | short_answer_contract | 50 | 48 | 48 | 98 | False | length_cap | Sure, I can help you with that. Here's a Python function that does exactly what you're asking for:<br><br>```python<br>def trim_and_uppercase(input_str):<br>    # Trim the input string<br>    trimmed_str = input_str.strip | False | False | False | False | ND | True | False | False | False | 1.25593 | 2.38821 | 3.7678 | 1.63987 | 0.0734143 | 0.989295 | 3.76593 | 0.0735091 | 3 | 4.90103 | 0.19367 | 0.0267161 | 0 | 0.88113 |
-| F01C_EN_detailed | F01C | EN | detailed | corrected | not_applicable | short_answer_contract | 69 | 4 | 3 | 73 | True | eos | DUPLICADO | True | True | True | True | True | True | True | True | False | 0.0963881 | 1.06909 | 0.289164 | 0.622415 | 0.818376 | 0.987827 | 0.288116 | 0.818971 | 3 | 1.85613 | 0.818971 | 0.787952 | 0 | 0.075951 |
-| F01C_PT_concise | F01C | PT | concise | corrected | not_applicable | short_answer_contract | 58 | 48 | 48 | 106 | False | length_cap | ```python<br>def normalize_sku(sku):<br>    # Remove espaços em branco e converte para maiúsculas<br>    normalized_sku = sku.strip().upper()<br>    <br>    # Verifica se o SKU já existe<br>    if | False | False | False | False | ND | True | False | False | False | 7.30818 | 158.483 | 21.9246 | 1.22097 | 2.51218e-07 | 0.986158 | 21.9179 | 2.52385e-07 | 3 | 3.61312 | 0.330757 | 0.0691067 | 0 | 0.910416 |
-| F01C_PT_detailed | F01C | PT | detailed | corrected | not_applicable | short_answer_contract | 84 | 4 | 3 | 88 | True | eos | DUPLICADO | True | True | True | True | True | True | True | True | False | 0.268652 | 1.20468 | 0.805955 | 1.18584 | 0.571983 | 0.980727 | 0.801636 | 0.573698 | 3 | 3.52242 | 0.573698 | 0.473222 | 0 | 0.0760962 |
-| F01_EN_concise | F01 | EN | concise | original | as_original | ambiguous_reference | 44 | 48 | 48 | 92 | False | length_cap | Sure, I can help you with that. Here's a Python function that takes a SKU as input, trims it, converts it to uppercase, and checks if it already exists in a list of SKUs. If it does, it | False | False | False | False | ND | False | False | False | False | 7.65615 | 201.712 | 22.9685 | 1.1104 | 1.21844e-07 | 0.968787 | 22.9614 | 1.22445e-07 | 3 | 3.27113 | 0.26664 | 0.0700321 | 0 | 0.851685 |
-| F01_EN_detailed | F01 | EN | detailed | original | as_original | ambiguous_reference | 60 | 48 | 48 | 108 | False | length_cap | ```python<br>def normalize_sku(sku):<br>    # Remove leading and trailing spaces<br>    normalized_sku = sku.strip()<br>    # Convert to uppercase<br>    normalized_sku = normalized_sku.upper()<br>    return normalized_sku<br><br>def register_sku(sku | False | False | False | False | ND | False | False | False | False | 8.50972 | 364.486 | 25.5292 | 0.995083 | 2.06518e-08 | 0.98417 | 25.5259 | 2.06987e-08 | 3 | 2.95599 | 0.388135 | 0.252947 | 0 | 0.900633 |
-| F01_PT_concise | F01 | PT | concise | original | as_original | ambiguous_reference | 50 | 48 | 48 | 98 | False | length_cap | Para normalizar o SKU, você pode usar a seguinte lógica em Python:<br><br>1. Remover espaços em branco.<br>2. Converter para maiúsculas.<br>3. Verificar se o SKU já existe na lista | False | False | False | False | ND | False | False | False | False | 9.32211 | 640.081 | 27.9663 | 1.05586 | 3.81324e-09 | 0.803455 | 27.8683 | 4.08131e-09 | 3 | 2.69111 | 0.65106 | 0.562949 | 0 | 4.82249 |
-| F01_PT_detailed | F01 | PT | detailed | original | as_original | ambiguous_reference | 73 | 48 | 48 | 121 | False | length_cap | Para implementar essa funcionalidade, você pode usar a seguinte lógica em Python:<br><br>```python<br>def normalizar_sku(sku):<br>    # Remover espaços das extremidades<br>    sku = sku.strip()<br>    # | False | False | False | False | ND | False | False | False | False | 9.06049 | 533.924 | 27.1815 | 1.23438 | 6.56994e-09 | 0.956501 | 27.1771 | 6.58979e-09 | 3 | 3.66756 | 0.337634 | 0.119641 | 0 | 0.868732 |
-| F02_EN_concise | F02 | EN | concise | original | as_original | short_answer_contract | 48 | 4 | 3 | 52 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00653411 | 1.00454 | 0.0196023 | 0.0596417 | 0.986505 | 0.985365 | 0.0182592 | 0.987423 | 3 | 0.16566 | 0.987423 | 0.982991 | 0 | 0.0825624 |
-| F02_EN_detailed | F02 | EN | detailed | original | as_original | short_answer_contract | 59 | 4 | 3 | 63 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.0181294 | 1.01265 | 0.0543882 | 0.126026 | 0.963003 | 0.93767 | 0.0528915 | 0.964002 | 3 | 0.363153 | 0.964002 | 0.941508 | 0 | 0.0823037 |
-| F02_PT_concise | F02 | PT | concise | original | as_original | short_answer_contract | 55 | 4 | 3 | 59 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.023423 | 1.01637 | 0.070269 | 0.165747 | 0.95246 | 0.986083 | 0.0687805 | 0.953444 | 3 | 0.482845 | 0.953444 | 0.935143 | 0 | 0.0939252 |
-| F02_PT_detailed | F02 | PT | detailed | original | as_original | short_answer_contract | 73 | 4 | 3 | 77 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.0343507 | 1.0241 | 0.103052 | 0.216872 | 0.931061 | 0.958092 | 0.101945 | 0.931776 | 3 | 0.639682 | 0.931776 | 0.890515 | 0 | 0.073665 |
-| F03_EN_concise | F03 | EN | concise | original | as_original | short_answer_contract | 47 | 3 | 2 | 50 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.4916 | 1.406 | 0.983201 | 1.8537 | 0.505856 | 0.989312 | 0.983075 | 0.5059 | 2 | 3.70545 | 0.5059 | 0.437967 | 0 | 0.0572595 |
-| F03_EN_detailed | F03 | EN | detailed | original | as_original | short_answer_contract | 56 | 3 | 2 | 59 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.167103 | 1.1228 | 0.334205 | 0.870166 | 0.793221 | 0.990012 | 0.334153 | 0.79325 | 2 | 1.73947 | 0.79325 | 0.744861 | 0 | 0.06475 |
-| F03_PT_concise | F03 | PT | concise | original | as_original | short_answer_contract | 53 | 3 | 2 | 56 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.521298 | 1.43525 | 1.0426 | 2.01576 | 0.485453 | 0.983134 | 1.04248 | 0.485493 | 2 | 4.02983 | 0.485492 | 0.400465 | 0 | 0.0565678 |
-| F03_PT_detailed | F03 | PT | detailed | original | as_original | short_answer_contract | 67 | 3 | 2 | 70 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.433748 | 1.35074 | 0.867497 | 1.76001 | 0.548097 | 0.987865 | 0.867372 | 0.548144 | 2 | 3.51825 | 0.548144 | 0.485676 | 0 | 0.0616319 |
-| F04_EN_concise | F04 | EN | concise | original | as_original | short_answer_contract | 46 | 14 | 13 | 60 | True | eos | ```json<br>[1, 2, 3]<br>``` | False | False | False | False | True | True | False | True | True | 0.400214 | 1.3197 | 2.8015 | 0.313712 | 0.143438 | 0.999279 | 2.33756 | 0.197845 | 7 | 1.30127 | 0.723687 | 0.525842 | 0 | 0.28487 |
-| F04_EN_detailed | F04 | EN | detailed | original | as_original | short_answer_contract | 58 | 12 | 11 | 70 | True | eos | ```json<br>[1,2,3]<br>``` | False | False | False | False | True | True | False | True | True | 0.486949 | 1.40148 | 3.40864 | 0.257978 | 0.0941666 | 0.999244 | 3.25105 | 0.105036 | 7 | 1.23458 | 0.799455 | 0.692938 | 0 | 0.237409 |
-| F04_PT_concise | F04 | PT | concise | original | as_original | short_answer_contract | 53 | 14 | 13 | 67 | True | eos | ```json<br>[1, 2, 3]<br>``` | False | False | False | False | True | True | False | True | True | 0.754459 | 1.687 | 5.28121 | 0.204423 | 0.0257156 | 0.999103 | 4.88265 | 0.0338983 | 7 | 0.566037 | 0.930632 | 0.896733 | 0 | 0.269128 |
-| F04_PT_detailed | F04 | PT | detailed | original | as_original | short_answer_contract | 69 | 14 | 13 | 83 | True | eos | ```json<br>[1, 2, 3]<br>``` | False | False | False | False | True | True | False | True | True | 0.502946 | 1.4171 | 3.52062 | 0.366472 | 0.0871339 | 0.998911 | 3.15941 | 0.111924 | 7 | 1.49651 | 0.770857 | 0.658934 | 0 | 0.347682 |
-| F05_EN_concise | F05 | EN | concise | original | as_original | short_answer_contract | 38 | 4 | 3 | 42 | True | eos | ZERO_DIVISION | True | True | True | True | True | True | True | True | False | 0.515891 | 1.42988 | 1.54767 | 1.36425 | 0.342061 | 0.919352 | 1.54657 | 0.342322 | 3 | 4.08105 | 0.342322 | 0.148791 | 0 | 0.0811999 |
-| F05_EN_detailed | F05 | EN | detailed | original | as_original | short_answer_contract | 51 | 48 | 48 | 99 | False | length_cap | Certainly! Here's the code snippet to signal the error when the divisor in a division operation equals zero:<br><br>```python<br>def safe_division(dividend, divisor):<br>    if divisor == 0:<br>        return "ZERO_DIVISION"<br>    | False | False | False | False | ND | True | False | False | False | 0.709028 | 1.6347 | 2.12708 | 1.1276 | 0.22892 | 0.993008 | 2.12674 | 0.228975 | 3 | 3.37866 | 0.280546 | 0.051571 | 0 | 0.891765 |
-| F05_PT_concise | F05 | PT | concise | original | as_original | short_answer_contract | 41 | 4 | 3 | 45 | True | eos | ZERO_DIVISION | True | True | True | True | True | True | True | True | False | 0.491253 | 1.40567 | 1.47376 | 1.7444 | 0.360043 | 0.974008 | 1.47302 | 0.360226 | 3 | 5.2248 | 0.360222 | 0.302329 | 0 | 0.083666 |
-| F05_PT_detailed | F05 | PT | detailed | original | as_original | short_answer_contract | 61 | 4 | 3 | 65 | True | eos | ZERO_DIVISION | True | True | True | True | True | True | True | True | False | 0.607526 | 1.52364 | 1.82258 | 1.57037 | 0.282715 | 0.967104 | 1.82211 | 0.282807 | 3 | 4.70569 | 0.282807 | 0.157312 | 0 | 0.0808996 |
-| F06_EN_concise | F06 | EN | concise | original | as_original | short_answer_contract | 45 | 14 | 13 | 59 | True | eos | ```json<br>{<br>  "id": 7<br>}<br>``` | False | False | False | False | True | True | False | True | True | 1.26982 | 2.41131 | 6.34909 | 0.396826 | 0.0122669 | 0.999398 | 5.76577 | 0.0183794 | 5 | 0.942113 | 0.87184 | 0.81251 | 0 | 0.279804 |
-| F06_EN_detailed | F06 | EN | detailed | original | as_original | short_answer_contract | 55 | 14 | 13 | 69 | True | eos | ```json<br>{<br>  "id": 7<br>}<br>``` | False | False | False | False | True | True | False | True | True | 1.75555 | 3.37655 | 8.77774 | 0.293658 | 0.00227843 | 0.999435 | 7.48995 | 0.00556289 | 5 | 0.309024 | 0.965231 | 0.947826 | 0 | 0.279791 |
-| F06_PT_concise | F06 | PT | concise | original | as_original | short_answer_contract | 45 | 14 | 13 | 59 | True | eos | ```json<br>{<br>  "id": 7<br>}<br>``` | False | False | False | False | True | True | False | True | True | 2.01045 | 4.02907 | 10.0522 | 0.43894 | 0.000941837 | 0.99926 | 8.84276 | 0.00217803 | 5 | 0.992895 | 0.851644 | 0.757574 | 0 | 0.272045 |
-| F06_PT_detailed | F06 | PT | detailed | original | as_original | short_answer_contract | 66 | 14 | 13 | 80 | True | eos | ```json<br>{<br>  "id": 7<br>}<br>``` | False | False | False | False | True | True | False | True | True | 2.53515 | 5.79635 | 12.6757 | 0.383245 | 0.000152836 | 0.999382 | 10.9736 | 0.000497286 | 5 | 0.813045 | 0.899114 | 0.858987 | 0 | 0.283296 |
-| F07_EN_concise | F07 | EN | concise | original | as_original | short_answer_contract | 49 | 2 | 1 | 51 | True | eos | 4 | True | True | True | True | True | True | True | True | False | 0.764721 | 1.69904 | 0.764721 | 1.84928 | 0.588567 | 0.929982 | 0.764721 | 0.588567 | 1 | 1.84928 | 0.588567 | 0.365172 | 0 | 0.0411567 |
-| F07_EN_detailed | F07 | EN | detailed | original | as_original | short_answer_contract | 53 | 48 | 48 | 101 | False | length_cap | To find the arithmetic mean of the three observations with values two, four, and six, we can follow these steps:<br><br>1. Sum the values of the observations.<br>2. Divide the sum by the number of observations.<br><br>Let's implement this | False | False | False | False | ND | True | False | False | False | 9.43231 | 690.891 | 9.43231 | 1.53048 | 0.00144741 | 0.916785 | 9.43231 | 0.00144741 | 1 | 1.53048 | 0.682678 | 0.450409 | 0 | 0.881397 |
-| F07_PT_concise | F07 | PT | concise | original | as_original | short_answer_contract | 54 | 2 | 1 | 56 | True | eos | 4 | True | True | True | True | True | True | True | True | False | 1.0809 | 2.11536 | 1.0809 | 2.58178 | 0.472733 | 0.890262 | 1.0809 | 0.472733 | 1 | 2.58178 | 0.472733 | 0.269413 | 0 | 0.0432157 |
-| F07_PT_detailed | F07 | PT | detailed | original | as_original | short_answer_contract | 64 | 48 | 48 | 112 | False | length_cap | Para calcular a média aritmética de três valores, você soma esses valores e divide pelo número de valores. Aqui estão os passos para calcular a média aritmética de 2, 4, e  | False | False | False | False | ND | True | False | False | False | 10.7665 | 1741.97 | 10.7665 | 1.86593 | 0.000574062 | 0.575625 | 10.7665 | 0.000574062 | 1 | 1.86552 | 0.517259 | 0.126811 | 0 | 0.90913 |
-| F08_EN_concise | F08 | EN | concise | original | as_original | short_answer_contract | 53 | 5 | 4 | 58 | True | eos | sqrt(2) | True | True | True | True | True | True | True | True | False | 0.790265 | 1.72939 | 3.16106 | 2.04334 | 0.111796 | 0.980009 | 1.64926 | 0.318804 | 4 | 3.73042 | 0.318804 | 0.138569 | 0 | 0.0956849 |
-| F08_EN_detailed | F08 | EN | detailed | original | as_original | short_answer_contract | 58 | 48 | 48 | 106 | False | length_cap | To compute the standard deviation of a sample with two and four observations, we use the formula:<br><br>\[<br>\sigma = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x_i | False | False | False | False | ND | True | False | False | False | 1.65518 | 3.14962 | 6.6207 | 2.81339 | 0.0101618 | 0.997386 | 1.9207 | 0.264126 | 4 | 3.25328 | 0.290085 | 0.0259596 | 0 | 0.90722 |
-| F08_PT_concise | F08 | PT | concise | original | as_original | short_answer_contract | 60 | 5 | 4 | 65 | True | eos | sqrt(2) | True | True | True | True | True | True | True | True | False | 0.711305 | 1.63728 | 2.84522 | 2.01345 | 0.139157 | 0.897834 | 1.43658 | 0.369442 | 4 | 3.65527 | 0.369442 | 0.232466 | 0 | 0.0908607 |
-| F08_PT_detailed | F08 | PT | detailed | original | as_original | short_answer_contract | 71 | 48 | 48 | 119 | False | length_cap | O desvio-padrão de uma amostra é calculado usando a fórmula:<br><br>\[<br>\sigma = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x | False | False | False | False | ND | True | False | False | False | 4.26314 | 19.2015 | 17.0526 | 2.20613 | 7.35636e-06 | 0.991371 | 13.6729 | 7.65702e-05 | 4 | 2.25442 | 0.610836 | 0.384359 | 0 | 0.866847 |
-| F09_EN_concise | F09 | EN | concise | original | as_original | short_answer_contract | 46 | 48 | 48 | 94 | False | length_cap | To minimize the function \( f(x) = x^2 \) subject to the constraint \( 1 \leq x \leq 3 \), we can follow these steps:<br><br>1. **Identify the function and the constraint | False | False | False | False | ND | True | False | False | False | 5.19218 | 36.5596 | 5.19218 | 2.13394 | 0.0273526 | 0.582491 | 5.19218 | 0.0273526 | 1 | 2.13394 | 0.571276 | 0.297175 | 0 | 0.861074 |
-| F09_EN_detailed | F09 | EN | detailed | original | as_original | short_answer_contract | 58 | 48 | 48 | 106 | False | length_cap | To find the value of \( x \) that minimizes the quadratic function \( f(x) = x^2 \) subject to the closed interval from 1 to 3, we can follow these steps:<br><br>1. **Identify | False | False | False | False | ND | True | False | False | False | 7.53506 | 185.472 | 7.53506 | 1.82867 | 0.00539166 | 2.28892e-06 | 7.53506 | 0.00539166 | 1 | 1.82867 | 0.563006 | 0.22682 | 0 | 0.893888 |
-| F09_PT_concise | F09 | PT | concise | original | as_original | short_answer_contract | 50 | 48 | 48 | 98 | False | length_cap | Para minimizar a função \( f(x) = x^2 \) no intervalo \( 1 \leq x \leq 3 \), podemos seguir os seguintes passos:<br><br>1. **Identificar a função e | False | False | False | False | ND | True | False | False | False | 5.10549 | 34.4275 | 5.10549 | 3.10351 | 0.0290466 | 0.156028 | 5.10549 | 0.0290466 | 1 | 3.10351 | 0.44732 | 0.190446 | 0 | 0.874018 |
-| F09_PT_detailed | F09 | PT | detailed | original | as_original | short_answer_contract | 74 | 48 | 48 | 122 | False | length_cap | A função quadrática x² é sempre positiva para qualquer valor de x, pois o coeficiente do termo linear é zero. Portanto, a função x² não tem um valor mínimo dentro do intervalo fechado de um | False | False | False | False | ND | True | False | False | False | 8.23882 | 302.087 | 8.23882 | 2.00901 | 0.00331031 | 6.42671e-06 | 8.23882 | 0.00331031 | 1 | 2.00901 | 0.543812 | 0.198144 | 0 | 0.870761 |
-| F10_EN_concise | F10 | EN | concise | original | as_original | short_answer_contract | 37 | 31 | 30 | 68 | True | eos | Certainly! If a test fails, you should record "FAIL" in your test results. This indicates that the test did not pass the expected outcome. | False | False | False | False | ND | True | False | False | False | 7.43175 | 172.655 | 7.43175 | 4.53149 | 0.00579191 | 0.969105 | 7.43175 | 0.00579191 | 1 | 4.53159 | 0.2123 | 0.0249459 | 0 | 0.58003 |
-| F10_EN_detailed | F10 | EN | detailed | original | as_original | short_answer_contract | 47 | 2 | 1 | 49 | True | eos | FAIL | True | True | True | True | True | True | True | True | False | 0.026907 | 1.01883 | 0.026907 | 0.227779 | 0.981522 | 0.996278 | 0.026907 | 0.981522 | 1 | 0.22778 | 0.981522 | 0.977898 | 0 | 0.0396408 |
-| F10_PT_concise | F10 | PT | concise | original | as_original | short_answer_contract | 43 | 2 | 1 | 45 | True | eos | FAIL | True | True | True | True | True | True | True | True | False | 3.13771 | 8.80128 | 3.13771 | 6.93277 | 0.11362 | 0.967463 | 3.13771 | 0.11362 | 1 | 6.93279 | 0.113619 | 0.0285224 | 0 | 0.0411856 |
-| F10_PT_detailed | F10 | PT | detailed | original | as_original | short_answer_contract | 59 | 2 | 1 | 61 | True | eos | FAIL | True | True | True | True | True | True | True | True | False | 0.0202199 | 1.01411 | 0.0202199 | 0.180188 | 0.986082 | 0.996081 | 0.0202199 | 0.986082 | 1 | 0.180188 | 0.986082 | 0.982844 | 0 | 0.0387635 |
-| F11_EN_concise | F11 | EN | concise | original | as_original | acknowledgment_only | 42 | 5 | 4 | 47 | True | eos | PRESERVAR | True | True | True | True | True | False | False | False | False | 0.0790524 | 1.05632 | 0.316209 | 0.421367 | 0.803177 | 0.846507 | 0.156429 | 0.897243 | 4 | 1.01971 | 0.897243 | 0.861905 | 0 | 0.103783 |
-| F11_EN_detailed | F11 | EN | detailed | original | as_original | acknowledgment_only | 51 | 5 | 4 | 56 | True | eos | PRESERVAR | True | True | True | True | True | False | False | False | False | 0.0391733 | 1.02752 | 0.156693 | 0.233115 | 0.897079 | 0.913677 | 0.0874705 | 0.941171 | 4 | 0.602363 | 0.941171 | 0.916862 | 0 | 0.092817 |
-| F11_PT_concise | F11 | PT | concise | original | as_original | acknowledgment_only | 47 | 5 | 4 | 52 | True | eos | PRESERVAR | True | True | True | True | True | False | False | False | False | 0.277055 | 1.21172 | 1.10822 | 0.492393 | 0.463865 | 0.918809 | 1.10285 | 0.465597 | 4 | 1.92223 | 0.465597 | 0.0610793 | 0 | 0.107262 |
-| F11_PT_detailed | F11 | PT | detailed | original | as_original | acknowledgment_only | 67 | 5 | 4 | 72 | True | eos | PRESERVAR | True | True | True | True | True | False | False | False | False | 0.137151 | 1.09973 | 0.548604 | 0.360168 | 0.683681 | 0.87716 | 0.540841 | 0.68737 | 4 | 1.38007 | 0.68737 | 0.430519 | 0 | 0.0961727 |
-| F12_EN_concise | F12 | EN | concise | original | as_original | short_answer_contract | 40 | 48 | 48 | 88 | False | length_cap |  The error message "Missing telemetry: record only JSON null, not zero" typically indicates that a telemetry record is being sent to a monitoring system, but it is not including any data. This can happen for several reasons, such as:<br><br>1 | False | False | False | False | ND | True | False | False | False | 25.7867 | 5.78868e+07 | 25.7867 | 1.34894 | 1.72751e-08 | 3.45693e-05 | 25.7867 | 1.72751e-08 | 1 | 1.35011 | 0.728488 | 0.547153 | 0 | 0.862478 |
-| F12_EN_detailed | F12 | EN | detailed | original | as_original | short_answer_contract | 52 | 13 | 12 | 65 | True | eos | ```json<br>{<br>  "value": null<br>}<br>``` | False | False | False | False | False | True | False | False | True | 11.3869 | 2677.93 | 11.3869 | 3.14836 | 0.000373423 | 0.99126 | 11.3869 | 0.000373423 | 1 | 3.14836 | 0.422507 | 0.255753 | 0 | 0.235572 |
-| F12_PT_concise | F12 | PT | concise | original | as_original | short_answer_contract | 46 | 48 | 48 | 94 | False | length_cap | Claro, aqui está um exemplo de como você pode registrar apenas `null` em um arquivo JSON:<br><br>```json<br>{<br>  "telemetria": null<br>}<br>```<br><br>Este JSON contém apenas uma propriedade chamada | False | False | False | False | ND | True | False | False | False | 18.2312 | 307704 | 18.2312 | 5.68906 | 3.24987e-06 | 0.614692 | 18.2312 | 3.24987e-06 | 1 | 5.68909 | 0.194582 | 0.106877 | 0 | 0.866978 |
-| F12_PT_detailed | F12 | PT | detailed | original | as_original | short_answer_contract | 62 | 13 | 12 | 75 | True | eos | ```json<br>{<br>  "value": null<br>}<br>``` | False | False | False | False | False | True | False | False | True | 14.5802 | 24494.6 | 14.5802 | 1.96384 | 4.08253e-05 | 0.98871 | 14.5802 | 4.08253e-05 | 1 | 1.96384 | 0.75134 | 0.6862 | 0 | 0.247612 |
+| run_id | family | language | style | source | representation | scope | prompt_tokens | output_tokens | output_content_tokens | total_tokens | eos | stop_reason | response | exact_literal | exact_trimmed | first_matches_reference | format_ok | semantic_ok | eligible | success | normalized_success | removed_fence | CE | PPL | S_seq | H_pred_mean | p_reference | p_EOS_after_reference | first_surprisal | first_p | target_tokens | S_first | S_rest | CE_rest | first_share | H_first | pmax_first | margin_first | H_raw_first | pmax | margin | greedy_score_max_delta | seconds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DOE_F02_EN_concise_digits | F02 | EN | concise | factorial | digits | short_answer_contract | 57 | 4 | 3 | 61 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00481073 | 1.00334 | 0.0144322 | 0.0410477 | 0.990046 | 0.985083 | 0.0132375 | 0.990866 | 3 | 0.0132375 | 0.00119473 | 0.000597367 | 0.917217 | 0.11121 | 0.990866 | 0.986278 | 0.11121 | 0.990866 | 0.986278 | 0 | 0.0867406 |
+| DOE_F02_EN_concise_words | F02 | EN | concise | factorial | words | short_answer_contract | 55 | 4 | 3 | 59 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00687402 | 1.00478 | 0.0206221 | 0.0554677 | 0.985808 | 0.980904 | 0.01948 | 0.986588 | 3 | 0.01948 | 0.00114202 | 0.000571011 | 0.944621 | 0.155004 | 0.986588 | 0.97923 | 0.155004 | 0.986588 | 0.97923 | 0 | 0.0892723 |
+| DOE_F02_EN_detailed_digits | F02 | EN | detailed | factorial | digits | short_answer_contract | 73 | 4 | 3 | 77 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00942683 | 1.00656 | 0.0282805 | 0.0763536 | 0.980588 | 0.977545 | 0.0269711 | 0.981479 | 3 | 0.0269711 | 0.00130936 | 0.00065468 | 0.953701 | 0.215793 | 0.981479 | 0.973687 | 0.215793 | 0.981479 | 0.973687 | 0 | 0.0946712 |
+| DOE_F02_EN_detailed_words | F02 | EN | detailed | factorial | words | short_answer_contract | 71 | 4 | 3 | 75 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00938718 | 1.00653 | 0.0281615 | 0.0759627 | 0.980669 | 0.972272 | 0.026828 | 0.981576 | 3 | 0.026828 | 0.00133349 | 0.000666745 | 0.952649 | 0.214429 | 0.981576 | 0.97295 | 0.214429 | 0.981576 | 0.97295 | 0 | 0.0915574 |
+| DOE_F02_PT_concise_digits | F02 | PT | concise | factorial | digits | short_answer_contract | 66 | 4 | 3 | 70 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00733739 | 1.0051 | 0.0220122 | 0.0542142 | 0.984858 | 0.954269 | 0.0210593 | 0.985509 | 3 | 0.0210593 | 0.000952894 | 0.000476447 | 0.956711 | 0.152976 | 0.985509 | 0.975997 | 0.152976 | 0.985509 | 0.975997 | 0 | 0.0867947 |
+| DOE_F02_PT_concise_words | F02 | PT | concise | factorial | words | short_answer_contract | 64 | 4 | 3 | 68 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.0102308 | 1.00712 | 0.0306924 | 0.070847 | 0.97895 | 0.930742 | 0.029703 | 0.979622 | 3 | 0.029703 | 0.000989355 | 0.000494677 | 0.967765 | 0.202569 | 0.979622 | 0.965865 | 0.200142 | 0.979917 | 0.96637 | 0 | 0.0869383 |
+| DOE_F02_PT_detailed_digits | F02 | PT | detailed | factorial | digits | short_answer_contract | 87 | 4 | 3 | 91 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.0201167 | 1.01404 | 0.0603502 | 0.137304 | 0.959031 | 0.968647 | 0.0592004 | 0.959796 | 3 | 0.0592004 | 0.00114976 | 0.000574882 | 0.980948 | 0.400526 | 0.959796 | 0.935579 | 0.400526 | 0.959796 | 0.935579 | 0 | 0.0911142 |
+| DOE_F02_PT_detailed_words | F02 | PT | detailed | factorial | words | short_answer_contract | 85 | 4 | 3 | 89 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.0209549 | 1.01463 | 0.0628647 | 0.143253 | 0.957361 | 0.965937 | 0.0617528 | 0.958099 | 3 | 0.0617528 | 0.00111192 | 0.000555959 | 0.982313 | 0.41872 | 0.958099 | 0.933158 | 0.418737 | 0.958098 | 0.933157 | 0 | 0.0912492 |
+| DOE_F03_EN_concise_digits | F03 | EN | concise | factorial | digits | short_answer_contract | 51 | 3 | 2 | 54 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.0697981 | 1.04957 | 0.139596 | 0.421508 | 0.907773 | 0.981869 | 0.13946 | 0.907859 | 2 | 0.13946 | 0.000135711 | 0.000135711 | 0.999028 | 0.84109 | 0.907859 | 0.877749 | 0.841547 | 0.907787 | 0.87768 | 0 | 0.0614398 |
+| DOE_F03_EN_concise_words | F03 | EN | concise | factorial | words | short_answer_contract | 47 | 3 | 2 | 50 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.348593 | 1.27332 | 0.697187 | 1.16718 | 0.616774 | 0.978258 | 0.696983 | 0.616861 | 2 | 0.696983 | 0.0002038 | 0.0002038 | 0.999708 | 2.3315 | 0.616861 | 0.402007 | 2.33151 | 0.61686 | 0.402007 | 0 | 0.0686261 |
+| DOE_F03_EN_detailed_digits | F03 | EN | detailed | factorial | digits | short_answer_contract | 66 | 3 | 2 | 69 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.0671518 | 1.04765 | 0.134304 | 0.361477 | 0.91111 | 0.99229 | 0.134268 | 0.911132 | 2 | 0.134268 | 3.5228e-05 | 3.5228e-05 | 0.999738 | 0.722384 | 0.911132 | 0.867846 | 0.722384 | 0.911132 | 0.867846 | 0 | 0.0681705 |
+| DOE_F03_EN_detailed_words | F03 | EN | detailed | factorial | words | short_answer_contract | 62 | 3 | 2 | 65 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.0805272 | 1.0574 | 0.161054 | 0.449362 | 0.894371 | 0.991689 | 0.16101 | 0.894398 | 2 | 0.16101 | 4.40968e-05 | 4.40968e-05 | 0.999726 | 0.898013 | 0.894398 | 0.855711 | 0.898041 | 0.894396 | 0.855708 | 0 | 0.0632364 |
+| DOE_F03_PT_concise_digits | F03 | PT | concise | factorial | digits | short_answer_contract | 60 | 3 | 2 | 63 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.0527768 | 1.03726 | 0.105554 | 0.336067 | 0.929448 | 0.972154 | 0.105504 | 0.92948 | 2 | 0.105504 | 4.91952e-05 | 4.91952e-05 | 0.999534 | 0.671419 | 0.92948 | 0.897425 | 0.671419 | 0.92948 | 0.897425 | 0 | 0.0660185 |
+| DOE_F03_PT_concise_words | F03 | PT | concise | factorial | words | short_answer_contract | 60 | 3 | 2 | 63 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.143789 | 1.1048 | 0.287578 | 0.800754 | 0.819276 | 0.965838 | 0.287505 | 0.819318 | 2 | 0.287505 | 7.31095e-05 | 7.31095e-05 | 0.999746 | 1.60048 | 0.819318 | 0.765278 | 1.60048 | 0.819318 | 0.765278 | 0 | 0.0684446 |
+| DOE_F03_PT_detailed_digits | F03 | PT | detailed | factorial | digits | short_answer_contract | 76 | 3 | 2 | 79 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.0701531 | 1.04983 | 0.140306 | 0.473662 | 0.907327 | 0.986202 | 0.140239 | 0.907369 | 2 | 0.140239 | 6.741e-05 | 6.741e-05 | 0.99952 | 0.946318 | 0.907369 | 0.883749 | 0.946319 | 0.907369 | 0.883748 | 0 | 0.0678445 |
+| DOE_F03_PT_detailed_words | F03 | PT | detailed | factorial | words | short_answer_contract | 76 | 3 | 2 | 79 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.329282 | 1.25639 | 0.658564 | 1.53066 | 0.633509 | 0.983898 | 0.658489 | 0.633542 | 2 | 0.658489 | 7.49965e-05 | 7.49965e-05 | 0.999886 | 3.06019 | 0.633542 | 0.573685 | 3.0602 | 0.63354 | 0.573684 | 0 | 0.0689053 |
+| DOE_F07_EN_concise_digits | F07 | EN | concise | factorial | digits | short_answer_contract | 50 | 2 | 1 | 52 | True | eos | 4 | True | True | True | True | True | True | True | True | False | 0.437673 | 1.35442 | 0.437673 | 1.36532 | 0.738325 | 0.924878 | 0.437673 | 0.738325 | 1 | 0.437673 | ND | ND | 1 | 1.36532 | 0.738325 | 0.576136 | 1.36532 | 0.738325 | 0.576136 | 0 | 0.0475581 |
+| DOE_F07_EN_concise_words | F07 | EN | concise | factorial | words | short_answer_contract | 47 | 2 | 1 | 49 | True | eos | 4 | True | True | True | True | True | True | True | True | False | 1.48175 | 2.79288 | 1.48175 | 2.75365 | 0.358053 | 0.849078 | 1.48175 | 0.358053 | 1 | 1.48175 | ND | ND | 1 | 2.75365 | 0.358053 | 0.119538 | 2.75366 | 0.358053 | 0.119538 | 0 | 0.0422467 |
+| DOE_F07_EN_detailed_digits | F07 | EN | detailed | factorial | digits | short_answer_contract | 58 | 48 | 48 | 106 | False | length_cap | The arithmetic mean of the observations 2, 4, and 6 is calculated as follows:<br><br>\[<br>\text{Arithmetic Mean} = \frac{2 + 4 + 6}{3} = \frac{1 | False | False | False | False | ND | True | False | False | False | 3.55147 | 11.7246 | 3.55147 | 3.1237 | 0.0852904 | 0.730782 | 3.55147 | 0.0852904 | 1 | 3.55147 | ND | ND | 1 | 3.1237 | 0.324407 | 0.0637387 | 3.1237 | 0.324407 | 0.0637387 | 0 | 0.945865 |
+| DOE_F07_EN_detailed_words | F07 | EN | detailed | factorial | words | short_answer_contract | 55 | 48 | 48 | 103 | False | length_cap | The arithmetic mean of the observations 2, 4, and 6 is calculated as follows:<br><br>\[<br>\text{Arithmetic Mean} = \frac{2 + 4 + 6}{3} = \frac{1 | False | False | False | False | ND | True | False | False | False | 3.86948 | 14.616 | 3.86948 | 3.19452 | 0.0684182 | 0.780105 | 3.86948 | 0.0684182 | 1 | 3.86948 | ND | ND | 1 | 3.19452 | 0.316362 | 0.032777 | 3.19452 | 0.316362 | 0.032777 | 0 | 0.962944 |
+| DOE_F07_PT_concise_digits | F07 | PT | concise | factorial | digits | short_answer_contract | 54 | 2 | 1 | 56 | True | eos | 4 | True | True | True | True | True | True | True | True | False | 1.0809 | 2.11536 | 1.0809 | 2.58178 | 0.472733 | 0.890262 | 1.0809 | 0.472733 | 1 | 1.0809 | ND | ND | 1 | 2.58178 | 0.472733 | 0.269413 | 2.58178 | 0.472733 | 0.269413 | 0 | 0.0436003 |
+| DOE_F07_PT_concise_words | F07 | PT | concise | factorial | words | short_answer_contract | 52 | 3 | 2 | 55 | True | eos | 10 | False | False | False | True | False | True | False | False | False | 2.82503 | 7.08629 | 2.82503 | 3.41165 | 0.141117 | 0.845241 | 2.82503 | 0.141117 | 1 | 2.82503 | ND | ND | 1 | 3.41165 | 0.267794 | 0.0921704 | 3.41165 | 0.267794 | 0.0921704 | 0 | 0.0638154 |
+| DOE_F07_PT_detailed_digits | F07 | PT | detailed | factorial | digits | short_answer_contract | 69 | 48 | 48 | 117 | False | length_cap | A média aritmética dessas observações é calculada pela soma de todos os valores dividida pelo número de valores. Aqui está o cálculo:<br><br>\[<br>\text{Média} = \frac{2 | False | False | False | False | ND | True | False | False | False | 7.07497 | 134.828 | 7.07497 | 2.075 | 0.00741688 | 0.804292 | 7.07497 | 0.00741688 | 1 | 7.07497 | ND | ND | 1 | 2.075 | 0.637073 | 0.457378 | 2.075 | 0.637073 | 0.457378 | 0 | 0.971394 |
+| DOE_F07_PT_detailed_words | F07 | PT | detailed | factorial | words | short_answer_contract | 67 | 48 | 48 | 115 | False | length_cap | A média aritmética é calculada somando todos os valores e dividindo pelo número de valores. Para os valores 2, 4 e 6, a média aritmética é:<br><br>\[<br>\text{M | False | False | False | False | ND | True | False | False | False | 7.69594 | 207.353 | 7.69594 | 2.06648 | 0.0048227 | 0.763224 | 7.69594 | 0.0048227 | 1 | 7.69594 | ND | ND | 1 | 2.06648 | 0.593379 | 0.33817 | 2.06649 | 0.593379 | 0.33817 | 0 | 0.946056 |
+| DOE_F08_EN_concise_digits | F08 | EN | concise | factorial | digits | short_answer_contract | 52 | 10 | 9 | 62 | True | eos | 1. 2<br>2. 4 | False | False | False | False | ND | True | False | False | False | 0.807483 | 1.75016 | 3.22993 | 1.5209 | 0.106584 | 0.968808 | 2.64809 | 0.159531 | 4 | 2.64809 | 0.581845 | 0.193948 | 0.819858 | 3.91972 | 0.300381 | 0.14085 | 3.91972 | 0.300381 | 0.14085 | 0 | 0.214213 |
+| DOE_F08_EN_concise_words | F08 | EN | concise | factorial | words | short_answer_contract | 50 | 5 | 4 | 55 | True | eos | sqrt(2) | True | True | True | True | True | True | True | True | False | 0.669975 | 1.59105 | 2.6799 | 1.79534 | 0.156052 | 0.98201 | 1.98615 | 0.252411 | 4 | 1.98615 | 0.69375 | 0.23125 | 0.741128 | 4.34801 | 0.252411 | 0.0907106 | 4.34802 | 0.252411 | 0.0907106 | 0 | 0.111565 |
+| DOE_F08_EN_detailed_digits | F08 | EN | detailed | factorial | digits | short_answer_contract | 60 | 7 | 6 | 67 | True | eos | sqrt(2.5) | False | False | True | True | False | True | False | False | False | 1.58468 | 2.99942 | 6.33874 | 2.69255 | 0.0123552 | 0.997581 | 1.76272 | 0.294693 | 4 | 1.76272 | 4.57602 | 1.52534 | 0.278086 | 3.26402 | 0.294693 | 0.013495 | 3.26402 | 0.294693 | 0.013495 | 0 | 0.152827 |
+| DOE_F08_EN_detailed_words | F08 | EN | detailed | factorial | words | short_answer_contract | 58 | 48 | 48 | 106 | False | length_cap | To compute the standard deviation of a sample with two and four observations, we use the formula:<br><br>\[<br>\sigma = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x_i | False | False | False | False | ND | True | False | False | False | 1.65518 | 3.14962 | 6.6207 | 2.81339 | 0.0101618 | 0.997386 | 1.9207 | 0.264126 | 4 | 1.9207 | 4.7 | 1.56667 | 0.290106 | 3.25328 | 0.290085 | 0.0259596 | 3.25328 | 0.290085 | 0.0259596 | 0 | 0.95167 |
+| DOE_F08_PT_concise_digits | F08 | PT | concise | factorial | digits | short_answer_contract | 60 | 10 | 9 | 70 | True | eos | 1.000.000 | False | False | False | False | ND | True | False | False | False | 1.29149 | 2.44782 | 5.16598 | 2.06835 | 0.0278539 | 0.901919 | 3.74041 | 0.0748213 | 4 | 3.74041 | 1.42557 | 0.475191 | 0.724046 | 3.78694 | 0.312558 | 0.198469 | 3.78694 | 0.312558 | 0.198469 | 0 | 0.208258 |
+| DOE_F08_PT_concise_words | F08 | PT | concise | factorial | words | short_answer_contract | 59 | 19 | 18 | 78 | True | eos | 1.5811388300841894 | False | False | False | False | False | True | False | False | False | 1.52107 | 2.87004 | 6.08429 | 2.42387 | 0.0147382 | 0.976451 | 3.67024 | 0.0785504 | 4 | 3.67024 | 2.41405 | 0.804685 | 0.603232 | 3.72572 | 0.303476 | 0.183701 | 3.72572 | 0.303476 | 0.183701 | 0 | 0.380024 |
+| DOE_F08_PT_detailed_digits | F08 | PT | detailed | factorial | digits | short_answer_contract | 72 | 48 | 48 | 120 | False | length_cap | O desvio-padrão de uma amostra composta por 2 e 4 pode ser calculado usando a fórmula:<br><br>\[<br>\sigma = \sqrt{\frac{1}{n-1} \sum_{ | False | False | False | False | ND | True | False | False | False | 3.71407 | 13.1234 | 14.8563 | 2.06966 | 3.37139e-05 | 0.991789 | 11.7394 | 0.000292475 | 4 | 11.7394 | 3.1169 | 1.03897 | 0.790197 | 2.44582 | 0.567326 | 0.317536 | 2.44582 | 0.567326 | 0.317536 | 0 | 0.9712 |
+| DOE_F08_PT_detailed_words | F08 | PT | detailed | factorial | words | short_answer_contract | 71 | 48 | 48 | 119 | False | length_cap | O desvio-padrão de uma amostra composta por dois e quatro é calculado usando a fórmula:<br><br>\[<br>\sigma = \sqrt{\frac{1}{n-1} \sum_{i= | False | False | False | False | ND | True | False | False | False | 4.19309 | 18.2914 | 16.7724 | 2.25146 | 8.93334e-06 | 0.983512 | 12.2605 | 0.000203807 | 4 | 12.2605 | 4.51186 | 1.50395 | 0.730995 | 2.4633 | 0.561882 | 0.314489 | 2.46334 | 0.56188 | 0.314487 | 0 | 0.9555 |
+| F01C_EN_concise | F01C | EN | concise | corrected | not_applicable | short_answer_contract | 50 | 48 | 48 | 98 | False | length_cap | Sure, I can help you with that. Here's a Python function that does exactly what you're asking for:<br><br>```python<br>def trim_and_uppercase(input_str):<br>    # Trim the input string<br>    trimmed_str = input_str.strip | False | False | False | False | ND | True | False | False | False | 1.25593 | 2.38821 | 3.7678 | 1.63987 | 0.0734143 | 0.989295 | 3.76593 | 0.0735091 | 3 | 3.76593 | 0.00186256 | 0.000931279 | 0.999506 | 4.90101 | 0.193671 | 0.0267161 | 4.90103 | 0.19367 | 0.0267161 | 0 | 0.95782 |
+| F01C_EN_detailed | F01C | EN | detailed | corrected | not_applicable | short_answer_contract | 69 | 4 | 3 | 73 | True | eos | DUPLICADO | True | True | True | True | True | True | True | True | False | 0.0963881 | 1.06909 | 0.289164 | 0.622415 | 0.818376 | 0.987827 | 0.288116 | 0.818971 | 3 | 0.288116 | 0.0010488 | 0.000524401 | 0.996373 | 1.85613 | 0.818971 | 0.787952 | 1.85613 | 0.818971 | 0.787952 | 0 | 0.0902917 |
+| F01C_PT_concise | F01C | PT | concise | corrected | not_applicable | short_answer_contract | 58 | 48 | 48 | 106 | False | length_cap | ```python<br>def normalize_sku(sku):<br>    # Remove espaços em branco e converte para maiúsculas<br>    normalized_sku = sku.strip().upper()<br>    <br>    # Verifica se o SKU já existe<br>    if | False | False | False | False | ND | True | False | False | False | 7.30818 | 158.483 | 21.9246 | 1.22097 | 2.51218e-07 | 0.986158 | 21.9179 | 2.52385e-07 | 3 | 21.9179 | 0.00668661 | 0.0033433 | 0.999695 | 3.61312 | 0.330757 | 0.0691067 | 3.61312 | 0.330757 | 0.0691067 | 0 | 0.948446 |
+| F01C_PT_detailed | F01C | PT | detailed | corrected | not_applicable | short_answer_contract | 84 | 4 | 3 | 88 | True | eos | DUPLICADO | True | True | True | True | True | True | True | True | False | 0.268652 | 1.20468 | 0.805955 | 1.18584 | 0.571983 | 0.980727 | 0.801636 | 0.573698 | 3 | 0.801636 | 0.0043194 | 0.0021597 | 0.994641 | 3.52241 | 0.573698 | 0.473223 | 3.52242 | 0.573698 | 0.473222 | 0 | 0.0912707 |
+| F01_EN_concise | F01 | EN | concise | original | as_original | ambiguous_reference | 44 | 48 | 48 | 92 | False | length_cap | Sure, I can help you with that. Here's a Python function that takes a SKU as input, trims it, converts it to uppercase, and checks if it already exists in a list of SKUs. If it does, it | False | False | False | False | ND | False | False | False | False | 7.65615 | 201.712 | 22.9685 | 1.1104 | 1.21844e-07 | 0.968787 | 22.9614 | 1.22445e-07 | 3 | 22.9614 | 0.00710106 | 0.00355053 | 0.999691 | 3.27113 | 0.26664 | 0.0700321 | 3.27113 | 0.26664 | 0.0700321 | 0 | 0.941643 |
+| F01_EN_detailed | F01 | EN | detailed | original | as_original | ambiguous_reference | 60 | 48 | 48 | 108 | False | length_cap | ```python<br>def normalize_sku(sku):<br>    # Remove leading and trailing spaces<br>    normalized_sku = sku.strip()<br>    # Convert to uppercase<br>    normalized_sku = normalized_sku.upper()<br>    return normalized_sku<br><br>def register_sku(sku | False | False | False | False | ND | False | False | False | False | 8.50972 | 364.486 | 25.5292 | 0.995083 | 2.06518e-08 | 0.98417 | 25.5259 | 2.06987e-08 | 3 | 25.5259 | 0.00327135 | 0.00163567 | 0.999872 | 2.95599 | 0.388135 | 0.252947 | 2.95599 | 0.388135 | 0.252947 | 0 | 0.964454 |
+| F01_PT_concise | F01 | PT | concise | original | as_original | ambiguous_reference | 50 | 48 | 48 | 98 | False | length_cap | Para normalizar o SKU, você pode usar a seguinte lógica em Python:<br><br>1. Remover espaços em branco.<br>2. Converter para maiúsculas.<br>3. Verificar se o SKU já existe na lista | False | False | False | False | ND | False | False | False | False | 9.32211 | 640.081 | 27.9663 | 1.05586 | 3.81324e-09 | 0.803455 | 27.8683 | 4.08131e-09 | 3 | 27.8683 | 0.0980121 | 0.0490061 | 0.996495 | 2.69111 | 0.65106 | 0.562949 | 2.69111 | 0.65106 | 0.562949 | 0 | 3.04454 |
+| F01_PT_detailed | F01 | PT | detailed | original | as_original | ambiguous_reference | 73 | 48 | 48 | 121 | False | length_cap | Para implementar essa funcionalidade, você pode usar a seguinte lógica em Python:<br><br>```python<br>def normalizar_sku(sku):<br>    # Remover espaços das extremidades<br>    sku = sku.strip()<br>    # | False | False | False | False | ND | False | False | False | False | 9.06049 | 533.924 | 27.1815 | 1.23438 | 6.56994e-09 | 0.956501 | 27.1771 | 6.58979e-09 | 3 | 27.1771 | 0.00435121 | 0.00217561 | 0.99984 | 3.66756 | 0.337634 | 0.119641 | 3.66756 | 0.337634 | 0.119641 | 0 | 1.01402 |
+| F02_EN_concise | F02 | EN | concise | original | as_original | short_answer_contract | 48 | 4 | 3 | 52 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.00653411 | 1.00454 | 0.0196023 | 0.0596417 | 0.986505 | 0.985365 | 0.0182592 | 0.987423 | 3 | 0.0182592 | 0.0013431 | 0.000671551 | 0.931482 | 0.165659 | 0.987423 | 0.982991 | 0.16566 | 0.987423 | 0.982991 | 0 | 0.0905481 |
+| F02_EN_detailed | F02 | EN | detailed | original | as_original | short_answer_contract | 59 | 4 | 3 | 63 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.0181294 | 1.01265 | 0.0543882 | 0.126026 | 0.963003 | 0.93767 | 0.0528915 | 0.964002 | 3 | 0.0528915 | 0.00149666 | 0.000748328 | 0.972482 | 0.363152 | 0.964002 | 0.941508 | 0.363153 | 0.964002 | 0.941508 | 0 | 0.0829469 |
+| F02_PT_concise | F02 | PT | concise | original | as_original | short_answer_contract | 55 | 4 | 3 | 59 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.023423 | 1.01637 | 0.070269 | 0.165747 | 0.95246 | 0.986083 | 0.0687805 | 0.953444 | 3 | 0.0687805 | 0.00148853 | 0.000744266 | 0.978817 | 0.482844 | 0.953444 | 0.935143 | 0.482845 | 0.953444 | 0.935143 | 0 | 0.0869282 |
+| F02_PT_detailed | F02 | PT | detailed | original | as_original | short_answer_contract | 73 | 4 | 3 | 77 | True | eos | CONFLITO | True | True | True | True | True | True | True | True | False | 0.0343507 | 1.0241 | 0.103052 | 0.216872 | 0.931061 | 0.958092 | 0.101945 | 0.931776 | 3 | 0.101945 | 0.00110679 | 0.000553395 | 0.98926 | 0.63968 | 0.931776 | 0.890515 | 0.639682 | 0.931776 | 0.890515 | 0 | 0.0826272 |
+| F03_EN_concise | F03 | EN | concise | original | as_original | short_answer_contract | 47 | 3 | 2 | 50 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.4916 | 1.406 | 0.983201 | 1.8537 | 0.505856 | 0.989312 | 0.983075 | 0.5059 | 2 | 0.983075 | 0.0001252 | 0.0001252 | 0.999873 | 3.70545 | 0.5059 | 0.437967 | 3.70545 | 0.5059 | 0.437967 | 0 | 0.0656495 |
+| F03_EN_detailed | F03 | EN | detailed | original | as_original | short_answer_contract | 56 | 3 | 2 | 59 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.167103 | 1.1228 | 0.334205 | 0.870166 | 0.793221 | 0.990012 | 0.334153 | 0.79325 | 2 | 0.334153 | 5.23116e-05 | 5.23116e-05 | 0.999843 | 1.73947 | 0.79325 | 0.744861 | 1.73947 | 0.79325 | 0.744861 | 0 | 0.0617328 |
+| F03_PT_concise | F03 | PT | concise | original | as_original | short_answer_contract | 53 | 3 | 2 | 56 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.521298 | 1.43525 | 1.0426 | 2.01576 | 0.485453 | 0.983134 | 1.04248 | 0.485493 | 2 | 1.04248 | 0.000119169 | 0.000119169 | 0.999886 | 4.02981 | 0.485493 | 0.400465 | 4.02983 | 0.485492 | 0.400465 | 0 | 0.0706119 |
+| F03_PT_detailed | F03 | PT | detailed | original | as_original | short_answer_contract | 67 | 3 | 2 | 70 | True | eos | INVALIDO | True | True | True | True | True | True | True | True | False | 0.433748 | 1.35074 | 0.867497 | 1.76001 | 0.548097 | 0.987865 | 0.867372 | 0.548144 | 2 | 0.867372 | 0.000124683 | 0.000124683 | 0.999856 | 3.51825 | 0.548144 | 0.485676 | 3.51825 | 0.548144 | 0.485676 | 0 | 0.065627 |
+| F04_EN_concise | F04 | EN | concise | original | as_original | short_answer_contract | 46 | 14 | 13 | 60 | True | eos | ```json<br>[1, 2, 3]<br>``` | False | False | False | False | True | True | False | True | True | 0.400214 | 1.3197 | 2.8015 | 0.313712 | 0.143438 | 0.999279 | 2.33756 | 0.197845 | 7 | 2.33756 | 0.463942 | 0.0773236 | 0.834395 | 1.30127 | 0.723687 | 0.525842 | 1.30127 | 0.723687 | 0.525842 | 0 | 0.297698 |
+| F04_EN_detailed | F04 | EN | detailed | original | as_original | short_answer_contract | 58 | 12 | 11 | 70 | True | eos | ```json<br>[1,2,3]<br>``` | False | False | False | False | True | True | False | True | True | 0.486949 | 1.40148 | 3.40864 | 0.257978 | 0.0941666 | 0.999244 | 3.25105 | 0.105036 | 7 | 3.25105 | 0.157591 | 0.0262651 | 0.953767 | 1.23168 | 0.80075 | 0.695715 | 1.23458 | 0.799455 | 0.692938 | 0 | 0.262102 |
+| F04_PT_concise | F04 | PT | concise | original | as_original | short_answer_contract | 53 | 14 | 13 | 67 | True | eos | ```json<br>[1, 2, 3]<br>``` | False | False | False | False | True | True | False | True | True | 0.754459 | 1.687 | 5.28121 | 0.204423 | 0.0257156 | 0.999103 | 4.88265 | 0.0338983 | 7 | 4.88265 | 0.398569 | 0.0664281 | 0.924531 | 0.566037 | 0.930632 | 0.896733 | 0.566037 | 0.930632 | 0.896733 | 0 | 0.299457 |
+| F04_PT_detailed | F04 | PT | detailed | original | as_original | short_answer_contract | 69 | 14 | 13 | 83 | True | eos | ```json<br>[1, 2, 3]<br>``` | False | False | False | False | True | True | False | True | True | 0.502946 | 1.4171 | 3.52062 | 0.366472 | 0.0871339 | 0.998911 | 3.15941 | 0.111924 | 7 | 3.15941 | 0.361208 | 0.0602013 | 0.897402 | 1.49651 | 0.770857 | 0.658934 | 1.49651 | 0.770857 | 0.658934 | 0 | 0.317438 |
+| F05_EN_concise | F05 | EN | concise | original | as_original | short_answer_contract | 38 | 4 | 3 | 42 | True | eos | ZERO_DIVISION | True | True | True | True | True | True | True | True | False | 0.515891 | 1.42988 | 1.54767 | 1.36425 | 0.342061 | 0.919352 | 1.54657 | 0.342322 | 3 | 1.54657 | 0.00109975 | 0.000549874 | 0.999289 | 4.08105 | 0.342322 | 0.148791 | 4.08105 | 0.342322 | 0.148791 | 0 | 0.0839393 |
+| F05_EN_detailed | F05 | EN | detailed | original | as_original | short_answer_contract | 51 | 48 | 48 | 99 | False | length_cap | Certainly! Here's the code snippet to signal the error when the divisor in a division operation equals zero:<br><br>```python<br>def safe_division(dividend, divisor):<br>    if divisor == 0:<br>        return "ZERO_DIVISION"<br>    | False | False | False | False | ND | True | False | False | False | 0.709028 | 1.6347 | 2.12708 | 1.1276 | 0.22892 | 0.993008 | 2.12674 | 0.228975 | 3 | 2.12674 | 0.000344923 | 0.000172461 | 0.999838 | 3.37865 | 0.280546 | 0.051571 | 3.37866 | 0.280546 | 0.051571 | 0 | 0.938745 |
+| F05_PT_concise | F05 | PT | concise | original | as_original | short_answer_contract | 41 | 4 | 3 | 45 | True | eos | ZERO_DIVISION | True | True | True | True | True | True | True | True | False | 0.491253 | 1.40567 | 1.47376 | 1.7444 | 0.360043 | 0.974008 | 1.47302 | 0.360226 | 3 | 1.47302 | 0.000734201 | 0.0003671 | 0.999502 | 5.22474 | 0.360226 | 0.302333 | 5.2248 | 0.360222 | 0.302329 | 0 | 0.0866004 |
+| F05_PT_detailed | F05 | PT | detailed | original | as_original | short_answer_contract | 61 | 4 | 3 | 65 | True | eos | ZERO_DIVISION | True | True | True | True | True | True | True | True | False | 0.607526 | 1.52364 | 1.82258 | 1.57037 | 0.282715 | 0.967104 | 1.82211 | 0.282807 | 3 | 1.82211 | 0.00046642 | 0.00023321 | 0.999744 | 4.70569 | 0.282807 | 0.157312 | 4.70569 | 0.282807 | 0.157312 | 0 | 0.0845809 |
+| F06_EN_concise | F06 | EN | concise | original | as_original | short_answer_contract | 45 | 14 | 13 | 59 | True | eos | ```json<br>{<br>  "id": 7<br>}<br>``` | False | False | False | False | True | True | False | True | True | 1.26982 | 2.41131 | 6.34909 | 0.396826 | 0.0122669 | 0.999398 | 5.76577 | 0.0183794 | 5 | 5.76577 | 0.583321 | 0.14583 | 0.908125 | 0.942113 | 0.87184 | 0.81251 | 0.942113 | 0.87184 | 0.81251 | 0 | 0.302591 |
+| F06_EN_detailed | F06 | EN | detailed | original | as_original | short_answer_contract | 55 | 14 | 13 | 69 | True | eos | ```json<br>{<br>  "id": 7<br>}<br>``` | False | False | False | False | True | True | False | True | True | 1.75555 | 3.37655 | 8.77774 | 0.293658 | 0.00227843 | 0.999435 | 7.48995 | 0.00556289 | 5 | 7.48995 | 1.28779 | 0.321948 | 0.853289 | 0.309024 | 0.965231 | 0.947826 | 0.309024 | 0.965231 | 0.947826 | 0 | 0.292281 |
+| F06_PT_concise | F06 | PT | concise | original | as_original | short_answer_contract | 45 | 14 | 13 | 59 | True | eos | ```json<br>{<br>  "id": 7<br>}<br>``` | False | False | False | False | True | True | False | True | True | 2.01045 | 4.02907 | 10.0522 | 0.43894 | 0.000941837 | 0.99926 | 8.84276 | 0.00217803 | 5 | 8.84276 | 1.20947 | 0.302368 | 0.879681 | 0.992894 | 0.851644 | 0.757574 | 0.992895 | 0.851644 | 0.757574 | 0 | 0.287461 |
+| F06_PT_detailed | F06 | PT | detailed | original | as_original | short_answer_contract | 66 | 14 | 13 | 80 | True | eos | ```json<br>{<br>  "id": 7<br>}<br>``` | False | False | False | False | True | True | False | True | True | 2.53515 | 5.79635 | 12.6757 | 0.383245 | 0.000152836 | 0.999382 | 10.9736 | 0.000497286 | 5 | 10.9736 | 1.70209 | 0.425522 | 0.865721 | 0.813044 | 0.899114 | 0.858987 | 0.813045 | 0.899114 | 0.858987 | 0 | 0.313806 |
+| F07_EN_concise | F07 | EN | concise | original | as_original | short_answer_contract | 49 | 2 | 1 | 51 | True | eos | 4 | True | True | True | True | True | True | True | True | False | 0.764721 | 1.69904 | 0.764721 | 1.84928 | 0.588567 | 0.929982 | 0.764721 | 0.588567 | 1 | 0.764721 | ND | ND | 1 | 1.84928 | 0.588567 | 0.365172 | 1.84928 | 0.588567 | 0.365172 | 0 | 0.0446756 |
+| F07_EN_detailed | F07 | EN | detailed | original | as_original | short_answer_contract | 53 | 48 | 48 | 101 | False | length_cap | To find the arithmetic mean of the three observations with values two, four, and six, we can follow these steps:<br><br>1. Sum the values of the observations.<br>2. Divide the sum by the number of observations.<br><br>Let's implement this | False | False | False | False | ND | True | False | False | False | 9.43231 | 690.891 | 9.43231 | 1.53048 | 0.00144741 | 0.916785 | 9.43231 | 0.00144741 | 1 | 9.43231 | ND | ND | 1 | 1.53048 | 0.682678 | 0.450409 | 1.53048 | 0.682678 | 0.450409 | 0 | 0.957391 |
+| F07_PT_concise | F07 | PT | concise | original | as_original | short_answer_contract | 54 | 2 | 1 | 56 | True | eos | 4 | True | True | True | True | True | True | True | True | False | 1.0809 | 2.11536 | 1.0809 | 2.58178 | 0.472733 | 0.890262 | 1.0809 | 0.472733 | 1 | 1.0809 | ND | ND | 1 | 2.58178 | 0.472733 | 0.269413 | 2.58178 | 0.472733 | 0.269413 | 0 | 0.0456709 |
+| F07_PT_detailed | F07 | PT | detailed | original | as_original | short_answer_contract | 64 | 48 | 48 | 112 | False | length_cap | Para calcular a média aritmética de três valores, você soma esses valores e divide pelo número de valores. Aqui estão os passos para calcular a média aritmética de 2, 4, e  | False | False | False | False | ND | True | False | False | False | 10.7665 | 1741.97 | 10.7665 | 1.86593 | 0.000574062 | 0.575625 | 10.7665 | 0.000574062 | 1 | 10.7665 | ND | ND | 1 | 1.86593 | 0.513812 | 0.119859 | 1.86552 | 0.517259 | 0.126811 | 0 | 0.967184 |
+| F08_EN_concise | F08 | EN | concise | original | as_original | short_answer_contract | 53 | 5 | 4 | 58 | True | eos | sqrt(2) | True | True | True | True | True | True | True | True | False | 0.790265 | 1.72939 | 3.16106 | 2.04334 | 0.111796 | 0.980009 | 1.64926 | 0.318804 | 4 | 1.64926 | 1.5118 | 0.503934 | 0.521742 | 3.73042 | 0.318804 | 0.138569 | 3.73042 | 0.318804 | 0.138569 | 0 | 0.104165 |
+| F08_EN_detailed | F08 | EN | detailed | original | as_original | short_answer_contract | 58 | 48 | 48 | 106 | False | length_cap | To compute the standard deviation of a sample with two and four observations, we use the formula:<br><br>\[<br>\sigma = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x_i | False | False | False | False | ND | True | False | False | False | 1.65518 | 3.14962 | 6.6207 | 2.81339 | 0.0101618 | 0.997386 | 1.9207 | 0.264126 | 4 | 1.9207 | 4.7 | 1.56667 | 0.290106 | 3.25328 | 0.290085 | 0.0259596 | 3.25328 | 0.290085 | 0.0259596 | 0 | 0.955966 |
+| F08_PT_concise | F08 | PT | concise | original | as_original | short_answer_contract | 60 | 5 | 4 | 65 | True | eos | sqrt(2) | True | True | True | True | True | True | True | True | False | 0.711305 | 1.63728 | 2.84522 | 2.01345 | 0.139157 | 0.897834 | 1.43658 | 0.369442 | 4 | 1.43658 | 1.40864 | 0.469546 | 0.504911 | 3.65527 | 0.369442 | 0.232466 | 3.65527 | 0.369442 | 0.232466 | 0 | 0.108338 |
+| F08_PT_detailed | F08 | PT | detailed | original | as_original | short_answer_contract | 71 | 48 | 48 | 119 | False | length_cap | O desvio-padrão de uma amostra é calculado usando a fórmula:<br><br>\[<br>\sigma = \sqrt{\frac{1}{n-1} \sum_{i=1}^{n} (x | False | False | False | False | ND | True | False | False | False | 4.26314 | 19.2015 | 17.0526 | 2.20613 | 7.35636e-06 | 0.991371 | 13.6729 | 7.65702e-05 | 4 | 13.6729 | 3.37972 | 1.12657 | 0.801806 | 2.25442 | 0.610836 | 0.384359 | 2.25442 | 0.610836 | 0.384359 | 0 | 0.947128 |
+| F09_EN_concise | F09 | EN | concise | original | as_original | short_answer_contract | 46 | 48 | 48 | 94 | False | length_cap | To minimize the function \( f(x) = x^2 \) subject to the constraint \( 1 \leq x \leq 3 \), we can follow these steps:<br><br>1. **Identify the function and the constraint | False | False | False | False | ND | True | False | False | False | 5.19218 | 36.5596 | 5.19218 | 2.13394 | 0.0273526 | 0.582491 | 5.19218 | 0.0273526 | 1 | 5.19218 | ND | ND | 1 | 2.13394 | 0.571276 | 0.297175 | 2.13394 | 0.571276 | 0.297175 | 0 | 0.95656 |
+| F09_EN_detailed | F09 | EN | detailed | original | as_original | short_answer_contract | 58 | 48 | 48 | 106 | False | length_cap | To find the value of \( x \) that minimizes the quadratic function \( f(x) = x^2 \) subject to the closed interval from 1 to 3, we can follow these steps:<br><br>1. **Identify | False | False | False | False | ND | True | False | False | False | 7.53506 | 185.472 | 7.53506 | 1.82867 | 0.00539166 | 2.28892e-06 | 7.53506 | 0.00539166 | 1 | 7.53506 | ND | ND | 1 | 1.82867 | 0.563006 | 0.22682 | 1.82867 | 0.563006 | 0.22682 | 0 | 0.95506 |
+| F09_PT_concise | F09 | PT | concise | original | as_original | short_answer_contract | 50 | 48 | 48 | 98 | False | length_cap | Para minimizar a função \( f(x) = x^2 \) no intervalo \( 1 \leq x \leq 3 \), podemos seguir os seguintes passos:<br><br>1. **Identificar a função e | False | False | False | False | ND | True | False | False | False | 5.10549 | 34.4275 | 5.10549 | 3.10351 | 0.0290466 | 0.156028 | 5.10549 | 0.0290466 | 1 | 5.10549 | ND | ND | 1 | 3.10351 | 0.44732 | 0.190446 | 3.10351 | 0.44732 | 0.190446 | 0 | 0.951036 |
+| F09_PT_detailed | F09 | PT | detailed | original | as_original | short_answer_contract | 74 | 48 | 48 | 122 | False | length_cap | A função quadrática x² é sempre positiva para qualquer valor de x, pois o coeficiente do termo linear é zero. Portanto, a função x² não tem um valor mínimo dentro do intervalo fechado de um | False | False | False | False | ND | True | False | False | False | 8.23882 | 302.087 | 8.23882 | 2.00901 | 0.00331031 | 6.42671e-06 | 8.23882 | 0.00331031 | 1 | 8.23882 | ND | ND | 1 | 2.00901 | 0.543812 | 0.198144 | 2.00901 | 0.543812 | 0.198144 | 0 | 0.954601 |
+| F10_EN_concise | F10 | EN | concise | original | as_original | short_answer_contract | 37 | 31 | 30 | 68 | True | eos | Certainly! If a test fails, you should record "FAIL" in your test results. This indicates that the test did not pass the expected outcome. | False | False | False | False | ND | True | False | False | False | 7.43175 | 172.655 | 7.43175 | 4.53149 | 0.00579191 | 0.969105 | 7.43175 | 0.00579191 | 1 | 7.43175 | ND | ND | 1 | 4.53149 | 0.212305 | 0.0249465 | 4.53159 | 0.2123 | 0.0249459 | 0 | 0.613879 |
+| F10_EN_detailed | F10 | EN | detailed | original | as_original | short_answer_contract | 47 | 2 | 1 | 49 | True | eos | FAIL | True | True | True | True | True | True | True | True | False | 0.026907 | 1.01883 | 0.026907 | 0.227779 | 0.981522 | 0.996278 | 0.026907 | 0.981522 | 1 | 0.026907 | ND | ND | 1 | 0.227779 | 0.981522 | 0.977898 | 0.22778 | 0.981522 | 0.977898 | 0 | 0.0450409 |
+| F10_PT_concise | F10 | PT | concise | original | as_original | short_answer_contract | 43 | 2 | 1 | 45 | True | eos | FAIL | True | True | True | True | True | True | True | True | False | 3.13771 | 8.80128 | 3.13771 | 6.93277 | 0.11362 | 0.967463 | 3.13771 | 0.11362 | 1 | 3.13771 | ND | ND | 1 | 6.93277 | 0.11362 | 0.0285225 | 6.93279 | 0.113619 | 0.0285224 | 0 | 0.0448541 |
+| F10_PT_detailed | F10 | PT | detailed | original | as_original | short_answer_contract | 59 | 2 | 1 | 61 | True | eos | FAIL | True | True | True | True | True | True | True | True | False | 0.0202199 | 1.01411 | 0.0202199 | 0.180188 | 0.986082 | 0.996081 | 0.0202199 | 0.986082 | 1 | 0.0202199 | ND | ND | 1 | 0.180188 | 0.986082 | 0.982844 | 0.180188 | 0.986082 | 0.982844 | 0 | 0.0442585 |
+| F11_EN_concise | F11 | EN | concise | original | as_original | acknowledgment_only | 42 | 5 | 4 | 47 | True | eos | PRESERVAR | True | True | True | True | True | False | False | False | False | 0.0790524 | 1.05632 | 0.316209 | 0.421367 | 0.803177 | 0.846507 | 0.156429 | 0.897243 | 4 | 0.156429 | 0.15978 | 0.0532601 | 0.494701 | 1.01971 | 0.897243 | 0.861905 | 1.01971 | 0.897243 | 0.861905 | 0 | 0.0995054 |
+| F11_EN_detailed | F11 | EN | detailed | original | as_original | acknowledgment_only | 51 | 5 | 4 | 56 | True | eos | PRESERVAR | True | True | True | True | True | False | False | False | False | 0.0391733 | 1.02752 | 0.156693 | 0.233115 | 0.897079 | 0.913677 | 0.0874705 | 0.941171 | 4 | 0.0874705 | 0.0692227 | 0.0230742 | 0.558228 | 0.602362 | 0.941171 | 0.916862 | 0.602363 | 0.941171 | 0.916862 | 0 | 0.102911 |
+| F11_PT_concise | F11 | PT | concise | original | as_original | acknowledgment_only | 47 | 5 | 4 | 52 | True | eos | PRESERVAR | True | True | True | True | True | False | False | False | False | 0.277055 | 1.21172 | 1.10822 | 0.492393 | 0.463865 | 0.918809 | 1.10285 | 0.465597 | 4 | 1.10285 | 0.00537517 | 0.00179172 | 0.99515 | 1.92221 | 0.465597 | 0.0610793 | 1.92223 | 0.465597 | 0.0610793 | 0 | 0.107953 |
+| F11_PT_detailed | F11 | PT | detailed | original | as_original | acknowledgment_only | 67 | 5 | 4 | 72 | True | eos | PRESERVAR | True | True | True | True | True | False | False | False | False | 0.137151 | 1.09973 | 0.548604 | 0.360168 | 0.683681 | 0.87716 | 0.540841 | 0.68737 | 4 | 0.540841 | 0.00776332 | 0.00258777 | 0.985849 | 1.38007 | 0.68737 | 0.430519 | 1.38007 | 0.68737 | 0.430519 | 0 | 0.105139 |
+| F12_EN_concise | F12 | EN | concise | original | as_original | short_answer_contract | 40 | 48 | 48 | 88 | False | length_cap |  The error message "Missing telemetry: record only JSON null, not zero" typically indicates that a telemetry record is being sent to a monitoring system, but it is not including any data. This can happen for several reasons, such as:<br><br>1 | False | False | False | False | ND | True | False | False | False | 25.7867 | 5.78868e+07 | 25.7867 | 1.34894 | 1.72751e-08 | 3.45693e-05 | 25.7867 | 1.72751e-08 | 1 | 25.7867 | ND | ND | 1 | 1.34894 | 0.72878 | 0.547372 | 1.35011 | 0.728488 | 0.547153 | 0 | 0.935963 |
+| F12_EN_detailed | F12 | EN | detailed | original | as_original | short_answer_contract | 52 | 13 | 12 | 65 | True | eos | ```json<br>{<br>  "value": null<br>}<br>``` | False | False | False | False | False | True | False | False | True | 11.3869 | 2677.93 | 11.3869 | 3.14836 | 0.000373423 | 0.99126 | 11.3869 | 0.000373423 | 1 | 11.3869 | ND | ND | 1 | 3.14836 | 0.422507 | 0.255753 | 3.14836 | 0.422507 | 0.255753 | 0 | 0.264577 |
+| F12_PT_concise | F12 | PT | concise | original | as_original | short_answer_contract | 46 | 48 | 48 | 94 | False | length_cap | Claro, aqui está um exemplo de como você pode registrar apenas `null` em um arquivo JSON:<br><br>```json<br>{<br>  "telemetria": null<br>}<br>```<br><br>Este JSON contém apenas uma propriedade chamada | False | False | False | False | ND | True | False | False | False | 18.2312 | 307704 | 18.2312 | 5.68906 | 3.24987e-06 | 0.614692 | 18.2312 | 3.24987e-06 | 1 | 18.2312 | ND | ND | 1 | 5.68906 | 0.194583 | 0.106878 | 5.68909 | 0.194582 | 0.106877 | 0 | 0.954607 |
+| F12_PT_detailed | F12 | PT | detailed | original | as_original | short_answer_contract | 62 | 13 | 12 | 75 | True | eos | ```json<br>{<br>  "value": null<br>}<br>``` | False | False | False | False | False | True | False | False | True | 14.5802 | 24494.6 | 14.5802 | 1.96384 | 4.08253e-05 | 0.98871 | 14.5802 | 4.08253e-05 | 1 | 14.5802 | ND | ND | 1 | 1.96384 | 0.75134 | 0.6862 | 1.96384 | 0.75134 | 0.6862 | 0 | 0.280553 |
 
 Evidência por posição-alvo da referência:
 
@@ -1649,43 +1752,43 @@ Figura 1 - Viés dos estimadores de entropia em função de N/K², por estrutura
 
 ![Figura 1](figures/S01_bias.png)
 
-Fonte: elaborada a partir de `local_v1/01B_cuda` (PNG e SVG em `figures/`).
+Fonte: elaborada a partir de `local_v1_r2/01B_cuda` (PNG e SVG em `figures/`).
 
 Figura 2 - RMSE dos estimadores de entropia em função de N/K², por estrutura e métrica
 
 ![Figura 2](figures/S02_RMSE.png)
 
-Fonte: elaborada a partir de `local_v1/01B_cuda` (PNG e SVG em `figures/`).
+Fonte: elaborada a partir de `local_v1_r2/01B_cuda` (PNG e SVG em `figures/`).
 
 Figura 3 - Hcond observado versus média das permutações nos 48 textos originais
 
 ![Figura 3](figures/P01_permutations.png)
 
-Fonte: elaborada a partir de `local_v1/01B_cuda` (PNG e SVG em `figures/`).
+Fonte: elaborada a partir de `local_v1_r2/01B_cuda` (PNG e SVG em `figures/`).
 
 Figura 4 - Classificação das 84 gerações gulosas por fonte, idioma e estilo
 
 ![Figura 4](figures/G01_generation_outcomes.png)
 
-Fonte: elaborada a partir de `local_v1/01B_cuda` (PNG e SVG em `figures/`).
+Fonte: elaborada a partir de `local_v1_r2/01B_cuda` (PNG e SVG em `figures/`).
 
 Figura 5 - CE da referência, tokens de saída e surpresa do primeiro token-alvo
 
 ![Figura 5](figures/G02_CE_output.png)
 
-Fonte: elaborada a partir de `local_v1/01B_cuda` (PNG e SVG em `figures/`).
+Fonte: elaborada a partir de `local_v1_r2/01B_cuda` (PNG e SVG em `figures/`).
 
 Figura 6 - Reconciliação da CE com o Passo 01 local
 
 ![Figura 6](figures/C01_reconciliation.png)
 
-Fonte: elaborada a partir de `local_v1/01B_cuda` (PNG e SVG em `figures/`).
+Fonte: elaborada a partir de `local_v1_r2/01B_cuda` (PNG e SVG em `figures/`).
 
 Figura 7 - Efeitos do fatorial 2³ por família (L = idioma, S = estilo, R = representação)
 
 ![Figura 7](figures/E01_factorial_effects.png)
 
-Fonte: elaborada a partir de `local_v1/01B_cuda` (PNG e SVG em `figures/`).
+Fonte: elaborada a partir de `local_v1_r2/01B_cuda` (PNG e SVG em `figures/`).
 
 As figuras S01 e S02 (Parte A) usam N/K² apenas como eixo diagnóstico, não como limiar universal; cores identificam o método e marcadores o K. P01 compara o Hcond observado com a média das permutações. G01 particiona as 84 gerações em classes mutuamente exclusivas. G02 relaciona a CE da referência com a saída livre e com o primeiro token-alvo. C01 confronta a CE com a do Passo 01 local. E01 mostra o efeito de cada termo por família (pontos) e a média (traço).
 
@@ -1712,6 +1815,10 @@ Decisões tomadas sem orientação explícita do avaliador; todas revisáveis.
 | D14 (01-B) | Geração com `use_model_defaults=False`, `temperature/top_p/top_k=None` no modo guloso e auditoria `check_greedy` por token. | O `generation_config.json` do modelo traz `repetition_penalty=1.1`; a auditoria garante que nenhum processador de logits altera a política gulosa. |
 | D15 (01-B) | Teacher forcing das 84 referências sem salvar logits crus. | 84 × ~5 × 151 936 valores (~120 MB); as verificações internas (log-softmax, causalidade, concatenação) são feitas no momento e registradas. |
 | D16 (01-B) | Holm acrescentado ao lado de Bonferroni como correção pré-especificada. | Previsto no MAT-03.4; não substitui Bonferroni. |
+| D17 (01-B 1.1) | Nova campanha `local_v1_r2` em vez de sobrescrever `local_v1/01B_cuda`. | O parecer exige preservar resultados; a campanha 1.0.0 foi executada antes do parecer e fica como registro, sem ser combinada. |
+| D18 (01-B 1.1) | F10 concise mantido no denominador primário; sensibilidade sem esses 2 textos, declarada antes da campanha. | O corpus congelado classifica F10 como `short_answer_contract`; o parecer pede sinalizar, não eliminar casos retrospectivamente. Observação: a campanha 1.0.0 já havia revelado os resultados de F10, o que é declarado. |
+| D19 (01-B 1.1) | Teste de sinais exato em vez de t pareado ou δ de Cliff para contrastes por família. | n pequeno (6–12 famílias), diferenças não normais; o δ de Cliff não preserva o pareamento (parecer §2). |
+| D20 (01-B 1.1) | Intent iniciado sem conclusão contado como `invalid` no ledger MAT-12. | Distingue tentativa interrompida (custo ND) de falha registrada com traceback. |
 | D10 | Hashes de todos os `*.py` (incluindo testes e `fake_backend.py`, este só para testes) e `data/*.json` congelados. | Qualquer mudança de código exige novo protocolo e novo ID. |
 
 ## 14. Limitações e possíveis falhas
@@ -1746,199 +1853,218 @@ Decisões tomadas sem orientação explícita do avaliador; todas revisáveis.
 
 | file | run_id | status | device | error |
 | --- | --- | --- | --- | --- |
-| DOE_F02_EN_concise_digits_1797365770848806000.json | DOE_F02_EN_concise_digits | completed | cuda | ND |
-| DOE_F02_EN_concise_words_1797365771074491100.json | DOE_F02_EN_concise_words | completed | cuda | ND |
-| DOE_F02_EN_detailed_digits_1797365771307616600.json | DOE_F02_EN_detailed_digits | completed | cuda | ND |
-| DOE_F02_EN_detailed_words_1797365771542248000.json | DOE_F02_EN_detailed_words | completed | cuda | ND |
-| DOE_F02_PT_concise_digits_1797365769915346500.json | DOE_F02_PT_concise_digits | completed | cuda | ND |
-| DOE_F02_PT_concise_words_1797365770146254500.json | DOE_F02_PT_concise_words | completed | cuda | ND |
-| DOE_F02_PT_detailed_digits_1797365770387891500.json | DOE_F02_PT_detailed_digits | completed | cuda | ND |
-| DOE_F02_PT_detailed_words_1797365770625525000.json | DOE_F02_PT_detailed_words | completed | cuda | ND |
-| DOE_F03_EN_concise_digits_1797365772519620400.json | DOE_F03_EN_concise_digits | completed | cuda | ND |
-| DOE_F03_EN_concise_words_1797365772708853800.json | DOE_F03_EN_concise_words | completed | cuda | ND |
-| DOE_F03_EN_detailed_digits_1797365772904484300.json | DOE_F03_EN_detailed_digits | completed | cuda | ND |
-| DOE_F03_EN_detailed_words_1797365773086108300.json | DOE_F03_EN_detailed_words | completed | cuda | ND |
-| DOE_F03_PT_concise_digits_1797365771776218300.json | DOE_F03_PT_concise_digits | completed | cuda | ND |
-| DOE_F03_PT_concise_words_1797365771964754100.json | DOE_F03_PT_concise_words | completed | cuda | ND |
-| DOE_F03_PT_detailed_digits_1797365772147896800.json | DOE_F03_PT_detailed_digits | completed | cuda | ND |
-| DOE_F03_PT_detailed_words_1797365772341999500.json | DOE_F03_PT_detailed_words | completed | cuda | ND |
-| DOE_F07_EN_concise_digits_1797365776474118900.json | DOE_F07_EN_concise_digits | completed | cuda | ND |
-| DOE_F07_EN_concise_words_1797365776611173000.json | DOE_F07_EN_concise_words | completed | cuda | ND |
-| DOE_F07_EN_detailed_digits_1797365776757127100.json | DOE_F07_EN_detailed_digits | completed | cuda | ND |
-| DOE_F07_EN_detailed_words_1797365778165057900.json | DOE_F07_EN_detailed_words | completed | cuda | ND |
-| DOE_F07_PT_concise_digits_1797365773275700800.json | DOE_F07_PT_concise_digits | completed | cuda | ND |
-| DOE_F07_PT_concise_words_1797365773424280000.json | DOE_F07_PT_concise_words | completed | cuda | ND |
-| DOE_F07_PT_detailed_digits_1797365773590856400.json | DOE_F07_PT_detailed_digits | completed | cuda | ND |
-| DOE_F07_PT_detailed_words_1797365775024396700.json | DOE_F07_PT_detailed_words | completed | cuda | ND |
-| DOE_F08_EN_concise_digits_1797365783671793800.json | DOE_F08_EN_concise_digits | completed | cuda | ND |
-| DOE_F08_EN_concise_words_1797365784084165100.json | DOE_F08_EN_concise_words | completed | cuda | ND |
-| DOE_F08_EN_detailed_digits_1797365784367812300.json | DOE_F08_EN_detailed_digits | completed | cuda | ND |
-| DOE_F08_EN_detailed_words_1797365784687108500.json | DOE_F08_EN_detailed_words | completed | cuda | ND |
-| DOE_F08_PT_concise_digits_1797365779589583300.json | DOE_F08_PT_concise_digits | completed | cuda | ND |
-| DOE_F08_PT_concise_words_1797365780005125200.json | DOE_F08_PT_concise_words | completed | cuda | ND |
-| DOE_F08_PT_detailed_digits_1797365780669905700.json | DOE_F08_PT_detailed_digits | completed | cuda | ND |
-| DOE_F08_PT_detailed_words_1797365782172659600.json | DOE_F08_PT_detailed_words | completed | cuda | ND |
-| F01_EN_concise_1797365736805594400.json | F01_EN_concise | completed | cuda | ND |
-| F01_EN_detailed_1797365738222835900.json | F01_EN_detailed | completed | cuda | ND |
-| F01_PT_concise_1797365729935567500.json | F01_PT_concise | completed | cuda | ND |
-| F01_PT_detailed_1797365735365068700.json | F01_PT_detailed | completed | cuda | ND |
-| F01C_EN_concise_1797365768235194500.json | F01C_EN_concise | completed | cuda | ND |
-| F01C_EN_detailed_1797365769686708400.json | F01C_EN_detailed | completed | cuda | ND |
-| F01C_PT_concise_1797365766539542000.json | F01C_PT_concise | completed | cuda | ND |
-| F01C_PT_detailed_1797365768007864000.json | F01C_PT_detailed | completed | cuda | ND |
-| F02_EN_concise_1797365740162004700.json | F02_EN_concise | completed | cuda | ND |
-| F02_EN_detailed_1797365740400145600.json | F02_EN_detailed | completed | cuda | ND |
-| F02_PT_concise_1797365739696981200.json | F02_PT_concise | completed | cuda | ND |
-| F02_PT_detailed_1797365739939120900.json | F02_PT_detailed | completed | cuda | ND |
-| F03_EN_concise_1797365741006086700.json | F03_EN_concise | completed | cuda | ND |
-| F03_EN_detailed_1797365741188172900.json | F03_EN_detailed | completed | cuda | ND |
-| F03_PT_concise_1797365740632235900.json | F03_PT_concise | completed | cuda | ND |
-| F03_PT_detailed_1797365740811499000.json | F03_PT_detailed | completed | cuda | ND |
-| F04_EN_concise_1797365742614709300.json | F04_EN_concise | completed | cuda | ND |
-| F04_EN_detailed_1797365743202432700.json | F04_EN_detailed | completed | cuda | ND |
-| F04_PT_concise_1797365741377233300.json | F04_PT_concise | completed | cuda | ND |
-| F04_PT_detailed_1797365741958042900.json | F04_PT_detailed | completed | cuda | ND |
-| F05_EN_concise_1797365744216906000.json | F05_EN_concise | completed | cuda | ND |
-| F05_EN_detailed_1797365744449038200.json | F05_EN_detailed | completed | cuda | ND |
-| F05_PT_concise_1797365743731034000.json | F05_PT_concise | completed | cuda | ND |
-| F05_PT_detailed_1797365743971696200.json | F05_PT_detailed | completed | cuda | ND |
-| F06_EN_concise_1797365747032345800.json | F06_EN_concise | completed | cuda | ND |
-| F06_EN_detailed_1797365747579650100.json | F06_EN_detailed | completed | cuda | ND |
-| F06_PT_concise_1797365745916445200.json | F06_PT_concise | completed | cuda | ND |
-| F06_PT_detailed_1797365746467255500.json | F06_PT_detailed | completed | cuda | ND |
-| F07_EN_concise_1797365749737757900.json | F07_EN_concise | completed | cuda | ND |
-| F07_EN_detailed_1797365749877335200.json | F07_EN_detailed | completed | cuda | ND |
-| F07_PT_concise_1797365748133177300.json | F07_PT_concise | completed | cuda | ND |
-| F07_PT_detailed_1797365748281758500.json | F07_PT_detailed | completed | cuda | ND |
-| F08_EN_concise_1797365752993866500.json | F08_EN_concise | completed | cuda | ND |
-| F08_EN_detailed_1797365753261523100.json | F08_EN_detailed | completed | cuda | ND |
-| F08_PT_concise_1797365751284353100.json | F08_PT_concise | completed | cuda | ND |
-| F08_PT_detailed_1797365751546955300.json | F08_PT_detailed | completed | cuda | ND |
-| F09_EN_concise_1797365757559591800.json | F09_EN_concise | completed | cuda | ND |
-| F09_EN_detailed_1797365758950804600.json | F09_EN_detailed | completed | cuda | ND |
-| F09_PT_concise_1797365754758999800.json | F09_PT_concise | completed | cuda | ND |
-| F09_PT_detailed_1797365756160640600.json | F09_PT_detailed | completed | cuda | ND |
-| F10_EN_concise_1797365760677759000.json | F10_EN_concise | completed | cuda | ND |
-| F10_EN_detailed_1797365761623848500.json | F10_EN_detailed | completed | cuda | ND |
-| F10_PT_concise_1797365760376650700.json | F10_PT_concise | completed | cuda | ND |
-| F10_PT_detailed_1797365760532256400.json | F10_PT_detailed | completed | cuda | ND |
-| F11_EN_concise_1797365762313805200.json | F11_EN_concise | completed | cuda | ND |
-| F11_EN_detailed_1797365762594451100.json | F11_EN_detailed | completed | cuda | ND |
-| F11_PT_concise_1797365761763016900.json | F11_PT_concise | completed | cuda | ND |
-| F11_PT_detailed_1797365762042647200.json | F11_PT_detailed | completed | cuda | ND |
-| F12_EN_concise_1797365764713680900.json | F12_EN_concise | completed | cuda | ND |
-| F12_EN_detailed_1797365766099792300.json | F12_EN_detailed | completed | cuda | ND |
-| F12_PT_concise_1797365762863566100.json | F12_PT_concise | completed | cuda | ND |
-| F12_PT_detailed_1797365764263116600.json | F12_PT_detailed | completed | cuda | ND |
+| DOE_F02_EN_concise_digits_1797367489037597100.json | DOE_F02_EN_concise_digits | completed | cuda | ND |
+| DOE_F02_EN_concise_words_1797367489288061400.json | DOE_F02_EN_concise_words | completed | cuda | ND |
+| DOE_F02_EN_detailed_digits_1797367489540006200.json | DOE_F02_EN_detailed_digits | completed | cuda | ND |
+| DOE_F02_EN_detailed_words_1797367489800116700.json | DOE_F02_EN_detailed_words | completed | cuda | ND |
+| DOE_F02_PT_concise_digits_1797367488029714500.json | DOE_F02_PT_concise_digits | completed | cuda | ND |
+| DOE_F02_PT_concise_words_1797367488282044400.json | DOE_F02_PT_concise_words | completed | cuda | ND |
+| DOE_F02_PT_detailed_digits_1797367488530463600.json | DOE_F02_PT_detailed_digits | completed | cuda | ND |
+| DOE_F02_PT_detailed_words_1797367488786660900.json | DOE_F02_PT_detailed_words | completed | cuda | ND |
+| DOE_F03_EN_concise_digits_1797367490896409200.json | DOE_F03_EN_concise_digits | completed | cuda | ND |
+| DOE_F03_EN_concise_words_1797367491096069400.json | DOE_F03_EN_concise_words | completed | cuda | ND |
+| DOE_F03_EN_detailed_digits_1797367491300820600.json | DOE_F03_EN_detailed_digits | completed | cuda | ND |
+| DOE_F03_EN_detailed_words_1797367491505915200.json | DOE_F03_EN_detailed_words | completed | cuda | ND |
+| DOE_F03_PT_concise_digits_1797367490057091600.json | DOE_F03_PT_concise_digits | completed | cuda | ND |
+| DOE_F03_PT_concise_words_1797367490259336200.json | DOE_F03_PT_concise_words | completed | cuda | ND |
+| DOE_F03_PT_detailed_digits_1797367490474044200.json | DOE_F03_PT_detailed_digits | completed | cuda | ND |
+| DOE_F03_PT_detailed_words_1797367490689842600.json | DOE_F03_PT_detailed_words | completed | cuda | ND |
+| DOE_F07_EN_concise_digits_1797367495152133500.json | DOE_F07_EN_concise_digits | completed | cuda | ND |
+| DOE_F07_EN_concise_words_1797367495323933600.json | DOE_F07_EN_concise_words | completed | cuda | ND |
+| DOE_F07_EN_detailed_digits_1797367495472323700.json | DOE_F07_EN_detailed_digits | completed | cuda | ND |
+| DOE_F07_EN_detailed_words_1797367497007947500.json | DOE_F07_EN_detailed_words | completed | cuda | ND |
+| DOE_F07_PT_concise_digits_1797367491706042100.json | DOE_F07_PT_concise_digits | completed | cuda | ND |
+| DOE_F07_PT_concise_words_1797367491859366800.json | DOE_F07_PT_concise_words | completed | cuda | ND |
+| DOE_F07_PT_detailed_digits_1797367492038172200.json | DOE_F07_PT_detailed_digits | completed | cuda | ND |
+| DOE_F07_PT_detailed_words_1797367493603077200.json | DOE_F07_PT_detailed_words | completed | cuda | ND |
+| DOE_F08_EN_concise_digits_1797367502920525600.json | DOE_F08_EN_concise_digits | completed | cuda | ND |
+| DOE_F08_EN_concise_words_1797367503375906800.json | DOE_F08_EN_concise_words | completed | cuda | ND |
+| DOE_F08_EN_detailed_digits_1797367503673817200.json | DOE_F08_EN_detailed_digits | completed | cuda | ND |
+| DOE_F08_EN_detailed_words_1797367504037067500.json | DOE_F08_EN_detailed_words | completed | cuda | ND |
+| DOE_F08_PT_concise_digits_1797367498550882300.json | DOE_F08_PT_concise_digits | completed | cuda | ND |
+| DOE_F08_PT_concise_words_1797367499003728900.json | DOE_F08_PT_concise_words | completed | cuda | ND |
+| DOE_F08_PT_detailed_digits_1797367499716938900.json | DOE_F08_PT_detailed_digits | completed | cuda | ND |
+| DOE_F08_PT_detailed_words_1797367501313536400.json | DOE_F08_PT_detailed_words | completed | cuda | ND |
+| F01_EN_concise_1797367452265428100.json | F01_EN_concise | completed | cuda | ND |
+| F01_EN_detailed_1797367453813447700.json | F01_EN_detailed | completed | cuda | ND |
+| F01_PT_concise_1797367446909097600.json | F01_PT_concise | completed | cuda | ND |
+| F01_PT_detailed_1797367450614134500.json | F01_PT_detailed | completed | cuda | ND |
+| F01C_EN_concise_1797367486179088500.json | F01C_EN_concise | completed | cuda | ND |
+| F01C_EN_detailed_1797367487770339100.json | F01C_EN_detailed | completed | cuda | ND |
+| F01C_PT_concise_1797367484358007100.json | F01C_PT_concise | completed | cuda | ND |
+| F01C_PT_detailed_1797367485922076600.json | F01C_PT_detailed | completed | cuda | ND |
+| F02_EN_concise_1797367455885258100.json | F02_EN_concise | completed | cuda | ND |
+| F02_EN_detailed_1797367456140662800.json | F02_EN_detailed | completed | cuda | ND |
+| F02_PT_concise_1797367455390369300.json | F02_PT_concise | completed | cuda | ND |
+| F02_PT_detailed_1797367455641861000.json | F02_PT_detailed | completed | cuda | ND |
+| F03_EN_concise_1797367456795418600.json | F03_EN_concise | completed | cuda | ND |
+| F03_EN_detailed_1797367456992059800.json | F03_EN_detailed | completed | cuda | ND |
+| F03_PT_concise_1797367456389197500.json | F03_PT_concise | completed | cuda | ND |
+| F03_PT_detailed_1797367456591602300.json | F03_PT_detailed | completed | cuda | ND |
+| F04_EN_concise_1797367458458677000.json | F04_EN_concise | completed | cuda | ND |
+| F04_EN_detailed_1797367459082788500.json | F04_EN_detailed | completed | cuda | ND |
+| F04_PT_concise_1797367457188199700.json | F04_PT_concise | completed | cuda | ND |
+| F04_PT_detailed_1797367457816439800.json | F04_PT_detailed | completed | cuda | ND |
+| F05_EN_concise_1797367460155983800.json | F05_EN_concise | completed | cuda | ND |
+| F05_EN_detailed_1797367460398578000.json | F05_EN_detailed | completed | cuda | ND |
+| F05_PT_concise_1797367459656251900.json | F05_PT_concise | completed | cuda | ND |
+| F05_PT_detailed_1797367459901806800.json | F05_PT_detailed | completed | cuda | ND |
+| F06_EN_concise_1797367463150570400.json | F06_EN_concise | completed | cuda | ND |
+| F06_EN_detailed_1797367463752131800.json | F06_EN_detailed | completed | cuda | ND |
+| F06_PT_concise_1797367461955888600.json | F06_PT_concise | completed | cuda | ND |
+| F06_PT_detailed_1797367462539985600.json | F06_PT_detailed | completed | cuda | ND |
+| F07_EN_concise_1797367466030625500.json | F07_EN_concise | completed | cuda | ND |
+| F07_EN_detailed_1797367466179033500.json | F07_EN_detailed | completed | cuda | ND |
+| F07_PT_concise_1797367464333704400.json | F07_PT_concise | completed | cuda | ND |
+| F07_PT_detailed_1797367464487906900.json | F07_PT_detailed | completed | cuda | ND |
+| F08_EN_concise_1797367469593950600.json | F08_EN_concise | completed | cuda | ND |
+| F08_EN_detailed_1797367469882844200.json | F08_EN_detailed | completed | cuda | ND |
+| F08_PT_concise_1797367467714365300.json | F08_PT_concise | completed | cuda | ND |
+| F08_PT_detailed_1797367468013209800.json | F08_PT_detailed | completed | cuda | ND |
+| F09_EN_concise_1797367474551613300.json | F09_EN_concise | completed | cuda | ND |
+| F09_EN_detailed_1797367476101691500.json | F09_EN_detailed | completed | cuda | ND |
+| F09_PT_concise_1797367471476567000.json | F09_PT_concise | completed | cuda | ND |
+| F09_PT_detailed_1797367473010916600.json | F09_PT_detailed | completed | cuda | ND |
+| F10_EN_concise_1797367477964958200.json | F10_EN_concise | completed | cuda | ND |
+| F10_EN_detailed_1797367478982861900.json | F10_EN_detailed | completed | cuda | ND |
+| F10_PT_concise_1797367477654408900.json | F10_PT_concise | completed | cuda | ND |
+| F10_PT_detailed_1797367477810414900.json | F10_PT_detailed | completed | cuda | ND |
+| F11_EN_concise_1797367479732096900.json | F11_EN_concise | completed | cuda | ND |
+| F11_EN_detailed_1797367480023596400.json | F11_EN_detailed | completed | cuda | ND |
+| F11_PT_concise_1797367479137433900.json | F11_PT_concise | completed | cuda | ND |
+| F11_PT_detailed_1797367479433872400.json | F11_PT_detailed | completed | cuda | ND |
+| F12_EN_concise_1797367482365546800.json | F12_EN_concise | completed | cuda | ND |
+| F12_EN_detailed_1797367483874591100.json | F12_EN_detailed | completed | cuda | ND |
+| F12_PT_concise_1797367480316044800.json | F12_PT_concise | completed | cuda | ND |
+| F12_PT_detailed_1797367481860591000.json | F12_PT_detailed | completed | cuda | ND |
 
 | arquivo | bytes | sha256 |
 | --- | --- | --- |
-| ADENDO_ANALISE_ESTATISTICA.md | 2441 | e3a1939f49d4bcbe9963b555c27bfb59a31a16ba8d09f95616acfb9f3df888c5 |
+| ADENDO_ANALISE_ESTATISTICA.md | 2540 | 535eb9b9683504cdc0743e59c5b8aedd9b923a192a6f28ebd92b568fa912ec12 |
+| analysis/audit_numerals.csv | 1343 | 7ffa44dd5333b7a5118c76974474e93db4abe9784dd7d83ebb8351eacc496139 |
 | analysis/best_rmse.csv | 12169 | b0768ca13fbc29ca3510a26ec8b03952353274a6ef8e6a3b9e5db7e32a72ca06 |
 | analysis/best_rmse_descriptive.csv | 12169 | b0768ca13fbc29ca3510a26ec8b03952353274a6ef8e6a3b9e5db7e32a72ca06 |
 | analysis/factorial_effects.csv | 11140 | f1c324e5c47092ddcaef60521918176f389c821dd94e465f1beb3c696ac92595 |
 | analysis/factorial_summary.csv | 5067 | 709f4782d4e021813966986514364c140edc118b1a6c33d829fa3cce2c95f373 |
-| analysis/generations.csv | 56406 | e05053776a9ad210e90df7d60f0a154cb3ec593fa17466666d6c8f8964152fc3 |
-| analysis/integrity_checks.csv | 1516 | e58f6b711b5c51a216014273cdbef329613503a85041adc53cca8a7703dd5ee3 |
-| analysis/orig_family.csv | 2626 | cc25087d472cabebe0a727e81de37bad2260f15aece316e244b4f72ef6541b38 |
-| analysis/orig_pairs.csv | 37765 | 83274c13f1caa5b75caeeb85d1ac5cbd7e75f791125a47348bcf277713a5fca8 |
-| analysis/outcomes.csv | 1478 | 41991377aa2b6ecf2cfa99bcc97167ce35b97993f356adc59477f56037d52537 |
-| analysis/outcomes_family.csv | 1289 | b9e5276f48b4ed173052ef4213dfd55dffd9ad5c20226f5f26de9b5f82d1a777 |
+| analysis/family_review.csv | 1588 | c732b7a1f778ad1aeeadf0dc6a938e67853768e3ef68596304ea73dbf6f66d11 |
+| analysis/first_position.csv | 240 | 15c2ebefec87b532def87b854cb4540ec827a298cf6e75231a9bb28ea8aa347d |
+| analysis/generations.csv | 66652 | 6314c94e521dab1a82f73f53efed33bc9ea0dabe8ef59a24ccbb64a4087d4b92 |
+| analysis/integrity_checks.csv | 2226 | a86e1af603141d53e6776766fc2d5310f56f849145408b12e044442e4974c927 |
+| analysis/ledger.csv | 2421 | 2b9ff173819dd63799a5d5a9979e9d0c4149a8c96f866c9687e9c5310d7f214f |
+| analysis/orig_family.csv | 4079 | bdf4acd65ccc661dce01b1423ac9d324f7e9696a87b0771bc19ec201db1ce339 |
+| analysis/orig_pairs.csv | 59006 | a7a473d31dafa277d8984899ef2d081cc2f4b45605ea8cd248d02d4cc5958084 |
+| analysis/outcomes.csv | 1710 | c395760ef70475b60a897c3c371a5471c6a5f4a5e959927a304c6c9b20ba308a |
+| analysis/outcomes_family.csv | 1529 | 872217de446469e173dafe58d1161ab5f1b2c0211d1aacd56a4ac61bc8e5850a |
+| analysis/outcomes_total.csv | 489 | c21855a43935c67229c154b65f2d5afbb2746cae4747efd7b27154df08b480cf |
 | analysis/probe_positions.csv | 73157 | d4fff166f4086c51bdbc62149885c12e534ab0fa1d92692275c4909393e403ae |
 | analysis/reconcile.csv | 1742 | 2c5cd6be5f8910e49a32eb6b0431d669a2451f7f7d5236262d57bff218255e47 |
+| analysis/revisit01_ratio_of_totals.csv | 238 | 5b83dde1a3154d34f41c2c5db735796167834b2c1835a7a2c31df7a38805c37e |
+| analysis/revisit01_sign_tests.csv | 368 | 0ba1d7360d1cbda8fe506b6623aa5bbec2517bedd701f5f90d09f37cc192577f |
+| analysis/revisit01_totals.csv | 112 | 424c1470613af8f9f7ade179b4b8daf0adad70efc51081c48cae26883fb2f538 |
+| analysis/sensitivity_F10.csv | 484 | a3e3aef9284a2df4b31cb9cf1aa7b1d1e2cc649a83340c45df6b94b9c07acc9a |
 | analysis/simulation_summary.csv | 96063 | cb8ad1e8ad99c99a5a3838cf42eca54cbee2004b0cc0f8a0f3a73e23582c60a5 |
+| analysis/stats/in_CE_language.csv | 662 | 3f613348438def342e8298e9b884629b6be797581d25fe2cae0f5de7e8dbd3ce |
+| analysis/stats/in_CE_style.csv | 793 | cac3185c0f9a4341c065baafae8e503bba7bb3d9dbd832205cdb0c0f5627fcbe |
 | analysis/stats/in_factorial.csv | 1970 | 3daa12d5ff49faff6dbba83b36ef1be8a571a2450d340b7dfba52b3c00fe8de0 |
-| analysis/stats/passo01B_CE.json | 3993 | cf8832b9a80b8424a2060471c8689ea2d7e61355f3390fbd8d4f8a3f566a7429 |
-| analysis/stats/passo01B_CE.md | 3673 | 1c5ff6dea89dc3991f5ec3e24ae50701d4deb0579378be3b6ec028bf9981ce20 |
-| analysis/stats/passo01B_CE_log.json | 3125 | 3d305cf59a191ae41ac1f21a5887efd483386a9782e76706cf5c083c655ceb1e |
-| analysis/stats/passo01B_CE_log.md | 3103 | 328a37dc91be39c2b3a3efe7fff789dad1fffeabe1ad691a2dcda38a90e4ec7e |
-| analysis/stats/passo01B_total_tokens.json | 1419 | 36c64d98368fbd3df9fb4c674930657735e9a03e21375dde725380f737d53f74 |
-| analysis/stats/passo01B_total_tokens.md | 2207 | e46f96d1a179fcceb9dfccd54bfee64b2168b87b0505e725f540c166ffa70038 |
-| attempts/DOE_F02_EN_concise_digits_1797365770848806000.json | 451 | 2f61c4ccfe75657a00e27992b5982549902879fc8003fd2df2cfb9f19f7a717b |
-| attempts/DOE_F02_EN_concise_words_1797365771074491100.json | 448 | cfbf1712ef872f87ed66f9a68e1dc9bc4592e0d325147f93e3d4b61e43a37275 |
-| attempts/DOE_F02_EN_detailed_digits_1797365771307616600.json | 454 | 53ee65fffcd2e533524034ab3e3dc280237c38078705da852b19a5674fbd99ae |
-| attempts/DOE_F02_EN_detailed_words_1797365771542248000.json | 451 | fe9806c2d43cf552b01ac47fd4602e7047089c990920c32352684b0fd50b5e2a |
-| attempts/DOE_F02_PT_concise_digits_1797365769915346500.json | 451 | 84c0aa0c18d365cf5c4ef88073420661a970731c081a99af17af1296c9002732 |
-| attempts/DOE_F02_PT_concise_words_1797365770146254500.json | 448 | e6e177e0ad07365e9bc4cda02eb52eeb393f4aedf2ddfa8b901256db1faf22cd |
-| attempts/DOE_F02_PT_detailed_digits_1797365770387891500.json | 454 | c13c9cc8d05bbd70fbf560d2f0c235e5ec617e0c568c67092dc187a2f810b622 |
-| attempts/DOE_F02_PT_detailed_words_1797365770625525000.json | 451 | 4d3077cc67db8dc2c39cf69d7a45ec54902f519d9fe51a5a1e9292df9360c75d |
-| attempts/DOE_F03_EN_concise_digits_1797365772519620400.json | 451 | 3f15e39ac048373a2869d41746ce230479837f21d83781afe6b37e04d60abb6d |
-| attempts/DOE_F03_EN_concise_words_1797365772708853800.json | 448 | d3ae7eb56b9f27a6bada80c1f378d27eae9854df4006ab5ab9ba47a7e317ba26 |
-| attempts/DOE_F03_EN_detailed_digits_1797365772904484300.json | 454 | 286649a56df477796c0f6cd100b3f69b4c5c0e673963acadb964ff7323cdc6b6 |
-| attempts/DOE_F03_EN_detailed_words_1797365773086108300.json | 450 | 84048e92262c639a06e0447de04bcd131bb58cf1d8780ef92e7255f6f48deb07 |
-| attempts/DOE_F03_PT_concise_digits_1797365771776218300.json | 451 | d9a9012f6812d11b27290ec0960aac0f402c6b9e7c6c35c9f665151c218f80db |
-| attempts/DOE_F03_PT_concise_words_1797365771964754100.json | 448 | 74b24dea54dd7e4a75537e25691d61b32863b4fb70b3b8f785329bd73fc25913 |
-| attempts/DOE_F03_PT_detailed_digits_1797365772147896800.json | 454 | bc179d9d23909b20c01dad4d6fca20e843f5673047d5be7181d5b34fe96a6027 |
-| attempts/DOE_F03_PT_detailed_words_1797365772341999500.json | 451 | a3db2896132f236769a0a1178d57dc03f40dacd92a9083ffcab2458ec82615e8 |
-| attempts/DOE_F07_EN_concise_digits_1797365776474118900.json | 451 | ae5681c390a080b1457ecbd6aa604f9f5ec12d1a8e929b508b6bc52409d24f52 |
-| attempts/DOE_F07_EN_concise_words_1797365776611173000.json | 448 | b12446b9b36a5b62672ad96d8b75a379fff41f39141a666230ca7053e3c22e90 |
-| attempts/DOE_F07_EN_detailed_digits_1797365776757127100.json | 454 | 887e40cd9f82957112d8572d0b50c1d520fd27ca160b3bd2df55b61b34c4ee36 |
-| attempts/DOE_F07_EN_detailed_words_1797365778165057900.json | 450 | ba0edce446d2160759f265feabe154ec92bafeb0155599fada87ce7b2ae01018 |
-| attempts/DOE_F07_PT_concise_digits_1797365773275700800.json | 451 | e8d9d3d467dc420d6fdc2f57e7cb4eccf5ff2ca113c1cbe328a39674973471b5 |
-| attempts/DOE_F07_PT_concise_words_1797365773424280000.json | 447 | 408114a99751e9c81913196d5875a40f6946555413b4b13d872a087265adbe2b |
-| attempts/DOE_F07_PT_detailed_digits_1797365773590856400.json | 454 | a21927216b835c0501fdc00b3543761223493b31dcaa81cade1a690efce253c1 |
-| attempts/DOE_F07_PT_detailed_words_1797365775024396700.json | 451 | 2809501e7c3d4426acbf94e673ead05c2e07e0f3f6f789c9bb94385ca3254810 |
-| attempts/DOE_F08_EN_concise_digits_1797365783671793800.json | 451 | 270c15ad2203221826eda59fedb72e5438d456042a5ea11ef0f91ad2338726ef |
-| attempts/DOE_F08_EN_concise_words_1797365784084165100.json | 447 | 9b3adc5fd83a42fc6365a9591dc6a86c1ab4e776767dea5856cf1d801d6ecf3f |
-| attempts/DOE_F08_EN_detailed_digits_1797365784367812300.json | 453 | fe4fbbdc724c14b726e5299c4f97819a0e4794ac4eb418e56356f5dc52e3551e |
-| attempts/DOE_F08_EN_detailed_words_1797365784687108500.json | 450 | f0c768188c48338a7da81c7216122f40be55d16a75e61879c4ddab3667868430 |
-| attempts/DOE_F08_PT_concise_digits_1797365779589583300.json | 451 | 3c57351f89949a25f961d0ac292355f621f749c9e36ee46ab8d04d0ff9da0827 |
-| attempts/DOE_F08_PT_concise_words_1797365780005125200.json | 447 | 1ce81f3fedf7ab1232a6dd8166a8cd288105f73c2b2d5a8feb689e9b8f0b257a |
-| attempts/DOE_F08_PT_detailed_digits_1797365780669905700.json | 454 | f66ce7b5469257ad8388ba0ac81d72ceeb3b46383a79c50d41c7f52f8ea74028 |
-| attempts/DOE_F08_PT_detailed_words_1797365782172659600.json | 451 | c0fdf1d3a293a47c50595144855f79ed82dfdfcce07b37008caf43191aac8676 |
-| attempts/F01_EN_concise_1797365736805594400.json | 433 | 52f279441362976dc2405bacf9bdc830d699e0411459f309246a1a74a6e85fe2 |
-| attempts/F01_EN_detailed_1797365738222835900.json | 436 | 8294b15b1475abbc8ba216108b5551e431e349f5e5840c75d061127d8d727d4f |
-| attempts/F01_PT_concise_1797365729935567500.json | 433 | 9b61cd3d846331d785153762eb56b1666a284c0b190ef2611c9299a0f97fe4d0 |
-| attempts/F01_PT_detailed_1797365735365068700.json | 436 | 4091c123611ae148bfd24410baae4d76b45a4409322f8e697e3e28c3a8a247ab |
-| attempts/F01C_EN_concise_1797365768235194500.json | 440 | 73913850ad2ea90b198f5b64627c341408f9079321a8ff069a814b0ac74d3513 |
-| attempts/F01C_EN_detailed_1797365769686708400.json | 443 | 6233c9dd8b63c0a5493d6934171a285099cfb3de8ee56065238495ec7f991e82 |
-| attempts/F01C_PT_concise_1797365766539542000.json | 439 | a6fff2dbece592e3adbb2f68eaab6e6eb8afdcc9cbd3d85120f118a66ec44a1e |
-| attempts/F01C_PT_detailed_1797365768007864000.json | 443 | d64c4c95c5395ade1b76a64864c9abeeb4baf3b11d1fbbca21f4f8af7f097452 |
-| attempts/F02_EN_concise_1797365740162004700.json | 433 | d10d1a5e049ff09e13328e63f90740dc482e7ada060fbd6e97950c65744b168f |
-| attempts/F02_EN_detailed_1797365740400145600.json | 435 | 25fa8a83725ed62b2d463f0d76903a474560c427e29c58daf96f4290d5ca157a |
-| attempts/F02_PT_concise_1797365739696981200.json | 433 | 2752916314579b0fd9f8ef988b9e41c1c1be6820bff97391fd30085b82561790 |
-| attempts/F02_PT_detailed_1797365739939120900.json | 436 | 09e5f8be318240953d20f9de9a433cd06814fc3ef6ee4ce01948618e6b9118be |
-| attempts/F03_EN_concise_1797365741006086700.json | 433 | d19031f0cc96b9f7df4c0d7df730b070ea376f4752cd65807c14b40032aa08d3 |
-| attempts/F03_EN_detailed_1797365741188172900.json | 436 | 2fcf653a82843b89ba151b15dfba0e3f5781137b4c02b9ea70dda477ce6795b4 |
-| attempts/F03_PT_concise_1797365740632235900.json | 433 | 5847727510f59b3f08ee4c87ecd15f2873f903463af791498e36019b45fbb672 |
-| attempts/F03_PT_detailed_1797365740811499000.json | 436 | ca2c1a0e4e918779379b32d5832dc9e72a99e7db7d2e74dc389c19e310779b2a |
-| attempts/F04_EN_concise_1797365742614709300.json | 433 | 2721d46424955239cfd095a7432b6396daa4ab33530e74069e566d529e52e56b |
-| attempts/F04_EN_detailed_1797365743202432700.json | 436 | 4b8c9551f4cb6789e19fe5054b791da998a040a71b3291a9ef30099e2f187b36 |
-| attempts/F04_PT_concise_1797365741377233300.json | 432 | 60db2f32772a8f020ee3520c9d0c872983b20f905aeb93f34df887c760e56266 |
-| attempts/F04_PT_detailed_1797365741958042900.json | 436 | 7923c81bef400f361b6779e8702ff8d7c26476dca8e647013360e8516b436a95 |
-| attempts/F05_EN_concise_1797365744216906000.json | 433 | 0e8c9076fc2cdf0613a8f9a882220735346cc4654015b86bedfd3c3d0272948b |
-| attempts/F05_EN_detailed_1797365744449038200.json | 435 | c80d80ec208db2ea8b830e5c7da901abe362281fd3dafc7bdeb79041ba4ba5fa |
-| attempts/F05_PT_concise_1797365743731034000.json | 433 | 51b2c22b754baaede63c193d1d85ae8b361f028232631a1190cce869da2ec7a2 |
-| attempts/F05_PT_detailed_1797365743971696200.json | 435 | d3331c3647a36855785d81dd2bf19b23f56fbe74a1ba37a08e167318d2d7336e |
-| attempts/F06_EN_concise_1797365747032345800.json | 433 | 3941f2a342b55abdf7abace3812dd9a33fc7465ff63c16bde738c277cef7a3f2 |
-| attempts/F06_EN_detailed_1797365747579650100.json | 436 | be5791a596e7be5551e63559fe2800ad5a525ab1945111ea1795736f0e9274de |
-| attempts/F06_PT_concise_1797365745916445200.json | 432 | 61b732e1212d44bae046e98d29baddde5f086435ba29dcf519bbc81bfb26d4c9 |
-| attempts/F06_PT_detailed_1797365746467255500.json | 435 | 032f6c3079ef6cec54b36875b2abe6aad03322710bf22e57b1e5bc0ef4b7138a |
-| attempts/F07_EN_concise_1797365749737757900.json | 433 | 240b053db04aed2b9caa36083de1b4c0748c3a573986cd4d5978646a5ef13c8a |
-| attempts/F07_EN_detailed_1797365749877335200.json | 436 | 774a16c7941e04e3aed3cbb51b237632362b9dd1e85a4000f9e331887d407fea |
-| attempts/F07_PT_concise_1797365748133177300.json | 433 | 3309988290a4e108c710ed396448745c7141c2389ef7995617524106f04939e7 |
-| attempts/F07_PT_detailed_1797365748281758500.json | 436 | 45b8b4db4282d6c232dc8c3d426f653e60fdbdc0475eec65146dbae073a263d5 |
-| attempts/F08_EN_concise_1797365752993866500.json | 432 | b3d820e74d3625cd36c291a2c1da1d33248a42109c6c2f6c02bffe5f0ad3af4a |
-| attempts/F08_EN_detailed_1797365753261523100.json | 436 | 299a939045e70bca49ac80dad10ab6be33c909a1c180dc1b17651965e15ce70b |
-| attempts/F08_PT_concise_1797365751284353100.json | 433 | 59ee414a661125d8fb29e68a6d3862ff79f77579b0181ba9a0ee37ae35802909 |
-| attempts/F08_PT_detailed_1797365751546955300.json | 435 | d66039219a5bf206212f8758c6e61606fd3e68b2b18f1c35df278f1e7e5a193a |
-| attempts/F09_EN_concise_1797365757559591800.json | 433 | 4e4ef292c69c42de2e4ad2bfcdf8a5ea5eb227a3935da5796b069a9772949f79 |
-| attempts/F09_EN_detailed_1797365758950804600.json | 433 | 1299929493dc4154770903a39fdf46344c0ad9e48b5710a56f6db8e22bcd4dd0 |
-| attempts/F09_PT_concise_1797365754758999800.json | 433 | b0264024d7d62131b8e245224bd9105565b52bc6d0cd1104cb6063c33a6ab104 |
-| attempts/F09_PT_detailed_1797365756160640600.json | 435 | 517a5a8836a3932109e2d0d91f1d71d6e458e63b3dd362f6b68718ee8afb819d |
-| attempts/F10_EN_concise_1797365760677759000.json | 433 | 39883607e03f3d6123824ca1f8c7306ee071144bb8f273238773deabc44a64b6 |
-| attempts/F10_EN_detailed_1797365761623848500.json | 436 | 49687ccd7de7664af3e97c2a389455f088abcd2dd46a06a8416e672c70a001ae |
-| attempts/F10_PT_concise_1797365760376650700.json | 432 | 641be893d15fc7428f42dd696d92ffbfbbc1e212848c33359c6712d973100099 |
-| attempts/F10_PT_detailed_1797365760532256400.json | 435 | e1369d591a459362235edc1f47cce60390b5c7f35ab3c91cf45659e10c235ff4 |
-| attempts/F11_EN_concise_1797365762313805200.json | 432 | 212de7fb16c0a51a9c52b39d781cbe5e45ba8ccfbc8930a1d02614d5405fa010 |
-| attempts/F11_EN_detailed_1797365762594451100.json | 436 | e8bcf5f9914f8f58e1c80526daaacb9fad6bea49c6d50ec214935343662da332 |
-| attempts/F11_PT_concise_1797365761763016900.json | 432 | bdc55d9a2b329c41337fbad68db47f3b45a756b9af93caee19e1bf30ba06b6be |
-| attempts/F11_PT_detailed_1797365762042647200.json | 435 | 6157254fafb27637e905a885a7b9f8d6044b95b409585cc24a5ba845a784d1e1 |
-| attempts/F12_EN_concise_1797365764713680900.json | 433 | 7438b87cea6e5fdaf4cf80eb7c0f76d1f2f47ffc135b0e8631bb50f4b44f28aa |
-| attempts/F12_EN_detailed_1797365766099792300.json | 436 | b08236a4c0f59009f7adae8f8061af4b445d649272549ab886213995e2209908 |
-| attempts/F12_PT_concise_1797365762863566100.json | 433 | c21faae81010c506ccc8fb059716663bbf4eee9778fbbd41fcf55773d36fdcea |
-| attempts/F12_PT_detailed_1797365764263116600.json | 436 | 6f41957a2a918028f884c3b07da3efdec45a79d84f823a54471ea820390deca7 |
-| console.log | 3227 | f772abc8b7091093f746f3d5ed127e023c4bfe25d47e5db8f2ae65b422a3c831 |
+| analysis/stats/in_total_tokens_language.csv | 345 | deefccbac20ead38e490475803e547bc2bfd785b698bd3f9b6c53cd7cf052289 |
+| analysis/stats/in_total_tokens_style.csv | 474 | f39fcef328624bf51fcaf227369b1a9f79eb22326b7915d663cf405698654cfa |
+| analysis/stats/passo01B_r2_CE_language.json | 701 | 4d718a157843352b46cdf890d827c92f1ed4663a0c508d52a915e3695903ffa5 |
+| analysis/stats/passo01B_r2_CE_language.md | 1066 | 14f0b9d27f0b0bf58d4c399ea3d27eaf7a086061968fd3b3b5ba78354c7f45da |
+| analysis/stats/passo01B_r2_CE_style.json | 947 | 9c3d6065860e62590d545689f813a08fe8b3bbb167135f220250926202c8e787 |
+| analysis/stats/passo01B_r2_CE_style.md | 1226 | 8d1b31cc46f5dca4230c632e97a5e4408f0e5a96b2f12b1ce1fd95f43efba0df |
+| analysis/stats/passo01B_r2_fatorial_CE.json | 3097 | dda059394feb7d2b975cd2ac88176b4019bb897712633bf4c52adad931ad527d |
+| analysis/stats/passo01B_r2_fatorial_CE.md | 3111 | f25809aca1931c179ca9a526d3ff85b7c0b53a956e81d358f0f9ebea267e6a70 |
+| analysis/stats/passo01B_r2_fatorial_total_tokens.json | 1431 | 8fdd2a20017b09be935f0722dcbb5acec477d2b910678a82deb8ad28ff768603 |
+| analysis/stats/passo01B_r2_fatorial_total_tokens.md | 2219 | a33b2d8bf9035e32c60a7c6abbdc0d92fa9be91feeb1f0a243a2901ffe2279b7 |
+| analysis/stats/passo01B_r2_total_tokens_language.json | 709 | 048ad5d2765a4e2633d0f1a76582c964c35f623cd0544385b8e05bff9a1773b7 |
+| analysis/stats/passo01B_r2_total_tokens_language.md | 1082 | 7370a114b239adff5166beada3b7aa2c12c693f3a6bc80d7dbd50d36c4c7876f |
+| analysis/stats/passo01B_r2_total_tokens_style.json | 962 | a66bc879e86b4105d5e26c27fb87b42ac53d50fe9b6f047e386fe13dbeee6db2 |
+| analysis/stats/passo01B_r2_total_tokens_style.md | 1245 | 6494ffc40bc3583fae40237b8cb9c5a9a202e7e596cfb1ccee15f740016bb0d9 |
+| attempts/DOE_F02_EN_concise_digits_1797367489037597100.json | 451 | 8bec1d014c300abbb90f3651a114978bb9154165cf20b0a776c244873a74512d |
+| attempts/DOE_F02_EN_concise_words_1797367489288061400.json | 448 | 173e6dee23272782322af83ebd1fed296f736dc699232d2fa7f98364e16bbedd |
+| attempts/DOE_F02_EN_detailed_digits_1797367489540006200.json | 454 | e4a17ea3c565fe95971bcb73b9cce45f0faf65ce1c06515dbdfae2029b22a6fa |
+| attempts/DOE_F02_EN_detailed_words_1797367489800116700.json | 451 | 2a50cfff2197f69f67973c7acb9d75462080ea11defc9272958a58611bf0cb11 |
+| attempts/DOE_F02_PT_concise_digits_1797367488029714500.json | 451 | bced537578b1cd9bc918fa454c2c3d340f2f3aa3ca5ca891c51eee1035fe2e79 |
+| attempts/DOE_F02_PT_concise_words_1797367488282044400.json | 448 | ed76f6d5240015995cbc5c9348cfd827ff62ebc16695eaeb6beceb0f26870a07 |
+| attempts/DOE_F02_PT_detailed_digits_1797367488530463600.json | 454 | 9b29d91605ea278ba291421fe9b6643b47835d2ce8d83440098a059742b645c3 |
+| attempts/DOE_F02_PT_detailed_words_1797367488786660900.json | 451 | f6f3e75063de42cad11f5ba4dfaa4c0c6a32b70d1424cf75042319e10625c4fc |
+| attempts/DOE_F03_EN_concise_digits_1797367490896409200.json | 451 | 31cd2176d6e1b9247c789a2ad3fe24ed6d443d2fdf5f3bb084dcf8dc32a36e33 |
+| attempts/DOE_F03_EN_concise_words_1797367491096069400.json | 448 | 22baaf18b45631ae5c1b2a66c8fe62909eeb1ba63426292d69fb3ad8c45ba0a9 |
+| attempts/DOE_F03_EN_detailed_digits_1797367491300820600.json | 454 | f224d417f4532f66343f3b78107e992c7ab68685fb146fc7e3ce335545416b18 |
+| attempts/DOE_F03_EN_detailed_words_1797367491505915200.json | 450 | b43e0ab9b5ef22d7a764e945c990db5b1e4111870a125fe3679b6f28a13deb38 |
+| attempts/DOE_F03_PT_concise_digits_1797367490057091600.json | 451 | 32477a7950138ac537ce7e3366bea0c5d7f10ed237d62f8c86a61db44c456427 |
+| attempts/DOE_F03_PT_concise_words_1797367490259336200.json | 448 | ebe13f967feaf92cdc37178fffe2026b0533c3f1265b797f02c81385c2f3edce |
+| attempts/DOE_F03_PT_detailed_digits_1797367490474044200.json | 454 | 20346d47360d4a6b7722107084fa99b0612aa7774daf31f0a3e53d30fa72a6c8 |
+| attempts/DOE_F03_PT_detailed_words_1797367490689842600.json | 451 | 724a6f9b3220f188e2a88537a6dff0f1c8067ca8211fe8ebb8c87e87a9db5f46 |
+| attempts/DOE_F07_EN_concise_digits_1797367495152133500.json | 451 | bd2dc984beeb1a53e0081dc356842dc278db0b61d1fea9838c088f47a3795119 |
+| attempts/DOE_F07_EN_concise_words_1797367495323933600.json | 448 | 96304463ef05ce8d73572ffc8317280b93ce5427beef8eb5686ee2a064d773c7 |
+| attempts/DOE_F07_EN_detailed_digits_1797367495472323700.json | 454 | dd6df9b3b0bd5929014b22b33ea36eb801e9253607103062ec841597f25622c4 |
+| attempts/DOE_F07_EN_detailed_words_1797367497007947500.json | 450 | 6898d60bba832bf52e0c0d89b6127e7fdf6055afa40cf05bc096329f19bb2b47 |
+| attempts/DOE_F07_PT_concise_digits_1797367491706042100.json | 451 | 3577257ad8ca469cec4272d0207c2f56518daaa20f94f0ead2deac89b380d17e |
+| attempts/DOE_F07_PT_concise_words_1797367491859366800.json | 447 | ba72f96dea1eeda5dd85c4c02f5cab73d7dda75ca178aa2be3f3526cbc0529b3 |
+| attempts/DOE_F07_PT_detailed_digits_1797367492038172200.json | 454 | 7e600ce298f306f6127d528686119c5bc312a73b360bcfcfcd9808dbc5ab6460 |
+| attempts/DOE_F07_PT_detailed_words_1797367493603077200.json | 451 | 0853117acb394ee0f3db82e828bcc53e5af4cb92b70fe04827e91fc20a98edb9 |
+| attempts/DOE_F08_EN_concise_digits_1797367502920525600.json | 451 | 8d6a4314587b1cf018b927214e327e837eed6507da51c1d90c61dc2937c3f9e8 |
+| attempts/DOE_F08_EN_concise_words_1797367503375906800.json | 447 | c64cc3e761c603a670ba9c422b0cd0e078a42d2bd4f63b05bcc949ba3ed9c865 |
+| attempts/DOE_F08_EN_detailed_digits_1797367503673817200.json | 453 | 96560ff6f3650d62f5737d85a836872d178059142da784d3156be7f08e91d5d2 |
+| attempts/DOE_F08_EN_detailed_words_1797367504037067500.json | 450 | 5a8df283e2f36402f3666a2f295ae2e45745a6842fc138b7cb7d2317efc91183 |
+| attempts/DOE_F08_PT_concise_digits_1797367498550882300.json | 451 | 3dfb69f0456b1695b1e394052e4c511b9f4dddbd52a6169811c57c0c96e1d00d |
+| attempts/DOE_F08_PT_concise_words_1797367499003728900.json | 447 | 2e620e62555e6c8f07639e2cde96bf39e42ff945d2ce0f0f0fef9b6b311bd294 |
+| attempts/DOE_F08_PT_detailed_digits_1797367499716938900.json | 454 | e47a0c658c436149299f58fd754622e5cc4c0e518c314429f4cce844e5664c45 |
+| attempts/DOE_F08_PT_detailed_words_1797367501313536400.json | 451 | 5ae6293fc59d7b28ab47027f5af324c36f637b66791a70157d6ac5067f51466b |
+| attempts/F01_EN_concise_1797367452265428100.json | 433 | eb3c81542811940107f9b507a5467aeb78c31c98880bcbb9edc4a65ff4ad4213 |
+| attempts/F01_EN_detailed_1797367453813447700.json | 436 | bf1e730099c22bd83d3a30ebe9c5b496a2addf0fb2005263cc5040a9f2725bf7 |
+| attempts/F01_PT_concise_1797367446909097600.json | 433 | f3f710ed4dd52839e1666a61f44fd269c64f464c7a505eb8d109e09da6a8696c |
+| attempts/F01_PT_detailed_1797367450614134500.json | 436 | 107fb0ce1332b6e440a6a55e143f83d9a5b8b699febafc6fa1fefb0c05b2fbe0 |
+| attempts/F01C_EN_concise_1797367486179088500.json | 440 | fdf20a8c9796c4fa1258dbe13c95080657846b54ab651be3a513191bbe4fa990 |
+| attempts/F01C_EN_detailed_1797367487770339100.json | 443 | 7d9b13162876f277e210fc4aa531d16203194ac7a524133b83421b77c20c1e96 |
+| attempts/F01C_PT_concise_1797367484358007100.json | 439 | 1d2756bc144854c019b15d6de9775e97dbb007688f3b112336ef5dae39142187 |
+| attempts/F01C_PT_detailed_1797367485922076600.json | 443 | c09a184795a0a764213bcd21cd377c63e84b57b6d498b0c81a1584fb9d68b8d8 |
+| attempts/F02_EN_concise_1797367455885258100.json | 433 | 0a85797f262bd4a87565cdd6a378c935b36d756bfb955769860781979c2d1088 |
+| attempts/F02_EN_detailed_1797367456140662800.json | 435 | cb3d41ea8833d8d24e751d4b3bf8e1b0d71417afcb195f580d45cfa65a543680 |
+| attempts/F02_PT_concise_1797367455390369300.json | 433 | 4c1802657ae36e0f382ed31f93ab2aa1db88558fe18671d73e8913962cf29c53 |
+| attempts/F02_PT_detailed_1797367455641861000.json | 436 | a4f4b01d26ccd0af4f5ff3cd02acb4479e1b001ba7679dc3b649c14bbd8abaf0 |
+| attempts/F03_EN_concise_1797367456795418600.json | 433 | 7c610380d639638c82dca849e056a2c9e05ed5c63561ba0d2423f63cd884777f |
+| attempts/F03_EN_detailed_1797367456992059800.json | 436 | 98b38b22548216949eb5413e6bf78559ee0b5d93a129a652b13387d6435fd515 |
+| attempts/F03_PT_concise_1797367456389197500.json | 433 | ee307703a559e815ba399dfe4c2e021776b3f1b606fe2b02d80629774444a908 |
+| attempts/F03_PT_detailed_1797367456591602300.json | 436 | bc02922360656d2f038a144972f08b2db6f4148ad480331b3ebc8d797636bca4 |
+| attempts/F04_EN_concise_1797367458458677000.json | 433 | a2aef9a7f86d074a61592c84e4fa8b16c4dd7b3045d5183ff22734a4de95300b |
+| attempts/F04_EN_detailed_1797367459082788500.json | 436 | 0b6389f24d8fe5c7888ec5ab0595109a058b373272780594a82c962406af665a |
+| attempts/F04_PT_concise_1797367457188199700.json | 432 | b2d20085494f47d4a8451c59c5ee56a79d0d51ce0f02686bd1990f14a6aba577 |
+| attempts/F04_PT_detailed_1797367457816439800.json | 436 | 89c0dbadb9f9a7dd34410c64f648d2cb1b126b115cf2b9fb1d7324f51b6d8073 |
+| attempts/F05_EN_concise_1797367460155983800.json | 433 | 9972baed4d9e327966c2292ec1e8e40302c559500026300289942f1d43004a24 |
+| attempts/F05_EN_detailed_1797367460398578000.json | 435 | f0653f3fabd2755f108cf7ac4824cfa7f03d41d913dfc91d2078a533d63c0170 |
+| attempts/F05_PT_concise_1797367459656251900.json | 433 | 4aa3e5adf9513cd88d4a402355f69d5d437b523f158f866a0c87c12a0c0464a8 |
+| attempts/F05_PT_detailed_1797367459901806800.json | 435 | 8a4dbc2ed6bcb527be331a2a3ec50a0d58cafa1bce00c0f98104278ef035f936 |
+| attempts/F06_EN_concise_1797367463150570400.json | 433 | 342f360c4eefc8e24c2c68e7b21078895e570ed8e26db46b7aa67208c9b78d9a |
+| attempts/F06_EN_detailed_1797367463752131800.json | 436 | 8fc20740582d98969ff58d7d72b90b0265102cc6de8cdb8dec437b3fc00f7bbc |
+| attempts/F06_PT_concise_1797367461955888600.json | 432 | e0976e0ad8b69865fe3f8af1775fd14881c452f3ccc2c5834557752ec51dacf1 |
+| attempts/F06_PT_detailed_1797367462539985600.json | 435 | 0fee09a6f2945421f019ee2f3b01435eaebb4cb75cc64d1c93c9348c53b8cd5b |
+| attempts/F07_EN_concise_1797367466030625500.json | 433 | 61fdc44c6e96a1e0671ffe37dca9d03591f7ba69cbcae1c21a5b5a9c7e4b9605 |
+| attempts/F07_EN_detailed_1797367466179033500.json | 436 | 521920d20f5e646c9c67fd8a69770a0c95ac198c7e5df841e067bc2d4a76f646 |
+| attempts/F07_PT_concise_1797367464333704400.json | 433 | b337083c78a3a51b27cae63f29c2ee92a8ffbd9760f93d058592685b74940c68 |
+| attempts/F07_PT_detailed_1797367464487906900.json | 436 | 2fdf5ac1916f72e0e61d5cb761c7e7d3baaff66ef453b8ce8280e8c9436f1020 |
+| attempts/F08_EN_concise_1797367469593950600.json | 432 | f5293f1d9b718506e4ca6c7ce290ece050eec6506328d2dccd5bfd49ea8877a3 |
+| attempts/F08_EN_detailed_1797367469882844200.json | 436 | ed1a70845fb4fcc252f4ba9961ccf7e2eb8a11bf8754b5b1246f248cf420a1af |
+| attempts/F08_PT_concise_1797367467714365300.json | 433 | d8a4e86d049b8e1061c2523eb6f57cdea7d53eda358dc8f23fa5779758daefb4 |
+| attempts/F08_PT_detailed_1797367468013209800.json | 435 | fc3187d41f25810caa14a47fb6016c01c929488cc853968b7b4ceb27b34c74e4 |
+| attempts/F09_EN_concise_1797367474551613300.json | 433 | 7437bfdd443452ce5d7508ba8b87359e3bcbb5e650507e9ce736356f1247b16e |
+| attempts/F09_EN_detailed_1797367476101691500.json | 433 | 2118d923c5cb858f041bef014ed735a08198899d947e7318abd4822dd5bc5e8f |
+| attempts/F09_PT_concise_1797367471476567000.json | 433 | b96e7262be6168ee2637dacd3043f11eafaadd90d3c582e1ab8f0248d5cb55e6 |
+| attempts/F09_PT_detailed_1797367473010916600.json | 435 | 9fa30ca383a40abe28859f48117997d789e0bb5e0db59af73d971af904375414 |
+| attempts/F10_EN_concise_1797367477964958200.json | 433 | 5f19d487a9feebf2f2b9496fad75bc8f100bd76b038b2af97ac666508e40c401 |
+| attempts/F10_EN_detailed_1797367478982861900.json | 436 | 64ecd4bb7cb97e96e907b434bad27b5d74efee8d25054f7df864abda09667219 |
+| attempts/F10_PT_concise_1797367477654408900.json | 432 | 7da3a49fa60116e515417d25945a33b30a4c54a0333ae522c799e645fb263b13 |
+| attempts/F10_PT_detailed_1797367477810414900.json | 435 | cb5c9dd4917ba81e6c8aa61926453eb82877def45472a1c0581da84d99bf6dd6 |
+| attempts/F11_EN_concise_1797367479732096900.json | 432 | bef845b40fa91e4f00e5daa3ed0eb9ab664e4bac0b0d9f1b45e86f121d5756ee |
+| attempts/F11_EN_detailed_1797367480023596400.json | 436 | b56a775e7d431c94be8103dca563d15f2ae929ff6acbc45c979c52ddf0acfeaf |
+| attempts/F11_PT_concise_1797367479137433900.json | 432 | 9d498903557b88bf5fbad95f579597aa1b543ec177c2e9fe49d99209e3943817 |
+| attempts/F11_PT_detailed_1797367479433872400.json | 435 | 59a03f7233b74c6f9476c40f3e0ce232cbca641e66ca7ae439de2f76fd381257 |
+| attempts/F12_EN_concise_1797367482365546800.json | 433 | 08e1080dbda4a6134bb09cce2dd90f2c48fde25e7245d017d116fecc89cb7897 |
+| attempts/F12_EN_detailed_1797367483874591100.json | 436 | 959470cf9cb6a2e0e529c22d85ffee64ff65c8e8a5685d1371ebe13432e615bd |
+| attempts/F12_PT_concise_1797367480316044800.json | 433 | c11a5be9951b9185e81e575d3c29dabf52e66ba64499930e029036ea9b770e93 |
+| attempts/F12_PT_detailed_1797367481860591000.json | 436 | cc201824d3a39d9b2de8b24e66cf673700e49f8d3a818a09dc137dd044fc744d |
+| console.log | 3236 | 1266b36bb0754693631b7c237fc8c50984e665620104d31de6d0575ffae94a05 |
 | figures/C01_reconciliation.png | 34177 | 12abc22ca99c81df5972ace42f4f0f19a224d107df53ff9789b94f10d039eaaa |
 | figures/C01_reconciliation.svg | 28894 | 9525ad6b27473a3d131999b0d7cf3faf3d1dfc0f978173a3ed065202fd21172a |
 | figures/E01_factorial_effects.png | 53350 | a6132d75b521ee34e3e62d64e2ad602bb2b3a07d32071be543ffc30ee1d37251 |
@@ -1956,94 +2082,94 @@ Decisões tomadas sem orientação explícita do avaliador; todas revisáveis.
 | permutations.csv | 6979 | cd0ffd5666858a3383b227736c638c85485ab31a15872741ee6f84e58dfe8f51 |
 | plan.json | 29388 | c8d8c1babf8a861fa02823adf9902c3eadc9e2f030a996d723004dfcffb151a9 |
 | profile.json | 4629 | 09de910ec23cc5f99aedb3f8e3b7273a6a8c1f505a8c11ef5bcdac795ffa67b7 |
-| protocol_ENVIRONMENT.json | 3913 | a8a50c6fae57e5bb585e8f233cf076771e39529a0490d0b6d601a51ef872e872 |
-| protocol_FROZEN_01B.json | 4092 | 8e3bd63a897e432e7e3ef60f60018ccea37b6ae1f1bc3e306212364a7a4a55c1 |
-| raw/DOE_F02_EN_concise_digits.json | 7593 | ae50fbeb601b5b970db91c6db6e1c254f0000d6d2dd62af4af6b8463303d55bb |
-| raw/DOE_F02_EN_concise_words.json | 7544 | 9650b65a8e8de417be45f846b945c99fc22e05024118a02b4558779743008a13 |
-| raw/DOE_F02_EN_detailed_digits.json | 7949 | be3ee42a7e0c7f5feffd5308c4328614b5610bb107aa931aa4ae479016471da3 |
-| raw/DOE_F02_EN_detailed_words.json | 7918 | a95c1dfee993c384df168bc7340dc83d79486dd8ae2c665035dc53df34830a6f |
-| raw/DOE_F02_PT_concise_digits.json | 7797 | 33f7b1890616483480e8e1131dd8985d7357be3c5c7f4199fcfc9a604ec68ec3 |
-| raw/DOE_F02_PT_concise_words.json | 7799 | 50e3b445389ad5a6b39237e406fdd80145989af5c44241d9c8cb445e7ba5f4de |
-| raw/DOE_F02_PT_detailed_digits.json | 8306 | 3a4f0e58ed65ff32505af1480cd27954d74cb806b7b7e7a92a222387dd7d5947 |
-| raw/DOE_F02_PT_detailed_words.json | 8261 | 85643115b14d5efb4e42ca4fe9c28b0fa2bb282a2fee0dfb0e24ad53a9c9f73f |
-| raw/DOE_F03_EN_concise_digits.json | 6260 | 44d2c47d6429c2d3c960ebfdf919099d2b0889dd6adb5984bce465bd33012b5c |
-| raw/DOE_F03_EN_concise_words.json | 6171 | ea3eed536be20e3ad4b56db0ec087fd23d34f83bca8856c3b71bd9661d01976d |
-| raw/DOE_F03_EN_detailed_digits.json | 6626 | 1e38dc0648fc15fd903bf91cbf7dac41609d8a7d8f2062bc593d7a7571ffc7e7 |
-| raw/DOE_F03_EN_detailed_words.json | 6549 | 2d3cd4e0b11b6602fdab3c0b10d4bf274270eac1d2cb2187717516208f1be29f |
-| raw/DOE_F03_PT_concise_digits.json | 6479 | a00fb3dbe0fa7a38898c2ad87ed6987b3c0ecc79da6a7437dec2bb88bc89cf8d |
-| raw/DOE_F03_PT_concise_words.json | 6474 | fe367318c839bf00d4b163d7512ba5f349b305aa1613932eff1166a9dc139280 |
-| raw/DOE_F03_PT_detailed_digits.json | 6886 | 2a43295d1600a796288357a39a203566373a4a637715a69f7353cea50201620d |
-| raw/DOE_F03_PT_detailed_words.json | 6873 | dc01cf6211090fb8d04eedad98cc895d410fe66a45d62f9950a642ad3ae99787 |
-| raw/DOE_F07_EN_concise_digits.json | 5022 | 596248716e75a3204b9562bb376db7812b02b1dfabde9bc1d15db3f5c30f976d |
-| raw/DOE_F07_EN_concise_words.json | 4969 | 3be77b53a03b5ba9ae9a6b0d5fda97ca8d6b056b1fba5b1c42b0171b1f40490b |
-| raw/DOE_F07_EN_detailed_digits.json | 21357 | d1d8a289d66597153adf39da153bd748accf3bed2783278c9f51411a202338a4 |
-| raw/DOE_F07_EN_detailed_words.json | 21304 | 935992888acfb6a06c0cf7d961d5d6b6370c631d959f78e85d97b1facb80582d |
-| raw/DOE_F07_PT_concise_digits.json | 5114 | dea4934e2270a2ba08b4d6a490adb3a530f4a3fb776ab92570460dedd2d3a7d0 |
-| raw/DOE_F07_PT_concise_words.json | 5436 | a542cd7fd4f5d80c3edbbff59f05757cddd9cf75a4c07d783538ef8e1a126de2 |
-| raw/DOE_F07_PT_detailed_digits.json | 21690 | ab554acaa5151996e2380015270850049bca452f5015e4e38804811a250ae8c4 |
-| raw/DOE_F07_PT_detailed_words.json | 21618 | 0c98a7f2cd39c53fc7d049169c06e7fe536dac3da4a5c07a9e9b987b55fdfbaa |
-| raw/DOE_F08_EN_concise_digits.json | 10153 | a00af7c2c8c0b3309706e66759f9be26e729d27bc11118186aca0f797a9fae18 |
-| raw/DOE_F08_EN_concise_words.json | 8412 | 1f5c99f7566f1664e3124f9ea63655298ad47add55f8199536f53f4a3f00b40c |
-| raw/DOE_F08_EN_detailed_digits.json | 9321 | 03343757acbeaaddfdfb912dc74c0dbd8062bc5d82ec22288b4b899fd5f0a9d7 |
-| raw/DOE_F08_EN_detailed_words.json | 23705 | 2e1f10e4500f77092ae6fe205e998c0cd3beaf577c72ab1845129dadbc22a455 |
-| raw/DOE_F08_PT_concise_digits.json | 10322 | 0aaf0efea28e90da370824d796a3c16b23a42a05b5a64cd33a574d5447b2f680 |
-| raw/DOE_F08_PT_concise_words.json | 13401 | e11702fb010a6384b2aec48fad88cf1a3ab9a0dd5ee04e7af64e871c70acb185 |
-| raw/DOE_F08_PT_detailed_digits.json | 24034 | da25a935826908cbde076000848776126669545097215d0ee6091bcfd045f085 |
-| raw/DOE_F08_PT_detailed_words.json | 24029 | 773e05dd8d483d6ff8403ff0e815ee7ccecfee95852fc0a28e9e26f80c06b62d |
-| raw/F01_EN_concise.json | 22692 | a9fd3c168b0893764a200f888e3b9cada41e311c0f43ddb6966e3586b0246d36 |
-| raw/F01_EN_detailed.json | 23302 | cbca41383fb17a4bec44d324a9fcfa223e5da543f3103099afb72403d94b33e7 |
-| raw/F01_PT_concise.json | 22882 | 34dee66bcce167f64fff1528a166e283943a129e4c749aadcded5790f15784e3 |
-| raw/F01_PT_detailed.json | 23519 | 009f9668f53fc8c8a3dc059f1c0cde60c733025bbac37b86ee144dab28fc73e2 |
-| raw/F01C_EN_concise.json | 22948 | 3203ccfed16945c7e8658880a912e493ca80d893d295d9257d282ca2ab8baf41 |
-| raw/F01C_EN_detailed.json | 7892 | 5168c293f4aabb66360e58fd432777a0f411b83fd0a95c2197afee275a18dc6a |
-| raw/F01C_PT_concise.json | 23146 | 1c660448ca2ae609b6a09b74619ec646f3407934e6628961ec941538e33ada64 |
-| raw/F01C_PT_detailed.json | 8262 | d2b4f6cc9f1de1b59f939cd042630d1978af5166a2368a68eaa0229fa89737f2 |
-| raw/F02_EN_concise.json | 7365 | 3fa1a5deeaec68909ed2c5d1856365abe526c9296703a1d815be7419cfedf016 |
-| raw/F02_EN_detailed.json | 7626 | a9b33b64a5f8f8eb12f4d4ae5c195a2dccecb6e5653feab15cc03703b9b25672 |
-| raw/F02_PT_concise.json | 7517 | b77cae9bb70c682dec648c2d06e0aeb82c7dbd01b9030599727c47b6b4a79054 |
-| raw/F02_PT_detailed.json | 7968 | 70a0c4a8aa9a5ae65fa08bfec5a06e54badbc0a167b1f15cd7a65e03a5668562 |
-| raw/F03_EN_concise.json | 6129 | e0eb0b6c59b78e5d83395c54987e2975877ddf6a900ca8752c5760d9722b8fef |
-| raw/F03_EN_detailed.json | 6371 | b3a963b141c4fb0932218a58364b13ddf5598b4300c79df1625779d6dfa98688 |
-| raw/F03_PT_concise.json | 6292 | 19a84d540134bdf26fef9d0a904a533d87e5f0f89e13b97b235a8066d68bd328 |
-| raw/F03_PT_detailed.json | 6666 | fbb11b24e6d11b437d76163691c418094032bad11b4ac7dcafd536c5a128da3f |
-| raw/F04_EN_concise.json | 13850 | dad5dea989afc1f31bb41b7a735588c051c3cf87d7620cfdd5f46528a284a21f |
-| raw/F04_EN_detailed.json | 13462 | 6a4a1afc5fff7af75596fdfaba185e9949969e01a1ca8b61d1c9935782320166 |
-| raw/F04_PT_concise.json | 14013 | f77902b338d12aeb46f8ba9eda9c223f00b41315084e0a0a7454032df28405a8 |
-| raw/F04_PT_detailed.json | 14377 | 61e183dbcd144e54909ee83e2068449f5157536b8e6fdae9f2fd85d7c6dc90a1 |
-| raw/F05_EN_concise.json | 7165 | 6bc63d470be41ab0369cd615a1b630bb5b368af447279207dd288b61dac92641 |
-| raw/F05_EN_detailed.json | 23042 | 7e7f9b7fce49ed8995ef91df47fe0a13f7425c8e5c8b2e5ac33aedb38cdb2837 |
-| raw/F05_PT_concise.json | 7242 | 5542ac0a82e64a35d493b23fbdafefba1f74a2930ba581b896635d64bb92da05 |
-| raw/F05_PT_detailed.json | 7722 | d923ceafab193fa2b988a30682031a3e8f4bb9459d652580581e194fd3951296 |
-| raw/F06_EN_concise.json | 12280 | be933e6755be7571dda333df6358c4b3ecb239441ad0035cae9c2f68f49d5448 |
-| raw/F06_EN_detailed.json | 12540 | d98f0a000290133a62f9595ad0a0f389800098b537bec37efd03677c8b7bd30d |
-| raw/F06_PT_concise.json | 12283 | 03fb6ee44b501fbaf696dfd5c080658c33595bd4ee599f1d12449efb82042efd |
-| raw/F06_PT_detailed.json | 12831 | 01ca1353a134958fc34440aef90583d86d0e89dd94a7a000316e874f070bb047 |
-| raw/F07_EN_concise.json | 4983 | f72b8b1fbf8c29eb809570bc03b593d707e50d0d62dd28c795d9eb06229534d9 |
-| raw/F07_EN_detailed.json | 21442 | 7e61ea41e7043d74708ea12f79a8e17a05c02f3a2f0496b55e89c4f5585f9d21 |
-| raw/F07_PT_concise.json | 5096 | 7f9f0acb3f0844d7da89f215b69b4e651399650782ed2048c948844b8bcf074c |
-| raw/F07_PT_detailed.json | 21631 | e124bb6069c41564fac34783082950241986b661cd403334a3bd50ef6b963fec |
-| raw/F08_EN_concise.json | 8428 | ec723ada4240aa3262703314ac26361b97090e9f3c2752f499eefaa5c863dbf9 |
-| raw/F08_EN_detailed.json | 23688 | 2ea0aac1f13567caab042b652c988ffe1d2308182c21eef81be4696ff5cd8a35 |
-| raw/F08_PT_concise.json | 8619 | c9da056bb79c0b54b56d57836bd6813986b3b97ee808f76b9ddaf1d64144cc83 |
-| raw/F08_PT_detailed.json | 23953 | ff86921dc353180e57460b5ace83f6782a044dcfa0b3dae4c049b8937f8f2981 |
-| raw/F09_EN_concise.json | 21145 | eaf03049bc9755292f27143b59c39cffd84f1fdee1eba58a50ce8050465a8838 |
-| raw/F09_EN_detailed.json | 21453 | 41000c93f0cfbcc267dc2e22cffc669660b8689093b6e36eba2b6bfa423875c1 |
-| raw/F09_PT_concise.json | 21193 | 3532e7dd309ca2a5fb7e208843575baa3fd7287e1d1989c9cf20fe79128bbfd6 |
-| raw/F09_PT_detailed.json | 21828 | 2fd1300b6f392038a336aab354cfd435bb48cde57e261ef2c5fec0d3f48a9cf7 |
-| raw/F10_EN_concise.json | 14942 | f709e8dacce89927731ff4097b3cf543565ccebb78bccb9c56afe0c0c9ae0183 |
-| raw/F10_EN_detailed.json | 5053 | 36b631c4ffc236b840059787e51f0dc1ed825e216e3a9e0b0fd14c0a500f51bf |
-| raw/F10_PT_concise.json | 4900 | 267fd9c21e7b1b1183b6337e3b830ee400b6e460cc9b50d7d887732cca7953de |
-| raw/F10_PT_detailed.json | 5338 | d84a3134928bdf11b29a10978d0d7a5ec2ceab3720569296c22cfa3ab1c28837 |
-| raw/F11_EN_concise.json | 8345 | 124a5e71a02b5f6472b9c0a73536f7b4170cb1097f2f1acd9e8392754fbcee62 |
-| raw/F11_EN_detailed.json | 8569 | 79e3643534e3391def1ced831986fab46ae2bbe357dde5c37dcded6d7899d7b8 |
-| raw/F11_PT_concise.json | 8483 | c7937e0e55aa696133079c89c28b11940cad23ea176f3955c292785ba3472b18 |
-| raw/F11_PT_detailed.json | 8966 | e6553760e6bbf244f0749e49b1da32b3b4fb0784300598be163abc3239a9e8fc |
-| raw/F12_EN_concise.json | 21094 | 6715e82e3ee9f24ad752adad48eede3025b6353064b1393382515054cba2aae1 |
-| raw/F12_EN_detailed.json | 8957 | 73f5ca8cf514595a39c1e6610b5c6b4da5d98f13f58bdce58e6dee482507e244 |
-| raw/F12_PT_concise.json | 21178 | 4ea0965df1e1369f382edca77f5a57f1178d942d6fd5f204bab60300ac7409e1 |
-| raw/F12_PT_detailed.json | 9208 | 0244a3e83259e4cefacfba5100d6b9b7124ba4b1b2e76e0111fdf15d0138a602 |
+| protocol_ENVIRONMENT.json | 3913 | 06d8898911437fe141dce9176a4e7365149578ca4d05fd1d11099c454eb60c06 |
+| protocol_FROZEN_01B.json | 4254 | 00ca0f04c41db4aa4ab71d8b6854ebecc1fda4bc727e769aa53b9613ebdc199a |
+| raw/DOE_F02_EN_concise_digits.json | 7850 | 17aa667d07a7c8d7db5e13d0af269c3949d363856a1209b3efca38b94dfd47a7 |
+| raw/DOE_F02_EN_concise_words.json | 7797 | 404147c67070dda0034818703fd05aae613de501ed48c25e41c7ceb6e268c658 |
+| raw/DOE_F02_EN_detailed_digits.json | 8206 | 967004a7c33c55e00b0c6ef41b8137597b3b8f450ea508601888f0a804f52c38 |
+| raw/DOE_F02_EN_detailed_words.json | 8173 | fe893fe69db8929610bc22a806a95a9fdf2ad41954bf94c59f5d59ba39f4ec11 |
+| raw/DOE_F02_PT_concise_digits.json | 8053 | 269bfe8a06773a032c6786eea4690e5884ca74e3bb40d1f9b27bde79193f71bb |
+| raw/DOE_F02_PT_concise_words.json | 8055 | f1bc88049de4365f4d4422781dc44240f81055eea64715757d41fe380ed73a5c |
+| raw/DOE_F02_PT_detailed_digits.json | 8563 | 10a1e5eb3921ecd83afad2f0f0f3734295f487d7990be25775e57d95720a5635 |
+| raw/DOE_F02_PT_detailed_words.json | 8516 | 4d130b5f4353e0f13ff65301d0dadd99ba6f200efcb1ea25c6144ba1b368af60 |
+| raw/DOE_F03_EN_concise_digits.json | 6518 | 41977672e10b08089de311092fb9f35f884e813048b37f828db369a2b301d38b |
+| raw/DOE_F03_EN_concise_words.json | 6428 | df0eb0333a3d25847e46101f09d4b59b76fbb65861a9a13877ea9e35f8102dc9 |
+| raw/DOE_F03_EN_detailed_digits.json | 6884 | 59c2990df332d7edccff79e9c35c50d3c1e23de425f99a3ced29d003ae45720e |
+| raw/DOE_F03_EN_detailed_words.json | 6804 | 0d736926e7868116b8ca55cda5a86bc5fa6bc3ef8bdf735f6a5b8626280919c2 |
+| raw/DOE_F03_PT_concise_digits.json | 6734 | 7912b8da972caeacf672e156cff37b2416f1b7ea0e515aa194a6726780cfed41 |
+| raw/DOE_F03_PT_concise_words.json | 6728 | 10bb83a07fdf4cfaac6f2272e2bde466661679b522dee2d1f628b9721a520cd0 |
+| raw/DOE_F03_PT_detailed_digits.json | 7142 | 12e9f930b43158f64771c8492b40509d1c3d1b02f780232ccf3764b706d45cc6 |
+| raw/DOE_F03_PT_detailed_words.json | 7128 | 1b05efbd11d01b71f70ca0ce596de61ac105073cf91ba5416bffe9097e069c6d |
+| raw/DOE_F07_EN_concise_digits.json | 5226 | 9ccf9c70b6cfaead937d45840892367599805eb97382a44735b0ff30551c1e3a |
+| raw/DOE_F07_EN_concise_words.json | 5178 | fbac30d6e630e1bc2714f5ccf4c2f73b069ab6aa4004731698621d61685be142 |
+| raw/DOE_F07_EN_detailed_digits.json | 21562 | 13b2d73b31a02e6c7e279c2c4c7874063169e4967aa287d2bb613d47fd48de20 |
+| raw/DOE_F07_EN_detailed_words.json | 21511 | b94a7e3847b38e762188372eef9f17b37a8fd4a7fa304101a7b914c578cc0db0 |
+| raw/DOE_F07_PT_concise_digits.json | 5321 | 4460edb323a57fd7253db305f2bb82b8815683940f80493f1aa307af03bfb434 |
+| raw/DOE_F07_PT_concise_words.json | 5642 | 09745bdb247bde368d59d727c835b5c9efaa150bd39076aa72774b5b621bdf83 |
+| raw/DOE_F07_PT_detailed_digits.json | 21895 | 537355a22aa57276aa7d50712620180cfefc6be6692041157897e97f5d18974f |
+| raw/DOE_F07_PT_detailed_words.json | 21820 | 64c0857cce9b4d099f80ad651aa50ab8f74ef5c59c063a0723c176a4b1dc7d76 |
+| raw/DOE_F08_EN_concise_digits.json | 10403 | 0cf12ffa5eefe132b5d03a11580ae7931034f5945ded90894130ff50a5654f98 |
+| raw/DOE_F08_EN_concise_words.json | 8661 | 048a7d51a5d5deaf6416dd7c9ff0d2bbbf39f542e22a21b1541423c39adb0f83 |
+| raw/DOE_F08_EN_detailed_digits.json | 9571 | 237dcd83cd2910b012d11109eb60aca0c5f5949053e0fe86f5ee8f05aa393f3e |
+| raw/DOE_F08_EN_detailed_words.json | 23953 | 3295abc9962a78a285b6aca5c046f8436983ad5afddfb2ec50d84dc32bf66391 |
+| raw/DOE_F08_PT_concise_digits.json | 10570 | 8456dd2246f792c906a49e25102ee073eb61868f6b80a4e1750ee330fd5cd957 |
+| raw/DOE_F08_PT_concise_words.json | 13649 | 8d81c699c8557f50afb7ad79fd239ad2cb4af83c9e8f1174767cfdc42cd88bf8 |
+| raw/DOE_F08_PT_detailed_digits.json | 24281 | a79432e43a4047d739944d87b7fdffc7d4a571675527ec6acb5e346838daf6f6 |
+| raw/DOE_F08_PT_detailed_words.json | 24276 | bf82798b87dcaf51b4c115b6963066b7efa0c3aec6ce05cdddedeba0a647b70a |
+| raw/F01_EN_concise.json | 22945 | 3bcbe9c8a4f0c8de235071b58ee37b4842af13cd6e79f1750bd36ef00f78bc9d |
+| raw/F01_EN_detailed.json | 23555 | 19b4ca059f62a3ffa96a9a14183c60383810859a29c74fab0b8e958ae86c80e2 |
+| raw/F01_PT_concise.json | 23134 | fe3ddf622ceb438e23d1cf59dfb0668dfc90d0ddcd5bab1a09205ccc647452a3 |
+| raw/F01_PT_detailed.json | 23771 | 1d0fc05e07393f21d389e9b4a53c49bd8bbafa1762536804de05e7996201300e |
+| raw/F01C_EN_concise.json | 23201 | 9e03e58831f5292840dfc97a38cc4d5507cfbcd52b5a2d5a5b61f12ad2f81503 |
+| raw/F01C_EN_detailed.json | 8147 | cd5f8aa6d77fec563191b17d5adc58a18db135ab1fdb304c96ce2e803bfbd86b |
+| raw/F01C_PT_concise.json | 23397 | c3acea6e5cd5eb15cf8e5a082f819dcb5d9ab8c28241bbdcefd06db6163152fb |
+| raw/F01C_PT_detailed.json | 8514 | ef5606934793e7909440922ad53bc235a932e40a7f6c0a6c9dccbb775b869e28 |
+| raw/F02_EN_concise.json | 7620 | 45e1b69dd2ae9d8cb537386c1f0a9e76119b64af85f7981bc27e063612a8097a |
+| raw/F02_EN_detailed.json | 7881 | e97d87eb63e000ca345f5e272b20d085c2092d604ddbf11f47b9cc32f6cc93da |
+| raw/F02_PT_concise.json | 7772 | ec1711bc40ff9f6f8d701e51ccdb09bee51a109870fb6e95c8df6150160f246c |
+| raw/F02_PT_detailed.json | 8225 | 1e50e1423dfe2458a059f5294bc321da7775ba38aff86b91c4ec9d46409d5776 |
+| raw/F03_EN_concise.json | 6386 | e8b796c73394d1911d1b7e26aba8a1c3170cef1b33c1e4c8ef0c47f2fd56c23a |
+| raw/F03_EN_detailed.json | 6628 | e044b3aa6810206b57e5327414f3fb3f1f26582947b32407a6aefaf21aaa9bf3 |
+| raw/F03_PT_concise.json | 6549 | b1677f808c03547fc994760a03be49329bf4925dbcb002c3100bddf795bcedfa |
+| raw/F03_PT_detailed.json | 6922 | 7eb46303f0b595cb5f5ca40942e50a51478f5dec6ae69a19c3020b8fdfd2f3a1 |
+| raw/F04_EN_concise.json | 14101 | 8627e39ac058404debb2a2c024d12c482cbcbc602f6f1816e1bad2c29ee7c252 |
+| raw/F04_EN_detailed.json | 13712 | 1fd9c939544a21d7bdbc0e113d5f55370a19601b53ddab0de26b28d40e22e5b3 |
+| raw/F04_PT_concise.json | 14262 | 89d85e6b07669f041ac1ddee8c19d2a8b870e9ac3c33519002e19c51f0a6c3d7 |
+| raw/F04_PT_detailed.json | 14627 | 5df6a165caeda35849e15df275449f34ae8ad464c91371e8634a6b7da522cd71 |
+| raw/F05_EN_concise.json | 7418 | f0d4bc53d9c78832b46a56989ee2b3436280f6897501be0182437859aa16d8f1 |
+| raw/F05_EN_detailed.json | 23299 | a8d3f2863d816e28d689bf84c73bf189c6efba4a4dfa51c495b5d05b986d8cc8 |
+| raw/F05_PT_concise.json | 7496 | 4b30aeab161a63044609629b3d0c87e40c9fc020c9bf7cce52f58b563bdcaa9f |
+| raw/F05_PT_detailed.json | 7978 | 0fe79ab078b3cf1685f2da61861e3cfb11f46ebfbc2485dc0a2501e3ca28a667 |
+| raw/F06_EN_concise.json | 12529 | edd64676a6e6ab9a578cd4df6ab4aa36cb6842a765799d73360c509d7fc62a1a |
+| raw/F06_EN_detailed.json | 12790 | 208e33449e9dc782dbd86c1df6867d05de90fc7cd1ccf1d965899fb3af754274 |
+| raw/F06_PT_concise.json | 12530 | e48b51d388f0cea086bce2b284c4d3f264ac326d6f426f73cc524a858fb726de |
+| raw/F06_PT_detailed.json | 13081 | ea91321089d44b196462111ccd7e8e56489b083ac4aac1b72d4f559c6edc3c4f |
+| raw/F07_EN_concise.json | 5187 | 5eddc811bac5a5b7b26a19d3f96c12760d9a2dfe6b10c1f923e04b63e2987c47 |
+| raw/F07_EN_detailed.json | 21647 | 751008cb705c4a0d566423d79b3059782c431ef99e81f37f758ecaafad9c87e4 |
+| raw/F07_PT_concise.json | 5303 | 8c2adaea1e43b6faab04df126fc34a99c099e6a21766fd4497c145a113c0cf95 |
+| raw/F07_PT_detailed.json | 21837 | 93ea221936c16d64f1730ff596dc7a9e6d6cd0dd76723bfec89f2e5e422f9e2d |
+| raw/F08_EN_concise.json | 8674 | 9caba55f3815133e5451f57c1ea15af4418c01d71822cbe239d6a1e1c08a3a85 |
+| raw/F08_EN_detailed.json | 23939 | 1ad467250125982348d317406029ace6032cd0d3a8e47d5709a3e9eae05688f8 |
+| raw/F08_PT_concise.json | 8867 | caa12b8823e2929903403cec5061d303ae57f3e546b215a7b0e300abc5456d2b |
+| raw/F08_PT_detailed.json | 24198 | fa301b4b0bbc5ce5dcbb5e634bce1963cb3d2aae4352cc17a6f43c59f71a6d4f |
+| raw/F09_EN_concise.json | 21351 | 76679e81f318b928e5d60a1cdecc2af6a143d4d92a58500a07a9ad25cd37ff35 |
+| raw/F09_EN_detailed.json | 21659 | ff1f37848369db01c144269dee198bb890a8f08a1a37930c24c8c59da142ad11 |
+| raw/F09_PT_concise.json | 21401 | cd5b3d940b2e88cba7368259e4c48dd9e00ade9dc7bc89c627ad104c2a49dc4d |
+| raw/F09_PT_detailed.json | 22034 | 2a499437e1ffed8e0bfd598dd376509c0f4f7565c55c494e9d80e948f2a9dab0 |
+| raw/F10_EN_concise.json | 15147 | ac6905a87c232c61d984b4fd5bea657de52442b42acb6386bb71240db25baf5a |
+| raw/F10_EN_detailed.json | 5262 | c89470f889e57add36ac0e30d4d691e93799765d5bf0c092442c7b784e8e16bc |
+| raw/F10_PT_concise.json | 5107 | 858b18e62d84358950ba9bd76353f0cdf186d71e585ea62a5d3f509f02be2d41 |
+| raw/F10_PT_detailed.json | 5545 | 27935c2925258fd29473f0a34bc3fdb634167d3ea955645096cae16e960e785c |
+| raw/F11_EN_concise.json | 8597 | a0f150b4aa8b09f94a4e61bb2508187cf6f5d6da2553e21bf434acdd165a7fbd |
+| raw/F11_EN_detailed.json | 8817 | 36c13da41771242ea189d0346f20105cc94474d7ee7999c37ed82a9d367bcd0d |
+| raw/F11_PT_concise.json | 8738 | 6b57ae0bafa50d06f798830c70f803bcb2360654668b3989d86d278b6df377b4 |
+| raw/F11_PT_detailed.json | 9220 | 88e63989bfb61a91e39086baf12561ac026bae70985f63046cacb8b7f2332389 |
+| raw/F12_EN_concise.json | 21297 | a664b5ee07f01d6aeb16e515a498280fda7d4eb9cc2f2a5b925820dad6bb1f83 |
+| raw/F12_EN_detailed.json | 9159 | d86057c2e583e9ed5d180a7df7988b0bbd1a7c04849cdf970c5856ea5275d20e |
+| raw/F12_PT_concise.json | 21383 | c9d823403cab2c7082b2f1e74aa08e1517e26e3e9cdef402109efcd851489b49 |
+| raw/F12_PT_detailed.json | 9412 | 581f7f5897e11794deb27349253c5ecff3ecd47ce9982d17aa81a968aaa8e4b9 |
 | simulation_raw.csv | 4650498 | aee06af7db59f4df3748db8c0e2e7795fa2995dab14f3c317ff5c2220bd034f4 |
 | simulation_summary.csv | 96156 | 1d2c2115ec5f30b9e97e9d7af6f50c9d1d8366addf619d6276e546a70985418c |
-| source_hashes.json | 2027 | 0a4829476bd18f58f39e49fb3adce33684412a4ad8a55704ea5e9844a2e6ccaf |
+| source_hashes.json | 2027 | aecbf4a6e3bd06144cfe54cfbcdfc97a4a72d800aa3976e979588bdc838edb59 |
 | tokenization.csv | 65373 | 87e96cc586bb214b2a1454bc4c6e538a1bae4e8f9e84831cffe1058371e5c9f7 |
 | tokenization.json | 166389 | b25afbc9d18030a1b932e9b4317a16bc3334c5b1762f9ed5bb73188d1a5a023a |

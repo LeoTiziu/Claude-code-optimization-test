@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "DOE_F07_EN_detailed_words",
+    "task_id": "DOE_F07_EN_detailed_words",
+    "family": "F07",
+    "style": "detailed",
+    "language": "EN",
+    "representation": "words",
+    "source": "factorial",
+    "phase": "generation",
+    "seed": 194770419,
+    "rep": 0,
+    "cap": 48,
+    "pilot": true,
+    "temperature": null
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T20:44:58Z"
+}

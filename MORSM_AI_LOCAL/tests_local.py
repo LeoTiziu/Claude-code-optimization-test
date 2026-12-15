@@ -167,5 +167,49 @@ def test_factorial_sign():
     e=factorial(pd.DataFrame(rows),['language','style','representation'],['family'],['y']).set_index('term').effect
     assert e['language']==pytest.approx(6) and abs(e.drop('language')).max()==pytest.approx(0)
 
+@pytest.mark.parametrize('fam,target,resp,eos,strict,norm,sem',[
+    ('F04','[1,2,3]','[1, 2, 3]',True,True,True,True),          # JSON spacing is equivalent
+    ('F04','[1,2,3]','[3,2,1]',True,False,False,False),         # wrong order
+    ('F04','[1,2,3]','[true,2,3]',True,False,False,False),      # bool is not int
+    ('F06','{"id":7}','{"id": 7}',True,True,True,True),
+    ('F07','4','4.0',True,True,True,True),                      # numeric equivalence
+    ('F07','4','5',True,False,False,False),
+    ('F08','sqrt(2)','sqrt(2.0)',True,True,True,True),
+    ('F08','sqrt(2)','1.41421356',True,False,False,True),       # semantically right, contract format wrong
+    ('F02','CONFLITO','A resposta é CONFLITO',True,False,False,None),  # no substring search: ND
+    ('F02','CONFLITO','CONFLITO',False,False,False,None),       # truncated: never success, semantic ND
+    ('F02','CONFLITO','```\nCONFLITO\n```',True,False,True,True),  # fence: normalized only
+    ('F02','CONFLITO','conflito',True,False,False,True),        # content right, uppercase contract violated
+    ('F12','null','null',True,True,True,True)])
+def test_evaluator_cases(fam,target,resp,eos,strict,norm,sem):
+    e=evaluate({'family':fam,'target':target,'scope':'short_answer_contract'},resp,eos)
+    assert (e['success'],e['normalized_success'],e['semantic_ok'])==(strict,norm,sem)
+def test_outcome_bounds():
+    d=pd.DataFrame(dict(g=['x']*5,eligible=[True]*4+[False],semantic_ok=[True,False,None,True,True],success=[True,False,False,False,True],
+                        normalized_success=[True,False,False,True,True],format_ok=[True]*5,eos=[True]*5,truncated=[False]*5,
+                        prompt_tokens=1,output_tokens=1,total_tokens=2,CE=0.))
+    d['semantic_ok']=d.semantic_ok.astype(object)
+    r=step01b.outcome_table(d,['g']).iloc[0]   # eligible: c=2, e=1, d=1, n=4
+    assert r.sem_p_demonstrated==pytest.approx(.5) and r.sem_p_upper==pytest.approx(.75) and r.sem_p_cond==pytest.approx(2/3)
+    assert r.strict_rate_lower_bound==pytest.approx(.25) and r.eligible==4
+def test_first_position():
+    pos=[dict(surprisal=6.,H_pred=2.,top_probs=[.5,.2,.1,.1,.05]),dict(surprisal=2.,H_pred=1.,top_probs=[.9,.05,0,0,0])]
+    f=step01b.first_position(pos);assert f['S_first']==6 and f['CE_rest']==2 and f['first_share']==pytest.approx(.75) and f['margin_first']==pytest.approx(.3)
+    g=step01b.first_position(pos[:1]);assert g['CE_rest'] is None and g['S_rest'] is None and g['first_share']==1
+    z=step01b.first_position([dict(surprisal=0.,H_pred=0.,top_probs=[1,0,0,0,0])]);assert z['first_share'] is None
+def test_sign_test():
+    assert step01b.sign_test([-1]*12)==pytest.approx(2*.5**12) and step01b.sign_test([0,0])is None
+    assert step01b.sign_test([1,-1,1,-1,1,-1])==pytest.approx(1)
+def test_corpus_audit():
+    chk,eq,rev=step01b.audit_corpus(read('corpus_01B'));assert all(chk.values()) and len(eq)==16
+    bad=[dict(t) for t in read('corpus_01B')];w=next(t for t in bad if t['id']=='DOE_F07_EN_concise_words');w['text']=w['text'].replace('four','five')
+    assert not step01b.audit_corpus(bad)[0]['digits_words_equivalent_16_pairs']
+    assert set(rev.family)>={'F01','F10','F11'} and rev.set_index('family').loc['F10','classificacao']=='mixed_premise'
+def test_ledger(tmp_path):
+    (tmp_path/'attempts').mkdir();run_mod=__import__('run')
+    for i,s in [('a','completed'),('b','failed'),('c','started')]:run_mod.atomic(tmp_path/'attempts'/f'{i}_1.json',dict(status=s,run=dict(run_id=i)))
+    x,c=step01b.ledger([dict(run_id=i) for i in 'abcd'],tmp_path,pd.DataFrame(dict(run_id=['a'])))
+    assert c==dict(N_plan=4,N_valid=1,N_failed=1,N_pending=1,N_invalid=1)
+
 def test_synthetic_small():
     d=synthetic(reps=2);assert len(d)==60*2*9;z=summarise_synthetic(d);assert np.allclose(z.MSE,z.bias**2+z.variance)

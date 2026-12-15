@@ -1,0 +1,2 @@
+conjunto,planned,completed,eligible,EOS,truncated,semantic_known,semantic_correct,semantic_ND,format_ok,strict_success,normalized_success,strict_rate_lower_bound,strict_rate_known,sem_p_demonstrated,sem_p_upper,sem_p_cond,mean_prompt,mean_output,mean_total,mean_CE
+primário (congelado),84,84,76,60,24,53,48,23,42,40,48,0.5263157894736842,0.7547169811320755,0.631578947368421,0.9342105263157895,0.9056603773584906,57.70238095238095,18.13095238095238,75.83333333333333,2.8403382848558456

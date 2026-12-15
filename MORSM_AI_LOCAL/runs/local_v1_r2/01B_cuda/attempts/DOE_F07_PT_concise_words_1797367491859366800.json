@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "DOE_F07_PT_concise_words",
+    "task_id": "DOE_F07_PT_concise_words",
+    "family": "F07",
+    "style": "concise",
+    "language": "PT",
+    "representation": "words",
+    "source": "factorial",
+    "phase": "generation",
+    "seed": 958339263,
+    "rep": 0,
+    "cap": 48,
+    "pilot": true,
+    "temperature": null
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T20:44:52Z"
+}

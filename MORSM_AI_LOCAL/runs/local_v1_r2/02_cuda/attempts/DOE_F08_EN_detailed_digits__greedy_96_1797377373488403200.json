@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "DOE_F08_EN_detailed_digits__greedy_96",
+    "task_id": "DOE_F08_EN_detailed_digits",
+    "family": "F08",
+    "style": "detailed",
+    "phase": "cap_diagnostic",
+    "rep": 0,
+    "seed": 1462436669,
+    "cap": 96,
+    "pilot": true,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T23:29:33Z"
+}

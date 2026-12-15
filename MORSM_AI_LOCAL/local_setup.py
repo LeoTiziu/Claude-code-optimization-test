@@ -8,7 +8,7 @@ Smoke outputs go to smoke/ and are NEVER scientific evidence."""
 import argparse, hashlib, json, os, platform, shutil, subprocess, sys, time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent;PROT=ROOT/'protocol'
-PROTOCOL_VERSION={'01':'01-local-1.0.0','01B':'01B-local-1.1.0'}
+PROTOCOL_VERSION={'01':'01-local-1.0.0','01B':'01B-local-1.1.0','02':'02-local-1.0.1'}
 # Historical Colab file sizes and SHA-256 (historico/01.md, section 2). safetensors hash from the Hub LFS metadata.
 HIST_FILES={'config.json':(660,'88f9a17863c05fb313515d2ff74b1098e0c35579f99068e32beda00618508ae0'),
             'generation_config.json':(242,'1a628a5775bc69cde01c6749a531150ca4d3189652c618a174f7077923acf3b1'),
@@ -91,11 +91,12 @@ def smoke(a):
         t=time.perf_counter();b=Backend(a.device,local_only=True);rec['load_seconds']=time.perf_counter()-t;rec['profile']={k:v for k,v in b.profile.items() if k!='unmapped'}
         pr=b.probe('Reply with the single word OK.','OK');rec['probe']={k:v for k,v in pr.items() if k!='positions'}|dict(positions=pr['positions'])
         g=b.generate('Reply with the single word OK.',seed=1,cap=8);rec['generate']={k:v for k,v in g.items() if k!='positions'}
+        g2=b.generate('Reply with the single word OK.',seed=1,cap=8,T=.9,p=.8,k=0);rec['generate_sampled']={k:v for k,v in g2.items() if k!='positions'};rec['generate_sampled_positions']=g2['positions'][:3]  # exercises the stage fields + HF policy audit
         if a.device=='cuda':import torch;rec['vram_peak_bytes']=torch.cuda.max_memory_allocated()
         rec['status']='ok'
     except Exception:
         import traceback;rec['status']='failed';rec['traceback']=traceback.format_exc()
-    dump(out/'smoke.json',rec);print(out/'smoke.json');print(json.dumps({k:rec.get(k) for k in ('status','load_seconds','vram_peak_bytes')}|({'CE':rec['probe']['CE'],'causal':rec['probe']['causal_prefix_max_delta_prob'],'lsm':rec['probe']['logsoftmax_max_delta_bits'],'gen':rec['generate']['response']} if rec['status']=='ok' else {'tb':rec.get('traceback','')[-800:]}),ensure_ascii=False))
+    dump(out/'smoke.json',rec);print(out/'smoke.json');print(json.dumps({k:rec.get(k) for k in ('status','load_seconds','vram_peak_bytes')}|({'CE':rec['probe']['CE'],'causal':rec['probe']['causal_prefix_max_delta_prob'],'lsm':rec['probe']['logsoftmax_max_delta_bits'],'gen':rec['generate']['response'],'sampled':rec['generate_sampled']['response'],'sampled_delta':rec['generate_sampled']['filter_delta'],'ties':rec['generate_sampled']['tie_variants']} if rec['status']=='ok' else {'tb':rec.get('traceback','')[-800:]}),ensure_ascii=False))
     return 0 if rec['status']=='ok' else 1
 
 def freeze(a):
@@ -106,7 +107,7 @@ def freeze(a):
     smokes=sorted(str(p.relative_to(ROOT)).replace('\\','/') for p in (ROOT/'smoke').glob('*/smoke.json')) if (ROOT/'smoke').exists() else []
     env=PROT/'ENVIRONMENT.json'
     fz=dict(protocol_version=PROTOCOL_VERSION[a.stage],stage=a.stage,frozen_utc=utc(),source_hashes=run.source_signature(),
-            docs={n:sha_file(ROOT/n) for n in ['CLAUDE.md','README.md','PROTOCOL.md','DECISIONS.md','LIMITATIONS.md','CHANGELOG.md','prompts/PASSO_01_E_01B.md','data/source_manifest.json','MORSM_AI_REFERENCIAL_MATEMATICO_v1_0.md','decisions/01.md','PROTOCOL_01B.md','MORSM_AI_PARECER_01_AUTORIZACAO_01B.md'] if (ROOT/n).exists()},
+            docs={n:sha_file(ROOT/n) for n in ['CLAUDE.md','README.md','PROTOCOL.md','DECISIONS.md','LIMITATIONS.md','CHANGELOG.md','prompts/PASSO_01_E_01B.md','data/source_manifest.json','MORSM_AI_REFERENCIAL_MATEMATICO_v1_0.md','decisions/01.md','decisions/01B.md','PROTOCOL_01B.md','PROTOCOL_02.md','prompts/PASSO_02_02B_02C.md','MORSM_AI_PARECER_01_AUTORIZACAO_01B.md','MORSM_AI_PARECER_01B_AUTORIZACAO_02.md','data/corpus_02.json','data/plan_02.json'] if (ROOT/n).exists()},
             historical_reports={p.name:sha_file(p) for p in sorted((ROOT/'historico').glob('*.md'))},
             environment_sha256=sha_file(env) if env.exists() else None,pytest=dict(exit_code=log.returncode,summary=summary,log=f'protocol/pytest_{a.stage}.log'),
             smoke_files=smokes,plan_size=len(run.plan(a.stage)))
@@ -116,5 +117,5 @@ def freeze(a):
 if __name__=='__main__':
     p=argparse.ArgumentParser();s=p.add_subparsers(dest='cmd',required=True)
     s.add_parser('inventory');s.add_parser('download');q=s.add_parser('smoke');q.add_argument('--device',choices=['cuda','cpu'],required=True)
-    q=s.add_parser('freeze');q.add_argument('stage',choices=['01','01B'])
+    q=s.add_parser('freeze');q.add_argument('stage',choices=['01','01B','02'])
     a=p.parse_args();sys.exit({'inventory':inventory,'download':download,'smoke':smoke,'freeze':freeze}[a.cmd](a) or 0)

@@ -24,20 +24,45 @@ def encode(tok,s):
     return ids
 
 def entropy(p):
-    p=np.asarray(p,dtype=np.float64); p=p[p>0];return float(-np.sum(p*np.log2(p)))
+    p=np.asarray(p,dtype=np.float64); p=p[p>0];return float(-np.sum(p*np.log2(p)))+0.0
 def softmax(l):
     l=np.asarray(l,dtype=np.float64);v=np.exp(l-np.max(l));return v/v.sum()
 def policy(logits,unmapped,T=None,p=1.,k=0):
-    l=np.asarray(logits,dtype=np.float64).copy();l[unmapped]=-np.inf
+    return stages(logits,unmapped,T,p,k)['q']
+
+TIE_RULES=('top-k: A_k = {i: l_i/T >= k-th largest scaled logit} (ties at the threshold are ALL kept, as in transformers TopKLogitsWarper; '
+           'k=0 or k >= |V_m| disables). top-p (applied to the post-top-k renormalised v): stable descending order (lower ID first on equal '
+           'probability); keep the smallest prefix whose cumulative mass reaches p, INCLUDING the crossing token; p=1 disables. '
+           'Order of operations: unmapped mask, temperature, top-k, top-p (transformers 4.57 order).')
+def stages(logits,unmapped,T=None,p=1.,k=0):
+    """MAT-04 stage-by-stage distributions (float64, bits). Returns raw full-head p, mapped p (T=1), u (mask+T), v (+top-k), q (+top-p)
+    and scalar diagnostics. Mass removed always names its denominator: top-k relative to u, top-p relative to v, total relative to u."""
+    z=np.asarray(logits,dtype=np.float64);full=softmax(z);m=np.ones(len(z),bool);m[list(unmapped)]=False
+    l=z.copy();l[~m]=-np.inf;top=np.sort(full)[-2:]
+    out=dict(p_raw=full,H_raw=entropy(full),unmapped_mass=float(full[~m].sum()),H_mapped=entropy(softmax(l)),pmax_raw=float(top[1]),margin_raw=float(top[1]-top[0]))
     if T is None:
-        q=np.zeros_like(l);q[np.argmax(l)]=1;return q
+        q=np.zeros_like(l);q[np.argmax(l)]=1.;out.update(q=q,u=None,v=None,H_T=None,H_k=None,H_policy=0.,support_math=1,support_eff64=1,support_eff32=1,mass_removed_topk=None,mass_removed_topp=None,mass_removed_total=None,pmax_policy=1.,margin_policy=1.);return out
     if not (T>0 and 0<p<=1 and k>=0):raise ValueError('Invalid sampling settings')
-    l/=T
-    if k and k<len(l):l[l<np.partition(l,-k)[-k]]=-np.inf
-    q=softmax(l)
+    l/=T;u=softmax(l);keepk=np.isfinite(l)
+    if k and k<m.sum():thr=np.partition(l,-k)[-k];l[l<thr]=-np.inf;keepk=np.isfinite(l)
+    v=softmax(l);q=v.copy();keep=keepk.copy()
     if p<1:
-        order=np.argsort(-q,kind='stable');cum=np.cumsum(q[order]);keep=np.r_[True,cum[:-1]<p];q[order[~keep]]=0;q/=q.sum()
-    return q
+        order=np.argsort(-v,kind='stable');cum=np.cumsum(v[order]);kp=np.r_[True,cum[:-1]<p];keep=np.zeros(len(v),bool);keep[order[kp]]=True;q[~keep]=0;q/=q.sum()
+    t2=np.sort(q)[-2:]
+    out.update(q=q,u=u,v=v,H_T=entropy(u),H_k=entropy(v),H_policy=entropy(q),support_math=int(keep.sum()),support_eff64=int((q>0).sum()),support_eff32=int((q.astype(np.float32)>0).sum()),
+               mass_removed_topk=float(max(0.,1-u[keepk].sum())),mass_removed_topp=float(max(0.,1-v[keep].sum())),mass_removed_total=float(max(0.,1-u[keep].sum())),pmax_policy=float(t2[1]),margin_policy=float(t2[1]-t2[0]))
+    return out
+NUCLEUS_EPS=1e-5
+def nucleus_equivalent(actual,v,p,eps=NUCLEUS_EPS):
+    """Secondary, pre-registered check used ONLY when the strict policy differs from the library scores: is the library support a valid
+    top-p nucleus of v under SOME tie order / float32 rounding? (cumulative-mass boundary within eps, kept probabilities >= removed ones)."""
+    a=np.asarray(actual,dtype=np.float64);v=np.asarray(v,dtype=np.float64);s=a>0
+    if not s.any() or np.any(s&(v<=0)):return False
+    ms=v[s].sum();kept_min=v[s].min()
+    if ms<p-eps or ms-kept_min>=p+eps:return False
+    rest=v[(~s)&(v>0)]
+    if len(rest) and rest.max()>kept_min*(1+1e-6)+1e-12:return False
+    q=np.where(s,v,0.);q/=q.sum();return bool(np.max(np.abs(q-a))<=2e-4)
 
 GREEDY_SCORE_TOL=1e-3  # |processed score - raw logit| on mapped IDs (protocol 01B-local-1.0.0)
 def check_greedy(z,sc,kid,unmapped):
@@ -161,9 +186,13 @@ class Backend:
             z=o.logits[j][0].float().cpu().numpy();pr=softmax(z);sc=o.scores[j][0].float().cpu().numpy()
             if T is None:gds.append(check_greedy(z,sc,kid,self.unmapped));actual=policy(z,self.unmapped)
             else:actual=softmax(sc)
-            independent=policy(z,self.unmapped,T,p,k);delta=float(np.max(np.abs(actual-independent)));best=np.partition(pr,-2)[-2:];
-            if actual[kid]<=0 or delta>2e-4:raise ValueError(f'Policy disagreement at token {j}: {delta}')
-            rows.append(dict(position=j+1,token_id=kid,H_raw=entropy(pr),H_policy=entropy(actual),S_raw=float(-math.log2(pr[kid])),S_policy=float(-math.log2(actual[kid])),pmax=float(best.max()),margin=float(best.max()-best.min()),unmapped_mass=float(pr[self.unmapped].sum()),filter_delta=delta))
+            st=stages(z,self.unmapped,T,p,k);independent=st['q'];delta=float(np.max(np.abs(actual-independent)));tie=False
+            if T is not None and delta>2e-4 and p<1 and nucleus_equivalent(actual,st['v'],p):tie=True  # pre-registered secondary criterion (D21)
+            if actual[kid]<=0 or (delta>2e-4 and not tie):raise ValueError(f'Policy disagreement at token {j}: {delta}')
+            top5=np.argsort(-pr,kind='stable')[:5]
+            rows.append(dict(position=j+1,token_id=kid,H_raw=st['H_raw'],H_mapped=st['H_mapped'],H_T=st['H_T'],H_k=st['H_k'],H_policy=entropy(actual),S_raw=float(-math.log2(pr[kid]))+0.0,S_policy=float(-math.log2(actual[kid]))+0.0,pmax=st['pmax_raw'],margin=st['margin_raw'],pmax_policy=st['pmax_policy'],
+                             unmapped_mass=st['unmapped_mass'],support_math=st['support_math'],support_eff64=st['support_eff64'],support_eff32=int((actual.astype(np.float32)>0).sum()),mass_removed_topk=st['mass_removed_topk'],mass_removed_topp=st['mass_removed_topp'],mass_removed_total=st['mass_removed_total'],
+                             rank_raw=int(1+np.sum(z>z[kid])),top5_ids=top5.tolist(),top5_p_raw=pr[top5].tolist(),filter_delta=delta,tie_variant=tie))
         eos=y[-1] in self.eos
         if not eos and len(y)!=cap:raise ValueError('Unexpected stop before cap')
-        first=rows[0];return dict(response=self.tok.decode(y[:-1] if eos else y,skip_special_tokens=False,clean_up_tokenization_spaces=False),input_ids=ids,output_ids=y,prompt_tokens=len(ids),output_tokens=len(y),output_content_tokens=len(y)-int(eos),total_tokens=len(ids)+len(y),eos=eos,truncated=not eos,stop_reason='eos' if eos else 'length_cap',greedy_score_max_delta=max(gds) if gds else None,seconds=elapsed,H_raw_first=first['H_raw'],H_policy_first=first['H_policy'],pmax=first['pmax'],margin=first['margin'],H_raw_mean=float(np.mean([r['H_raw'] for r in rows])),H_policy_mean=float(np.mean([r['H_policy'] for r in rows])),surprisal_raw_sum=sum(r['S_raw'] for r in rows),surprisal_policy_sum=sum(r['S_policy'] for r in rows),filter_delta=max(r['filter_delta'] for r in rows),positions=rows)
+        first=rows[0];return dict(response=self.tok.decode(y[:-1] if eos else y,skip_special_tokens=False,clean_up_tokenization_spaces=False),input_ids=ids,output_ids=y,prompt_tokens=len(ids),output_tokens=len(y),output_content_tokens=len(y)-int(eos),total_tokens=len(ids)+len(y),eos=eos,truncated=not eos,stop_reason='eos' if eos else 'length_cap',greedy_score_max_delta=max(gds) if gds else None,seconds=elapsed,H_raw_first=first['H_raw'],H_policy_first=first['H_policy'],pmax=first['pmax'],margin=first['margin'],H_raw_mean=float(np.mean([r['H_raw'] for r in rows])),H_policy_mean=float(np.mean([r['H_policy'] for r in rows])),surprisal_raw_sum=sum(r['S_raw'] for r in rows),surprisal_policy_sum=sum(r['S_policy'] for r in rows),filter_delta=max(r['filter_delta'] for r in rows),tie_variants=sum(r['tie_variant'] for r in rows),gen_config=dict(do_sample=T is not None,temperature=T,top_p=p if T is not None else None,top_k=k if T is not None else None,repetition_penalty=cfg.repetition_penalty,num_beams=cfg.num_beams,max_new_tokens=cap,suppress_tokens=len(self.unmapped),eos_token_id=self.eos,use_model_defaults=False,seed=seed),positions=rows)

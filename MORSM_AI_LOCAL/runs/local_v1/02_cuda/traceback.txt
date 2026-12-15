@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\run.py", line 222, in _execute
+    atomic(p,v);atomic(intent,dict(status='completed',run=r,device=device,utc=utc()));records.append(v)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\run.py", line 12, in atomic
+    p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(v,ensure_ascii=False,allow_nan=False,indent=2),encoding='utf-8');os.replace(tmp,p)
+                                                                                                                                                                             ^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\leona\\OneDrive\\Desktop\\MORSM-AI\\MORSM_AI_LOCAL\\runs\\local_v1\\02_cuda\\attempts\\F01C_EN_detailed__t0.3_p0.8_k0_r03_1797377240516810600.json.tmp' -> 'C:\\Users\\leona\\OneDrive\\Desktop\\MORSM-AI\\MORSM_AI_LOCAL\\runs\\local_v1\\02_cuda\\attempts\\F01C_EN_detailed__t0.3_p0.8_k0_r03_1797377240516810600.json'

@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F12_EN_concise__t0.9_p0.8_k0_r05",
+    "task_id": "F12_EN_concise",
+    "family": "F12",
+    "style": "concise",
+    "phase": "main",
+    "rep": 5,
+    "seed": 431180446,
+    "cap": 48,
+    "pilot": false,
+    "temperature": 0.9,
+    "top_p": 0.8,
+    "top_k": 0
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T23:34:02Z"
+}

@@ -1,0 +1,3 @@
+structure,metric,cowinners,scenarios
+periodic,H0,plugin;dirichlet_half,12
+periodic,Hcond,plugin;miller_madow,20

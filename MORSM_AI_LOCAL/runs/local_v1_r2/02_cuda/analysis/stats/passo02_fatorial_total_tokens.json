@@ -1,0 +1,86 @@
+{
+ "nome": "passo02_fatorial_total_tokens",
+ "modo": "regressao",
+ "uso": "explicacao",
+ "data": "2026-12-15T20:45:27",
+ "veredito": "INAPTO para explicacao sem correção",
+ "n_erros": 1,
+ "n_avisos": 1,
+ "resumo": {
+  "data": "2026-12-15T20:45:27",
+  "n": 480,
+  "p": 7,
+  "fatores": [
+   "S",
+   "T",
+   "P"
+  ],
+  "resposta": "total_tokens",
+  "log": true,
+  "modelo": "interacao",
+  "ajuste": "OLS (sem pesos)",
+  "codificacao": {
+   "S": [
+    0.0,
+    1.0
+   ],
+   "T": [
+    0.0,
+    1.0
+   ],
+   "P": [
+    0.0,
+    1.0
+   ]
+  },
+  "R2": 0.017688269224942932,
+  "R2_ponderado": null,
+  "R2_ajustado": 0.00522765530390612,
+  "R2_pred": -0.011601637564076173,
+  "LOO_indefinidos": 0,
+  "s2": 0.0645848383475454,
+  "gl": 473,
+  "falta_de_ajuste": {
+   "df_pe": 472,
+   "df_lof": 1,
+   "F": 0.08091366807932149,
+   "p": 0.7761877854314253,
+   "ss_pe": 30.543392568201938
+  },
+  "shapiro_p": 1.6767760974023907e-13,
+  "breusch_pagan_p": 0.6696617322809588,
+  "termos_nao_significativos": [
+   "T",
+   "P",
+   "S·T",
+   "S·P",
+   "T·P"
+  ]
+ },
+ "achados": [
+  {
+   "severidade": "ERRO",
+   "codigo": "R2PRED_NEGATIVO",
+   "achado": "o R² de predição é negativo",
+   "evidencia": "R² pred = −0,012 (R² = 0,018)",
+   "consequencia": "o modelo prevê corridas novas pior que a média simples; previsões, intervalos e ótimos não têm base",
+   "sugestao": "não use o modelo para decidir; investigue corridas influentes, pesos, transformação e termos"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "NAO_NORMAL",
+   "achado": "resíduos não normais (Shapiro–Wilk)",
+   "evidencia": "p = < 0,001",
+   "consequencia": "intervalos e testes t ficam aproximados",
+   "sugestao": "transforme a resposta (Box–Cox) ou use bootstrap"
+  }
+ ],
+ "testes_sugeridos": [
+  "Testar o modelo reduzido por eliminação hierárquica (--reduzir); termos com p > 0,10: T, P, S·T, S·P, T·P.",
+  "Reportar R², R² ajustado, R² de predição (LOO com reajuste de pesos e seleção) e falta de ajuste no texto."
+ ],
+ "justificativa": {
+  "texto": "O modelo fatorial agrupado de ln(T_tot) (480 geracoes, sem termo de bloco por familia) nao e usado para decidir, otimizar nem estimar efeitos: a analise primaria do Passo 02 sao contrastes por familia e medias entre as 6 familias (descritivos, com bootstrap exploratorio) e as comparacoes pareadas por familia. O R2 de predicao negativo reflete a heterogeneidade entre familias (T_out medio de 2 a 48 tokens e truncamento de 0 a 100% por familia e estilo), que o modelo agrupado nao captura; o analisador nao oferece bloco de familia. Residuos nao normais: nenhum intervalo do modelo agrupado e reportado.",
+  "data": "2026-12-15T20:45:28"
+ }
+}

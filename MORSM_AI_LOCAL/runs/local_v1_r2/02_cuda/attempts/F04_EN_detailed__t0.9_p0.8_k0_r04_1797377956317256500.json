@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F04_EN_detailed__t0.9_p0.8_k0_r04",
+    "task_id": "F04_EN_detailed",
+    "family": "F04",
+    "style": "detailed",
+    "phase": "main",
+    "rep": 4,
+    "seed": 47859530,
+    "cap": 48,
+    "pilot": false,
+    "temperature": 0.9,
+    "top_p": 0.8,
+    "top_k": 0
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T23:39:17Z"
+}

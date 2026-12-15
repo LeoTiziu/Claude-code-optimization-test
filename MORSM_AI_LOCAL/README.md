@@ -95,3 +95,15 @@ Total: 1512 gerações livres (84+504+780+144), mais 108 probes de referência, 
 ## Estado da implementação
 
 O núcleo já implementa tokenização/controles, simulação e permutações, probes, geração de todas as campanhas, auditoria de políticas de amostragem, avaliação independente, normalização, feedback, checkpoint, fallback, resumo, contrastes, PCA/CV por família e bootstrap pareado. Não é uma versão final validada de artigo. Pendências a completar pelo Claude antes dos gates científicos: inventário completo, lock, gates e registro de tentativas/interrupções, testes de integração com torch real, auditoria 02→02B, métricas auxiliares e todas as figuras/tabelas originais, teste de invariância de features, equivalência dos avaliadores, ZIP e relatório curto, validação de fontes dos checkpoints. Os prompts detalham essas pendências. A escolha de Python local, bibliotecas, estrutura de arquivos, limites de memória e tolerâncias é decisão de engenharia inicial, sujeita a verificação. Não declare conclusão científica até revisão humana.
+
+## Passo 02 (amostragem, incerteza e custo)
+```
+python local_setup.py smoke --device cuda          # amostragem incluída; não é evidência
+python local_setup.py freeze 02                    # testes + hashes; sem isso run.py recusa
+python run.py 02 --run-id local_v1_r2 --device auto --pilot
+python step02.py gate runs/local_v1_r2/02_cuda --pilot # gate do piloto (72); código de saída 0 = OK
+python run.py 02 --run-id local_v1_r2 --device auto   # campanha completa (reaproveita o piloto íntegro)
+python step02.py gate runs/local_v1_r2/02_cuda
+python addendum_01b.py runs/local_v1_r2/01B_cuda runs/local_v1/01B_cuda   # adendo 01-B (somente leitura)
+```
+Protocolo em `PROTOCOL_02.md`; decisão de entrada em `decisions/01B.md`.

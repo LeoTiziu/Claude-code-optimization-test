@@ -12,3 +12,13 @@
 - **01-B — avaliador conservador.** Respostas com texto extra ou fora do formato exato recebem ND (não há busca de substrings); a taxa de sucesso é apresentada como limite inferior e como taxa entre semânticas conhecidas.
 - **01-B — simulação.** As verdades são populacionais; o vencedor de RMSE depende de N, K e estrutura e não define estimador universal para textos reais curtos.
 - **Determinismo de GPU.** Não foi forçado `torch.use_deterministic_algorithms`; uma passagem por probe; repetição local pode diferir no último dígito.
+
+## Passo 02 (limitações adicionais)
+- 6 famílias, 12 prefixos e 10 sementes por célula: variabilidade condicional de geração, sem inferência para tarefas novas; os intervalos de contraste refletem só as sementes.
+- O efeito de estilo inclui a redação do prompt (comprimento e conteúdo), não só o comprimento; F10 concise é condicional sem premissa e F01C é uma condição corrigida.
+- O diagnóstico estático são 12 vetores de logits transformados 36 vezes (432 linhas dependentes); H(T) vale no suporte mapeado fixo e não se estende às mudanças de suporte por filtros.
+- O teto de 48 tokens censura T_out; o greedy cap 96 só limita inferiormente o comprimento latente dos que continuam truncados; greedy repetido não mede erro estocástico.
+- O avaliador é conservador e restrito ao formato exigido: respostas corretas com texto extra são ND (não erro); F08 só aceita `sqrt(n)` (ou número equivalente fora do formato, sem sucesso); o sucesso normalizado remove apenas um envoltório integral de código.
+- O top-p da biblioteca ordena em float32 sem desempate estável; casos de fronteira são sinalizados por `tie_variant`, não removidos.
+- As características de trajetória (H médio, S_sample) são pós-geração; AUC e LOFO são descritivos e não indicam generalização.
+- A reprodutibilidade por semente é verificada só no mesmo perfil; sem promessa bit a bit entre versões ou hardware. Tempos incluem o aquecimento da GPU na primeira corrida.

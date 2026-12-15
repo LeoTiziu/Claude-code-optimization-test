@@ -1,0 +1,73 @@
+{
+  "protocol_version": "02-local-1.0.0",
+  "stage": "02",
+  "frozen_utc": "2026-12-15T23:22:16Z",
+  "source_hashes": {
+    "addendum_01b.py": "4f5ad239e98a4ade04edba1e4d184da5062031f14c95442b8dae42125eaab22b",
+    "analysis_core.py": "9277d6dfe33620410470718b486a75e6c3e63e6ccbcab4a251c441272029b0db",
+    "data/code_tests_02B.json": "868a41e5749d062ef61fe3cc07a64d8b53b6c3d8f026b5639f1c85a603dfd179",
+    "data/corpus_01.json": "56718027afa8d138f213c5943f180cb8d86c8bc0823ed68781f00b4269609341",
+    "data/corpus_01B.json": "e18fa3ab44dc18430d988ca2dc7fac90d74ca309f36a405b26caf1efdcfc2a6b",
+    "data/corpus_02.json": "e4bd3ca5a8969197c3012c6709272d4e5a7d8be1924b2839d86c1f0982e613c0",
+    "data/corpus_02B.json": "e89772032a746f1f478b5e879088e4ea892e59ca4c8088a40865533cbc7520a1",
+    "data/corpus_02C.json": "ed82acca0aa654970a3b685a516829ff2c4e2fed9312d2ec19e56ef418053a0c",
+    "data/plan_02.json": "6fa12917888ba5e2159e605c0a10833128a4650da28d960f9804150cfaed006e",
+    "data/plan_02B.json": "ca20ecc6387c1b2548b9ce2546c3ddcf56181a118193c9f54d64e902cd9c04bb",
+    "data/source_manifest.json": "9d577efad706e2265b1b3c5d0674d8d08a56d1503e6c7ed461e3d29a5fea3633",
+    "data/synthetic_conditions.json": "36af529426f38d851c264fea5197a7929631251df247278840ae672db9a614a4",
+    "engine.py": "f183ae5d208f81f7816adc4c2b842a447af6e0ea0747881b82db0bd7ef7ca0b3",
+    "evaluators.py": "adadbb0a96ce3a1d94847ee71ad5d791db1b2ee373e6645879de680e1a9e8176",
+    "exportar_entrega.py": "56844383c0a8d8e467716fe91382bab49f11ef47d97a26d0700f35e5c79f5dd5",
+    "fake_backend.py": "15e62cd21038f56563421d7f65aab1792220481dd743316e2245cf381a3360e4",
+    "historical.py": "eb0bd1743e9c2f563c501fa15c016f7847c813c64bf50c565be37320ff0bec14",
+    "local_setup.py": "0e7bc453e4c3bc8cd1bcb2ccbd644e57633e2499a5a53c09df6806a722b1b183",
+    "run.py": "c6057ed3ab58655e55d27dce76d286edd53bc7f6383a0383da069302c95ec416",
+    "step01.py": "83d75e0d0a2853cffa694ed43f1ca1f07b854fdd44999caa28cd626f56516795",
+    "step01b.py": "085c7d688a07e1ab52536692383069611b9228c4fca087140611c4b0d62ac4a1",
+    "step02.py": "72c729f3c209faa89c7c4ec436af86a52199a0c012260fb97bf42096643aabd0",
+    "step02_report.py": "37b36c82d0b4faf3cc00bcdb950b2064a0b898f57ffbe68c3ced280e7140f3e0",
+    "test_fixture_pipeline.py": "a695b696ee79400ee6fe43c343f145bf2c209dd8439a5bf5a8a1f3e65719177c",
+    "tests_local.py": "b08c491fd4a9618b8c554b4ab7c2225db9f21aabfc068d4886e492a3299b5ffc"
+  },
+  "docs": {
+    "CLAUDE.md": "5e947d7a66cd51b668095ba78e4b536fc432ee06cc4c2778acc2e4f9b6f8fb91",
+    "README.md": "ba44744fe9259f68d941944d4faa4d446c8406a6d49c8e48c2220a0efb19cf84",
+    "PROTOCOL.md": "3e3ca9363b3e37c0c996fcaa5151905e014bb129f51d2a3ab6fe8b652487ee12",
+    "DECISIONS.md": "9cfe74a7102b0be290f91bd0b39cb63e1196906cd8ffa3c4b0278c247985c54a",
+    "LIMITATIONS.md": "2f6b5a80c087e83b85959375fca4cfe403b94cf8ff375431c409381eae642832",
+    "CHANGELOG.md": "f3333d811e5006e72a044d848b973e53b974315efd97f7aad5e08091e07d4fb9",
+    "prompts/PASSO_01_E_01B.md": "e974e4bdaf27b577d06dad1b8df7527d874240d40d507cf97dfccbb2aa9ec3a4",
+    "data/source_manifest.json": "9d577efad706e2265b1b3c5d0674d8d08a56d1503e6c7ed461e3d29a5fea3633",
+    "MORSM_AI_REFERENCIAL_MATEMATICO_v1_0.md": "0d9c19f6e2b2e353de6574249716cc7816e7fc744e6280edca5870ef34aa7c53",
+    "decisions/01.md": "5b6751d96446d6e8e4c3dffd56902304a3209fc1c3884f3db56f1d101bfceed7",
+    "decisions/01B.md": "60ed6f16764a6f7d315c28901ae8ae7d8fdf004431b5cbbd8e63c77a998667c9",
+    "PROTOCOL_01B.md": "14232b9e8d68f5d4d19a5eacc0726c262adb034a2bc2c758f644b81c96a91942",
+    "PROTOCOL_02.md": "ad5658457ae82bfd5ca912e3e2586f02695f185f5c68d5cb6e676e19112179be",
+    "prompts/PASSO_02_02B_02C.md": "e8b618604158b509ec1923c7bf7769c3d4cd6e7323d0def5ed96fbbb73b463ad",
+    "MORSM_AI_PARECER_01_AUTORIZACAO_01B.md": "e7a4b2d6c7f7c63fafe6f4d46a0f67253df768be3bd62e0c3984a4f4eeb24ed2",
+    "MORSM_AI_PARECER_01B_AUTORIZACAO_02.md": "bc856b3d80f4e2c20d6e0d3f3f27b3647b1d4564175a3f647ff996d72dd42030",
+    "data/corpus_02.json": "e4bd3ca5a8969197c3012c6709272d4e5a7d8be1924b2839d86c1f0982e613c0",
+    "data/plan_02.json": "6fa12917888ba5e2159e605c0a10833128a4650da28d960f9804150cfaed006e"
+  },
+  "historical_reports": {
+    "01.md": "e87d901dea0578a7125018e69bbd258ddf73cd1fe540cbf32d206a2fb7d352d9",
+    "01B.md": "81046c82e01596d6d9d31eef0340574c0a10bbe828e813571b9c0c217ccfb6df",
+    "02.md": "fcc9e8c16b3960590c7b68139af3f0cc9cdb34e57d71520562af047a61dc9c9c",
+    "02B.md": "691de6b6f4f23fcdacf15926536761b6263a61ae0a670c1c5d1bd9b8b173b193",
+    "02C.md": "ee6996343e2c03d6d67f0e9fdca5009ca60376deca98a898cc3b996a83b42a75"
+  },
+  "environment_sha256": "06d8898911437fe141dce9176a4e7365149578ca4d05fd1d11099c454eb60c06",
+  "pytest": {
+    "exit_code": 0,
+    "summary": "106 passed in 5.15s",
+    "log": "protocol/pytest_02.log"
+  },
+  "smoke_files": [
+    "smoke/cpu_20261215T194932Z/smoke.json",
+    "smoke/cuda_20261215T194900Z/smoke.json",
+    "smoke/cuda_20261215T200914Z/smoke.json",
+    "smoke/cuda_20261215T204324Z/smoke.json",
+    "smoke/cuda_20261215T232028Z/smoke.json"
+  ],
+  "plan_size": 504
+}

@@ -1,0 +1,20 @@
+{
+ "run_id": "F12_EN_detailed__greedy_48",
+ "seed": 2444745256,
+ "output_ids": [
+  73594,
+  2236,
+  198,
+  515,
+  220,
+  330,
+  957,
+  788,
+  845,
+  198,
+  532,
+  73594,
+  151645
+ ],
+ "note": "seed-reproducibility pre-check, NOT a scientific observation"
+}

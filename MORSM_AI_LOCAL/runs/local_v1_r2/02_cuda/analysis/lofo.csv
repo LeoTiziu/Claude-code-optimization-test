@@ -1,0 +1,49 @@
+response,model,family,n,AUC,Brier,log_loss
+success,prevalência,F01C,80.0,0.5,0.3499,0.9259359273929014
+success,prevalência,F04,80.0,0.5,0.1259,0.4358868194933496
+success,prevalência,F07,80.0,0.5,0.29481874999999996,0.7986498491182137
+success,prevalência,F08,80.0,0.5,0.14547499999999997,0.47544221564948563
+success,prevalência,F10,80.0,0.5,0.3254687499999999,0.8689506490665917
+success,prevalência,F12,80.0,,0.11560000000000006,0.41551544396166584
+success,"baseline (T_in, T, p, estilo)",F01C,80.0,0.07070707070707072,0.4104977558439087,1.127789400989704
+success,"baseline (T_in, T, p, estilo)",F04,80.0,0.5,0.14165303269887475,0.46144319443391096
+success,"baseline (T_in, T, p, estilo)",F07,80.0,0.025455688246385933,0.47635724241114363,1.4249507051467039
+success,"baseline (T_in, T, p, estilo)",F08,80.0,0.48571428571428577,0.19604623174975108,0.5822430077675118
+success,"baseline (T_in, T, p, estilo)",F10,80.0,0.015322076297686053,0.5116211172490116,3.63455277712712
+success,"baseline (T_in, T, p, estilo)",F12,80.0,,0.0941978731144619,0.3562735428668642
+success,baseline + H_raw_first/pmax/margem,F01C,80.0,0.9797979797979799,0.05967791417091757,0.25941679865813216
+success,baseline + H_raw_first/pmax/margem,F04,80.0,0.5,0.5619328564413371,1.9639669759291933
+success,baseline + H_raw_first/pmax/margem,F07,80.0,0.9054054054054054,0.334148707056512,0.9231002341953408
+success,baseline + H_raw_first/pmax/margem,F08,80.0,0.6,0.11612124438053675,0.6181378692156204
+success,baseline + H_raw_first/pmax/margem,F10,80.0,0.990931832395247,0.5106662677762792,3.271529997090654
+success,baseline + H_raw_first/pmax/margem,F12,80.0,,0.06263413872541476,0.23809630901367962
+normalized_success,prevalência,F01C,80.0,0.5,0.26189999999999997,0.7171370518310844
+normalized_success,prevalência,F04,80.0,0.5,0.4283687499999999,1.0633314574504862
+normalized_success,prevalência,F07,80.0,0.5,0.24881875,0.6907861598408408
+normalized_success,prevalência,F08,80.0,0.5,0.261475,0.7161041368288724
+normalized_success,prevalência,F10,80.0,0.5,0.25546875,0.7041627893975263
+normalized_success,prevalência,F12,80.0,0.5,0.27481875,0.7428355871473131
+normalized_success,"baseline (T_in, T, p, estilo)",F01C,80.0,0.9671717171717172,0.21323360729853783,0.6193173928580199
+normalized_success,"baseline (T_in, T, p, estilo)",F04,80.0,0.689873417721519,0.4357071752482268,1.1091473817102768
+normalized_success,"baseline (T_in, T, p, estilo)",F07,80.0,0.025455688246385933,0.44538552135520443,1.108805800270191
+normalized_success,"baseline (T_in, T, p, estilo)",F08,80.0,0.5,0.4000174647423404,1.0138428125884167
+normalized_success,"baseline (T_in, T, p, estilo)",F10,80.0,0.07786116322701689,0.42154343904684327,1.2404860598042928
+normalized_success,"baseline (T_in, T, p, estilo)",F12,80.0,0.86,0.2487591912659884,0.690837587374214
+normalized_success,baseline + H_raw_first/pmax/margem,F01C,80.0,0.9734848484848485,0.04819833077535316,0.20472132573195917
+normalized_success,baseline + H_raw_first/pmax/margem,F04,80.0,0.689873417721519,0.16264448120547131,0.4367241753177333
+normalized_success,baseline + H_raw_first/pmax/margem,F07,80.0,0.9054054054054054,0.06813373247191866,0.2891466852249581
+normalized_success,baseline + H_raw_first/pmax/margem,F08,80.0,0.6142857142857143,0.11665421204300216,0.3978535381615097
+normalized_success,baseline + H_raw_first/pmax/margem,F10,80.0,0.990931832395247,0.014590066301348976,0.1343363352940214
+normalized_success,baseline + H_raw_first/pmax/margem,F12,80.0,0.32666666666666666,0.4907903510574901,1.508024613817949
+normalized_success,"baseline (T_in, T, p, estilo)",MACRO (média por família),,,0.36077439982619014,0.9637395057675686
+normalized_success,baseline + H_raw_first/pmax/margem,MACRO (média por família),,,0.15016852897576405,0.4951344455913551
+normalized_success,prevalência,MACRO (média por família),,,0.288475,0.7723928637493539
+success,"baseline (T_in, T, p, estilo)",MACRO (média por família),,,0.3050622088445253,1.2645421047219692
+success,baseline + H_raw_first/pmax/margem,MACRO (média por família),,,0.2741968547584996,1.2123746973504368
+success,prevalência,MACRO (média por família),,,0.22619374999999997,0.6533968174470347
+success,prevalência,"POOLED (micro, out-of-fold)",480.0,0.1939124487004104,0.22619375000000003,0.6533968174470348
+success,"baseline (T_in, T, p, estilo)","POOLED (micro, out-of-fold)",480.0,0.14517783857729138,0.3050622088445253,1.264542104721969
+success,baseline + H_raw_first/pmax/margem,"POOLED (micro, out-of-fold)",480.0,0.5739569083447332,0.2741968547584996,1.2123746973504368
+normalized_success,prevalência,"POOLED (micro, out-of-fold)",480.0,0.16610549943883277,0.288475,0.7723928637493539
+normalized_success,"baseline (T_in, T, p, estilo)","POOLED (micro, out-of-fold)",480.0,0.27676066217732886,0.3607743998261902,0.9637395057675685
+normalized_success,baseline + H_raw_first/pmax/margem,"POOLED (micro, out-of-fold)",480.0,0.9056186868686869,0.15016852897576408,0.49513444559135517

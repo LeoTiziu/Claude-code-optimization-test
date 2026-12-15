@@ -1,0 +1,15 @@
+response,feature,scope,n,n_pos,AUC
+success,H_raw_first,pré-geração,480,136,0.2853967168262654
+success,pmax,pré-geração,480,136,0.8744870041039672
+success,margin,pré-geração,480,136,0.8787619699042408
+success,H_policy_first,pré-geração,480,136,0.28283173734610123
+success,H_policy_mean,PÓS-geração (não é preditor),480,136,0.27314893980848154
+success,S_sample,PÓS-geração (não é preditor),480,136,0.1176043091655267
+success,prompt_tokens,pré-geração,480,136,0.5803693570451437
+normalized_success,H_raw_first,pré-geração,480,216,0.11770482603815936
+normalized_success,pmax,pré-geração,480,216,0.9138608305274971
+normalized_success,margin,pré-geração,480,216,0.917368125701459
+normalized_success,H_policy_first,pré-geração,480,216,0.20679012345679015
+normalized_success,H_policy_mean,PÓS-geração (não é preditor),480,216,0.17115600448933782
+normalized_success,S_sample,PÓS-geração (não é preditor),480,216,0.04924242424242424
+normalized_success,prompt_tokens,pré-geração,480,216,0.563131313131313

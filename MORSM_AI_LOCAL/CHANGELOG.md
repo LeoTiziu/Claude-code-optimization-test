@@ -36,3 +36,13 @@
 - `local_setup.py` (novo): inventário, download verificado, smoke isolado, congelamento com pytest.
 - Testes novos: alinhamento CE/PPL com modelo causal falso, identidade MI, n-gramas, controles, contrastes, manifesto B = 0, lock, manifesto de fontes, parser histórico. Fixture de integração atualizada.
 - Passos 01-B a 02-C: código do starter preservado, sem auditoria completa nesta versão.
+
+## Passo 02 — protocolo `02-local-1.0.1` (análise `02-analysis-1.0.0`; 1.0.0 interrompido, D32; 1.0.1 = `run.atomic` com repetição)
+- `engine.py` (aditivo): `stages()` com entropias por estágio (cabeça crua, mapeada, T, top-k, política), suportes (matemático, efetivo float64/float32), massas com denominador explícito, pmax/margem pós-filtro; `TIE_RULES`; `nucleus_equivalent()`; `generate()` registra os campos por posição, `gen_config` efetiva (sem defaults ocultos), `tie_variants`.
+- `step02.py` (novo): diagnóstico estático de 432 transformações contra os warpers reais do transformers; derivada dH/dT e monotonicidade; pré-teste de semente; extras por registro; gates; tabelas (células, tratamentos, variância, CPS, fatorial com *bootstrap*, Pareto, AUC/LOFO, cap 48/96, ND, histórico lado a lado).
+- `step02_report.py` (novo): 13 figuras PNG+SVG com verificação de marcas, relatório, REPORT_FOR_REVIEW e ZIP determinístico.
+- `run.py`: despacho do estágio 02, `check_frozen('02')`, `eval_seconds`. `local_setup.py`: congelamento do 02 e *smoke* com amostragem.
+- `addendum_01b.py` (novo): adendo versionado do 01-B (empates de RMSE, Dirichlet, S1/S_rest), somente leitura.
+- Testes: 62 → 106 (estágios, empates, warpers reais, derivada, Wilson, Pareto, variância, CPS ND, contrastes × `analysis_core.factorial`, LOFO, gates, 26 fixtures do avaliador); fixture de integração do 02 com backend artificial.
+- Protocolo `02-local-1.0.1`: `run.atomic` repete a escrita (até 10 vezes) diante de `PermissionError` transitório (travamento do OneDrive); campanha `local_v1/02_cuda` (1.0.0) interrompida após 149 registros e preservada; campanha `local_v1_r2/02_cuda` completa (D32). Teste novo: `test_atomic_retries_transient_permission_error` (107 testes).
+- Análise `02-analysis-1.0.1` (pós-campanha, só relatório): seções 6.9 e 8.1, AUC histórico com orientação explícita; `stats_addendum_02.py` (analisador obrigatório + comparação de `output_ids` entre campanhas).

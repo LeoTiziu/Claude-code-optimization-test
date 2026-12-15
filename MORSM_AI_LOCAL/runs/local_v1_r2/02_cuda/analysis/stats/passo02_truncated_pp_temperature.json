@@ -1,0 +1,30 @@
+{
+ "nome": "passo02_truncated_pp_temperature",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-15T20:45:21",
+ "veredito": "SEM PROBLEMAS DETECTADOS",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-15T20:45:21",
+  "grupos": [
+   "0.3",
+   "0.9"
+  ],
+  "n": [
+   6,
+   6
+  ],
+  "normal": true,
+  "levene_p": 0.6481351711647539,
+  "teste": "t pareado",
+  "p": 0.8282242666185045,
+  "efeito": "δ de Cliff = 0,11"
+ },
+ "achados": [],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

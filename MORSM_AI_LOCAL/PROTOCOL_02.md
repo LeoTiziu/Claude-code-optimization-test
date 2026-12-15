@@ -1,0 +1,20 @@
+# Protocolo local — Passo 02 (versão `02-local-1.0.1`)
+
+Autorização: `decisions/01B.md` (parecer `MORSM_AI_PARECER_01B_AUTORIZACAO_02.md`). Campanha: `runs/local_v1_r2/02_<perfil>` (a `local_v1/02_cuda`, protocolo 1.0.0, foi interrompida por falha de infraestrutura e fica preservada; ver D32). Modelo `Qwen/Qwen2.5-Coder-1.5B-Instruct`, revisão `2e1fd397ee46e1388853d2af2c993145b0f1098a`, `trust_remote_code=False`; FP16, batch 1, KV cache (GPU); FP32 (CPU) em perfil separado, só por indisponibilidade/OOM/erro genuíno de GPU, reiniciando a etapa inteira. Sem Colab, API paga ou resultados artificiais.
+
+## Plano (inalterado; `data/corpus_02.json`, `data/plan_02.json`)
+Famílias F01C, F04, F07 (algarismos), F08 (algarismos), F10, F12 × estilo {concise, detailed} × T {0,3; 0,9} × p {0,8; 1,0} × 10 sementes, k = 0, cap 48 = 480 gerações (48 células, 8 tratamentos; semente distinta por célula) + 12 greedy cap 48 + 12 greedy cap 96 (diagnóstico separado) = 504. Piloto = 72 (48 principais + 24 diagnósticas), subconjunto da campanha, sem repetição. Estático: 12 prefixos × T {0,1; 0,3; 0,6; 0,9; 1; 1,3} × k {0; 10; 40} × p {0,8; 1} = 432 transformações, uma vez por perfil. Sem extensão top-k.
+
+## Política de amostragem (MAT-04)
+Ordem: máscara dos 271 IDs não mapeados → T → top-k → top-p. `use_model_defaults=False`, `repetition_penalty=1,0`, `num_beams=1`. Regras de empate: ver `engine.TIE_RULES` (top-k mantém todos os empates no limiar; top-p ordem estável, inclui o token de cruzamento; k = 0 e p = 1 desativam). Auditoria por token: política independente × scores do transformers (≤ 2e−4); critério secundário de núcleo equivalente apenas em caso de empate/arredondamento (D21). Estático: as mesmas transformações aplicadas com `TemperatureLogitsWarper`, `TopKLogitsWarper`, `TopPLogitsWarper` reais.
+Entropias em bits por estágio (H_raw cabeça completa; H_mapped; H_T; H_k; H_policy), suportes (matemático; efetivo float64/float32), massas removidas com denominador nomeado (D23), pmax/margem crus e pós-filtro. dH/dT = Var(ℓ)/(T³ ln 2) no suporte mapeado fixo, k = 0, p = 1 (critério D24); H(T) não decrescente numa grade de 400 T.
+Trajetória: L inclui EOS; H̄ = ΣH_policy,t/L; S_sample = −Σ log2 q_t(y_t). H_raw_first, pmax e margem são pré-geração (sem gabarito); H̄ e S_sample são pós-geração; p/rank do alvo só como diagnóstico estático.
+
+## Gates (pré-registrados; `step02.integrity_checks`)
+Identidade do modelo/tokenizer/template; 72 (piloto) ou 504 válidas; run_id únicos e iguais ao plano; T_tot = T_in + T_out, T_out = |output_ids| (EOS incluído), conteúdo = T_out − EOS; EOS só no fim; truncado ⇔ sem EOS ⇔ T_out = cap; sem IDs não mapeados; truncamento nunca é sucesso; política ≤ 2e−4 (ou núcleo equivalente); greedy ≤ 1e−3; `gen_config` sem defaults ocultos e igual ao plano; H_raw_first invariante entre sementes (≤ 1e−5 bits); prefixo idêntico entre sementes; 432 linhas únicas; HF × política nas 432; derivada e monotonicidade; H_raw estático × prefill ≤ 1e−2 bits; pré-teste de semente (AVISO); MAT-12; sem intent órfão. Piloto: `python step02.py gate runs/local_v1_r2/02_cuda --pilot`; final: sem `--pilot`.
+
+## Análise (`step02.py`, `step02_report.py`; descritiva, exploratória)
+Célula (n, elegíveis, sucessos estrito/normalizado, Wilson, média/mediana/DP/variância ddof 0 e 1, quantis, frequência de cap, tempo); tratamento (micro e macro, V_intra, V_entre, Var_total com w = 1/6 e identidade ddof 0; CPS e E1000, ND se zero sucessos); contrastes S/T/P por família (Effect = 2·média(Ȳ_c s_c); +1 = detailed, 0,9, 1,0) com *bootstrap* (D25); Pareto discreto (D27); ND por classe; entropia × qualidade (D28); cap 48 × 96 pareado por prompt; comparação histórica lado a lado. Nenhum teste automático como gate; sem RSM quadrática; sem otimização.
+
+## Saídas
+`MORSM_AI_PASSO_02_RELATORIO_FINAL.md`, `REPORT_FOR_REVIEW.md`, `EVIDENCIAS_PASSO_02_<campanha>_<perfil>.zip`, `analysis/*.csv`, `figures/*.png|svg` (13), `static_logits.csv`, `static_evidence/` (logits iniciais, derivada, monotonicidade), `repro/`, `raw/`, `attempts/`. Revisão científica: sempre PENDENTE. STOP após o relatório.

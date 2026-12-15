@@ -1,0 +1,13 @@
+task_id,T_out_48,T_out_96,eos_48,eos_96,colab_T_out_48,colab_T_out_96,colab_eos_48,colab_eos_96
+DOE_F07_EN_concise_digits,2,2,True,True,2,2,True,True
+DOE_F07_EN_detailed_digits,48,75,False,True,48,75,False,True
+DOE_F08_EN_concise_digits,10,10,True,True,10,10,True,True
+DOE_F08_EN_detailed_digits,7,7,True,True,7,7,True,True
+F01C_EN_concise,48,96,False,False,48,96,False,False
+F01C_EN_detailed,4,4,True,True,4,4,True,True
+F04_EN_concise,14,14,True,True,14,14,True,True
+F04_EN_detailed,12,12,True,True,12,12,True,True
+F10_EN_concise,31,31,True,True,31,31,True,True
+F10_EN_detailed,2,2,True,True,2,2,True,True
+F12_EN_concise,48,96,False,False,48,96,False,False
+F12_EN_detailed,13,13,True,True,13,13,True,True

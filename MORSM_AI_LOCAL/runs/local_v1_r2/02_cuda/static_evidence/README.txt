@@ -1,0 +1,3 @@
+initial_logits.npz: first-position logits of the 12 prompts (full head, float32 as produced by the model, np.savez_compressed). All 432 transformations, entropies and masses are recomputable from these vectors (engine.stages).
+Rule set:
+top-k: A_k = {i: l_i/T >= k-th largest scaled logit} (ties at the threshold are ALL kept, as in transformers TopKLogitsWarper; k=0 or k >= |V_m| disables). top-p (applied to the post-top-k renormalised v): stable descending order (lower ID first on equal probability); keep the smallest prefix whose cumulative mass reaches p, INCLUDING the crossing token; p=1 disables. Order of operations: unmapped mask, temperature, top-k, top-p (transformers 4.57 order).

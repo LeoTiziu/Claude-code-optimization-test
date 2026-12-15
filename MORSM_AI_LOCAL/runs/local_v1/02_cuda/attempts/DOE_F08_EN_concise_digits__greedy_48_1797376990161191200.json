@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "DOE_F08_EN_concise_digits__greedy_48",
+    "task_id": "DOE_F08_EN_concise_digits",
+    "family": "F08",
+    "style": "concise",
+    "phase": "baseline",
+    "rep": 0,
+    "seed": 3733983373,
+    "cap": 48,
+    "pilot": true,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T23:23:10Z"
+}

@@ -1,0 +1,13 @@
+feature,outcome,n_tasks,spearman
+H_raw_first,strict_rate,12,-0.09204246261062243
+H_raw_first,norm_rate,12,-0.5618690267284745
+H_raw_first,T_out,12,0.5253948512537597
+H_raw_first,trunc,12,0.5702872982857792
+pmax,strict_rate,12,0.3150684297055922
+pmax,norm_rate,12,0.6961521903491164
+pmax,T_out,12,-0.6900185713132712
+pmax,trunc,12,-0.6828917966734169
+margin,strict_rate,12,0.35046937686352386
+margin,norm_rate,12,0.7279560975224262
+margin,T_out,12,-0.6970238359966545
+margin,trunc,12,-0.6865241998472118

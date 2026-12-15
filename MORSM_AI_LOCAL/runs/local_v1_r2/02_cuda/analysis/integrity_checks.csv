@@ -1,0 +1,32 @@
+verificacao,estado,detalhe
+Identidade tokenizer/modelo (151936; 271 não mapeados; EOS 151645/151643),OK,"{""vocab_head"": 151936, ""unmapped_count"": 271, ""eos"": [151645, 151643]}"
+SHA-256 do chat template,OK,cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f
+Revisão do modelo congelada,OK,2e1fd397ee46e1388853d2af2c993145b0f1098a
+Gerações válidas 504/504,OK,
+run_id únicos e pertencentes ao plano,OK,
+"Metadados (semente, cap, T, p, k, fase) iguais ao plano congelado",OK,
+"Contabilidade: T_tot = T_in + T_out; T_out = |output_ids| (EOS incluído, sem padding); conteúdo = T_out − EOS",OK,
+EOS somente no último token e eos coerente,OK,
+T_out ≤ cap; truncado ⇔ sem EOS ⇔ T_out = cap sem EOS; stop_reason coerente,OK,160 truncadas; 1 com EOS exatamente no limite
+Sem IDs não mapeados na saída,OK,
+Truncamento nunca é sucesso,OK,
+"Auditoria da política (HF scores × política independente) ≤ 2e−4, ou núcleo equivalente por empate/arredondamento",OK,máx. filter_delta 0.214; variantes de empate (posições) 4
+Greedy: scores = logits crus nos IDs mapeados; não mapeados −∞; token = argmax,OK,máx. 0.0
+"Sem defaults ocultos: repetition_penalty = 1,0; num_beams = 1; use_model_defaults = False; T, p, k e semente = plano",OK,
+H_raw_first invariante ao sorteio para prefixo fixo (dispersão ≤ 1e-05),OK,dispersão máx. 0 bits
+Prefixo (input_ids) idêntico entre sementes da mesma tarefa,OK,
+Nenhum texto de referência/gabarito no prompt (prompt = texto do corpus renderizado),OK,por construção: o prompt é task.text; target só é usado no avaliador e no diagnóstico estático
+"432 transformações estáticas, combinações únicas",OK,432
+Política independente × warpers reais do transformers (432): |Δq| ≤ 2e−4 ou núcleo equivalente por empate,OK,máx. |Δq| 0.0307; suportes diferentes 1; variantes de empate 1
+Massa não mapeada na cabeça crua registrada (0 ≤ m < 1),OK,máx. 8.68e-07
+dH/dT analítica = diferença central (|Δ| ≤ 1e-09 + 1e-06·|analítica|) em 12 prompts × 6 T,OK,máx. erro relativo 5.86e-07
+"H(T) não decrescente no suporte mapeado fixo (grade de 400 T em [0,05; 2])",OK,
+"H_raw estático (sem cache) = H_raw_first da geração (prefill), ≤ 0.01 bits",OK,máx. 0.00118 bits
+"Pré-teste de reprodutibilidade por semente (mesma semente, mesmo perfil): ids de saída idênticos",OK,4/4; NÃO é promessa de reprodutibilidade bit a bit entre versões/hardware
+MAT-12: N_plan = N_valid + N_failed + N_pending + N_invalid,OK,"{""N_plan"": 504, ""N_valid"": 504, ""N_failed"": 0, ""N_pending"": 0, ""N_invalid"": 0}"
+Sem intent órfão,OK,
+Identidade de variância total (ddof = 0): V_intra + V_entre = variância agrupada,OK,erro máx. 1.14e-13
+Efeito em T_tot = efeito em T_in + efeito em T_out (7 termos),OK,erro máx. 3.55e-15
+Contrastes: implementação do Passo 02 = analysis_core.factorial (efeito = 2·média Ȳ_c s_c),OK,42 termos; erro máx. 0
+Matriz 8 tratamentos × 6 famílias × 10 sementes (480) e 12 + 12 diagnósticos,OK,"{""main"": 480, ""baseline"": 12, ""cap_diagnostic"": 12}"
+Figuras PNG+SVG com contagem de marcas verificada,OK,13/13

@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F01C_EN_concise__greedy_48",
+    "task_id": "F01C_EN_concise",
+    "family": "F01C",
+    "style": "concise",
+    "phase": "baseline",
+    "rep": 0,
+    "seed": 895069756,
+    "cap": 48,
+    "pilot": true,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T23:29:25Z"
+}

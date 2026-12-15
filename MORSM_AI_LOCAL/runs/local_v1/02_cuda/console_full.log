@@ -1,0 +1,88 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+02 73/504 DOE_F07_EN_detailed_digits__t0.9_p0.8_k0_r10
+02 74/504 DOE_F07_EN_detailed_digits__t0.3_p0.8_k0_r06
+02 75/504 F04_EN_detailed__t0.3_p0.8_k0_r08
+02 76/504 F04_EN_detailed__t0.3_p1.0_k0_r10
+02 77/504 F10_EN_detailed__t0.3_p0.8_k0_r10
+02 78/504 F12_EN_concise__t0.3_p1.0_k0_r07
+02 79/504 F10_EN_concise__t0.9_p0.8_k0_r09
+02 80/504 DOE_F07_EN_detailed_digits__t0.3_p0.8_k0_r04
+02 81/504 F12_EN_concise__t0.3_p0.8_k0_r08
+02 82/504 F01C_EN_detailed__t0.9_p1.0_k0_r09
+02 83/504 F12_EN_concise__t0.3_p0.8_k0_r09
+02 84/504 F01C_EN_concise__t0.3_p1.0_k0_r03
+02 85/504 F10_EN_concise__t0.3_p1.0_k0_r05
+02 86/504 F12_EN_concise__t0.3_p0.8_k0_r03
+02 87/504 DOE_F08_EN_detailed_digits__t0.3_p1.0_k0_r04
+02 88/504 F12_EN_detailed__t0.3_p0.8_k0_r02
+02 89/504 F12_EN_concise__t0.3_p1.0_k0_r06
+02 90/504 F04_EN_detailed__t0.3_p0.8_k0_r04
+02 91/504 F01C_EN_concise__t0.9_p0.8_k0_r04
+02 92/504 F01C_EN_concise__t0.3_p0.8_k0_r10
+02 93/504 F01C_EN_concise__t0.3_p1.0_k0_r07
+02 94/504 F04_EN_detailed__t0.3_p1.0_k0_r09
+02 95/504 DOE_F08_EN_detailed_digits__t0.9_p0.8_k0_r08
+02 96/504 F04_EN_concise__t0.9_p0.8_k0_r05
+02 97/504 F01C_EN_concise__t0.9_p1.0_k0_r02
+02 98/504 DOE_F07_EN_concise_digits__t0.9_p1.0_k0_r08
+02 99/504 F10_EN_concise__t0.9_p1.0_k0_r05
+02 100/504 F12_EN_detailed__t0.9_p0.8_k0_r05
+02 101/504 F04_EN_concise__t0.3_p1.0_k0_r07
+02 102/504 F10_EN_concise__t0.9_p1.0_k0_r04
+02 103/504 F01C_EN_detailed__t0.3_p0.8_k0_r07
+02 104/504 F04_EN_detailed__t0.9_p1.0_k0_r06
+02 105/504 F10_EN_detailed__t0.9_p0.8_k0_r06
+02 106/504 F01C_EN_concise__t0.3_p1.0_k0_r05
+02 107/504 F01C_EN_detailed__t0.9_p1.0_k0_r06
+02 108/504 F01C_EN_detailed__t0.3_p0.8_k0_r08
+02 109/504 F04_EN_detailed__t0.9_p0.8_k0_r03
+02 110/504 F10_EN_concise__t0.3_p1.0_k0_r03
+02 111/504 F12_EN_detailed__t0.3_p1.0_k0_r05
+02 112/504 F10_EN_concise__t0.3_p1.0_k0_r06
+02 113/504 F01C_EN_concise__t0.9_p1.0_k0_r08
+02 114/504 F04_EN_concise__t0.3_p1.0_k0_r10
+02 115/504 DOE_F08_EN_concise_digits__t0.9_p1.0_k0_r09
+02 116/504 F01C_EN_detailed__t0.9_p1.0_k0_r08
+02 117/504 DOE_F07_EN_detailed_digits__t0.9_p0.8_k0_r07
+02 118/504 DOE_F08_EN_concise_digits__t0.3_p0.8_k0_r02
+02 119/504 DOE_F08_EN_concise_digits__t0.9_p0.8_k0_r09
+02 120/504 F12_EN_concise__t0.3_p0.8_k0_r10
+02 121/504 F04_EN_concise__t0.3_p1.0_k0_r02
+02 122/504 DOE_F08_EN_concise_digits__t0.9_p0.8_k0_r05
+02 123/504 F12_EN_concise__t0.3_p1.0_k0_r04
+02 124/504 F12_EN_detailed__t0.3_p1.0_k0_r09
+02 125/504 DOE_F08_EN_concise_digits__t0.9_p0.8_k0_r10
+02 126/504 F10_EN_detailed__t0.3_p0.8_k0_r09
+02 127/504 DOE_F08_EN_detailed_digits__t0.3_p0.8_k0_r04
+02 128/504 F12_EN_concise__t0.9_p0.8_k0_r10
+02 129/504 DOE_F07_EN_concise_digits__t0.3_p1.0_k0_r02
+02 130/504 F10_EN_detailed__t0.3_p0.8_k0_r04
+02 131/504 F04_EN_concise__t0.3_p1.0_k0_r09
+02 132/504 DOE_F08_EN_detailed_digits__t0.9_p0.8_k0_r06
+02 133/504 DOE_F07_EN_concise_digits__t0.9_p1.0_k0_r07
+02 134/504 F04_EN_detailed__t0.9_p1.0_k0_r10
+02 135/504 DOE_F07_EN_concise_digits__t0.9_p0.8_k0_r07
+02 136/504 F10_EN_concise__t0.3_p1.0_k0_r07
+02 137/504 DOE_F08_EN_detailed_digits__t0.9_p0.8_k0_r03
+02 138/504 F12_EN_detailed__t0.9_p0.8_k0_r10
+02 139/504 F12_EN_detailed__t0.9_p0.8_k0_r04
+02 140/504 F10_EN_concise__t0.9_p1.0_k0_r02
+02 141/504 F12_EN_concise__t0.3_p1.0_k0_r08
+02 142/504 F01C_EN_concise__t0.9_p1.0_k0_r04
+02 143/504 DOE_F08_EN_detailed_digits__t0.9_p0.8_k0_r05
+02 144/504 DOE_F07_EN_concise_digits__t0.9_p1.0_k0_r05
+02 145/504 DOE_F08_EN_concise_digits__t0.9_p1.0_k0_r04
+02 146/504 F01C_EN_detailed__t0.3_p0.8_k0_r10
+02 147/504 F10_EN_concise__t0.9_p0.8_k0_r07
+02 148/504 F10_EN_concise__t0.3_p0.8_k0_r08
+Traceback (most recent call last):
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\run.py", line 222, in _execute
+    atomic(p,v);atomic(intent,dict(status='completed',run=r,device=device,utc=utc()));records.append(v)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\run.py", line 12, in atomic
+    p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(v,ensure_ascii=False,allow_nan=False,indent=2),encoding='utf-8');os.replace(tmp,p)
+                                                                                                                                                                             ^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Acesso negado: 'C:\\Users\\leona\\OneDrive\\Desktop\\MORSM-AI\\MORSM_AI_LOCAL\\runs\\local_v1\\02_cuda\\attempts\\F01C_EN_detailed__t0.3_p0.8_k0_r03_1797377240516810600.json.tmp' -> 'C:\\Users\\leona\\OneDrive\\Desktop\\MORSM-AI\\MORSM_AI_LOCAL\\runs\\local_v1\\02_cuda\\attempts\\F01C_EN_detailed__t0.3_p0.8_k0_r03_1797377240516810600.json'
+
+Relatório: C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\runs\local_v1\02_cuda\MORSM_AI_PASSO_02_RELATORIO_FINAL.md
+ZIP: C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\runs\local_v1\02_cuda\EVIDENCIAS_PASSO_02_local_v1_02_cuda.zip

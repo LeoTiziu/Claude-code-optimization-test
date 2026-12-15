@@ -1,0 +1,4 @@
+metric,scenarios,plugin_exclusive,plugin_cowinner,miller_madow_exclusive,miller_madow_cowinner,dirichlet_half_exclusive,dirichlet_half_cowinner,ties_gt1
+H0,60,0,12,35,35,13,25,12
+Hcond,60,2,22,26,46,12,12,20
+MI,60,27,27,23,23,10,10,0

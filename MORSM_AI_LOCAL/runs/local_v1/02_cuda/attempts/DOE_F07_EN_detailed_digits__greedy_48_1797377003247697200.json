@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "DOE_F07_EN_detailed_digits__greedy_48",
+    "task_id": "DOE_F07_EN_detailed_digits",
+    "family": "F07",
+    "style": "detailed",
+    "phase": "baseline",
+    "rep": 0,
+    "seed": 4154184576,
+    "cap": 48,
+    "pilot": true,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T23:23:25Z"
+}

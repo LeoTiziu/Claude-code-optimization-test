@@ -4,6 +4,7 @@ Cópias verificadas (SHA-256 em `MANIFESTO.json`) dos relatórios da campanha `r
 
 - `MORSM_AI_PASSO_01B_RELATORIO_FINAL.md`: relatório científico completo
 - `REPORT_FOR_REVIEW.md`: resumo para o avaliador
+- `ADENDO_01B_PARECER2.md`
 - `ADENDO_ANALISE_ESTATISTICA.md`
 - `figures/`: figuras PNG e SVG referenciadas pelo relatório
 

@@ -9,7 +9,14 @@ STAGES=['01','01B','02','02B','02C']
 def load(p):return json.loads(Path(p).read_text(encoding='utf-8'))
 def read(n):return load(DATA/(n+'.json'))
 def atomic(p,v):
-    p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix(p.suffix+'.tmp');tmp.write_text(json.dumps(v,ensure_ascii=False,allow_nan=False,indent=2),encoding='utf-8');os.replace(tmp,p)
+    """Write-then-replace. Retries a transient PermissionError (a OneDrive/antivirus lock on a file in a synced folder; observed in
+    campaign local_v1/02_cuda, protocol 02-local-1.0.0): infrastructure noise, never a reason to lose or alter a record."""
+    p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix(p.suffix+'.tmp');data=json.dumps(v,ensure_ascii=False,allow_nan=False,indent=2)
+    for i in range(10):
+        try:tmp.write_text(data,encoding='utf-8');os.replace(tmp,p);return
+        except PermissionError:
+            if i==9:raise
+            time.sleep(.2*2**min(i,4))
 def freeze(p,v):
     if p.exists():
         if load(p)!=v:raise ValueError(f'Frozen data changed: {p}; use new campaign ID')
@@ -44,7 +51,9 @@ def eval_repair(c,d):
     reg=sum(x['passed'] and not y['passed'] for x,y in zip(c['confirmation']['details'],b['details'])) if d['eos'] and b['supported'] else None
     ok=bool(a['normalized_success'] and b['semantic_ok'] is True);return dict(a,public_pass=a['tests_passed'],confirmation_pass=b['tests_passed'],confirmation_details=b['details'],regression_count=reg,semantic_ok=(a['semantic_ok'] and b['semantic_ok']) if a['semantic_ok'] is not None and b['semantic_ok'] is not None else None,normalized_success=ok,success=ok and not a['removed_fence'])
 
-def precompute(stage,b,folder,tasks):
+def precompute(stage,b,folder,tasks,planned=None):
+    if stage=='02':
+        import step02;return step02.precompute(b,folder,tasks,planned)
     if stage=='01B':
         import step01b;return step01b.precompute(b,folder,tasks)
     if stage=='01':
@@ -70,13 +79,6 @@ def precompute(stage,b,folder,tasks):
                 if t['id'] not in {q['id'] for q in tasks.values() if q['source']=='original'}:continue
                 ids=t['raw_ids'];h=t['Hcond'];v=np.array([empirical(rng.permutation(ids).tolist())['Hcond'] for _ in range(1000)]);p=(1+sum(v<=h+1e-12))/1001;rows.append(dict(id=t['id'],Hcond=h,permutation_mean=v.mean(),p_lower=p,p_bonferroni=min(1,p*48)))
             pd.DataFrame(rows).to_csv(folder/'permutations.csv',index=False)
-    if stage=='02':
-        rows=[]
-        for t in tasks.values():
-            l=b.raw(b.prefix(t['text']));pr=softmax(l)
-            for T,k,p in itertools.product([.1,.3,.6,.9,1.,1.3],[0,10,40],[.8,1.]):
-                q=policy(l,b.unmapped,T,p,k);u=policy(l,b.unmapped,T,1.,0);rows.append(dict(task_id=t['id'],family=t['family'],style=t['style'],temperature=T,top_k=k,top_p=p,H_raw=entropy(pr),H_temperature=entropy(u),H_filtered=entropy(q),support=int((q>0).sum()),mass_removed=float(max(0,1-u[q>0].sum())),unmapped_mass=float(pr[b.unmapped].sum())))
-        pd.DataFrame(rows).to_csv(folder/'static_logits.csv',index=False)
 
 def table_md(d):
     def fmt(v):
@@ -89,6 +91,8 @@ def report(stage,folder,records,planned,error):
         import step01;return step01.report(folder,records,planned,error,ROOT)
     if stage=='01B':
         import step01b;return step01b.report(folder,records,planned,error,ROOT)
+    if stage=='02':
+        import step02_report;return step02_report.report(folder,records,planned,error,ROOT)
     import matplotlib
     matplotlib.use('Agg');import matplotlib.pyplot as plt
     d=pd.DataFrame(records);d.to_csv(folder/'records.csv',index=False);expected=len(planned);complete=len(records)==expected and not error
@@ -164,14 +168,14 @@ class Lock:
 
 def execute(args,device):
     stage=args.stage;folder=ROOT/'runs'/args.run_id/(stage+'_'+device);folder.mkdir(parents=True,exist_ok=True)
-    if stage in ('01','01B'):check_frozen(stage)
+    if stage in ('01','01B','02'):check_frozen(stage)
     (folder/'attempts').mkdir(exist_ok=True)
     with Lock(folder,getattr(args,'recover_lock',False)):return _execute(args,device,stage,folder)
 def _execute(args,device,stage,folder):
     planned=plan(stage);freeze(folder/'plan.json',planned)
     if (folder/'traceback.txt').exists():os.replace(folder/'traceback.txt',folder/'attempts'/f'traceback_previous_session_{time.time_ns()}.txt')
     signature=source_signature();freeze(folder/'source_hashes.json',signature)
-    if stage in ('01','01B'):
+    if stage in ('01','01B','02'):
         for n in (f'FROZEN_{stage}.json','ENVIRONMENT.json'):
             q=ROOT/'protocol'/n
             if q.exists() and not (folder/('protocol_'+n)).exists():atomic(folder/('protocol_'+n),load(q))  # snapshot at campaign start
@@ -179,7 +183,7 @@ def _execute(args,device,stage,folder):
     try:
         b=Backend(device,args.offline);backend=b;freeze(folder/'profile.json',b.profile)
         # No fabricated outputs: only a successful local inference may produce a real record.
-        precompute(stage,b,folder,tasks)
+        precompute(stage,b,folder,tasks,planned)
         if stage=='02C':
             old=ROOT/'runs'/args.run_id/('02B_'+device)/'records.csv'
             # Historical re-evaluation is deterministic; it does not pool inference profiles.
@@ -215,7 +219,9 @@ def _execute(args,device,stage,folder):
                     s=repair_prompt(t,r['strategy']) if stage=='02C' else t['text'];v=dict(r,**b.generate(s,r['seed'],r['cap'],r['temperature'],r.get('top_p') or 1.,r.get('top_k') or 0))
                     if stage=='02C':v.update(eval_repair(t,v));v.update(feedback_tokens=len(b.tok.encode(feedback(t,r['strategy']),add_special_tokens=False)) if r['strategy']!='F0' else 0,marginal_input_tokens=v['prompt_tokens']-len(b.prefix(repair_prompt(t,'F0'))))
                     else:
-                        tests=read('code_tests_02B').get(r['family']) if stage=='02B' and r['phase']=='code' else None;v.update(evaluate(t,v['response'],v['eos'],tests));
+                        tests=read('code_tests_02B').get(r['family']) if stage=='02B' and r['phase']=='code' else None;t0=time.perf_counter();v.update(evaluate(t,v['response'],v['eos'],tests));v['eval_seconds']=time.perf_counter()-t0
+                        if stage=='02':
+                            import step02;v.update(step02.extra(t,v))
                         if tests is not None:
                             diag=json.dumps(dict(diagnostic=v['diagnostic'],tests=v['details']),ensure_ascii=False);v['feedback_text']=diag;v['feedback_tokens_hypothetical']=len(b.tok.encode(diag,add_special_tokens=False))
                         if stage=='01B':

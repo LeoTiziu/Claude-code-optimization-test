@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F10_EN_concise__greedy_96",
+    "task_id": "F10_EN_concise",
+    "family": "F10",
+    "style": "concise",
+    "phase": "cap_diagnostic",
+    "rep": 0,
+    "seed": 3856845534,
+    "cap": 96,
+    "pilot": true,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T23:29:13Z"
+}

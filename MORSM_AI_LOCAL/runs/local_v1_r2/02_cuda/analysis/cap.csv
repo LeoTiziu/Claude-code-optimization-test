@@ -1,0 +1,13 @@
+task_id,family,style,T_out_48,eos_48,success_48,T_out_96,eos_96,success_96,delta_tokens,censored_48,completed_by_96,still_censored_96,prefix_consistent
+DOE_F07_EN_concise_digits,F07,concise,2,True,True,2,True,True,0,False,False,False,True
+DOE_F07_EN_detailed_digits,F07,detailed,48,False,False,75,True,False,27,True,True,False,True
+DOE_F08_EN_concise_digits,F08,concise,10,True,False,10,True,False,0,False,False,False,True
+DOE_F08_EN_detailed_digits,F08,detailed,7,True,False,7,True,False,0,False,False,False,True
+F01C_EN_concise,F01C,concise,48,False,False,96,False,False,48,True,False,True,True
+F01C_EN_detailed,F01C,detailed,4,True,True,4,True,True,0,False,False,False,True
+F04_EN_concise,F04,concise,14,True,False,14,True,False,0,False,False,False,True
+F04_EN_detailed,F04,detailed,12,True,False,12,True,False,0,False,False,False,True
+F10_EN_concise,F10,concise,31,True,False,31,True,False,0,False,False,False,True
+F10_EN_detailed,F10,detailed,2,True,True,2,True,True,0,False,False,False,True
+F12_EN_concise,F12,concise,48,False,False,96,False,False,48,True,False,True,True
+F12_EN_detailed,F12,detailed,13,True,False,13,True,False,0,False,False,False,True

@@ -1,0 +1,157 @@
+{
+  "etapa": "02",
+  "origem": "runs/local_v1_r2/02_cuda",
+  "zip_evidencias": [
+    {
+      "arquivo": "runs/local_v1_r2/02_cuda/EVIDENCIAS_PASSO_02_local_v1_r2_02_cuda.zip",
+      "sha256": "5686190b1fafe38b0588864c99d12572f546ccb1223a51154ad507caecf0bea9"
+    }
+  ],
+  "arquivos": [
+    {
+      "arquivo": "MORSM_AI_PASSO_02_RELATORIO_FINAL.md",
+      "sha256": "9d35bc0ffbf36aa9596487c2b8946f4914beeb7b1cbac811cc23f2b5ea29a9dd",
+      "bytes": 544786
+    },
+    {
+      "arquivo": "REPORT_FOR_REVIEW.md",
+      "sha256": "4baeb969d4e531bafaca3f996b612d7a247cc301369141368c5475d84c0b0926",
+      "bytes": 12350
+    },
+    {
+      "arquivo": "ADENDO_ANALISE_ESTATISTICA.md",
+      "sha256": "93dfece97e317324ba24489cf42259a9354a75e539113e139a8459529db9b375",
+      "bytes": 5326
+    },
+    {
+      "arquivo": "figures/D01_H_vs_T.png",
+      "sha256": "4e517ef3fe9e821df8ff695e837a56cdba75edc82e6edc864ae3be190462c241",
+      "bytes": 101357
+    },
+    {
+      "arquivo": "figures/D01_H_vs_T.svg",
+      "sha256": "412c45f40a7e3990b9f1ca352e97d4962da51c18f298b22ca4c38697d8e0fefb",
+      "bytes": 42509
+    },
+    {
+      "arquivo": "figures/D02_k_p_interaction.png",
+      "sha256": "e294403c3a5df26846b2f7e3e7e2d23c8dedae261e23de5a66c1d83e91c201ad",
+      "bytes": 55444
+    },
+    {
+      "arquivo": "figures/D02_k_p_interaction.svg",
+      "sha256": "b5a930b64f958b14f42fdcc87a6f9e122c90ea043b6533e7c979d6f7a1f747b7",
+      "bytes": 70546
+    },
+    {
+      "arquivo": "figures/D03_H_before_after.png",
+      "sha256": "3b19db6daeeb22ec302c9404c226bd59bbcaea5eff4537c3586554ff8a50e526",
+      "bytes": 57582
+    },
+    {
+      "arquivo": "figures/D03_H_before_after.svg",
+      "sha256": "18cc16f0d099ab0acc21c57c6be38d27c8d35de5249b63aff668f073398c8478",
+      "bytes": 105498
+    },
+    {
+      "arquivo": "figures/D04_derivative.png",
+      "sha256": "575d87d9b7958d065e9b29890532998d329d43cd2d95caa9de4964087df9b8bf",
+      "bytes": 42282
+    },
+    {
+      "arquivo": "figures/D04_derivative.svg",
+      "sha256": "c60f6a2ba3e43e083224f455f62bd995be46f4605be0216265e6383366521562",
+      "bytes": 45177
+    },
+    {
+      "arquivo": "figures/G01_tokens_boxplot.png",
+      "sha256": "fdd85eda021d62fd0937d352cbe697038f0a07dd5a228bd06feee121fad2fcc8",
+      "bytes": 129382
+    },
+    {
+      "arquivo": "figures/G01_tokens_boxplot.svg",
+      "sha256": "f709a92417159ba9e4387017af79904659076453ccd03f75f7247dcad8dceafd",
+      "bytes": 179837
+    },
+    {
+      "arquivo": "figures/G02_success_heatmap.png",
+      "sha256": "215c34abc38b1bd9c6f886845b27f2c9538e169ccccb74cfa7a6607641368cd9",
+      "bytes": 91568
+    },
+    {
+      "arquivo": "figures/G02_success_heatmap.svg",
+      "sha256": "364e1c3426196dfe430df02c661ac3909517754bcab3f056909473a05f342e4b",
+      "bytes": 86324
+    },
+    {
+      "arquivo": "figures/G03_trajectory_entropy.png",
+      "sha256": "7969956a4c112c3c95dbd37f1cad000dc754f6a028e22b79cb60564b6dca09f0",
+      "bytes": 60575
+    },
+    {
+      "arquivo": "figures/G03_trajectory_entropy.svg",
+      "sha256": "d8742a20bf2aef4886fb4f5f0e82e121ab0952c4b30bbac8e850d43f9466b060",
+      "bytes": 123399
+    },
+    {
+      "arquivo": "figures/G04_pareto.png",
+      "sha256": "3c97f41a8392c14af0dd44d6f36313f12fb98584ca19d55ada94bfc4eb315ff9",
+      "bytes": 108799
+    },
+    {
+      "arquivo": "figures/G04_pareto.svg",
+      "sha256": "96177b8ccbf97b7f70da16f98c7f26a9495bc4af118727a4c0635600f12ca96a",
+      "bytes": 81111
+    },
+    {
+      "arquivo": "figures/G05_contrasts_by_family.png",
+      "sha256": "81e9532a54ba6c556ee44e518f3a0b9086b8d20866521c6007b2caefbcedadb4",
+      "bytes": 67459
+    },
+    {
+      "arquivo": "figures/G05_contrasts_by_family.svg",
+      "sha256": "ee8664440b8c80701f80617b60873ca8373da4d5ac6d62b7f5222816bd823c00",
+      "bytes": 74472
+    },
+    {
+      "arquivo": "figures/G06_cap_48_96.png",
+      "sha256": "42a8fc1314b0b504b00297a2d30e059d5e508f05a1358f6cd33e5732dd2c4b8d",
+      "bytes": 37791
+    },
+    {
+      "arquivo": "figures/G06_cap_48_96.svg",
+      "sha256": "a26aa526bbc942fc7346639295f095ba1746a7e14fe7d65eb87fc08a4e2bfa45",
+      "bytes": 36198
+    },
+    {
+      "arquivo": "figures/G07_variance_components.png",
+      "sha256": "ace496c27ed47d5b7732dca16bf8d61b8caf85bb677f4c4726ba5b673b441f94",
+      "bytes": 35855
+    },
+    {
+      "arquivo": "figures/G07_variance_components.svg",
+      "sha256": "d321ff9d4714ae9279639adb9e1ac1e3fce5b3901eeac50a76b07a15beb2c786",
+      "bytes": 40180
+    },
+    {
+      "arquivo": "figures/G08_outcome_composition.png",
+      "sha256": "5c03bae00c36f5b83a6afc2948e96fef35443e3b55952f5bd946ca81c08ec5b8",
+      "bytes": 67798
+    },
+    {
+      "arquivo": "figures/G08_outcome_composition.svg",
+      "sha256": "85d761eed8a5312d0dd57f2817f526189ec4cdd28c881c739e04e023033873ca",
+      "bytes": 144154
+    },
+    {
+      "arquivo": "figures/G09_input_output.png",
+      "sha256": "1bac003f2cf937afc5ef568b5b1a49e8db3e133dd5757ae6d10728e26b98e9e7",
+      "bytes": 48340
+    },
+    {
+      "arquivo": "figures/G09_input_output.svg",
+      "sha256": "fab5c4e859cb44588f354fc51185edfa8ae4dd31f8f2825609562f6cc35820f7",
+      "bytes": 49776
+    }
+  ]
+}

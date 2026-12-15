@@ -1,0 +1,13 @@
+bloco,style,total_tokens
+F01C,concise,89.675
+F01C,detailed,73.0
+F04,concise,59.45
+F04,detailed,70.3
+F07,concise,52.0
+F07,detailed,98.975
+F08,concise,67.675
+F08,detailed,90.5
+F10,concise,70.025
+F10,detailed,49.0
+F12,concise,88.0
+F12,detailed,70.55

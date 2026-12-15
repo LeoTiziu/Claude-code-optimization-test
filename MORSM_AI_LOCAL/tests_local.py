@@ -213,3 +213,122 @@ def test_ledger(tmp_path):
 
 def test_synthetic_small():
     d=synthetic(reps=2);assert len(d)==60*2*9;z=summarise_synthetic(d);assert np.allclose(z.MSE,z.bias**2+z.variance)
+
+# ======================================================================= Passo 02 (02-local-1.0.0)
+import step02
+from engine import stages, nucleus_equivalent
+from run import read as _read
+
+def _logits(n=400,seed=0,scale=3.):return np.random.default_rng(seed).normal(size=n)*scale
+def test_stages_identities():
+    z=_logits();un=[3,4];s=stages(z,un,.9,.8,10)
+    assert s['q'].sum()==pytest.approx(1) and s['q'][un].sum()==0
+    assert (1-s['mass_removed_total'])==pytest.approx((1-s['mass_removed_topk'])*(1-s['mass_removed_topp']))   # denominators: u, v
+    assert s['support_math']==int((s['q']>0).sum()) and s['H_policy']==pytest.approx(entropy(s['q']))
+    off=stages(z,un,1.,1.,0);m=np.ones(len(z),bool);m[un]=False;ex=softmax(np.where(m,z,-np.inf))
+    assert np.allclose(off['q'],ex) and off['mass_removed_total']==pytest.approx(0) and off['H_policy']==pytest.approx(off['H_mapped'])
+    assert off['unmapped_mass']==pytest.approx(softmax(z)[un].sum())
+    g=stages(z,un);assert g['H_policy']==0 and g['H_raw']>0 and g['support_math']==1 and g['H_T'] is None   # greedy: H_policy=0 does not imply H_raw=0
+def test_topk_topp_tie_rules():
+    z=np.array([3.,2.,2.,2.,0.,-1.]);s=stages(z,[],1.,1.,2);assert int((s['q']>0).sum())==4          # ties at the k-th logit are all kept
+    assert int((stages(z,[],1.,1.,1)['q']>0).sum())==1 and int((stages(z,[],1.,1.,0)['q']>0).sum())==6  # k=0 off
+    v=np.log(np.array([.5,.25,.25]));q=stages(v,[],1.,.75,0)['q'];assert (q>0).tolist()==[True,True,False]  # crossing token included (cum=.75 reached)
+    q=stages(np.log(np.array([.25,.25,.25,.25])),[],1.,.5,0)['q'];assert (q>0).tolist()==[True,True,False,False]   # equal probs: lower ID first
+    assert int((stages(z,[],1.,1.,0)['q']>0).sum())==6                                              # p=1 disables
+def test_nucleus_equivalent():
+    v=np.array([.4,.2,.2,.2]);ok=lambda s:nucleus_equivalent(np.where(s,v,0)/v[s].sum(),v,.6)
+    assert ok([True,True,False,False]) and ok([True,False,True,False]) and ok([True,False,False,True])   # tie variants of the same nucleus
+    assert not ok([True,False,False,False]) and not ok([False,True,True,True]) and not ok([True,True,True,True]) and ok([True,True,True,False])   # last: boundary equality within eps is accepted (float32 cumulative sum)
+@pytest.mark.parametrize('seed',[0,1,2])
+def test_policy_vs_transformers_warpers(seed):
+    z=_logits(1000,seed,4.).astype(np.float16).astype(np.float32);z[10]=z[11]=z[:].max();z[20]=-60;un=[5,6]   # fp16 grid, exact ties at the top, extreme value
+    for T,p,k in [(.1,.8,0),(.3,.8,0),(.9,1.,0),(1.,.8,10),(1.3,1.,40),(.9,.8,40),(1.,1.,0)]:
+        q=stages(z,un,T,p,k)['q'];h=step02.hf_policy(z,un,T,p,k);d=float(np.max(np.abs(q-h)))
+        assert d<=step02.HF_TOL or (p<1 and nucleus_equivalent(h,stages(z,un,T,p,k)['v'],p)),(T,p,k,d)
+def test_entropy_derivative_monotone():
+    rows,mono=step02.derivative_rows(dict(id='x'),_logits(300,3),[0]);assert all(r['ok'] for r in rows) and mono['monotone_nondecreasing']
+def test_static_rows_shape():
+    r=step02.static_rows(dict(id='x',family='F',style='concise'),_logits(500,4),[1,2],7);assert len(r)==432//12==36 and all(x['hf_ok'] for x in r)
+    assert all(0<=x['p_reference_first_post']<=1 for x in r)
+def test_wilson():
+    lo,hi=step02.wilson(0,10);assert lo==pytest.approx(0,abs=1e-12) and hi==pytest.approx(0.2775328,abs=1e-6);lo,hi=step02.wilson(10,10);assert lo==pytest.approx(.7224672,abs=1e-6) and hi==pytest.approx(1)
+    assert step02.wilson(0,0)==(None,None)
+def test_pareto_flags():
+    nd,dom,ties=step02.pareto_flags([[1,1],[2,2],[1,3],[1,1]]);assert nd==[True,False,False,True] and 0 in dom[1] and ties[0]==[3]
+def test_variance_identity_and_nd():
+    g=pd.DataFrame(dict(family=np.repeat(list('ABC'),10),total_tokens=np.r_[np.arange(10)*1.,np.arange(10)*2+5,np.arange(10)*.5+20]))
+    v=step02.variance_decomp(g);assert v['identity_error']<1e-9 and v['Var_total']==pytest.approx(v['V_intra_ddof0']+v['V_between'])
+    one=g.groupby('family').head(1);assert step02.variance_decomp(one)['V_intra_ddof1'] is None
+
+def _fake_records(seed=0,success_p=.5,cap_hit=.3):
+    """TEST-ONLY synthetic records shaped like engine.generate + evaluate output (never evidence)."""
+    rng=np.random.default_rng(seed);corpus={t['id']:t for t in _read('corpus_02')};out=[]
+    for r in plan('02'):
+        t=corpus[r['task_id']];eos=rng.random()>cap_hit if r['cap']==48 else True;n=int(rng.integers(2,r['cap']+1)) if eos else r['cap']
+        resp=t['target'] if rng.random()<success_p else 'Sure, here you go'
+        ids=[int(x) for x in rng.integers(0,1000,size=n)];ids[-1]=151645 if eos else ids[-1];import zlib;xin=[(zlib.crc32(r['task_id'].encode())+i)%1000 for i in range(40+(10 if r['style']=='detailed' else 0))]
+        ev=evaluate(t,resp,eos)
+        pos=[dict(position=j+1,H_raw=1.,H_policy=.5) for j in range(n)]
+        v=dict(r,response=resp,input_ids=xin,output_ids=ids,prompt_tokens=len(xin),output_tokens=n,output_content_tokens=n-int(eos),total_tokens=len(xin)+n,eos=eos,truncated=not eos,stop_reason='eos' if eos else 'length_cap',
+               greedy_score_max_delta=0. if r['temperature'] is None else None,seconds=.1+rng.random(),H_raw_first=1.+(zlib.crc32(r['task_id'].encode())%7)/10,H_policy_first=.5,pmax=.6,margin=.3,H_raw_mean=1.,H_policy_mean=float(rng.random()),surprisal_raw_sum=3.,surprisal_policy_sum=float(rng.random()*20),filter_delta=1e-6,tie_variants=0,
+               gen_config=dict(do_sample=r['temperature'] is not None,temperature=r['temperature'],top_p=r['top_p'] if r['temperature'] is not None else None,top_k=r['top_k'] if r['temperature'] is not None else None,repetition_penalty=1.0,num_beams=1,max_new_tokens=r['cap'],suppress_tokens=271,eos_token_id=[151645,151643],use_model_defaults=False,seed=r['seed']),positions=pos,eval_seconds=.001,**ev)
+        v.update(step02.extra(t,v));out.append(v)
+    return out
+@pytest.fixture(scope='module')
+def fake_d():return step02.prepare(_fake_records())
+def test_prepare_and_cells(fake_d):
+    d=fake_d;c=step02.cell_table(d,plan('02'));assert len(c)==48 and (c.n_complete==10).all() and (c.n_planned==10).all() and (c.n_eligible==10).all()
+    assert (c.strict_k<=c.norm_k).all() and ((c.sem_correct+c.sem_incorrect+c.sem_ND)==c.n_eligible).all() and (c.strict_wilson_lo<=c.strict_rate).all()
+    assert set(d[d.phase=='main'].outcome)<=set(step02.OUTCOME_CLASSES) and d.outcome.map(lambda x:x!='nao_elegivel').all()
+def test_treatments_cps_nd(fake_d):
+    t=step02.treatment_table(fake_d);assert len(t)==8 and t.identity_error.max()<1e-9 and (t.n==60).all()
+    z=step02.prepare(_fake_records(success_p=0.));zt=step02.treatment_table(z);assert zt.CPS_strict.isna().all() and zt.E1000_strict.eq(0).all() and (zt.strict_k==0).all()   # CPS ND, never zero
+    ok=t[t.strict_k>0];assert np.allclose(ok.CPS_strict*ok.strict_k,t.loc[ok.index,'mean_tokens']*60)
+def test_factorial_matches_legacy(fake_d):
+    byf,mac=step02.factorial_table(fake_d,B=50);assert byf.family.nunique()==6 and len(mac)==7*len(step02.EFFECT_METRICS)
+    m=fake_d[fake_d.phase=='main'];leg=factorial(m,['style','temperature','top_p'],['family'],['total_tokens']);nm={'style':'S','temperature':'T','top_p':'P'}
+    leg['t']=leg.term.map(lambda s:''.join(nm[x] for x in s.split('*')));j=leg.merge(byf[byf.metric=='total_tokens'],left_on=['family','t'],right_on=['family','term']);assert len(j)==42 and np.allclose(j.effect_x,j.effect_y)
+    a=mac[mac.metric=='total_tokens'].set_index('term').mean_effect;b=mac[mac.metric=='prompt_tokens'].set_index('term').mean_effect;c=mac[mac.metric=='output_tokens'].set_index('term').mean_effect;assert np.allclose(a,b+c)
+    assert np.isclose(mac[(mac.metric=='prompt_tokens')&(mac.term=='S')].mean_effect.iloc[0],10.)   # detailed adds 10 prompt tokens in the fake corpus
+    assert (byf.boot_lo<=byf.effect+1e-9).mean()>.9
+def test_pareto_and_exploratory_tables(fake_d):
+    t=step02.treatment_table(fake_d);p,s,a=step02.pareto_table(fake_d,t);assert len(p)==16 and a.variant.nunique()==9 and p.non_dominated.any() and s.variants_total.eq(9).all()
+    assert len(step02.auc_table(fake_d))==14 and len(step02.cap_table(fake_d))==12 and step02.nd_table(fake_d).shape[0]==12
+    tl,sp=step02.task_level_assoc(fake_d);assert len(tl)==12 and len(sp)==12
+def test_lofo_heldout_separation(fake_d):
+    l=step02.lofo_table(fake_d);m=fake_d[fake_d.phase=='main'];r=l[(l.model=='prevalência')&(l.response=='success')&(l.family=='F04')].Brier.iloc[0]
+    tr=m[m.family!='F04'].success.mean();assert r==pytest.approx(np.mean((tr-m[m.family=='F04'].success.astype(float))**2))
+def test_integrity_checks_fake(fake_d,tmp_path):
+    prof=dict(identity=dict(ok=True,vocab_head=151936,unmapped_count=271,eos=[151645,151643]),template_sha='cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f',revision='2e1fd397ee46e1388853d2af2c993145b0f1098a',eos=[151645,151643],unmapped=list(range(200000,200271)))
+    chk=pd.DataFrame(step02.integrity_checks(tmp_path,plan('02'),fake_d,prof,pd.DataFrame(),pd.DataFrame(),pd.DataFrame(),pd.DataFrame(),504));bad=chk[chk.estado=='FALHA']
+    assert bad.empty,bad.to_string()
+    broken=fake_d.copy();broken.loc[broken.index[0],'total_tokens']+=1
+    assert (pd.DataFrame(step02.integrity_checks(tmp_path,plan('02'),broken,prof,pd.DataFrame(),pd.DataFrame(),pd.DataFrame(),pd.DataFrame(),504)).estado=='FALHA').any()
+
+@pytest.mark.parametrize('tid,resp,eos,strict,norm,sem',[
+ ('F01C_EN_detailed','DUPLICADO',True,True,True,True),('F01C_EN_detailed','duplicado',True,False,False,True),('F01C_EN_detailed','UNIQUE',True,False,False,False),
+ ('F01C_EN_concise','The SKU is a duplicate.',True,False,False,None),('F01C_EN_concise','DUPLICADO',False,False,False,None),
+ ('F04_EN_concise','[1,2,3]',True,True,True,True),('F04_EN_concise','[1, 2, 3]',True,True,True,True),('F04_EN_concise','```json\n[1,2,3]\n```',True,False,True,True),
+ ('F04_EN_concise','[3,2,1]',True,False,False,False),('F04_EN_concise','Sure: [1,2,3]',True,False,False,None),('F04_EN_detailed','[1,2,3',False,False,False,None),
+ ('DOE_F07_EN_concise_digits','4',True,True,True,True),('DOE_F07_EN_concise_digits','4.0',True,True,True,True),('DOE_F07_EN_concise_digits','five',True,False,False,None),('DOE_F07_EN_concise_digits','5',True,False,False,False),('DOE_F07_EN_concise_digits','```\n4\n```',True,False,True,True),
+ ('DOE_F08_EN_concise_digits','sqrt(2)',True,True,True,True),('DOE_F08_EN_concise_digits','sqrt(2.0)',True,True,True,True),('DOE_F08_EN_concise_digits','sqrt(3)',True,False,False,False),('DOE_F08_EN_detailed_digits','1.4142135623',True,False,False,True),
+ ('F10_EN_detailed','FAIL',True,True,True,True),('F10_EN_detailed','PASS',True,False,False,False),('F10_EN_concise','FAIL',False,False,False,None),
+ ('F12_EN_concise','null',True,True,True,True),('F12_EN_concise','0',True,False,False,False),('F12_EN_concise','None',True,False,False,None)])
+def test_evaluator_02_fixtures(tid,resp,eos,strict,norm,sem):
+    t={x['id']:x for x in _read('corpus_02')}[tid];e=evaluate(t,resp,eos)
+    assert (e['success'],e['normalized_success'],e['semantic_ok'])==(strict,norm,sem),e
+def test_evaluator_02_never_success_without_eos():
+    for t in _read('corpus_02'):
+        e=evaluate(t,t['target'],False);assert not e['success'] and not e['normalized_success'] and e['semantic_ok'] is None
+
+def test_atomic_retries_transient_permission_error(tmp_path,monkeypatch):
+    import os as _os,run as run_mod
+    calls=[];real=_os.replace
+    def flaky(a,b):
+        calls.append(1)
+        if len(calls)<3:raise PermissionError(5,'locked')
+        return real(a,b)
+    monkeypatch.setattr(run_mod.os,'replace',flaky);monkeypatch.setattr(run_mod.time,'sleep',lambda s:None)
+    run_mod.atomic(tmp_path/'x.json',{'a':1});assert len(calls)==3 and json.loads((tmp_path/'x.json').read_text())=={'a':1}
+    monkeypatch.setattr(run_mod.os,'replace',lambda a,b:(_ for _ in ()).throw(PermissionError(5,'locked')))
+    with pytest.raises(PermissionError):run_mod.atomic(tmp_path/'y.json',{'a':1})

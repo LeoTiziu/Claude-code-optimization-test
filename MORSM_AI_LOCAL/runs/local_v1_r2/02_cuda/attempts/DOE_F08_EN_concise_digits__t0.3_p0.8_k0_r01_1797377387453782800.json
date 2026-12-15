@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "DOE_F08_EN_concise_digits__t0.3_p0.8_k0_r01",
+    "task_id": "DOE_F08_EN_concise_digits",
+    "family": "F08",
+    "style": "concise",
+    "phase": "main",
+    "rep": 1,
+    "seed": 2280419460,
+    "cap": 48,
+    "pilot": true,
+    "temperature": 0.3,
+    "top_p": 0.8,
+    "top_k": 0
+  },
+  "device": "cuda",
+  "utc": "2026-12-15T23:29:47Z"
+}

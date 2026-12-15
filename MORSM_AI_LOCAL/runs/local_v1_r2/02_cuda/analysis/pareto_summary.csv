@@ -1,0 +1,17 @@
+success,treatment,variants_nondominated,variants_total
+estrito,concise|T0.3|p0.8,8,9
+estrito,concise|T0.3|p1.0,7,9
+estrito,concise|T0.9|p0.8,7,9
+estrito,concise|T0.9|p1.0,1,9
+estrito,detailed|T0.3|p0.8,6,9
+estrito,detailed|T0.3|p1.0,5,9
+estrito,detailed|T0.9|p0.8,7,9
+estrito,detailed|T0.9|p1.0,0,9
+normalizado,concise|T0.3|p0.8,8,9
+normalizado,concise|T0.3|p1.0,7,9
+normalizado,concise|T0.9|p0.8,7,9
+normalizado,concise|T0.9|p1.0,1,9
+normalizado,detailed|T0.3|p0.8,6,9
+normalizado,detailed|T0.3|p1.0,6,9
+normalizado,detailed|T0.9|p0.8,9,9
+normalizado,detailed|T0.9|p1.0,0,9

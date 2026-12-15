@@ -37,9 +37,10 @@ Não inventar funcionalidades adicionais que elevem o custo ou alterem os crité
 - Validação de argumentos (tipo errado, campo obrigatório ausente, valor fora da faixa) → `ENTRADA_INVALIDA`; booleanos nunca valem como número; inteiros devem ser inteiros seguros.
 - Campos desconhecidos em `args` são ignorados e nunca persistidos (exceto onde a operação diz que são rejeitados).
 - Falha de uma operação não altera nenhum dado. Listas ordenadas por ID usam a ordem de pontos de código Unicode.
+- Campos de nome plural que representam itens (ex.: `colunas`, `itens`, `dependencias`, `motivos`) são listas; campos de contagem são inteiros e assim indicados.
 - Nomes e textos obrigatórios: string que não fica vazia após `trim`; o valor é guardado como recebido.
 - Registro: `{timestamp,level,source,message}`; `timestamp` exatamente `YYYY-MM-DDTHH:MM:SSZ`; `level` ∈ `DEBUG,INFO,WARN,ERROR` (maiúsculas); `source` e `message` strings não vazias. Campos extras são ignorados e não preservados.
-- `logs.importar {id,jsonl}` → `{id,registros}`; linhas em branco são ignoradas; linha que não seja objeto JSON válido **ou** registro inválido → `ENTRADA_INVALIDA` sem criar dataset; ID repetido → `DUPLICADO`; texto vazio → dataset com 0 registros.
+- `logs.importar {id,jsonl}` → `{id, registros}` (`registros` = número inteiro de registros importados); linhas em branco são ignoradas; linha que não seja objeto JSON válido **ou** registro inválido → `ENTRADA_INVALIDA` sem criar dataset; ID repetido → `DUPLICADO`; texto vazio → dataset com 0 registros.
 - `logs.validar {jsonl}` → `{valido,erros:[{linha,motivo}]}`; `linha` é o número físico 1-based (linhas em branco contam), um erro por linha inválida; `jsonl` não string → `ENTRADA_INVALIDA`.
 - Registros devolvidos: `{indice,timestamp,level,source,message}`, `indice` 0-based na ordem de importação. `logs.filtrar`: `level` válido; `source` por igualdade; `de`/`ate` ISO válidos com intervalo `[de,ate)`; `texto` substring sem distinção de caixa em `message` (`""` casa tudo); filtros em AND; ordem de entrada.
 - `logs.agrupar` → `[{chave,contagem}]` por chave; `logs.erros` → `{total,registros}`; `logs.padroes` → `{total, porSource:[{source,contagem}]}` (registros que casam, não ocorrências; `texto` string não vazia); dataset inexistente → `NAO_ENCONTRADO`.

@@ -37,10 +37,11 @@ Não inventar funcionalidades adicionais que elevem o custo ou alterem os crité
 - Validação de argumentos (tipo errado, campo obrigatório ausente, valor fora da faixa) → `ENTRADA_INVALIDA`; booleanos nunca valem como número; inteiros devem ser inteiros seguros.
 - Campos desconhecidos em `args` são ignorados e nunca persistidos (exceto onde a operação diz que são rejeitados).
 - Falha de uma operação não altera nenhum dado. Listas ordenadas por ID usam a ordem de pontos de código Unicode.
+- Campos de nome plural que representam itens (ex.: `colunas`, `itens`, `dependencias`, `motivos`) são listas; campos de contagem são inteiros e assim indicados.
 - Nomes e textos obrigatórios: string que não fica vazia após `trim`; o valor é guardado como recebido.
 - Grafo **dirigido**: uma aresta por par ordenado `(origem,destino)`; a aresta no sentido oposto é outra aresta. `capacidade` é obrigatória em `aresta.criar`; `distancia` inteiro > 0.
 - Respostas: `grafo.criar` → `{id}`; `no.criar` → `{grafoId,id}`; `*.listar` → listas (`[{id}]`; arestas `{origem,destino,distancia,capacidade}` ordenadas por origem e destino); `rota.minima|restrita` → `{caminho:[ids],distancia}`.
 - `rota.*` com nó inexistente → `NAO_ENCONTRADO`; sem caminho → `SEM_ROTA`; origem = destino → `{caminho:[origem],distancia:0}`. `rota.restrita`: `demanda` inteiro ≥ 0 obrigatório, `maxDistancia` inteiro ≥ 0 opcional; o limite é inclusivo; se o menor caminho viável excede o limite → `SEM_ROTA`.
 - Desempate = menor lista de IDs (comparação lexicográfica de listas de strings).
 - `rota.validar` → `{valido,distancia,motivos}`; motivos, nesta ordem e sem repetição: `CAMINHO_VAZIO`, `NO_INEXISTENTE`, `ARESTA_AUSENTE`, `NO_REPETIDO`, `CAPACIDADE`, `LIMITE`. `distancia` = soma se todas as arestas existem, senão `null`; `CAPACIDADE` e `LIMITE` só são avaliados quando todas as arestas existem; caminho de um só nó é válido (distância 0).
-- `rota.alternativas` → `[{caminho,distancia}]` por distância e depois caminho; `k` inteiro 1–5; nenhum caminho → `SEM_ROTA`. `grafo.relatorio` → `{totalNos,totalArestas,distanciaTotal,nosIsolados}` (isolado = sem aresta de entrada nem de saída).
+- `rota.alternativas` → `[{caminho,distancia}]` por distância e depois caminho; `k` inteiro 1–5; nenhum caminho → `SEM_ROTA`. `grafo.relatorio` → `{totalNos,totalArestas,distanciaTotal,nosIsolados}`, todos inteiros (`nosIsolados` é a contagem de nós sem aresta de entrada nem de saída, não a lista).

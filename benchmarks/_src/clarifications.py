@@ -9,6 +9,7 @@ COMMON = """\
 - Validação de argumentos (tipo errado, campo obrigatório ausente, valor fora da faixa) → `ENTRADA_INVALIDA`; booleanos nunca valem como número; inteiros devem ser inteiros seguros.
 - Campos desconhecidos em `args` são ignorados e nunca persistidos (exceto onde a operação diz que são rejeitados).
 - Falha de uma operação não altera nenhum dado. Listas ordenadas por ID usam a ordem de pontos de código Unicode.
+- Campos de nome plural que representam itens (ex.: `colunas`, `itens`, `dependencias`, `motivos`) são listas; campos de contagem são inteiros e assim indicados.
 - Nomes e textos obrigatórios: string que não fica vazia após `trim`; o valor é guardado como recebido.
 """
 
@@ -33,7 +34,7 @@ TEXT = {
 - CSV: UTF-8, RFC 4180 (aspas, aspas duplicadas, quebra de linha dentro de campo entre aspas). Linhas totalmente em branco são ignoradas; por isso, em dataset de **uma coluna**, escreva o valor ausente como `NA`. Sem nenhuma linha (texto vazio) → `ENTRADA_INVALIDA`; só cabeçalho é válido (0 linhas).
 - Cabeçalhos valem exatamente como escritos (sem `trim`); vazio ou repetido → `ENTRADA_INVALIDA`. Valores não ausentes preservam o texto original (sem `trim`). Ausente = campo vazio ou `NA` (após `trim`, sem distinção de caixa); `NAN` não é ausente.
 - Valor numérico: texto aparado que casa `^[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?$`; qualquer outro é não numérico.
-- Respostas: `dados.importar` → `{id,colunas,linhas}`; `validar` → `{valido,colunasAusentes}` (ordem pedida); `ausentes` → `[{coluna,ausentes}]` na ordem do cabeçalho; `limpar` → `{linhas,removidas,preenchidas}`; `estatisticas` → `{n,media,mediana,min,max,desvioPadraoAmostral}` (desvio com n−1); `extremos` → lista de índices de linha 0-based (linha do dataset, contando linhas com ausente); `agrupar` → `[{chave,n,media,soma}]`; `exportar` → `{"csv": texto}` com `\\n` em todas as linhas, inclusive a última.
+- Respostas: `dados.importar` → `{id, colunas, linhas}` com `colunas` = lista dos nomes do cabeçalho (strings, na ordem) e `linhas` = número inteiro de linhas; `validar` → `{valido,colunasAusentes}` (ordem pedida); `ausentes` → `[{coluna,ausentes}]` na ordem do cabeçalho; `limpar` → `{linhas,removidas,preenchidas}`; `estatisticas` → `{n,media,mediana,min,max,desvioPadraoAmostral}` (desvio com n−1); `extremos` → lista de índices de linha 0-based (linha do dataset, contando linhas com ausente); `agrupar` → `[{chave,n,media,soma}]`; `exportar` → `{"csv": texto}` com `\\n` em todas as linhas, inclusive a última.
 - Coluna inexistente → `ENTRADA_INVALIDA`; dataset inexistente → `NAO_ENCONTRADO`. `limpar`: `colunas` é lista não vazia; `modo` ∈ {`remover`,`media`}; `media` preenche com a média da coluna escrita em texto decimal (formato livre, numericamente exato); tudo é validado antes de qualquer alteração.
 - `agrupar`: grupo cujos valores são todos ausentes → `n:0, media:null, soma:0`; a coluna de valores deve ser numérica. `extremos`: `limiar` número finito > 0; desvio amostral; `n<2` ou desvio 0 → lista vazia.
 """,
@@ -43,7 +44,7 @@ TEXT = {
 - `rota.*` com nó inexistente → `NAO_ENCONTRADO`; sem caminho → `SEM_ROTA`; origem = destino → `{caminho:[origem],distancia:0}`. `rota.restrita`: `demanda` inteiro ≥ 0 obrigatório, `maxDistancia` inteiro ≥ 0 opcional; o limite é inclusivo; se o menor caminho viável excede o limite → `SEM_ROTA`.
 - Desempate = menor lista de IDs (comparação lexicográfica de listas de strings).
 - `rota.validar` → `{valido,distancia,motivos}`; motivos, nesta ordem e sem repetição: `CAMINHO_VAZIO`, `NO_INEXISTENTE`, `ARESTA_AUSENTE`, `NO_REPETIDO`, `CAPACIDADE`, `LIMITE`. `distancia` = soma se todas as arestas existem, senão `null`; `CAPACIDADE` e `LIMITE` só são avaliados quando todas as arestas existem; caminho de um só nó é válido (distância 0).
-- `rota.alternativas` → `[{caminho,distancia}]` por distância e depois caminho; `k` inteiro 1–5; nenhum caminho → `SEM_ROTA`. `grafo.relatorio` → `{totalNos,totalArestas,distanciaTotal,nosIsolados}` (isolado = sem aresta de entrada nem de saída).
+- `rota.alternativas` → `[{caminho,distancia}]` por distância e depois caminho; `k` inteiro 1–5; nenhum caminho → `SEM_ROTA`. `grafo.relatorio` → `{totalNos,totalArestas,distanciaTotal,nosIsolados}`, todos inteiros (`nosIsolados` é a contagem de nós sem aresta de entrada nem de saída, não a lista).
 """,
 "ordermanager": """\
 - Respostas: cliente `{id,nome}`; produto `{id,nome,precoCentavos,estoque}`; pedido `{id,clienteId,itens:[{produtoId,quantidade,precoUnitarioCentavos}],descontoBps,status,subtotalCentavos,totalCentavos}` (itens na ordem recebida). `pedido.criar` recebe `itens:[{produtoId,quantidade}]`.
@@ -69,7 +70,7 @@ TEXT = {
 """,
 "loganalyzer": """\
 - Registro: `{timestamp,level,source,message}`; `timestamp` exatamente `YYYY-MM-DDTHH:MM:SSZ`; `level` ∈ `DEBUG,INFO,WARN,ERROR` (maiúsculas); `source` e `message` strings não vazias. Campos extras são ignorados e não preservados.
-- `logs.importar {id,jsonl}` → `{id,registros}`; linhas em branco são ignoradas; linha que não seja objeto JSON válido **ou** registro inválido → `ENTRADA_INVALIDA` sem criar dataset; ID repetido → `DUPLICADO`; texto vazio → dataset com 0 registros.
+- `logs.importar {id,jsonl}` → `{id, registros}` (`registros` = número inteiro de registros importados); linhas em branco são ignoradas; linha que não seja objeto JSON válido **ou** registro inválido → `ENTRADA_INVALIDA` sem criar dataset; ID repetido → `DUPLICADO`; texto vazio → dataset com 0 registros.
 - `logs.validar {jsonl}` → `{valido,erros:[{linha,motivo}]}`; `linha` é o número físico 1-based (linhas em branco contam), um erro por linha inválida; `jsonl` não string → `ENTRADA_INVALIDA`.
 - Registros devolvidos: `{indice,timestamp,level,source,message}`, `indice` 0-based na ordem de importação. `logs.filtrar`: `level` válido; `source` por igualdade; `de`/`ate` ISO válidos com intervalo `[de,ate)`; `texto` substring sem distinção de caixa em `message` (`""` casa tudo); filtros em AND; ordem de entrada.
 - `logs.agrupar` → `[{chave,contagem}]` por chave; `logs.erros` → `{total,registros}`; `logs.padroes` → `{total, porSource:[{source,contagem}]}` (registros que casam, não ocorrências; `texto` string não vazia); dataset inexistente → `NAO_ENCONTRADO`.

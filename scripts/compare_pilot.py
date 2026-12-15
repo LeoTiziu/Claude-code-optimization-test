@@ -17,7 +17,8 @@ OUT = ROOT / "reports" / "pilot"
 def load():
     runs = []
     for p in sorted((ROOT / "results").glob("*/pilot/*/result.json")):
-        r = json.loads(p.read_text(encoding="utf-8"))
+        v2 = p.parent / "result_v2.json"   # avaliador v2 (D21) quando disponível
+        r = json.loads((v2 if v2.exists() else p).read_text(encoding="utf-8"))
         if r["status"] != "completed" or r["data_kind"] != "real":
             continue
         d = p.parent
@@ -38,7 +39,7 @@ def main() -> int:
         u, q, fp = r["usage"], r["responses"], r["factors_planned"]
         per = [int(t["tokens_total"]) if t.get("tokens_total") not in (None, "") else None for t in tasks]
         rows.append({
-            "run_id": r["run_id"], "project": r["project_id"], "x1": fp["x1_context_tokens"], "x2_max_turns": fp["x2_max_turns"],
+            "run_id": r["run_id"], "evaluator": "v2" if any(n.startswith("reavaliado com avaliador v2") for n in r["notes"]) else "v1", "project": r["project_id"], "x1": fp["x1_context_tokens"], "x2_max_turns": fp["x2_max_turns"],
             "z1": fp["z1_history_tokens"], "z2_pct": fp["z2_irrelevant_pct"],
             "tokens_total": u["tokens_total"], "tokens_uncached": u["tokens_total"] - u["tokens_cache_read"],
             "cache_read": u["tokens_cache_read"], "cache_creation": u["tokens_cache_creation"], "output": u["tokens_output"],

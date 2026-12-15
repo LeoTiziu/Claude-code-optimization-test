@@ -18,7 +18,7 @@
   },
   "real_trials_completed": 3,
   "tokens_consumed_by_experiments": 13062916,
-  "tests": {"framework": "115 passed", "benchmarks": "8/8 PASS (320 casos)"},
+  "tests": {"framework": "116 passed", "benchmarks": "8/8 PASS (320 casos)"},
   "blockers": ["isolamento real (L06)", "autorização do piloto", "mecanismo de contexto a medir (L13)", "--max-turns a confirmar (L14)"],
   "auto_resume": "regra em CLAUDE.md; rotina CronCreate de sessão (hora cheia + 17 min)",
   "repository": "https://github.com/LeoTiziu/Claude-code-optimization-test"

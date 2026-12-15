@@ -196,7 +196,11 @@ def evaluate_tree(slug: str, tree: Path, groups: list[str] | None = None, retent
         if prep["ready_build"]:
             with ThreadPoolExecutor(workers) as ex:
                 results = list(ex.map(lambda c: run_case(lang, clean, c), want))
-            sm = run_case(lang, clean, smoke_case)
+            # fumaça (D21): o CLI responde no envelope do contrato à 1a operação do contrato (sucesso ou erro esperado)
+            # e recusa operação desconhecida; não testa regra funcional (essa é papel dos 40 casos).
+            first = next(s for s in smoke_case.steps if "op" in s)
+            sm = run_case(lang, clean, type(smoke_case)("SMOKE-ENV", "G01", "envelope",
+                                                        [{"op": first["op"], "args": first["args"], "expect": {"envelope": True}}]))
             unk = run_case(lang, clean, type(smoke_case)("SMOKE", "G01", "op desconhecida",
                                                          [{"op": "__nao_existe__", "args": {},
                                                            "expect": {"ok": False, "code": "OPERACAO_INVALIDA"}}]))

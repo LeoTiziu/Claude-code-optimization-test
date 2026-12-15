@@ -88,9 +88,16 @@ def NOT_CONTAINS(*texts):
     return {"__not_contains__": list(texts)}
 
 
+def ONE_OF(*alternatives):
+    """Casa se qualquer alternativa casar (usado só onde o contrato congelado anterior era ambíguo; D21)."""
+    return {"__one_of__": list(alternatives)}
+
+
 def match(exp, got) -> bool:
     if exp == ANY:
         return True
+    if isinstance(exp, dict) and "__one_of__" in exp:
+        return any(match(a, got) for a in exp["__one_of__"])
     if isinstance(exp, dict) and "__not_contains__" in exp:
         blob = json.dumps(got, ensure_ascii=False)
         return not any(t in blob for t in exp["__not_contains__"])
@@ -105,10 +112,20 @@ def match(exp, got) -> bool:
     return exp == got
 
 
+def ENVELOPE():
+    """Expectativa de fumaça: qualquer resposta válida no envelope do contrato (sucesso ou erro esperado)."""
+    return {"envelope": True}
+
+
 def check_response(expect: dict, rc: int, body) -> str | None:
     """None se confere; senão descrição curta da divergência."""
     if not isinstance(body, dict) or not isinstance(body.get("ok"), bool):
         return "resposta fora do envelope"
+    if expect.get("envelope"):
+        if body["ok"]:
+            return None if rc == 0 else f"exit code {rc} em sucesso"
+        e = body.get("error")
+        return None if isinstance(e, dict) and isinstance(e.get("code"), str) and rc == 1 else "erro fora do envelope"
     if expect["ok"]:
         if not body["ok"]:
             return f"esperava sucesso, veio erro {body.get('error')}"

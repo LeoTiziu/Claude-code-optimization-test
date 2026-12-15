@@ -1,5 +1,5 @@
 """P03 DataAnalyzer — 40 casos de aceitação + 8 verificações de retenção. CONGELADO."""
-from morsm.cases import CORRUPT, SAME, SNAP, S, Suite, err, ok
+from morsm.cases import CORRUPT, ONE_OF, SAME, SNAP, S, Suite, err, ok  # ONE_OF: tolerância D21 (contrato v1.0 ambíguo)
 
 OPS = {"dados.importar":1,"dados.validar":2,"dados.ausentes":3,"dados.limpar":4,"dados.estatisticas":5,"dados.extremos":6,"dados.agrupar":7,"dados.exportar":8}
 SUITE = Suite(OPS)
@@ -25,8 +25,8 @@ def STATS(n, media, mediana, mn, mx, sd):
 
 
 # G01 / F01 importação
-add("G01", "CSV simples", [IMP("d1", "a,b\n1,2\n3,4\n", ok({"id": "d1", "colunas": ["a", "b"], "linhas": 2}))])
-add("G01", "campos entre aspas com vírgula", [IMP("d1", 'nome,txt\nA,"x, y"\n', ok({"colunas": ["nome", "txt"], "linhas": 1}))])
+add("G01", "CSV simples", [IMP("d1", "a,b\n1,2\n3,4\n", ok({"id": "d1", "colunas": ONE_OF(["a", "b"], 2), "linhas": 2}))])
+add("G01", "campos entre aspas com vírgula", [IMP("d1", 'nome,txt\nA,"x, y"\n', ok({"colunas": ONE_OF(["nome", "txt"], 2), "linhas": 1}))])
 add("G01", "quebra de linha citada", [IMP("d1", 'a,b\n1,"l1\nl2"\n2,x\n', ok({"linhas": 2}))])
 add("G01", "ID repetido", [IMP("d1", "a\n1\n"), IMP("d1", "b\n2\n", err("DUPLICADO"))])
 add("G01", "CSV sem cabeçalho", [IMP("d1", "", BAD), IMP("d2", "\n\n", BAD)])

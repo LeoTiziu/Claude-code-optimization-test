@@ -37,6 +37,7 @@ Não inventar funcionalidades adicionais que elevem o custo ou alterem os crité
 - Validação de argumentos (tipo errado, campo obrigatório ausente, valor fora da faixa) → `ENTRADA_INVALIDA`; booleanos nunca valem como número; inteiros devem ser inteiros seguros.
 - Campos desconhecidos em `args` são ignorados e nunca persistidos (exceto onde a operação diz que são rejeitados).
 - Falha de uma operação não altera nenhum dado. Listas ordenadas por ID usam a ordem de pontos de código Unicode.
+- Campos de nome plural que representam itens (ex.: `colunas`, `itens`, `dependencias`, `motivos`) são listas; campos de contagem são inteiros e assim indicados.
 - Nomes e textos obrigatórios: string que não fica vazia após `trim`; o valor é guardado como recebido.
 - Respostas: `produto.criar|obter|atualizar` → `{id,sku,nome,categoria,precoCentavos,quantidade,minimo}`; `produto.listar` → lista desses objetos.
 - `estoque.entrada|saida` → o movimento `{id,produtoId,tipo:"entrada"|"saida",quantidade}`; o saldo se consulta por `produto.obter`. IDs de movimento são únicos entre entradas e saídas (`DUPLICADO`). Saldo insuficiente → `CONFLITO`.

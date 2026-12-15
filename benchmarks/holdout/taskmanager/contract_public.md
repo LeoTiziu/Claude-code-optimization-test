@@ -37,6 +37,7 @@ Não inventar funcionalidades adicionais que elevem o custo ou alterem os crité
 - Validação de argumentos (tipo errado, campo obrigatório ausente, valor fora da faixa) → `ENTRADA_INVALIDA`; booleanos nunca valem como número; inteiros devem ser inteiros seguros.
 - Campos desconhecidos em `args` são ignorados e nunca persistidos (exceto onde a operação diz que são rejeitados).
 - Falha de uma operação não altera nenhum dado. Listas ordenadas por ID usam a ordem de pontos de código Unicode.
+- Campos de nome plural que representam itens (ex.: `colunas`, `itens`, `dependencias`, `motivos`) são listas; campos de contagem são inteiros e assim indicados.
 - Nomes e textos obrigatórios: string que não fica vazia após `trim`; o valor é guardado como recebido.
 - Datas: exatamente `YYYY-MM-DDTHH:MM:SSZ`; `prazo` é opcional (ausente = `null`). Tarefa: `{id,titulo,prioridade,prazo,status,dependencias}` (dependências na ordem de inclusão). `tarefa.dependencia {id:A, dependeDe:B}` significa A depende de B e devolve A.
 - `dependencia`: auto dependência → `ENTRADA_INVALIDA`; repetida → `DUPLICADO`; tarefa A não PENDENTE → `CONFLITO`; ciclo (direto ou indireto) → `CONFLITO`; IDs inexistentes → `NAO_ENCONTRADO`.

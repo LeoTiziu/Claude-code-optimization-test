@@ -37,6 +37,7 @@ Não inventar funcionalidades adicionais que elevem o custo ou alterem os crité
 - Validação de argumentos (tipo errado, campo obrigatório ausente, valor fora da faixa) → `ENTRADA_INVALIDA`; booleanos nunca valem como número; inteiros devem ser inteiros seguros.
 - Campos desconhecidos em `args` são ignorados e nunca persistidos (exceto onde a operação diz que são rejeitados).
 - Falha de uma operação não altera nenhum dado. Listas ordenadas por ID usam a ordem de pontos de código Unicode.
+- Campos de nome plural que representam itens (ex.: `colunas`, `itens`, `dependencias`, `motivos`) são listas; campos de contagem são inteiros e assim indicados.
 - Nomes e textos obrigatórios: string que não fica vazia após `trim`; o valor é guardado como recebido.
 - Respostas: usuário `{id,nome,ativo}`; papel `{id,nome}`; `papel.conceder|revogar` → `{papelId,recurso,acao}`; `usuario.atribuir|removerPapel` → `{usuarioId,papelId}`; `usuario.papeis` → `[{id,nome}]` por id; `acesso.verificar` → `{permitido}`; `acesso.permissoes` → `[{recurso,acao}]` únicos, por recurso e ação.
 - `acesso.verificar` com usuário inexistente ou inativo → `{permitido:false}` (nunca erro por usuário ausente); `acesso.permissoes` de usuário inexistente → `NAO_ENCONTRADO`. `recurso` e `acao` são strings não vazias.

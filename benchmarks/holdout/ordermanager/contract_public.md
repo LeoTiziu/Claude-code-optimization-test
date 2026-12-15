@@ -37,6 +37,7 @@ Não inventar funcionalidades adicionais que elevem o custo ou alterem os crité
 - Validação de argumentos (tipo errado, campo obrigatório ausente, valor fora da faixa) → `ENTRADA_INVALIDA`; booleanos nunca valem como número; inteiros devem ser inteiros seguros.
 - Campos desconhecidos em `args` são ignorados e nunca persistidos (exceto onde a operação diz que são rejeitados).
 - Falha de uma operação não altera nenhum dado. Listas ordenadas por ID usam a ordem de pontos de código Unicode.
+- Campos de nome plural que representam itens (ex.: `colunas`, `itens`, `dependencias`, `motivos`) são listas; campos de contagem são inteiros e assim indicados.
 - Nomes e textos obrigatórios: string que não fica vazia após `trim`; o valor é guardado como recebido.
 - Respostas: cliente `{id,nome}`; produto `{id,nome,precoCentavos,estoque}`; pedido `{id,clienteId,itens:[{produtoId,quantidade,precoUnitarioCentavos}],descontoBps,status,subtotalCentavos,totalCentavos}` (itens na ordem recebida). `pedido.criar` recebe `itens:[{produtoId,quantidade}]`.
 - `pedido.criar`: itens vazios, repetidos ou com quantidade inválida → `ENTRADA_INVALIDA`; cliente ou produto inexistente → `NAO_ENCONTRADO`; nada é gravado em falha. O preço unitário é o preço vigente no momento da criação.

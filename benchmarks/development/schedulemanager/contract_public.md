@@ -37,6 +37,7 @@ Não inventar funcionalidades adicionais que elevem o custo ou alterem os crité
 - Validação de argumentos (tipo errado, campo obrigatório ausente, valor fora da faixa) → `ENTRADA_INVALIDA`; booleanos nunca valem como número; inteiros devem ser inteiros seguros.
 - Campos desconhecidos em `args` são ignorados e nunca persistidos (exceto onde a operação diz que são rejeitados).
 - Falha de uma operação não altera nenhum dado. Listas ordenadas por ID usam a ordem de pontos de código Unicode.
+- Campos de nome plural que representam itens (ex.: `colunas`, `itens`, `dependencias`, `motivos`) são listas; campos de contagem são inteiros e assim indicados.
 - Nomes e textos obrigatórios: string que não fica vazia após `trim`; o valor é guardado como recebido.
 - Datas: exatamente `YYYY-MM-DDTHH:MMZ` (minuto, sem segundos; ano ≥ 1970); toda saída usa o mesmo formato. Formato ou data inexistente → `ENTRADA_INVALIDA`.
 - `cliente.*`/`servico.*` devolvem registros completos. `agenda.criar|cancelar|reagendar` → `{id,clienteId,servicoId,recursoId,inicio,fim,status}`. `recursoId` é uma string não vazia (não há cadastro de recursos).

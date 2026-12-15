@@ -190,7 +190,7 @@ def test_fixture_run_with_starter_scores_zero_not_null(tmp_path, monkeypatch):
     res = r["result"]
     assert results.validate_result(res) == []
     assert res["responses"]["tasks_correct"] <= 1 and res["responses"]["quality_pct"] == 0
-    assert res["responses"]["readiness"] == 0   # build passa, mas a fumaça (primeira operação do contrato) não
+    assert res["responses"]["readiness"] == 1   # fumaça v2 (D21): só envelope; o starter responde OPERACAO_INVALIDA no envelope
 
 
 def test_stage_scoring_counts_only_satisfiable_cases(ref_tree, tmp_path):
@@ -266,3 +266,12 @@ def test_usage_limit_is_detected_and_blocked_trials_do_not_use_a_slot(tmp_path):
     led.check_can_start("t3")          # vaga liberada pelo bloqueado
     with pytest.raises(budget.BudgetError):
         led.check_can_start("t2")      # run_id bloqueado nunca é reutilizado
+
+def test_one_of_and_envelope_expectations():
+    from morsm.cases import ONE_OF, check_response, match
+    assert match(ONE_OF(["a", "b"], 2), 2) and match(ONE_OF(["a", "b"], 2), ["a", "b"]) and not match(ONE_OF(["a", "b"], 2), 3)
+    env = {"envelope": True}
+    assert check_response(env, 0, {"ok": True, "data": 1}) is None
+    assert check_response(env, 1, {"ok": False, "error": {"code": "OPERACAO_INVALIDA", "message": "x"}}) is None
+    assert check_response(env, 0, {"ok": False, "error": {"code": "X"}}) is not None
+    assert check_response(env, 0, {"data": 1}) is not None

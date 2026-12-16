@@ -1,0 +1,10 @@
+figura,marcas,esperadas
+G00_piloto,8,8
+G04_sucesso_publico_oculto,20,20
+G05_tokens_decomposicao,15,15
+G06_tokens_boxplot,144,144
+G07_tokens_por_caso,48,48
+G08_contrastes,10,10
+G09_regressoes,8,8
+G10_pareto,5,5
+G11_heatmap_caso_estrategia,48,48

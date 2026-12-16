@@ -1,0 +1,132 @@
+{
+ "kind": "SMOKE 02-C — NOT SCIENTIFIC EVIDENCE",
+ "utc": "2026-12-16T18:55:28Z",
+ "device": "cuda",
+ "profile": {
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "template_sha": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.1",
+  "cuda": "13.0",
+  "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "vocab": 151936,
+  "eos": [
+   151645,
+   151643
+  ],
+  "pad": 151643,
+  "cpu_threads": 24,
+  "tokenizer_class": "Qwen2TokenizerFast",
+  "identity": {
+   "vocab_head": 151936,
+   "unmapped_count": 271,
+   "eos": [
+    151645,
+    151643
+   ],
+   "tokenizer_len": 151665,
+   "expected": {
+    "vocab_head": 151936,
+    "unmapped_count": 271,
+    "eos": [
+     151645,
+     151643
+    ]
+   },
+   "ok": true
+  },
+  "probe_tolerances": {
+   "logsoftmax_bits": 0.001,
+   "causal_prob": 0.01
+  },
+  "sdpa": "sdpa"
+ },
+ "adapter": {
+  "accepts": {
+   "list": true,
+   "mapping": true,
+   "tensor_1xn": true,
+   "raw_return_type": "list",
+   "dict_return_type": "BatchEncoding"
+  },
+  "rejects": {
+   "empty": true,
+   "bool_ids": true,
+   "batch2": true,
+   "negative": true,
+   "floats": true,
+   "tensor_2xn": true
+  },
+  "ok": true
+ },
+ "prompts": {
+  "n": 48,
+  "all_valid": true,
+  "tokens_min": 108,
+  "tokens_max": 276
+ },
+ "generate": {
+  "response": "```python\ndef f(x):\n    return x + 1\n```",
+  "output_ids": [
+   73594,
+   12669,
+   198,
+   750,
+   282,
+   2075,
+   982,
+   262,
+   470,
+   856,
+   488,
+   220,
+   16,
+   198,
+   73594,
+   151645
+  ],
+  "prompt_tokens": 47,
+  "output_tokens": 16,
+  "output_content_tokens": 15,
+  "total_tokens": 63,
+  "eos": true,
+  "truncated": false,
+  "stop_reason": "eos",
+  "greedy_score_max_delta": null,
+  "seconds": 3.3952864999882877,
+  "H_raw_first": 0.8911257851693599,
+  "H_policy_first": 0.0011146304412019607,
+  "pmax": 0.8767479397843273,
+  "margin": 0.8310023888715278,
+  "H_raw_mean": 0.1620978422194702,
+  "H_policy_mean": 0.00038829750820709003,
+  "surprisal_raw_sum": 0.5604346146749842,
+  "surprisal_policy_sum": 0.0006234984098188685,
+  "filter_delta": 2.2721380332768604e-10,
+  "tie_variants": 0,
+  "gen_config": {
+   "do_sample": true,
+   "temperature": 0.3,
+   "top_p": 1.0,
+   "top_k": 0,
+   "repetition_penalty": 1.0,
+   "num_beams": 1,
+   "max_new_tokens": 128,
+   "suppress_tokens": 271,
+   "eos_token_id": [
+    151645,
+    151643
+   ],
+   "use_model_defaults": false,
+   "seed": 7
+  }
+ },
+ "determinism_same_seed": true,
+ "vram_peak_bytes": 3157090304,
+ "status": "ok"
+}

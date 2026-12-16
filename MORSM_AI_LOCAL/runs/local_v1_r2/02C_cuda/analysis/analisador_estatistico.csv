@@ -1,0 +1,3 @@
+metrica,codigo_saida,veredito,teste,p,efeito,achados,stderr
+S,0,SEM PROBLEMAS DETECTADOS,Friedman (blocos),0.3999588002523413,—,INFO MULTIPLICIDADE: 4 grupos: comparações par a par exigem correção,
+T,0,SEM PROBLEMAS DETECTADOS,Friedman (blocos),3.5491940273859193e-07,—,INFO MULTIPLICIDADE: 4 grupos: comparações par a par exigem correção,

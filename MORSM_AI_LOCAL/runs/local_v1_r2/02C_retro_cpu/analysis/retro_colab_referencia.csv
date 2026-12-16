@@ -1,0 +1,12 @@
+item,colab,reavaliacao_local,confere
+main_old_success,277,277,True
+main_new_success,389,389,True
+main_semantic_correct,397,397,True
+main_semantic_pending,49,49,True
+main_semantic_incorrect,274,274,True
+code_new_success,59,59,True
+code_n,60,60,True
+F08_semantic_correct,9,9,True
+F08_semantic_incorrect,79,79,True
+F08_semantic_pending,32,32,True
+main_tokens,61430,61430,True

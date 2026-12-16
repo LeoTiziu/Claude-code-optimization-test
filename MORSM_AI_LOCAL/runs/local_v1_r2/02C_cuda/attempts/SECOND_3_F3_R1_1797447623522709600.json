@@ -1,0 +1,17 @@
+{
+ "status": "completed",
+ "run": {
+  "run_id": "SECOND_3_F3_R1",
+  "task_id": "SECOND_3",
+  "family": "SECOND",
+  "strategy": "F3",
+  "phase": "repair",
+  "rep": 1,
+  "seed": 2741057544,
+  "cap": 128,
+  "pilot": false,
+  "temperature": 0.3
+ },
+ "device": "cuda",
+ "utc": "2026-12-16T19:00:29Z"
+}

@@ -1,0 +1,6 @@
+suite,passed,failed,codigo,resumo
+tests_local.py,136,0,0,136 passed in 8.93s
+tests/test_step02bm.py,30,0,0,30 passed in 19.86s
+tests/test_closing.py,7,0,0,7 passed in 1.84s
+tests/test_step02bh.py,21,0,0,21 passed in 1.33s
+tests/test_step02c.py,34,0,0,34 passed in 0.43s

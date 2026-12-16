@@ -1,0 +1,56 @@
+contraste,metrica,descricao,J_efetivo,delta,ic95_inf,ic95_sup,casos_pos,casos_neg,casos_zero,p_inversao_sinais,dp_casos,nota,p_holm_5_contrastes
+F1-F0,S,sucesso funcional (S),12,0.05555555555555556,-0.2222222222222222,0.3333333333333333,4,3,5,0.859375,0.5091750772173156,,1.0
+F1-F0,S_strict,sucesso estrito,12,0.0,0.0,0.0,0,0,12,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F0,T,tokens totais T,12,119.25,108.33333333333333,132.36111111111111,12,0,0,0.00048828125,23.484843597262444,,0.00244140625
+F1-F0,T_in,tokens de entrada,12,111.41666666666667,102.41458333333334,122.08749999999998,12,0,0,0.00048828125,19.004584773791887,"T_in determinado pelo desenho: diferença aritmética, sem inferência",
+F1-F0,T_out,tokens de saída,12,7.833333333333333,4.027777777777778,11.777777777777777,11,0,1,0.0009765625,7.27594625731897,,
+F1-F0,gen_seconds,latência de geração (s),12,0.15029038889042567,0.06459845930488274,0.24279499207985078,11,1,0,0.0029296875,0.1671694105236129,,
+F1-F0,truncated,truncamento,12,0.0,0.0,0.0,0,0,12,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F0,public_frac,fração de testes públicos aprovados (só saídas com estrutura válida; exploratório),8,0.046875,0.0,0.140625,1,0,7,1.0,0.13258252147247765,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F0,hidden_frac,fração de testes ocultos aprovados (só determinadas; exploratório),8,0.052083333333333336,0.0,0.15625,1,0,7,1.0,0.1473139127471974,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F0,reg_public_any,R_any público (só determinadas; seleção pós-tratamento),8,0.0,0.0,0.0,0,0,8,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F0,reg_conf_any,R_any oculto (só determinadas; seleção pós-tratamento),8,-0.0625,-0.1875,0.0,0,1,7,1.0,0.1767766952966369,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F2-F0,S,sucesso funcional (S),12,-0.055555555555555546,-0.3333333333333333,0.22222222222222224,3,4,5,0.859375,0.5091750772173155,,1.0
+F2-F0,S_strict,sucesso estrito,12,0.0,0.0,0.0,0,0,12,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F2-F0,T,tokens totais T,12,54.361111111111114,46.74930555555556,62.556250000000006,12,0,0,0.00048828125,14.982453261195436,,0.00244140625
+F2-F0,T_in,tokens de entrada,12,41.666666666666664,38.0,45.75,12,0,0,0.00048828125,7.389591369355995,"T_in determinado pelo desenho: diferença aritmética, sem inferência",
+F2-F0,T_out,tokens de saída,12,12.694444444444445,6.499305555555556,19.44583333333333,11,0,1,0.0009765625,12.549263194865535,,
+F2-F0,gen_seconds,latência de geração (s),12,0.18392900833633677,0.05536517083718435,0.33013354125012284,9,3,0,0.0146484375,0.26073967638013307,,
+F2-F0,truncated,truncamento,12,0.0,0.0,0.0,0,0,12,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F2-F0,public_frac,fração de testes públicos aprovados (só saídas com estrutura válida; exploratório),8,0.046875,-0.0625,0.171875,2,1,5,0.75,0.18824257716346443,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F2-F0,hidden_frac,fração de testes ocultos aprovados (só determinadas; exploratório),8,0.052083333333333336,-0.041666666666666664,0.17708333333333334,2,1,5,0.75,0.17215660552356632,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F2-F0,reg_public_any,R_any público (só determinadas; seleção pós-tratamento),8,0.0,-0.375,0.375,1,1,6,1.0,0.5345224838248488,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F2-F0,reg_conf_any,R_any oculto (só determinadas; seleção pós-tratamento),8,-0.0625,-0.4375,0.3125,1,2,5,1.0,0.5629958132298016,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F0,S,sucesso funcional (S),12,-0.027777777777777776,-0.3055555555555555,0.27777777777777773,3,4,5,1.0,0.5404512393246426,,1.0
+F3-F0,S_strict,sucesso estrito,12,0.0,0.0,0.0,0,0,12,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F0,T,tokens totais T,12,55.666666666666664,48.02638888888888,63.55763888888889,12,0,0,0.00048828125,14.612848919199621,,0.00244140625
+F3-F0,T_in,tokens de entrada,12,41.833333333333336,38.666666666666664,45.916666666666664,12,0,0,0.00048828125,6.833518105410251,"T_in determinado pelo desenho: diferença aritmética, sem inferência",
+F3-F0,T_out,tokens de saída,12,13.833333333333334,6.971527777777778,21.056249999999995,11,0,1,0.0009765625,13.84947944177256,,
+F3-F0,gen_seconds,latência de geração (s),12,0.20156387222717362,0.06407666500146862,0.35882199465985537,10,2,0,0.02099609375,0.28402771629150775,,
+F3-F0,truncated,truncamento,12,0.0,0.0,0.0,0,0,12,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F0,public_frac,fração de testes públicos aprovados (só saídas com estrutura válida; exploratório),7,0.05357142857142857,0.0,0.16071428571428573,1,0,6,1.0,0.1417366773784602,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F0,hidden_frac,fração de testes ocultos aprovados (só determinadas; exploratório),7,0.05952380952380953,0.0,0.17857142857142858,1,0,6,1.0,0.157485197087178,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F0,reg_public_any,R_any público (só determinadas; seleção pós-tratamento),7,0.0,0.0,0.0,0,0,7,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F0,reg_conf_any,R_any oculto (só determinadas; seleção pós-tratamento),7,-0.07142857142857142,-0.21428571428571427,0.0,0,1,6,1.0,0.18898223650461363,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F2,S,sucesso funcional (S),12,0.027777777777777776,0.0,0.08333333333333333,1,0,11,1.0,0.09622504486493763,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,1.0
+F3-F2,S_strict,sucesso estrito,12,0.0,0.0,0.0,0,0,12,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F2,T,tokens totais T,12,1.3055555555555558,-2.0277777777777772,5.138888888888888,8,4,0,0.59619140625,6.621755288263309,,0.59619140625
+F3-F2,T_in,tokens de entrada,12,0.16666666666666666,-0.9166666666666666,1.0833333333333333,8,3,1,0.873046875,1.8006732747570398,"T_in determinado pelo desenho: diferença aritmética, sem inferência",
+F3-F2,T_out,tokens de saída,12,1.138888888888889,-1.5277777777777777,4.694444444444444,4,3,5,0.703125,5.8920565141833094,,
+F3-F2,gen_seconds,latência de geração (s),12,0.01763486389083684,-0.033261757570592944,0.08016003771408571,6,6,0,0.64599609375,0.10630855680948603,,
+F3-F2,truncated,truncamento,12,0.0,0.0,0.0,0,0,12,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F2,public_frac,fração de testes públicos aprovados (só saídas com estrutura válida; exploratório),9,-0.013888888888888888,-0.041666666666666664,0.0,0,1,8,1.0,0.041666666666666664,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F2,hidden_frac,fração de testes ocultos aprovados (só determinadas; exploratório),9,-0.018518518518518517,-0.05555555555555555,0.0,0,1,8,1.0,0.05555555555555555,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F2,reg_public_any,R_any público (só determinadas; seleção pós-tratamento),9,0.05555555555555555,0.0,0.16666666666666666,1,0,8,1.0,0.16666666666666666,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F3-F2,reg_conf_any,R_any oculto (só determinadas; seleção pós-tratamento),9,0.05555555555555555,0.0,0.16666666666666666,1,0,8,1.0,0.16666666666666666,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F3,S,sucesso funcional (S),12,0.08333333333333333,0.0,0.16666666666666666,3,0,9,0.25,0.15075567228888181,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,1.0
+F1-F3,S_strict,sucesso estrito,12,0.0,0.0,0.0,0,0,12,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F3,T,tokens totais T,12,63.58333333333332,52.745833333333344,74.7236111111111,12,0,0,0.00048828125,20.713107644263047,,0.00244140625
+F1-F3,T_in,tokens de entrada,12,69.58333333333333,62.25,78.33541666666665,12,0,0,0.00048828125,15.341318737516037,"T_in determinado pelo desenho: diferença aritmética, sem inferência",
+F1-F3,T_out,tokens de saída,12,-6.0,-12.002083333333333,-1.2493055555555594,1,5,6,0.0625,10.379661542525062,,
+F1-F3,gen_seconds,latência de geração (s),12,-0.051273483336747944,-0.2160311357026836,0.13066897819211984,4,8,0,0.6162109375,0.31942404584617257,,
+F1-F3,truncated,truncamento,12,0.0,0.0,0.0,0,0,12,1.0,0.0,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F3,public_frac,fração de testes públicos aprovados (só saídas com estrutura válida; exploratório),9,0.06944444444444445,0.0,0.18055555555555555,2,0,7,0.5,0.16666666666666669,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F3,hidden_frac,fração de testes ocultos aprovados (só determinadas; exploratório),9,0.05555555555555555,0.0,0.16666666666666666,1,0,8,1.0,0.16666666666666666,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F3,reg_public_any,R_any público (só determinadas; seleção pós-tratamento),9,-0.1111111111111111,-0.2777777777777778,0.0,0,2,7,0.5,0.22047927592204922,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,
+F1-F3,reg_conf_any,R_any oculto (só determinadas; seleção pós-tratamento),9,-0.05555555555555555,-0.16666666666666666,0.0,0,1,8,1.0,0.16666666666666666,IC degenerado (≤ 3 casos não nulos): ler só contagens e p exato,

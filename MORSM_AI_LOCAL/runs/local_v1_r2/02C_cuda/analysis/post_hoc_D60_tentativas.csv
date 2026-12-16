@@ -1,0 +1,56 @@
+run_id,case,strategy,rep,tipo,blocos_cercados,outcome_post_hoc,S_post_hoc
+DESC_2_F1_R0,DESC_2,F1,0,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_1_F0_R0,SECOND_1,F0,0,cerca integral (já normalizada; conteúdo inválido),1,não aplicável,False
+DESC_2_F2_R0,DESC_2,F2,0,prosa + 1 bloco cercado,1,sucesso,True
+DESC_2_F3_R0,DESC_2,F3,0,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_2_F3_R0,SECOND_2,F3,0,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_1_F2_R0,SECOND_1,F2,0,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_2_F2_R0,SECOND_2,F2,0,prosa + 1 bloco cercado,1,sucesso,True
+TRIM_3_F0_R2,TRIM_3,F0,2,cerca integral (já normalizada; conteúdo inválido),1,não aplicável,False
+DESC_1_F2_R1,DESC_1,F2,1,prosa + 1 bloco cercado,1,sucesso,True
+MIDRANGE_1_F3_R1,MIDRANGE_1,F3,1,prosa + 1 bloco cercado,1,sucesso,True
+DESC_1_F3_R2,DESC_1,F3,2,prosa + 1 bloco cercado,1,sucesso,True
+TRIM_3_F1_R1,TRIM_3,F1,1,prosa + 1 bloco cercado,1,sucesso,True
+TRIM_3_F2_R1,TRIM_3,F2,1,prosa + 1 bloco cercado,1,sucesso,True
+MIDRANGE_2_F0_R1,MIDRANGE_2,F0,1,cerca integral (já normalizada; conteúdo inválido),1,não aplicável,False
+SECOND_2_F0_R2,SECOND_2,F0,2,prosa + 1 bloco cercado,1,sucesso,True
+TRIM_2_F0_R2,TRIM_2,F0,2,cerca integral (já normalizada; conteúdo inválido),1,não aplicável,False
+DESC_2_F3_R1,DESC_2,F3,1,prosa + 1 bloco cercado,1,sucesso,True
+MIDRANGE_1_F0_R2,MIDRANGE_1,F0,2,cerca integral (já normalizada; conteúdo inválido),1,não aplicável,False
+DESC_2_F2_R2,DESC_2,F2,2,prosa + 1 bloco cercado,1,sucesso,True
+TRIM_1_F1_R2,TRIM_1,F1,2,prosa + 1 bloco cercado,1,sucesso,True
+MIDRANGE_1_F1_R1,MIDRANGE_1,F1,1,prosa + 1 bloco cercado,1,sucesso,True
+TRIM_1_F3_R2,TRIM_1,F3,2,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_1_F0_R2,SECOND_1,F0,2,cerca integral (já normalizada; conteúdo inválido),1,não aplicável,False
+DESC_3_F0_R2,DESC_3,F0,2,cerca integral (já normalizada; conteúdo inválido),1,não aplicável,False
+SECOND_2_F2_R2,SECOND_2,F2,2,prosa + 1 bloco cercado,1,sucesso,True
+DESC_1_F3_R1,DESC_1,F3,1,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_2_F1_R2,SECOND_2,F1,2,prosa + 1 bloco cercado,1,sucesso,True
+TRIM_1_F0_R2,TRIM_1,F0,2,prosa + 1 bloco cercado,1,sucesso,True
+TRIM_3_F3_R1,TRIM_3,F3,1,prosa + 1 bloco cercado,1,sucesso,True
+DESC_2_F1_R2,DESC_2,F1,2,prosa + 1 bloco cercado,1,sucesso,True
+DESC_2_F3_R2,DESC_2,F3,2,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_3_F3_R1,SECOND_3,F3,1,prosa + 1 bloco cercado,1,ND_nao_suportado,False
+MIDRANGE_1_F3_R2,MIDRANGE_1,F3,2,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_1_F3_R1,SECOND_1,F3,1,prosa + 1 bloco cercado,1,sucesso,True
+DESC_1_F2_R2,DESC_1,F2,2,prosa + 1 bloco cercado,1,sucesso,True
+TRIM_2_F0_R1,TRIM_2,F0,1,cerca integral (já normalizada; conteúdo inválido),1,não aplicável,False
+SECOND_2_F2_R1,SECOND_2,F2,1,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_3_F1_R1,SECOND_3,F1,1,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_1_F1_R1,SECOND_1,F1,1,prosa + 1 bloco cercado,1,sucesso,True
+DESC_1_F1_R2,DESC_1,F1,2,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_3_F0_R1,SECOND_3,F0,1,cerca integral (já normalizada; conteúdo inválido),1,não aplicável,False
+TRIM_1_F2_R2,TRIM_1,F2,2,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_2_F3_R2,SECOND_2,F3,2,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_2_F1_R1,SECOND_2,F1,1,prosa + 1 bloco cercado,1,sucesso,True
+DESC_2_F1_R1,DESC_2,F1,1,prosa + 1 bloco cercado,1,sucesso,True
+DESC_3_F2_R2,DESC_3,F2,2,prosa + 1 bloco cercado,1,falha_testes,False
+MIDRANGE_1_F1_R2,MIDRANGE_1,F1,2,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_3_F2_R1,SECOND_3,F2,1,prosa + 1 bloco cercado,1,ND_nao_suportado,False
+MIDRANGE_1_F2_R2,MIDRANGE_1,F2,2,prosa + 1 bloco cercado,1,sucesso,True
+MIDRANGE_1_F2_R1,MIDRANGE_1,F2,1,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_1_F2_R1,SECOND_1,F2,1,prosa + 1 bloco cercado,1,sucesso,True
+SECOND_1_F0_R1,SECOND_1,F0,1,prosa + 1 bloco cercado,1,ND_nao_suportado,False
+DESC_2_F2_R1,DESC_2,F2,1,prosa + 1 bloco cercado,1,sucesso,True
+MIDRANGE_3_F0_R2,MIDRANGE_3,F0,2,cerca integral (já normalizada; conteúdo inválido),1,não aplicável,False
+SECOND_2_F3_R1,SECOND_2,F3,1,prosa + 1 bloco cercado,1,sucesso,True

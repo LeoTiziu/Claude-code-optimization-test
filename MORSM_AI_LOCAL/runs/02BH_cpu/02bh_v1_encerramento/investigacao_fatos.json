@@ -1,0 +1,25 @@
+{
+ "execucoes_no_log": [
+  [
+   "2026-12-16T18:02:18Z",
+   "COMPUTACIONAL_COMPLETO",
+   "52"
+  ],
+  [
+   "2026-12-16T18:02:50Z",
+   "COMPUTACIONAL_COMPLETO",
+   "64"
+  ]
+ ],
+ "ordem_no_codigo": {
+  "inventario": 242,
+  "review": 243,
+  "grava_rfr": 195,
+  "grava_status": 244,
+  "divergentes_sao_exatamente_os_gravados_depois": true
+ },
+ "rfr_contem_sha_do_relatorio": true,
+ "candidatos_testados": 74,
+ "reconstrucao_encontrada": [],
+ "mesmo_tamanho": true
+}

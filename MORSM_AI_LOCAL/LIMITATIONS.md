@@ -52,3 +52,12 @@
 - Procedência da revisão cega não informada (revisor, método, assistência de IA, independência); a concordância de 346/346 com o oráculo nos itens de divergência não prova independência.
 - Amostra enriquecida (346 de 555 são divergências de F08): nenhuma taxa de concordância estima a campanha.
 - O detector de procedimento da F08 reconhece só formas previstas (4 respostas ficam em "outros"); foi calibrado depois de ver resultados (D55).
+
+## Passo 02-C
+- C05 encerrado por declaração do responsável (revisor único, sem identificador); a independência não foi verificada pelo software.
+- 12 defeitos construídos (4 famílias × 3), uma tentativa por braço: não é distribuição natural de erros nem trajetória de agente; custo medido é só de reparo.
+- Intervalos bootstrap descritivos com J = 12 casos intencionais; ajuste de Holm só em S e T sobre os 5 contrastes planejados.
+- Avaliação limitada ao interpretador AST restrito: expressões fora do subconjunto ficam ND.
+- A causa do `AssertionError` do Colab (transformers 5.24.1) não foi confirmada; só é compatível com a hipótese de formato de retorno do tokenizer.
+- Divergência de SHA-256 do REPORT_FOR_REVIEW do 02-B.H não verificável byte a byte (D59).
+- Errata `02C-errata-1.0.0` (H01–H09): o desfecho primário `S` do 02-C acopla conformidade de formato e correção algorítmica (`S_estrito = 0/144`; 45/55 falhas de sintaxe são prosa ao redor de 1 bloco), e os contrastes em `S` permanecem inconclusivos sem cálculo de poder; a leitura post hoc D60 (`CPS_ph` exploratório `-16,9%` em `F2` vs `F0`) não é evidência confirmatória e motiva apenas o desenho prospectivo `02-C.1` em tarefas novas.

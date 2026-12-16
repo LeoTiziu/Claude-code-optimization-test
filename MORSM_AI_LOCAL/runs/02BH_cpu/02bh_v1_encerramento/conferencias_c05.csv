@@ -1,0 +1,48 @@
+verificacao,observado,esperado,ok,bloqueante
+SHA-256 do pacote cego original,16952ffb99204d46efeab0a49f92bebedbb3b82dddede6765bc742e65fb30cfa,16952ffb99204d46efeab0a49f92bebedbb3b82dddede6765bc742e65fb30cfa,True,True
+SHA-256 do arquivo revisado (congelado em decisions/02BH.md),4540ad2ccf46d80ec5ef3731bd73e75bc1bc9ae7420c5e5595495949ba415c10,4540ad2ccf46d80ec5ef3731bd73e75bc1bc9ae7420c5e5595495949ba415c10,True,True
+colunas do revisado = colunas do pacote,"['review_id', 'familia', 'formato_exigido', 'gabarito', 'saida_original', 'terminou_com_EOS', 'formato_conforme', 'semantica', 'equivalente_nao_conforme', 'observacao']","['review_id', 'familia', 'formato_exigido', 'gabarito', 'saida_original', 'terminou_com_EOS', 'formato_conforme', 'semantica', 'equivalente_nao_conforme', 'observacao']",True,True
+555 review_id únicos e iguais aos do pacote,555 únicos de 555,555,True,True
+coluna fixa idêntica ao pacote: familia,0,0,True,True
+coluna fixa idêntica ao pacote: formato_exigido,0,0,True,True
+coluna fixa idêntica ao pacote: gabarito,0,0,True,True
+coluna fixa idêntica ao pacote: saida_original,0,0,True,True
+coluna fixa idêntica ao pacote: terminou_com_EOS,0,0,True,True
+vocabulário de formato_conforme,ok,"['ND', 'não', 'sim']",True,True
+vocabulário de semantica,ok,"['ND', 'correta', 'incorreta']",True,True
+vocabulário de equivalente_nao_conforme,ok,"['não', 'sim']",True,True
+chave: review_id únicos,True,True,True,True
+"junção revisão × chave um a um, sem ausentes","{'both': 555, 'left_only': 0, 'right_only': 0}",{'both': 555},True,True
+run_id da chave existem nos registros do 02-B,555,555,True,True
+família da chave = família do registro = família do pacote,0,0,True,True
+classe do avaliador primário na chave = classe recalculada dos registros,0,0,True,True
+saída do pacote = resposta do registro,0,0,True,True
+EOS do pacote = EOS do registro,0,0,True,True
+contagem esperada: total,555,555,True,True
+contagem esperada: formato sim,133,133,True,True
+contagem esperada: formato não,402,402,True,True
+contagem esperada: formato ND,20,20,True,True
+contagem esperada: semântica correta,129,129,True,True
+contagem esperada: semântica incorreta,406,406,True,True
+contagem esperada: semântica ND,20,20,True,True
+contagem esperada: equivalentes não conformes,58,58,True,True
+contagem esperada: correta & conforme,71,71,True,True
+contagem esperada: correta & não conforme,58,58,True,True
+contagem esperada: incorreta & conforme,62,62,True,True
+contagem esperada: incorreta & não conforme,344,344,True,True
+contagem esperada: F08 total,382,382,True,True
+contagem esperada: F08 correta,31,31,True,True
+contagem esperada: F08 incorreta,331,331,True,True
+contagem esperada: F08 ND,20,20,True,True
+classe da revisão sucesso_estrito,71,71,True,True
+classe da revisão sucesso_apenas_normalizado,21,21,True,True
+classe da revisão semantica_correta_sem_sucesso,37,37,True,True
+classe da revisão semantica_incorreta,406,406,True,True
+classe da revisão ND_truncamento,20,20,True,True
+nenhuma revisão em ND_formato_nao_conforme,0,0,True,True
+cópia preservada em 02bh_v1/entradas idêntica: REVISAO_CEGA_02B.csv,16952ffb99204d46efeab0a49f92bebedbb3b82dddede6765bc742e65fb30cfa,16952ffb99204d46efeab0a49f92bebedbb3b82dddede6765bc742e65fb30cfa,True,True
+cópia preservada em 02bh_v1/entradas idêntica: REVISAO_CEGA_02B_CORRIGIDO.csv,4540ad2ccf46d80ec5ef3731bd73e75bc1bc9ae7420c5e5595495949ba415c10,4540ad2ccf46d80ec5ef3731bd73e75bc1bc9ae7420c5e5595495949ba415c10,True,True
+cópia preservada em 02bh_v1/entradas idêntica: CHAVE_NAO_ABRIR_ANTES_DA_REVISAO.csv,ca90e80b41da6cbb9f175c507cfe968212615b1255eacf8b60d771690baa79b1,ca90e80b41da6cbb9f175c507cfe968212615b1255eacf8b60d771690baa79b1,True,True
+hashes dos dois CSVs registrados em decisions/02BH.md antes da abertura da chave,True,True,True,True
+02-B.H COMPUTACIONAL_COMPLETO e SHA do relatório = STATUS.json,COMPUTACIONAL_COMPLETO; 9a543da4d1dbfa50bd82839e69c67a380753d5985067f90e6f5a00a8643a9723,COMPUTACIONAL_COMPLETO; 9a543da4d1dbfa50bd82839e69c67a380753d5985067f90e6f5a00a8643a9723,True,True
+declaração do responsável registrada (decisions/02BH_procedencia.md) com o marcador e os hashes dos CSVs e do relatório,True,True,True,True

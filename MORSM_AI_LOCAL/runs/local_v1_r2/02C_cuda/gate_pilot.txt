@@ -1,0 +1,19 @@
+     id                                                                                    condicao estado                                                                                detalhe
+0   P01                                             Identidade tokenizer/modelo, template e revisão     OK                            {"vocab": 151936, "eos": [151645, 151643], "unmapped": 271}
+1   P02                                                Hashes congelados = repro/ = arquivos atuais     OK                                                                             9 arquivos
+2   P03                        48/48 registros válidos, únicos, do subconjunto, composição completa     OK                                                 48 registros; extras fora do plano: []
+3   P04                                                                           Metadados = plano     OK                                                                                     []
+4   P05                                                         T = T_in + T_out; contagens = |ids|     OK                                                                                     []
+5   P06        EOS só no fim; truncamento = analysis_core.truncation_expected; stop_reason coerente     OK                                0 truncadas; EOS exatamente no teto: 0; incoerentes: []
+6   P07                                                      Sem IDs não mapeados ou fora da cabeça     OK                                                                                     []
+7   P08                             Auditoria da política ≤ 2e−4 (ou núcleo equivalente por empate)     OK                        máx. filter_delta 8.610673031539395e-07; execuções com empate 0
+8   P09                                    Sem defaults ocultos; T/top-p/top-k/teto/semente = plano     OK                                                                                     []
+9   P10   Prompt = repair_prompt(material de geração); SHA-256; input_ids = tokenização reconferida     OK                                                                                     []
+10  P11                           F1–F3 = F0 + separador + diagnóstico; prompt igual entre sementes     OK                           divergentes []; máx. prompts distintos por caso×estratégia 1
+11  P12                                            Tokens marginais e do feedback isolado coerentes     OK                                                                                     []
+12  P13                            Nenhum teste oculto no diagnóstico (entradas citadas ⊆ públicas)     OK                                                                                     []
+13  P14                  Avaliador 02C-eval-1.0.0 em todos; conferência cruzada com run.eval_repair     OK                                                       sem avaliação ou divergentes: []
+14  P15  MAT-12: N_plan = válidos + falhos + pendentes + inválidos (falhos/pendentes/inválidos = 0)     OK  {"N_plan": 48, "N_valid": 48, "N_failed_attempts": 0, "N_pending": 0, "N_invalid": 0}
+15  P16                                                                           Sem intenção órfã     OK                                                                                     []
+16  P17                                                       Um único perfil em todos os registros     OK                                                            [('cuda', 'torch.float16')]
+GATE PILOTO OK

@@ -1,0 +1,41 @@
+{
+ "protocol_version": "02C-local-1.0.0",
+ "evaluator_version": "02C-eval-1.0.0",
+ "stage": "02C",
+ "frozen_utc": "2026-12-16T18:54:37Z",
+ "source_hashes": {
+  "step02c.py": "0aabec3d6636a29c5a72c91d082a29c2eb35080a2bcb1e7b70606d6df30f9a2c",
+  "run.py": "51818cd5b1d0607f97cd2e89bc0a7911842b9587bb0ef2d35dbf51e832642fce",
+  "engine.py": "f183ae5d208f81f7816adc4c2b842a447af6e0ea0747881b82db0bd7ef7ca0b3",
+  "evaluators.py": "c406765551e0cbd1918364723bd242abd8ffc7d5a9e7074de7caf68082149052",
+  "analysis_core.py": "d3976367a7243fd14fbe3b724b4641b038bbcf7445d03e7759ff769fb147b052",
+  "PROTOCOL_02C.md": "46d07f4e985471b715169ff9b6d6430700b0d49953082a2c9a1ca0823c8010ed",
+  "data/corpus_02C.json": "ed82acca0aa654970a3b685a516829ff2c4e2fed9312d2ec19e56ef418053a0c",
+  "data/corpus_02C_generation.json": "4818b64705c314ed18cfc0fd201208298c5621ae52130010f63a2f489f46f09b",
+  "data/corpus_02C_evaluation.json": "cc6d266347659cba191b7478ec606b4d42f7957254b6dd3cca54ead48e0241d6"
+ },
+ "docs": {
+  "decisions/02B.md": "7d787b229b189c09bb52633f6ace40b7e06abd4af3d95c36192df26b9264fa3e",
+  "decisions/02BH_procedencia.md": "85b23890919a9246f8ed77c51e1a11860242f00816ee6d46d01d93ef1b3036f1",
+  "MORSM_AI_PROMPT_PASSO_02C_LOCAL.md": "831aa5c7d264c4f6276c1c559cdd789830a3c9358b326399a99aa507ea4babd2",
+  "prompts/PASSO_02_02B_02C.md": "e8b618604158b509ec1923c7bf7769c3d4cd6e7323d0def5ed96fbbb73b463ad",
+  "MORSM_AI_PARECER_02B_AUTORIZACAO_CONDICIONADA_02C.md": "b8589a71413146921ba2ae2576f21af9839324c396cbe0760eb17b724a2d1c45",
+  "MORSM_AI_PARECER_02BM_ENCERRAMENTO_E_TRANSICAO_02C.md": "5c4d04694f8cb2b31c1fd4fe198a4f16b7320da64f86b5e4f8e41ce875fde88b",
+  "MORSM_AI_REFERENCIAL_MATEMATICO_v1_1.md": "4f5a86222dc22f585be364b59fa125271584f73a630e31eea625ff67785ebec3",
+  "CLAUDE.md": "5e947d7a66cd51b668095ba78e4b536fc432ee06cc4c2778acc2e4f9b6f8fb91",
+  "tests/test_step02c.py": "0500245a0454a0077ed8bfb30b874d579750d5e622c1caabab7b18c02b2014ef",
+  "step02c_retro.py": "cab0545664f1ee6c5e77b4e3509fc7a8fad886988986d83734c2378c2fb9b24b"
+ },
+ "pytest": {
+  "exit_code": 0,
+  "summary": "170 passed in 9.61s",
+  "log": "protocol/pytest_02C.log",
+  "suites": [
+   "tests_local.py",
+   "tests/test_step02c.py"
+  ]
+ },
+ "plan_size": 144,
+ "pilot_size": 48,
+ "environment_sha256": "06d8898911437fe141dce9176a4e7365149578ca4d05fd1d11099c454eb60c06"
+}

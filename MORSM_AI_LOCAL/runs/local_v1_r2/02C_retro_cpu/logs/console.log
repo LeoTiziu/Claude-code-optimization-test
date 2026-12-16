@@ -1,0 +1,16 @@
+2026-12-16T18:47:07Z retro 1000/4620
+2026-12-16T18:47:08Z retro 2000/4620
+2026-12-16T18:47:08Z retro 3000/4620
+2026-12-16T18:47:08Z retro 4000/4620
+2026-12-16T18:47:20Z retro 1000/4620
+2026-12-16T18:47:21Z retro 2000/4620
+2026-12-16T18:47:21Z retro 3000/4620
+2026-12-16T18:47:21Z retro 4000/4620
+2026-12-16T18:47:21Z revisão: 555 itens cruzados
+2026-12-16T18:47:23Z {"version": "02C-retro-1.0.0", "status": "COMPUTACIONAL_COMPLETO", "utc": "2026-12-16T18:47:23Z", "seconds": 3.6, "checks": "9/9", "colab_agree": {"linhas_lidas": 780, "linhas_rejeitadas_no_parse": 0, "success_concorda": 780, "new_success_concorda": 780, "semantica_concorda": 780, "n": 780}, "source_manifest_files": 9426, "fonte": "runs/local_v1_r2/02B_cuda"}
+2026-12-16T18:47:36Z retro 1000/4620
+2026-12-16T18:47:36Z retro 2000/4620
+2026-12-16T18:47:36Z retro 3000/4620
+2026-12-16T18:47:36Z retro 4000/4620
+2026-12-16T18:47:37Z revisão: 555 itens cruzados
+2026-12-16T18:47:38Z {"version": "02C-retro-1.0.0", "status": "COMPUTACIONAL_COMPLETO", "utc": "2026-12-16T18:47:38Z", "seconds": 3.4, "checks": "9/9", "colab_agree": {"linhas_lidas": 780, "linhas_rejeitadas_no_parse": 0, "success_concorda": 780, "new_success_concorda": 780, "semantica_concorda": 780, "n": 780}, "source_manifest_files": 9426, "fonte": "runs/local_v1_r2/02B_cuda"}

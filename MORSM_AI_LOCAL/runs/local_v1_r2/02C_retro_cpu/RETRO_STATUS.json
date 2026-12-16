@@ -1,0 +1,17 @@
+{
+ "version": "02C-retro-1.0.0",
+ "status": "COMPUTACIONAL_COMPLETO",
+ "utc": "2026-12-16T18:47:38Z",
+ "seconds": 3.4,
+ "checks": "9/9",
+ "colab_agree": {
+  "linhas_lidas": 780,
+  "linhas_rejeitadas_no_parse": 0,
+  "success_concorda": 780,
+  "new_success_concorda": 780,
+  "semantica_concorda": 780,
+  "n": 780
+ },
+ "source_manifest_files": 9426,
+ "fonte": "runs/local_v1_r2/02B_cuda"
+}

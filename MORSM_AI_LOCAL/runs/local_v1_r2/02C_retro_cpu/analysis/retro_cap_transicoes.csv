@@ -1,0 +1,17 @@
+cap,hist_outcome,ext_outcome,n
+48,ND_formato_nao_conforme,ND_formato_nao_conforme,22
+48,ND_formato_nao_conforme,semantica_correta_sem_sucesso,6
+48,ND_formato_nao_conforme,semantica_incorreta,66
+48,ND_truncamento,ND_truncamento,32
+48,semantica_correta_sem_sucesso,semantica_correta_sem_sucesso,1
+48,semantica_incorreta,semantica_incorreta,200
+48,sucesso_apenas_normalizado,sucesso_apenas_normalizado,114
+48,sucesso_estrito,sucesso_estrito,279
+192,ND_formato_nao_conforme,ND_formato_nao_conforme,24
+192,ND_formato_nao_conforme,semantica_correta_sem_sucesso,6
+192,ND_formato_nao_conforme,semantica_incorreta,68
+192,ND_truncamento,ND_truncamento,28
+192,semantica_correta_sem_sucesso,semantica_correta_sem_sucesso,1
+192,semantica_incorreta,semantica_incorreta,200
+192,sucesso_apenas_normalizado,sucesso_apenas_normalizado,114
+192,sucesso_estrito,sucesso_estrito,279

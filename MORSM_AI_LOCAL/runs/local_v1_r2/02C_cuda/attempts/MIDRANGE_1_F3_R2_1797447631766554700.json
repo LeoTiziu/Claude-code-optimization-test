@@ -1,0 +1,17 @@
+{
+ "status": "completed",
+ "run": {
+  "run_id": "MIDRANGE_1_F3_R2",
+  "task_id": "MIDRANGE_1",
+  "family": "MIDRANGE",
+  "strategy": "F3",
+  "phase": "repair",
+  "rep": 2,
+  "seed": 97822442,
+  "cap": 128,
+  "pilot": false,
+  "temperature": 0.3
+ },
+ "device": "cuda",
+ "utc": "2026-12-16T19:00:34Z"
+}

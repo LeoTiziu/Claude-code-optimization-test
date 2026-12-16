@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 02C-errata-1.0.0 — Encerramento 02-C, errata documental H01–H09 e transferência (16/12/2026)
+- decisions/02C.md: registrada literalmente a aprovação humana de encerramento do Passo 02-C (PASS COM RESSALVAS), autorizando correções documentais aditivas, commit Git local seletivo, elaboração do protocolo 02-C.1 (sem inferência antes de novo gate) e desenho preliminar do Passo 03.
+- MORSM_AI_ERRATA_02C_v1_0.md e MORSM_AI_REFERENCIAL_MATEMATICO_v1_1_ADENDO_02C_rev1.md: reconciliação aditiva e versionada de H01 (T = T_in + T_out), H03 (p < 0,001 + p bruto), H04 (B0 NA em regressão), H05 (4 famílias × 3 casos), H06–H09 e recálculo exato de CPS_ph (D60), sem alterar nenhum artefato original do 02-C.
+- README.md: atualizado aditivamente com seção do Passo 02-C, errata e mapa canônico das entregas (02-B.H e 02-C).
+
+## 02C-local-1.0.0 / 02C-eval-1.0.0 / 02C-retro-1.0.0 / 02C-analysis-1.0.0 — Passo 02-C
+- `closing_02bh.py`: encerramento do C05 (47 conferências, declaração do responsável em `decisions/02BH_procedencia.md`), investigação do SHA-256 do REPORT_FOR_REVIEW do 02-B.H e `MANIFEST_02BH_rev1.json` (D59). `decisions/02B.md` registra a autorização do 02-C (C13).
+- `gate_02c.py` 1.1.0: C13 exige todos os hashes completos e atuais; C05 exige o adendo de encerramento; C14/C15 incorporam oráculo, materiais separados e congelamento do 02-C; relatório e ZIP próprios em `runs/gate_02C_v1_1/`.
+- `step02c_retro.py`: auditoria retrospectiva sem inferência (avaliador histórico reproduzido, ampliação AST exploratória, revisão cega, Colab de referência, `dev_new`/`ext_test`, `cap`).
+- `step02c.py` (executor, avaliador, gates P01–P18, smoke), `step02c_report.py`/`step02c_write.py` (análise, figuras, relatórios, manifesto, ZIP), `PROTOCOL_02C.md`, `protocol/FROZEN_02C.json`; testes `tests/test_step02c.py` e `tests/test_step02c_report.py` (fixture sintética de ponta a ponta).
+
 ## 01B-local-1.1.0 / 01B-analysis-1.1.0 — recomendações do parecer do Passo 01
 - Parecer `MORSM_AI_PARECER_01_AUTORIZACAO_01B.md` e confirmação humana registrados em `decisions/01.md`. Nova campanha `local_v1_r2`; a campanha 1.0.0 é preservada.
 - `step01b.py`: auditoria do corpus e revisão por família; sensibilidade sem F10 concise; primeira posição × restante (CE_rest ND para 1 token); MAT-06.2 (p_demonstrado, intervalo lógico, p_cond); MAT-12 (ledger); contrastes com direção, teste de sinais e sem percentuais de CE; retomada somente leitura do Passo 01; fonte fixa da reconciliação.

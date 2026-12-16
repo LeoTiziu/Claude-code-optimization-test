@@ -1,0 +1,44 @@
+{
+ "nome": "passo02c_S",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T16:13:46",
+ "veredito": "SEM PROBLEMAS DETECTADOS",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-16T16:13:46",
+  "grupos": [
+   "F0",
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "n": [
+   12,
+   12,
+   12,
+   12
+  ],
+  "normal": false,
+  "levene_p": 0.9897299563184849,
+  "teste": "Friedman (blocos)",
+  "p": 0.3999588002523413,
+  "eta2": 0.011990407673860922
+ },
+ "achados": [
+  {
+   "severidade": "INFO",
+   "codigo": "MULTIPLICIDADE",
+   "achado": "4 grupos: comparações par a par exigem correção",
+   "evidencia": "6 pares",
+   "consequencia": "sem correção, a taxa de falsos positivos cresce",
+   "sugestao": "use Holm ou Benjamini–Hochberg nos pós-testes"
+  }
+ ],
+ "testes_sugeridos": [
+  "Pós-teste de Nemenyi ou Wilcoxon pareado com correção de Holm entre os pares.",
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

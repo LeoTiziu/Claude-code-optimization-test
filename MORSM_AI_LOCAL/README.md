@@ -143,5 +143,17 @@ Saída principal: `runs/encerramento_02B_02BM/MORSM_AI_ENCERRAMENTO_02B_02BM_E_G
 ### Passo 02-B.H — auditoria dos avaliadores por revisão cega (CPU, sem inferência)
 ```powershell
 python step02bh_report.py --workdir $env:LOCALAPPDATA/morsm_ai/work/02BH_cpu/02bh_v1 --export runs/02BH_cpu/02bh_v1
-python gate_02c.py --workdir $env:LOCALAPPDATA/morsm_ai/work/closing/gate_02c --export runs/encerramento_02B_02BM
+python closing_02bh.py --export runs/02BH_cpu/02bh_v1_encerramento
+python gate_02c.py --workdir $env:LOCALAPPDATA/morsm_ai/work/closing/gate_02c --export runs/gate_02C_v1_1
 ```
+Fontes canônicas do 02-B.H: `runs/02BH_cpu/02bh_v1/` (relatório original) e `runs/02BH_cpu/02bh_v1_encerramento/` (`ADENDO_ENCERRAMENTO_02BH.md`, `MANIFEST_02BH_rev1.json`; decisão de procedência em `decisions/02BH_procedencia.md`).
+
+### Passo 02-C — normalização, feedback e reparo funcional (encerrado: PASS COM RESSALVAS)
+Autorização de entrada: `decisions/02B.md` (gate `runs/gate_02C_v1_1/`, 18/18). Protocolo congelado: `PROTOCOL_02C.md` / `protocol/FROZEN_02C.json` (`02C-local-1.0.0`).
+- **Auditoria retrospectiva (CPU, sem inferência):** `runs/local_v1_r2/02C_retro_cpu/` (`step02c_retro.py`, 4.620 registros reproduzidos, 780 preservados auditados).
+- **Campanha de reparo (CUDA FP16, 144/144):** `runs/local_v1_r2/02C_cuda/` (`MORSM_AI_PASSO_02C_RELATORIO_FINAL.md`, `MORSM_AI_PASSO_02C_REPORT_FOR_REVIEW.md`, `MORSM_AI_PASSO_02C_EVIDENCIAS.zip`, `MANIFEST_02C.json`).
+- **Encerramento e errata versionada:** `decisions/02C.md` (16/12/2026), `MORSM_AI_ERRATA_02C_v1_0.md`, `MORSM_AI_REFERENCIAL_MATEMATICO_v1_1_ADENDO_02C_rev1.md`.
+- **Mapa canônico de entregas:** `runs/` permanece a fonte canônica de todas as campanhas (incluindo `02-B.H` e `02-C`); `entregas/` guarda cópias verificadas das etapas 01 a 02-B.M e `ENCERRAMENTO_02B_02BM` (pacotes originais preservados intactos).
+
+### Passo 02-C.1 (validação prospectiva — em preparação, STOP antes de inferência)
+Protocolo prospectivo em `PROTOCOL_02C1.md` / `protocol/FROZEN_02C1.json`, gate humano em `MORSM_AI_GATE_ENTRADA_02C1.md` e desenho preliminar da RSM em `DESENHO_PRELIMINAR_03.md`. Nenhuma inferência autorizada antes de aprovação humana do gate 02-C.1.

@@ -1,0 +1,13 @@
+{
+ "version": "02BH-closing-1.0.0",
+ "files": {
+  "ADENDO_ENCERRAMENTO_02BH.md": "76ac15650f842e67b4ed7910f38a6a0d51a0bc15aacafea05ac9790746fb166e",
+  "conferencias_c05.csv": "44bb6cb52ad8b39bfda7bcf8e3fe0c8326ab76dbd91eeb901558103d4b2bf853",
+  "inventario_divergencias.csv": "978a6d56cbf2f27d539cc9d72bc5473aad252eea57651dda6a08ce2776176a70",
+  "investigacao_fatos.json": "230f90601ece1b2c1117e03f606d00a3ba5a178894d929004f5a999a159d7921",
+  "investigacao_sha_report_for_review.csv": "90aeb7a1cb8255058324fe7715cae27c0aa5c1c324eaff09bab5935d4ab54d7e",
+  "logs/console.log": "1853db4f806c194ac8f92ec812fe6e6ac498b19ad89d1542d2ea1b67a5fdff60",
+  "MANIFEST_02BH_rev1.json": "c7bed03b7f907f5aea1fa5ad395760f81c785aadf26979e108c8646fd3e35764",
+  "STATUS.json": "3ef35a2a2e5620429fdae52ba9d8ee1ff3ec96485e1fb437a16ace87085ac9dc"
+ }
+}

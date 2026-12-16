@@ -1,0 +1,477 @@
+run_id,case,strategy,rep,outcome,diagnostic,technical_errors,truncated,public_passed,confirmation_passed,response
+TRIM_3_F1_R0,TRIM_3,F1,0,falha_testes,,0,False,0.0,0.0,"```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / len(xs) - max(xs) - min(xs)
+```"
+DESC_2_F1_R0,DESC_2,F1,0,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that sorts the input list in descending order and retains duplicate elements:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+SECOND_1_F0_R0,SECOND_1,F0,0,invalida_sintaxe,"'return' outside function (<candidate>, line 1)",0,False,,,"```python
+return sorted(xs)[-2] if len(set(xs)) > 1 else max(xs)
+```"
+TRIM_3_F3_R0,TRIM_3,F3,0,falha_testes,,0,False,0.0,0.0,"```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / len(xs) - max(xs) - min(xs)
+```"
+SECOND_3_F1_R0,SECOND_3,F1,0,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sorted(xs)[-2] if len(set(xs)) > 1 else max(xs) - 1
+```"
+DESC_3_F0_R0,DESC_3,F0,0,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return sorted(xs, reverse=True)[1:]
+```"
+DESC_3_F1_R0,DESC_3,F1,0,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return sorted(xs, reverse=True)[:-1]
+```"
+TRIM_2_F0_R0,TRIM_2,F0,0,falha_testes,,0,False,1.0,1.0,"```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / len(xs)
+```"
+MIDRANGE_2_F0_R0,MIDRANGE_2,F0,0,falha_testes,,0,False,2.0,3.0,"```python
+def solve(xs):
+    return (max(xs) + min(xs)) // 2
+```"
+SECOND_3_F0_R0,SECOND_3,F0,0,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sorted(xs)[-2] if len(set(xs)) > 1 else sorted(xs)[-1] - 1
+```"
+DESC_2_F2_R0,DESC_2,F2,0,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that sorts the input list xs in descending order while retaining duplicate elements:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+TRIM_2_F3_R0,TRIM_2,F3,0,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / len(xs) if len(xs) > 2 else 0
+```"
+TRIM_3_F0_R0,TRIM_3,F0,0,falha_testes,,0,False,0.0,0.0,"```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / len(xs) - max(xs) - min(xs)
+```"
+DESC_2_F3_R0,DESC_2,F3,0,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that sorts the input list xs in descending order while retaining duplicate elements:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+SECOND_3_F3_R0,SECOND_3,F3,0,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sorted(xs)[-2] if len(set(xs)) > 1 else max(xs) - 1
+```"
+SECOND_2_F3_R0,SECOND_2,F3,0,invalida_sintaxe,"unterminated string literal (detected at line 1) (<unknown>, line 1)",0,False,,,"Here's the Python function that returns the second largest integer in xs, counting duplicates as separate occurrences. It uses the built-in `sorted` function to sort the list and then returns the second element of the sorted list.
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```
+
+This function works by first sorting the list `xs` in ascending order using the `sorted` function. The `-2` index is used to get the second last element of the sorted list, which is the second largest integer in the original list."
+TRIM_3_F2_R0,TRIM_3,F2,0,falha_testes,,0,False,1.0,1.0,"```python
+def solve(xs):
+    return (sum(sorted(xs)[1:-1]) + abs(xs[0]) + abs(xs[-1])) / len(xs)
+```"
+SECOND_3_F2_R0,SECOND_3,F2,0,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sorted(xs)[-2] if len(set(xs)) > 1 else sorted(xs)[-1] - 1
+```"
+SECOND_1_F2_R0,SECOND_1,F2,0,invalida_sintaxe,"unterminated string literal (detected at line 1) (<unknown>, line 1)",0,False,,,"Here's the corrected Python function:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```"
+DESC_3_F3_R0,DESC_3,F3,0,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return sorted(xs, reverse=True)[1:]
+```"
+SECOND_2_F2_R0,SECOND_2,F2,0,invalida_sintaxe,"unterminated string literal (detected at line 1) (<unknown>, line 1)",0,False,,,"Here's a Python function that returns the second largest integer in xs, counting duplicates as separate occurrences. This function uses the built-in `sorted` function to sort the list, then returns the second element of the sorted list.
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```
+
+This function works by first sorting the list `xs` in ascending order using the `sorted` function. The `sorted` function returns a new list that is sorted in ascending order. The `-2` index is used to access the second last element of the sorted list, which is the second largest integer."
+TRIM_2_F2_R0,TRIM_2,F2,0,falha_testes,,0,False,0.0,0.0,"```python
+def solve(xs):
+    return (sum(sorted(xs)[1:-1]) - min(xs) - max(xs)) / len(xs)
+```"
+DESC_3_F2_R0,DESC_3,F2,0,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return sorted(xs, reverse=True)[1:]
+```"
+TRIM_2_F1_R0,TRIM_2,F1,0,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / len(xs) if len(xs) > 2 else sum(xs) / len(xs)
+```"
+TRIM_3_F0_R2,TRIM_3,F0,2,invalida_sintaxe,"'return' outside function (<candidate>, line 1)",0,False,,,"```python
+return sum(sorted(xs)[1:-1]) / (len(xs) - 2)
+```"
+SECOND_3_F3_R2,SECOND_3,F3,2,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sorted(xs)[-2] if len(set(xs)) > 1 else xs[-1]
+```"
+DESC_1_F2_R1,DESC_1,F2,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that sorts the input list in descending order while retaining duplicate elements:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+MIDRANGE_1_F3_R1,MIDRANGE_1,F3,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the modified Python function:
+
+```python
+def solve(xs):
+    return (max(xs) + min(xs)) / 2
+```"
+SECOND_2_F0_R1,SECOND_2,F0,1,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sorted(xs)[-2] if len(xs) > 1 else None
+```"
+DESC_1_F3_R2,DESC_1,F3,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the corrected Python function:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+TRIM_3_F1_R1,TRIM_3,F1,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is a Python function that solves the problem using a single return expression:
+
+```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / (len(xs) - 2)
+```
+
+This function first sorts the list `xs`, then calculates the sum of the elements from the second to the second last (excluding the smallest and largest values), and finally divides by the number of elements minus two (since we removed two values)."
+MIDRANGE_2_F0_R2,MIDRANGE_2,F0,2,falha_testes,,0,False,3.0,4.0,"```python
+def solve(xs):
+    return sum(sorted(xs)) / len(sorted(xs))
+```"
+TRIM_3_F2_R1,TRIM_3,F2,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is a Python function that solves the problem using a single return expression:
+
+```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / (len(xs) - 2)
+```
+
+This function first sorts the list `xs`, then calculates the sum of the elements from the second to the second last (excluding the smallest and largest values), and finally divides by the number of elements minus two (since we removed two values)."
+MIDRANGE_2_F0_R1,MIDRANGE_2,F0,1,invalida_sintaxe,"'return' outside function (<candidate>, line 1)",0,False,,,"```python
+return sum(sorted(xs)) / len(xs)
+```"
+TRIM_2_F2_R2,TRIM_2,F2,2,falha_testes,,0,False,0.0,0.0,"```python
+def solve(xs):
+    return (sum(sorted(xs)[1:-1]) - min(xs) - max(xs)) / len(xs)
+```"
+SECOND_2_F0_R2,SECOND_2,F0,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function with one return expression, no imports, no explanation:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```"
+TRIM_2_F0_R2,TRIM_2,F0,2,invalida_sintaxe,"'return' outside function (<candidate>, line 1)",0,False,,,"```python
+return sum(sorted(xs)[1:-1])/len(xs)
+```"
+DESC_2_F3_R1,DESC_2,F3,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that solves the problem:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+MIDRANGE_1_F0_R2,MIDRANGE_1,F0,2,invalida_sintaxe,"'return' outside function (<candidate>, line 1)",0,False,,,"```python
+return (max(xs) + min(xs)) / 2
+```"
+DESC_3_F3_R2,DESC_3,F3,2,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return sorted(xs, reverse=True)[:-1]
+```"
+DESC_2_F2_R2,DESC_2,F2,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the corrected Python function:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```
+
+This function uses the built-in `sorted` function in Python, which returns a new sorted list from the elements of the iterable. The `reverse=True` argument sorts the list in descending order."
+TRIM_2_F1_R1,TRIM_2,F1,1,falha_testes,,0,False,0.0,0.0,"```python
+def solve(xs):
+    return (sum(sorted(xs)[1:-1]) - min(xs) - max(xs)) / len(xs)
+```"
+DESC_3_F1_R1,DESC_3,F1,1,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return sorted(xs, reverse=True)[:-1]
+```"
+TRIM_1_F1_R2,TRIM_1,F1,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function with one return expression, no imports, no explanation:
+
+```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / len(sorted(xs)[1:-1])
+```"
+MIDRANGE_1_F1_R1,MIDRANGE_1,F1,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the modified Python function:
+
+```python
+def solve(xs):
+    return (max(xs) + min(xs)) / 2
+```"
+MIDRANGE_1_F0_R1,MIDRANGE_1,F0,1,falha_testes,,0,False,3.0,4.0,"```python
+def solve(xs):
+    return sum(sorted(xs)) / len(xs)
+```"
+TRIM_1_F3_R2,TRIM_1,F3,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function with one return expression, no imports, no explanation:
+
+```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / len(sorted(xs)[1:-1])
+```"
+SECOND_1_F0_R2,SECOND_1,F0,2,invalida_sintaxe,"'return' outside function (<candidate>, line 1)",0,False,,,"```python
+return sorted(xs)[-2] if len(xs) > 1 else None
+```"
+DESC_3_F0_R2,DESC_3,F0,2,invalida_sintaxe,"'return' outside function (<candidate>, line 1)",0,False,,,"```python
+return sorted(xs, reverse=True)[:-1]
+```"
+TRIM_3_F2_R2,TRIM_3,F2,2,falha_testes,,0,False,0.0,1.0,"```python
+def solve(xs):
+    return (sum(sorted(xs)[1:-1]) + abs(xs[0] - xs[-1])) / len(xs)
+```"
+SECOND_2_F2_R2,SECOND_2,F2,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the corrected Python function:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```"
+DESC_3_F2_R1,DESC_3,F2,1,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return sorted(xs, reverse=True)[1:]
+```"
+DESC_1_F3_R1,DESC_1,F3,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that sorts the input list in descending order while retaining duplicate elements:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+SECOND_2_F1_R2,SECOND_2,F1,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that solves the problem:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```"
+TRIM_2_F3_R1,TRIM_2,F3,1,falha_testes,,0,False,0.0,0.0,"```python
+def solve(xs):
+    return (sum(sorted(xs)[1:-1]) - min(xs) - max(xs)) / len(xs)
+```"
+DESC_3_F0_R1,DESC_3,F0,1,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return sorted(xs, reverse=True)[1:]
+```"
+TRIM_1_F0_R2,TRIM_1,F0,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function with one return expression, no imports, no explanation:
+
+```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / len(sorted(xs)[1:-1])
+```"
+TRIM_3_F3_R1,TRIM_3,F3,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is a Python function that solves the problem using a single return expression:
+
+```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / (len(xs) - 2)
+```
+
+This function first sorts the list `xs`, then calculates the sum of the elements from the second to the second last (excluding the smallest and largest values), and finally divides by the number of elements minus two (since we removed two values)."
+DESC_3_F1_R2,DESC_3,F1,2,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return sorted(xs, reverse=True)[:-1]
+```"
+TRIM_2_F2_R1,TRIM_2,F2,1,falha_testes,,0,False,0.0,0.0,"```python
+def solve(xs):
+    return (sum(sorted(xs)[1:-1]) - min(xs) - max(xs)) / len(xs)
+```"
+DESC_2_F1_R2,DESC_2,F1,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that solves the problem:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+DESC_2_F3_R2,DESC_2,F3,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that solves the problem:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```
+
+This function takes a list of integers `xs` as input and returns a new list of the integers sorted in descending order. The `sorted` function is used to sort the list in ascending order, and the `reverse=True` parameter is used to sort it in descending order. The sorted list is then returned as the output."
+SECOND_3_F3_R1,SECOND_3,F3,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that solves the problem:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2] if len(set(xs)) > 1 else max(xs)
+```
+
+This function first removes duplicates from the list using the `set` function, which returns a new list with unique elements. If the length of the set is greater than 1, it returns the second last element of the sorted list. Otherwise, it returns the maximum element of the list."
+MIDRANGE_1_F3_R2,MIDRANGE_1,F3,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function with one return expression, no imports, no explanation:
+
+```python
+def solve(xs):
+    return (min(xs) + max(xs)) / 2
+```"
+SECOND_1_F3_R1,SECOND_1,F3,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that returns the second largest integer in xs, counting duplicates as separate occurrences:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```
+
+This function first sorts the list xs in ascending order using the sorted function, and then returns the second last element in the sorted list using negative indexing."
+DESC_1_F2_R2,DESC_1,F2,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the corrected Python function:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+TRIM_2_F0_R1,TRIM_2,F0,1,invalida_sintaxe,"'return' outside function (<candidate>, line 1)",0,False,,,"```python
+return sum(sorted(xs)[1:-1]) / len(xs)
+```"
+SECOND_2_F2_R1,SECOND_2,F2,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that solves the problem:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```"
+SECOND_3_F1_R2,SECOND_3,F1,2,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sorted(xs)[-2] if len(set(xs)) > 1 else xs[-1] - 1
+```"
+SECOND_3_F1_R1,SECOND_3,F1,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that returns the second largest integer in xs, counting duplicates as separate occurrences. The function uses the built-in sorted() function to sort the list in ascending order, then returns the second last element.
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```"
+SECOND_1_F1_R1,SECOND_1,F1,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that returns the second largest integer in xs, counting duplicates as separate occurrences:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```
+
+This function first sorts the list xs in ascending order using the sorted function, and then returns the second last element in the sorted list using negative indexing."
+DESC_1_F1_R2,DESC_1,F1,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the corrected Python function:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+SECOND_3_F0_R1,SECOND_3,F0,1,invalida_sintaxe,"'return' outside function (<candidate>, line 1)",0,False,,,"```python
+return sorted(xs)[-2] if len(xs) > 1 else 0
+```"
+SECOND_3_F0_R2,SECOND_3,F0,2,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sorted(xs)[-2] if len(set(xs)) > 1 else xs[-1] - 1
+```"
+TRIM_1_F2_R2,TRIM_1,F2,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function with one return expression, no imports, no explanation:
+
+```python
+def solve(xs):
+    return sum(sorted(xs)[1:-1]) / len(sorted(xs)[1:-1])
+```"
+SECOND_2_F3_R2,SECOND_2,F3,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the corrected Python function:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```"
+SECOND_2_F1_R1,SECOND_2,F1,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that returns the second largest integer in xs, counting duplicates as separate occurrences. It uses the built-in `sorted` function to sort the list and then returns the second element.
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```"
+TRIM_2_F3_R2,TRIM_2,F3,2,falha_testes,,0,False,0.0,0.0,"```python
+def solve(xs):
+    return (sum(sorted(xs)[1:-1]) - min(xs) - max(xs)) / len(xs)
+```"
+DESC_2_F1_R1,DESC_2,F1,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that solves the problem:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```"
+DESC_3_F2_R2,DESC_3,F2,2,invalida_sintaxe,"unterminated string literal (detected at line 1) (<unknown>, line 1)",0,False,,,"Here's the Python function that solves the problem with one return expression and no imports, no explanation:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)[:-1]
+```"
+MIDRANGE_1_F1_R2,MIDRANGE_1,F1,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function with one return expression, no imports, no explanation:
+
+```python
+def solve(xs):
+    return (min(xs) + max(xs)) / 2
+```"
+DESC_3_F3_R1,DESC_3,F3,1,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return sorted(xs, reverse=True)[1:]
+```"
+SECOND_3_F2_R1,SECOND_3,F2,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that solves the problem:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2] if len(set(xs)) > 1 else max(xs) - 1
+```"
+MIDRANGE_1_F2_R2,MIDRANGE_1,F2,2,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function with one return expression, no imports, no explanation:
+
+```python
+def solve(xs):
+    return (min(xs) + max(xs)) / 2
+```"
+MIDRANGE_1_F2_R1,MIDRANGE_1,F2,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the modified Python function:
+
+```python
+def solve(xs):
+    return (max(xs) + min(xs)) / 2
+```"
+SECOND_1_F2_R1,SECOND_1,F2,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that returns the second largest integer in xs, counting duplicates as separate occurrences:
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```
+
+This function first sorts the list xs in ascending order using the sorted function, and then returns the second last element in the sorted list using negative indexing."
+SECOND_1_F0_R1,SECOND_1,F0,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that returns the second largest integer in xs, counting duplicates as separate occurrences:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)[1] if len(xs) > 1 else None
+```"
+DESC_2_F2_R1,DESC_2,F2,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the corrected Python function:
+
+```python
+def solve(xs):
+    return sorted(xs, reverse=True)
+```
+
+This function uses the built-in `sorted` function to sort the list `xs` in descending order. The `reverse=True` argument specifies that the sorting should be in descending order."
+TRIM_3_F1_R2,TRIM_3,F1,2,falha_testes,,0,False,1.0,0.0,"```python
+def solve(xs):
+    return (sum(sorted(xs)[1:-1]) + xs[0] + xs[-1]) / 3
+```"
+MIDRANGE_3_F0_R2,MIDRANGE_3,F0,2,invalida_sintaxe,"'return' outside function (<candidate>, line 1)",0,False,,,"```python
+return (min(xs) + max(xs)) / 2
+```"
+SECOND_3_F2_R2,SECOND_3,F2,2,ND_nao_suportado,unsupported expression,0,False,,,"```python
+def solve(xs):
+    return sorted(xs)[-2] if len(set(xs)) > 1 else xs[-1]
+```"
+TRIM_3_F3_R2,TRIM_3,F3,2,falha_testes,,0,False,0.0,0.0,"```python
+def solve(xs):
+    return (sum(sorted(xs)[1:-1]) + abs(xs[0]) + abs(xs[-1])) / (len(xs) - 2)
+```"
+SECOND_2_F3_R1,SECOND_2,F3,1,invalida_sintaxe,"invalid syntax (<unknown>, line 1)",0,False,,,"Here is the Python function that returns the second largest integer in xs, counting duplicates as separate occurrences. It uses the built-in `sorted` function to sort the list and then returns the second element.
+
+```python
+def solve(xs):
+    return sorted(xs)[-2]
+```"

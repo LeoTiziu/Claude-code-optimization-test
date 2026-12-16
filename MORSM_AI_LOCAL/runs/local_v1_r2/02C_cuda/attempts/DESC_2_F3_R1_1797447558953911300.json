@@ -1,0 +1,17 @@
+{
+ "status": "completed",
+ "run": {
+  "run_id": "DESC_2_F3_R1",
+  "task_id": "DESC_2",
+  "family": "DESC",
+  "strategy": "F3",
+  "phase": "repair",
+  "rep": 1,
+  "seed": 1837077529,
+  "cap": 128,
+  "pilot": false,
+  "temperature": 0.3
+ },
+ "device": "cuda",
+ "utc": "2026-12-16T18:59:20Z"
+}

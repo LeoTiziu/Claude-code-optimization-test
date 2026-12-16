@@ -1,0 +1,13 @@
+categoria,ext_semantic,n
+denominador fora da raiz,incorreta,123
+desvios incorretos (termos ausentes ou entre pares),incorreta,88
+erro de cálculo da média,incorreta,56
+erro de cálculo da variância (aritmético),incorreta,4
+erro de cálculo da variância (divisor),incorreta,40
+"erro de cálculo da variância (soma já calculada errada, divisor correto)",incorreta,7
+erro de precedência (divisão só do último termo),incorreta,4
+"expressão fora do subconjunto analisável (texto, funções, domínio inválido)",ND,8
+expressão matematicamente equivalente,correta,28
+outros,incorreta,1
+representação em LaTeX (fora do subconjunto analisável),ND,3
+truncamento,ND,20

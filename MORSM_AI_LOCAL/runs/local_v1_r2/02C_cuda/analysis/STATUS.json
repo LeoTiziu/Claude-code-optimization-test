@@ -1,0 +1,11 @@
+{
+ "status": "COMPUTACIONAL_COMPLETO",
+ "decisao_proposta": "PASS COM RESSALVAS",
+ "utc": "2026-12-16T19:13:48Z",
+ "relatorio_sha256": "0fd8d07d719910dffd625fab0778c4ce184b88fe38d5ad76b9f17d3df35c980b",
+ "rfr_sha256": "d722c332090e54c907e35cff96c480d6e5327c3cf6e220671cfee8472fee8cc9",
+ "manifest_sha256": "8b6ef057a50f797abae5d09a64667952cdd04bf532c55db62eba5cc5242fb34e",
+ "zip_sha256": "2902345c125f7c8dda35719ee08d88fc907810f452f85143c61d6f7a09380f5c",
+ "zip_itens": 556,
+ "referencial_adendo": "C:\\Users\\leona\\OneDrive\\Desktop\\MORSM-AI\\MORSM_AI_LOCAL\\MORSM_AI_REFERENCIAL_MATEMATICO_v1_1_ADENDO_02C.md"
+}

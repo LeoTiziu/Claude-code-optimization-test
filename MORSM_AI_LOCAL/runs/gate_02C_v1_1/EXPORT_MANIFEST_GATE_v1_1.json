@@ -1,0 +1,14 @@
+{
+ "version": "gate-02C-1.1.0",
+ "files": {
+  "checklist_gate_02C.csv": "2b69823462c93e2e0ab87199be0e034ef69d3e1afc8ce8f3cc191bdcf4564ea4",
+  "logs/pytest_test_closing.log": "d1673ebdc1e4efde49c65a795ae85aeb1b0b7c9907759a9f5096dbd79ef814fd",
+  "logs/pytest_test_step02bh.log": "605c5cd0fb11d9ace23b1bbda319bc5e22c69c7121c7c1c510dc946645235212",
+  "logs/pytest_test_step02bm.log": "850980f75ef160d21d9b96ac07c74966ecc07a490a76dd43e7cb2300d22089d2",
+  "logs/pytest_test_step02c.log": "896cbdcc5a94366447300a35a5a7019f35018732563a1b678af31fb6b7b8ea9a",
+  "logs/pytest_tests_local.log": "1be190ce18490437b7a960d0517f0cd7546627c341238ebc7682b62397549e7d",
+  "MORSM_AI_GATE_ENTRADA_02C_v1_1.md": "d036729b6639e8c85ecbae8f98292643f914cebf5fc350c4d85bbff0e8691a9c",
+  "MORSM_AI_GATE_ENTRADA_02C_v1_1_EVIDENCIAS.zip": "807f4b65efc93a0d1e0d94e7e745effcfba7e05ce326572fbd101d5d8f865d6a",
+  "test_summary.csv": "74d4e921f431ee8752001b08238f6e009e30977b7e513d0473844faa4a9decf3"
+ }
+}

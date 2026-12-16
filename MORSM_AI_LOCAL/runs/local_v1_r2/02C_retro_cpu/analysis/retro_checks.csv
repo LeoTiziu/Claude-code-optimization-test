@@ -1,0 +1,10 @@
+verificacao,observado,esperado,ok
+registros planejados lidos dos JSON brutos (sem CSV),4620,4620,True
+run_id únicos (sem duplicação),4620,4620,True
+780 preservados = 720 principais + 60 de código,"{'main': 720, 'code': 60}","{'main': 720, 'code': 60}",True
+"avaliador histórico reaplicado reproduz os campos gravados (sucesso, normalizado, semântica, classe)",4620,4620,True
+ampliação nunca retira sucesso estrito histórico,0,0,True
+ampliação nunca recupera truncamento,0,0,True
+torch/transformers não importados,[],[],True
+figuras: marcas desenhadas = esperadas e > 0,"[{'figura': 'G01_retro_transicoes', 'marcas': 36, 'esperadas': 36}, {'figura': 'G02_retro_F08', 'marcas': 6, 'esperadas': 6}, {'figura': 'G03_retro_codigo', 'marcas': 12, 'esperadas': 12}]",iguais,True
+campanha 02-B inalterada (manifesto antes/depois),9426,9426,True

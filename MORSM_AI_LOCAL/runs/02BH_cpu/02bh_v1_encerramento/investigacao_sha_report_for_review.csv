@@ -1,0 +1,10 @@
+origem,sha256,bytes,nota
+inventário §9 do RELATORIO_FINAL do 02-B.H (escrito antes do REPORT_FOR_REVIEW final),68864baf9eb5ba88f2770b83234bcf51e85b918e2e540ba54f4c3b1f72ade30b,4407.0,"valor citado pelo avaliador como ""manifesto 68864baf…"""
+runs/02BH_cpu/02bh_v1 (cópia exportada),8b744820f2e1ff7b2dbdf1c1043bd288af38983665612498cc1f05fd2e125558,4407.0,arquivo atual
+"EXPORT_MANIFEST_02BH.json (manifesto da exportação, SHA conferido na cópia)",8b744820f2e1ff7b2dbdf1c1043bd288af38983665612498cc1f05fd2e125558,,
+pasta de trabalho local (origem da exportação),8b744820f2e1ff7b2dbdf1c1043bd288af38983665612498cc1f05fd2e125558,4407.0,mtime UTC 2026-12-16T18:02:50.372770786+00:00
+MORSM_AI_PASSO_02BH_EVIDENCIAS.zip,8b744820f2e1ff7b2dbdf1c1043bd288af38983665612498cc1f05fd2e125558,4407.0,
+git HEAD (commit 4528027),8b744820f2e1ff7b2dbdf1c1043bd288af38983665612498cc1f05fd2e125558,,
+"pasta de trabalho, tentativa preservada attempt1",6269597189ab0009b4928232c5b38f89b52134a9a08d097c99c35c7a400d71cf,3343.0,"execução anterior, protocolo/código diferentes"
+"pasta de trabalho, tentativa preservada attempt2",b76378d77c4aaac1dd2f9f0df3abad64b68af3d56c53f267eea24d4a31bea9f2,3343.0,"execução anterior, protocolo/código diferentes"
+"pasta de trabalho, tentativa preservada attempt3_prereview",d3e045eee5978c636b63e7203423cbd6788adf02f4dd2f2ec5cd7de43bffca01,3415.0,"execução anterior, protocolo/código diferentes"

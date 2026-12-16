@@ -1,0 +1,24 @@
+phase,family,distincao,n
+code,C_MEAN,"normalização (cerca integral, regra congelada)",20
+code,C_RANGE,"normalização (cerca integral, regra congelada)",20
+code,C_SORT,"normalização (cerca integral, regra congelada)",14
+code,C_SORT,recuperado só pela ampliação AST (exploratório),5
+code,C_SORT,sem recuperação,1
+main,F01C,ND por truncamento (não recuperável),1
+main,F01C,"normalização (cerca integral, regra congelada)",2
+main,F01C,sem recuperação,70
+main,F01C,sucesso estrito histórico,47
+main,F04,"normalização (cerca integral, regra congelada)",105
+main,F04,sem recuperação,15
+main,F07,ND por truncamento (não recuperável),1
+main,F07,sem recuperação,75
+main,F07,sucesso estrito histórico,44
+main,F08,ND por truncamento (não recuperável),27
+main,F08,equivalência aritmética sem conformidade de formato,7
+main,F08,sem recuperação,85
+main,F08,sucesso estrito histórico,1
+main,F10,sem recuperação,25
+main,F10,sucesso estrito histórico,95
+main,F12,"normalização (cerca integral, regra congelada)",7
+main,F12,sem recuperação,21
+main,F12,sucesso estrito histórico,92

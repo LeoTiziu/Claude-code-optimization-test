@@ -1,0 +1,29 @@
+{
+ "version": "02C-retro-1.0.0",
+ "files": {
+  "analysis/retro_adendo_devnew_ext.csv": "2709064226c20a9b8685cf897c922708d4175e66a621d16b319fe5a5c0d61c55",
+  "analysis/retro_cap_pareado.csv": "9b5ac0cff949167a382ccfb518322355f44ebb438a50ba4e4a40996779f7169c",
+  "analysis/retro_cap_transicoes.csv": "29d41c33d27c008fd01d33eb2a25ee6c88cdf6f512c72c2024419413dbbde356",
+  "analysis/retro_checks.csv": "84a8fbbab8830bdcd2679630c4917366bac16d0f04cd16f295f8b253e7c2eb97",
+  "analysis/retro_colab_referencia.csv": "14b5870c69463ee3a77a898b6277818cd8d1f324ce5912600bfb5608ec21e6ae",
+  "analysis/retro_colab_registros.csv": "b3bf1f46f1ef18fa046cbfcab7004b065a3143e8be113aa99e8b8900a91f4204",
+  "analysis/retro_custo_normalizacao.csv": "0657f330bc538dce3cc43d32d9a90b99a822b4cfb4908cb7acb935dcfd2fc818",
+  "analysis/retro_distincoes_780.csv": "60b57b44886c4681afdc274561e50cd9253988d878f4263731331fa290ae8e8e",
+  "analysis/retro_f08_procedimento.csv": "8a106667cacad27e549c81b030da1af14cd1c46427b4bb58035cccd6e91b597a",
+  "analysis/retro_falsos_positivos_ext.csv": "9f788c21f3f0ba568cf7f64e3727838fd6a599cd51934b48783ecd7e657a32fd",
+  "analysis/retro_figure_checks.csv": "ed315eeb57a0060b9a1ef6c215ae98c9b4c5afc0ac1e5e6785996d783f231f9e",
+  "analysis/retro_registros.csv": "b88375fb9a3684b2aed91d789780df83256c4211ed19a2f22d73a50540c2ab60",
+  "analysis/retro_resumo_780.csv": "8473bbb9b7f2c1c651686530447fbb2acef820782d4230197087d4c52962dcab",
+  "analysis/retro_total_780.csv": "27fb5d474f11f53c8a0f69fd3394fb0d101c0678097cc5f67adb44a45108aa44",
+  "analysis/retro_transicoes_780.csv": "7174d0b135c2401c070bfc55aedebdc703184d0bf327ff6958772fcfaf55e608",
+  "analysis/retro_vs_revisao.csv": "ce25bbd7cbb2e617c4e8a30a0b654735f2aaa46b76901ba7a409dd7396f0bfa2",
+  "figures/G01_retro_transicoes.png": "8eff7ac1d326f55ed4887f9b9061dde5e33c06258e3aa9ab03bb310f7c8625b6",
+  "figures/G01_retro_transicoes.svg": "af164b1171eef899aa08e693240abd39836d0745b416c0690f83d5bee0f2fac3",
+  "figures/G02_retro_F08.png": "fcb2d5e2da642ea4051fc3ecd40f0204d009ebf8c7c8b9d7f27e86b9befc9d4b",
+  "figures/G02_retro_F08.svg": "9b6d40bb7288dac26fae3e2f538435e799d29c3cc7388c2b5f91cebc43b0d2cc",
+  "figures/G03_retro_codigo.png": "7ff2aa597168a89d993d59c52034609cbe252528fbf45b5a361565f8675bac11",
+  "figures/G03_retro_codigo.svg": "5263cff4c3899b61f3a87ae692d25cad10479fb13c66a8133caf6603694358fa",
+  "logs/console.log": "b1f2381d9b4de34e16d1fb781165466251b81a80e63a83df1024dca52e6d816d",
+  "RETRO_STATUS.json": "aa2da40d13dcd8fc73ae408b444c6853d1d4d35ae46f0e31e5b8f9444a928da1"
+ }
+}

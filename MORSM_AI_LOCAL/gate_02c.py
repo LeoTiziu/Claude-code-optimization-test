@@ -7,7 +7,7 @@ import pandas as pd
 import step02bm as M
 from step01 import md, jread
 
-VERSION='gate-02C-1.0.0'
+VERSION='gate-02C-1.1.0'   # 1.1.0: C13 exige todos os hashes do prompt do 02-C e confere cada um com o arquivo; C05 exige o adendo de encerramento do 02-B.H; C14/C15 incorporam step02c (oráculo, materiais, congelamento)
 ROOT=Path(__file__).resolve().parent
 ADD02B=ROOT/'runs'/'02B_addendum_cpu'/'02b_add_v1';CLOSE=ROOT/'runs'/'02BM_cpu'/'02bm_v1_rev1';OUTREL='runs/encerramento_02B_02BM'
 P02B='MORSM_AI_PARECER_02B_AUTORIZACAO_CONDICIONADA_02C.md';P02B_SHA='b8589a71413146921ba2ae2576f21af9839324c396cbe0760eb17b724a2d1c45'
@@ -18,7 +18,7 @@ FIXED={'MORSM_AI_REFERENCIAL_MATEMATICO_v1_0.md':'0d9c19f6e2b2e353de6574249716cc
        'MORSM_AI_REFERENCIAL_MATEMATICO_v1_1_EXTENSAO_02BM.md':'45e231f20ffa008f9cf9bbb89ad029e5a86ba15aa9f2ec1940c132ae1654c291',
        'decisions/02BM.md':'4406f8745b9fd31158366e196a9dc89ea46a38c92bfed5d1b1f44098ec8124f9'}
 DECISAO_02BM='decisions/02BM_encerramento.md';REVIEW_FILE='REVISAO_ADVERSARIAL_ENCERRAMENTO.md'
-TESTS=[('tests_local.py',['tests_local.py']),('tests/test_step02bm.py',['tests/test_step02bm.py']),('tests/test_closing.py',['tests/test_closing.py']),('tests/test_step02bh.py',['tests/test_step02bh.py'])]
+TESTS=[('tests_local.py',['tests_local.py']),('tests/test_step02bm.py',['tests/test_step02bm.py']),('tests/test_closing.py',['tests/test_closing.py']),('tests/test_step02bh.py',['tests/test_step02bh.py']),('tests/test_step02c.py',['tests/test_step02c.py'])]
 
 def h(p):p=ROOT/p;return M.sha(p) if p.exists() else None
 def status(folder):p=folder/'STATUS.json';return jread(p) if p.exists() else {}
@@ -51,7 +51,11 @@ def run_tests(logdir):
 ACCEPT_C05='PENDÊNCIA C05 ACEITA PELO RESPONSÁVEL'   # literal marker the human must write in decisions/02B.md to accept the blind-review pendency
 PROV_OK='REVISÃO HUMANA INDEPENDENTE CONFIRMADA'       # literal marker the human must write in decisions/02BH_procedencia.md (with reviewer, method, AI assistance)
 BH=ROOT/'runs'/'02BH_cpu'/'02bh_v1'
-CLOSING_SCRIPTS=['addendum_02b.py','closing_02bm.py','closing_02bm_report.py','build_referencial_v1_1.py','gate_02c.py','step02bh.py','step02bh_report.py']
+CLOSING_BH=ROOT/'runs'/'02BH_cpu'/'02bh_v1_encerramento'
+REQUIRED_HASHES_V11={'adendo 02-B':'runs/02B_addendum_cpu/02b_add_v1/ADENDO_CORRECOES_02B.md','relatório 02-B.M rev1':'runs/02BM_cpu/02bm_v1_rev1/MORSM_AI_PASSO_02BM_RELATORIO_FINAL_rev1.md',
+                     'relatório consolidado':'runs/encerramento_02B_02BM/MORSM_AI_ENCERRAMENTO_02B_02BM_E_GATE_02C.md','relatório 02-B.H':'runs/02BH_cpu/02bh_v1/MORSM_AI_PASSO_02BH_RELATORIO_FINAL.md',
+                     'adendo de encerramento 02-B.H':'runs/02BH_cpu/02bh_v1_encerramento/ADENDO_ENCERRAMENTO_02BH.md'}
+CLOSING_SCRIPTS=['addendum_02b.py','closing_02bm.py','closing_02bm_report.py','build_referencial_v1_1.py','gate_02c.py','step02bh.py','step02bh_report.py','closing_02bh.py','step02c_retro.py']
 def decision_02b():
     """Minimum content of decisions/02B.md checkable by script: date, the required hashes, the words autoriz* and escopo.
     The human text itself is not verifiable by script."""
@@ -59,6 +63,7 @@ def decision_02b():
     if not p.exists():return False,False,'ausente; não é criado por script (proibido fabricar autorização)'
     t=p.read_text(encoding='utf-8');need={'data dd/mm/aaaa':bool(re.search(r'\d{2}/\d{2}/\d{4}',t)),'hash relatório 02-B':R02B_SHA in t,'hash parecer 02-B':P02B_SHA in t,
                                           'hash parecer de encerramento':(h(P02BM) or 'x') in t,'autorização':'autoriz' in t.lower(),'escopo':'escopo' in t.lower()}
+    for lab,rel in REQUIRED_HASHES_V11.items():need[f'hash completo e atual: {lab}']=(h(rel) or 'x') in t   # 1.1.0: each full hash must equal the file as it is now
     miss=[k for k,v in need.items() if not v];return not miss,ACCEPT_C05 in t,('conteúdo mínimo presente; o texto humano exige conferência humana' if not miss else 'faltam: '+', '.join(miss))
 def review_done():
     """C09: the adversarial review file must hold the review and a treatment table that covers every finding id (A1, A2, …) it lists."""
@@ -83,14 +88,17 @@ def checklist(tests,gpu,corpus):
         b=pd.read_csv(pk,encoding='utf-8-sig',dtype=str,keep_default_na=False);filled=bool(len(b)==555 and (b.semantica.str.strip()!='').all() and (b.formato_conforme.str.strip()!='').all())
     s2bh=status(BH);audited=s2bh.get('status')=='COMPUTACIONAL_COMPLETO'
     pv=ROOT/'decisions'/'02BH_procedencia.md';confirmed=pv.exists() and PROV_OK in pv.read_text(encoding='utf-8')
+    cb=status(CLOSING_BH);closed=cb.get('c05')=='CUMPRIDO' and h(CLOSING_BH.relative_to(ROOT)/'ADENDO_ENCERRAMENTO_02BH.md')==cb.get('adendo_sha256')   # 1.1.0: closing addendum (47 checks) must pass
+    confirmed=confirmed and closed
     st='CUMPRIDO' if (filled and audited and confirmed) else ('PENDÊNCIA ACEITA PELO RESPONSÁVEL' if d_acc else ('PARCIALMENTE CUMPRIDO' if (filled and audited) else 'PENDENTE HUMANO'))
     C('C05','02-B §3.3: auditoria humana independente e cega de F08/F01C/F10 e ND',f'{P02B} §3.3; {P02BM} §4',st=='CUMPRIDO',
       f'revisão: {pk.relative_to(ROOT).as_posix()} SHA-256 {M.sha(pk) if pk.exists() else "ND"}; completa = {filled}; auditada pelo 02-B.H = {audited} ({BH.relative_to(ROOT).as_posix()}); '
-      f'procedência humana independente confirmada em decisions/02BH_procedencia.md ("{PROV_OK}") = {confirmed}; aceitação da pendência em decisions/02B.md = {d_acc}',estado=st)
+      f'declaração de revisão humana independente em decisions/02BH_procedencia.md ("{PROV_OK}", declaração do responsável, não verificada pelo software) e adendo de encerramento {CLOSING_BH.relative_to(ROOT).as_posix()} ({cb.get("checks","ND")} conferências, SHA-256 {cb.get("adendo_sha256","ND")}) = {confirmed}; aceitação da pendência em decisions/02B.md = {d_acc}',estado=st)
     if st=='PENDÊNCIA ACEITA PELO RESPONSÁVEL':rows[-1]['bloqueia_02C']=False
     C('C06','02-B §3.4: variância em três níveis, Pareto externo, sensibilidade sem F08, custo × desempenho por família',f'{P02B} §3.4',a_ok and (ADD02B/'analysis'/'variance_three_levels.csv').exists(),hc('variance_three_levels.csv','pareto_test.csv','pareto_dev_sem_F08.csv','family_treatment.csv'))
     tc=tests[tests.suite=='tests/test_closing.py'];t_ok=len(tc)==1 and int(tc.codigo.iloc[0])==0
-    C('C07','02-B §3.5: gate de EOS corrigido com teste unitário do caso EOS no teto',f'{P02B} §3.5',a_ok and t_ok,f'analysis_core.truncation_expected (SHA-256 de analysis_core.py {h("analysis_core.py")[:16]}…); tests/test_closing.py; 0 divergências em 4620 registros. Requisito: o gate do 02-C deve usar esta função')
+    uses=(ROOT/'step02c.py').exists() and 'truncation_expected(' in (ROOT/'step02c.py').read_text(encoding='utf-8')
+    C('C07','02-B §3.5: gate de EOS corrigido com teste unitário do caso EOS no teto; o gate do 02-C usa a mesma função',f'{P02B} §3.5',a_ok and t_ok and uses,f'analysis_core.truncation_expected (SHA-256 de analysis_core.py {h("analysis_core.py")[:16]}…); tests/test_closing.py; 0 divergências em 4620 registros. Requisito: o gate do 02-C deve usar esta função')
     cv=pd.read_csv(ADD02B/'analysis'/'code_versions.csv') if (ADD02B/'analysis'/'code_versions.csv').exists() else None
     C('C08','02-B §3.5: versões de código de geração, avaliação e análise separadas; manifesto histórico e atual',f'{P02B} §3.5',cv is not None,
       hc('code_versions.csv')+'; EXPORT_MANIFEST.json (histórico) + EXPORT_MANIFEST_ADENDO_02B.json. Ressalva: bytes do run.py congelado não preservados (D44 declarada, não verificável byte a byte); aceitação humana pendente')
@@ -103,11 +111,17 @@ def checklist(tests,gpu,corpus):
     C('C12','Decisão humana do 02-B.M registrada separadamente; decisions/02BM.md mantido',f'{P02BM} §4, §7',dm_ok,f'{DECISAO_02BM} SHA-256 {h(DECISAO_02BM)}; decisions/02BM.md inalterado',bloqueia=False)
     C('C13','Autorização humana real do 02-C em decisions/02B.md (data, texto do responsável, hashes do relatório e dos pareceres, escopo)',f'{P02B} §6; {P02BM} §4; CLAUDE.md regra 1',d_ok,
       d_msg,estado=None if d_ok else 'PENDENTE HUMANO')
-    C('C14','Corpus do 02-C congelado e íntegro (hash) e com a estrutura do plano original (campos lidos do corpus; nada executado)',f'{P02BM} §5; prompts/PASSO_02_02B_02C.md',corpus[0] and h('data/corpus_02C.json')==jread(ROOT/'protocol'/'FROZEN_02B.json')['source_hashes']['data/corpus_02C.json'],
-      f'data/corpus_02C.json SHA-256 {h("data/corpus_02C.json")}; {corpus[1]} (reprovação inicial = campo registrado no corpus)')
+    import step02c as SC
+    cc,cc_ok=SC.corpus_checks();g_,e_=SC.split_materials(jread(ROOT/'data'/'corpus_02C.json'));mat_ok=g_==jread(SC.GEN_FILE) and e_==jread(SC.EVAL_FILE) and 'confirmation' not in SC.GEN_FILE.read_text(encoding='utf-8')
+    C('C14','Corpus do 02-C congelado e íntegro (hash), estrutura do plano original, oráculo independente, falha inicial reproduzida e materiais de geração/avaliação separados',f'{P02BM} §5; prompts/PASSO_02_02B_02C.md',corpus[0] and cc_ok and mat_ok and h('data/corpus_02C.json')==jread(ROOT/'protocol'/'FROZEN_02B.json')['source_hashes']['data/corpus_02C.json'],
+      f'data/corpus_02C.json SHA-256 {h("data/corpus_02C.json")}; {corpus[1]}; oráculo = gabarito em {int(cc.oracle_ok.sum())}/12; código inicial reinterpretado reproduz o registrado em {int(cc.initial_reproduced.sum())}/12 e reprova ≥ 1 público em {int(cc.initial_fails_public.sum())}/12; '
+      f'material de geração sem testes ocultos e derivado do corpus = {mat_ok} (geração {h("data/corpus_02C_generation.json")[:16]}…, avaliação {h("data/corpus_02C_evaluation.json")[:16]}…)')
     tl=tests[tests.suite=='tests_local.py']
-    C('C15','Plano 02-C 144 tentativas / piloto 48 e adaptador do tokenizer (lista, mapping, tensor; rejeita lote, vazio, bool, IDs inválidos)','CLAUDE.md regra 4; prompts/PASSO_02_02B_02C.md',len(tl)==1 and int(tl.codigo.iloc[0])==0,
-      f'tests_local.py: {tl.resumo.iloc[0] if len(tl) else "ND"} (inclui test_plan[02C-144-48] e test_adapter*). O smoke real do tokenizer é a primeira tarefa do 02-C')
+    try:fz=SC.check_frozen();fz_ok=True;fz_msg=f'protocol/FROZEN_02C.json ({fz["protocol_version"]}, pytest {fz["pytest"]["summary"]}) confere com os arquivos atuais'
+    except Exception as e:fz_ok=False;fz_msg=f'congelamento do 02-C: {e}'
+    tc2=tests[tests.suite=='tests/test_step02c.py'];t2_ok=len(tc2)==1 and int(tc2.codigo.iloc[0])==0
+    C('C15','Plano 02-C 144 tentativas / piloto 48, adaptador do tokenizer (lista, mapping, tensor; rejeita lote, vazio, bool, IDs inválidos) e protocolo 02-C congelado','CLAUDE.md regra 4; prompts/PASSO_02_02B_02C.md; PROTOCOL_02C.md',len(tl)==1 and int(tl.codigo.iloc[0])==0 and t2_ok and fz_ok,
+      f'tests_local.py: {tl.resumo.iloc[0] if len(tl) else "ND"} (inclui test_plan[02C-144-48] e test_adapter*); tests/test_step02c.py: {tc2.resumo.iloc[0] if len(tc2) else "ND"}; {fz_msg}. O smoke real do tokenizer é a primeira tarefa do 02-C, depois deste gate')
     C('C16','GPU CUDA disponível; código de fallback automático para CPU presente (processo novo, perfil separado)','CLAUDE.md regra 3; pareceres §4.3/§5',bool(gpu.get('cuda')) and 'Restarting entire stage in CPU profile' in (ROOT/'run.py').read_text(encoding='utf-8'),
       f'sonda (só torch, sem modelo): {json.dumps(gpu,ensure_ascii=False)}; presença do reinício em CPU em run.py (`--device auto`) verificada por leitura do código, não exercitada aqui',bloqueia=False)
     bad=[s for s in CLOSING_SCRIPTS if re.search(r'import\s+transformers|from\s+transformers|Backend\(',(ROOT/s).read_text(encoding='utf-8'))]
@@ -188,16 +202,42 @@ def evidence_zip(w):
     if bad or len(names)!=len(items):raise ValueError('ZIP inválido')
     return z,len(names)
 
+REPORT_V11='MORSM_AI_GATE_ENTRADA_02C_v1_1.md'
+def report_v11(ck,tests,gpu,w):
+    """Gate 1.1.0 report: decisions now registered, checklist, verdict. The 1.0.0 consolidated report stays preserved in runs/encerramento_02B_02BM."""
+    blk=ck[ck.bloqueia_02C];L=[];A=L.append;verdict='BLOQUEADO' if len(blk) else 'APTO: autorização registrada; inferências do 02-C liberadas'
+    A('# MORSM-AI — Gate de entrada do Passo 02-C (versão 1.1.0)\n')
+    A(f'Gerado em {M.utc()} por `gate_02c.py` (`{VERSION}`). Execução em CPU, sem inferência e sem carregar o modelo; a sonda de GPU importa só o `torch` num processo separado. Nenhum relatório ou resultado anterior foi alterado. O gate 1.0.0 e o relatório consolidado ficam preservados em `{OUTREL}/`.\n')
+    A('## 1. Decisões humanas registradas\n')
+    for p in ('decisions/02BM_encerramento.md','decisions/02BH_procedencia.md','decisions/02B.md'):A(f'- `{p}`: SHA-256 `{h(p) or "ausente"}`')
+    A('\nA autorização do 02-C e a aceitação de D44, D46 e D48 vêm do texto do responsável, reproduzido em `decisions/02B.md`. A procedência da revisão cega (C05) é uma **declaração** do responsável, e não uma verificação do software. O script confere só a presença de data, hashes, "autoriz" e "escopo"; o texto humano exige leitura humana.\n')
+    A('## 2. Checklist (18 condições)\n');A(md(ck[['id','condicao','estado','bloqueia_02C','evidencia']])+'\n')
+    A(f'**Estado do gate: {verdict}.** Condições que impedem o início: {", ".join(f"{r.id} ({r.estado})" for r in blk.itertuples()) or "nenhuma"}.\n')
+    A('Próximos passos dentro do escopo autorizado: smoke do tokenizer (não científico), piloto de 48, gate do piloto congelado (`PROTOCOL_02C.md` §9), campanha de 144, avaliação em processo separado, gate final e relatórios. STOP antes do Passo 03.\n')
+    A('## 3. Testes\n');A(md(tests)+'\n');A(f'Sonda de GPU (só `torch`): `{json.dumps(gpu,ensure_ascii=False)}`.\n')
+    A('## 4. Limitações\n\n- C05 repousa numa declaração de revisor único, sem identificador; a amostra revisada é enriquecida por divergências.\n- C08 (D44): os bytes do `run.py` congelado do 02-B não existem; a ressalva foi aceita pelo responsável. O 02-C arquiva os bytes exatos em `repro/`.\n- C16 confere a presença do fallback no código, sem exercitá-lo.\n')
+    (w/REPORT_V11).write_text('\n'.join(L),encoding='utf-8');return verdict
+def evidence_zip_v11(w):
+    z=w/'MORSM_AI_GATE_ENTRADA_02C_v1_1_EVIDENCIAS.zip';items=[(p,'gate/'+p.relative_to(w).as_posix()) for p in sorted(w.rglob('*')) if p.is_file() and p.suffix!='.zip']
+    for p in ['gate_02c.py','closing_02bh.py','step02c.py','step02c_retro.py','PROTOCOL_02C.md','protocol/FROZEN_02C.json','protocol/pytest_02C.log','decisions/02B.md','decisions/02BH_procedencia.md','decisions/02BM_encerramento.md',
+              'data/corpus_02C.json','data/corpus_02C_generation.json','data/corpus_02C_evaluation.json']:
+        if (ROOT/p).exists():items.append((ROOT/p,'projeto/'+p))
+    for p in sorted(CLOSING_BH.rglob('*')):
+        if p.is_file():items.append((p,'encerramento_02BH/'+p.relative_to(CLOSING_BH).as_posix()))
+    with zipfile.ZipFile(z,'w',zipfile.ZIP_DEFLATED) as f:
+        for src,arc in items:f.write(src,arc)
+    with zipfile.ZipFile(z) as f:
+        if f.testzip() is not None or len(f.namelist())!=len(items):raise ValueError('ZIP inválido')
+    return z,len(items)
+
 def main(argv=None):
     ap=argparse.ArgumentParser();ap.add_argument('--workdir',required=True);ap.add_argument('--export',default=None);a=ap.parse_args(argv);sys.stdout.reconfigure(encoding='utf-8')
     w=Path(a.workdir);(w/'logs').mkdir(parents=True,exist_ok=True)
     tests=run_tests(w/'logs');gpu=gpu_probe();corpus=corpus_02c();ck=checklist(tests,gpu,corpus)
     M.write_csv(ck,w/'checklist_gate_02C.csv');M.write_csv(tests,w/'test_summary.csv')
-    rv=ROOT/OUTREL/REVIEW_FILE
-    if rv.exists():(w/REVIEW_FILE).write_bytes(rv.read_bytes())
-    verdict=report(ck,tests,gpu,w);z,n=evidence_zip(w)
+    verdict=report_v11(ck,tests,gpu,w);z,n=evidence_zip_v11(w)
     print(ck[['id','estado','bloqueia_02C']].to_string());print(f'gate: {verdict}; ZIP {n} arquivos; testes: {tests.to_dict("records")}')
     if a.export:
-        man=M.export(w,a.export,print);M.atomic_write(Path(a.export)/'EXPORT_MANIFEST_ENCERRAMENTO.json',json.dumps(dict(version=VERSION,files=man),indent=1))
-    return 0 if bool((tests.codigo==0).all()) else 1
+        man=M.export(w,a.export,print);M.atomic_write(Path(a.export)/'EXPORT_MANIFEST_GATE_v1_1.json',json.dumps(dict(version=VERSION,files=man),indent=1))
+    return 0 if bool((tests.codigo==0).all()) and not bool(ck.bloqueia_02C.any()) else 1
 if __name__=='__main__':sys.exit(main())

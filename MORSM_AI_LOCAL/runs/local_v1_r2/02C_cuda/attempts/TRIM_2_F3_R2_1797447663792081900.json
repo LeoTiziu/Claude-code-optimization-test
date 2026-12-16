@@ -1,0 +1,17 @@
+{
+ "status": "completed",
+ "run": {
+  "run_id": "TRIM_2_F3_R2",
+  "task_id": "TRIM_2",
+  "family": "TRIM",
+  "strategy": "F3",
+  "phase": "repair",
+  "rep": 2,
+  "seed": 181376120,
+  "cap": 128,
+  "pilot": false,
+  "temperature": 0.3
+ },
+ "device": "cuda",
+ "utc": "2026-12-16T19:01:05Z"
+}

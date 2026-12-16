@@ -23,10 +23,17 @@ class FakeBackend:
   x=self.prefix(s);y=self.tok.encode(ans)+[0];return dict(response=ans,input_ids=x,output_ids=y,prompt_tokens=len(x),output_tokens=len(y),total_tokens=len(x)+len(y),eos=True,truncated=False,seconds=0.,H_raw_first=2+len(x)%3/10,pmax=.6,margin=.2,H_policy_first=1.)
  @staticmethod
  def is_device_failure(e):return False
-with tempfile.TemporaryDirectory() as d:
- import shutil,fake_backend; shutil.copytree(run.DATA,Path(d)/'data'); shutil.copytree(Path.cwd()/'historico',Path(d)/'historico'); run.ROOT=Path(d);run.DATA=Path(d)/'data'
+import contextlib,os
+@contextlib.contextmanager
+def _workdir():
+ if os.environ.get('FIXTURE_KEEP_DIR'):   # debugging aid: keep the synthetic tree (never evidence) in a scratch directory
+  Path(os.environ['FIXTURE_KEEP_DIR']).mkdir(parents=True,exist_ok=True);yield os.environ['FIXTURE_KEEP_DIR']
+ else:
+  with tempfile.TemporaryDirectory() as t:yield t
+with _workdir() as d:
+ import shutil,fake_backend; shutil.copytree(run.DATA,Path(d)/'data',dirs_exist_ok=True); shutil.copytree(Path.cwd()/'historico',Path(d)/'historico',dirs_exist_ok=True);shutil.copytree(Path.cwd()/'protocol',Path(d)/'protocol',dirs_exist_ok=True); run.ROOT=Path(d);run.DATA=Path(d)/'data'
  run.check_frozen=lambda s:None  # fixture only: no protocol freeze in a temporary tree
- for stage in run.STAGES:
+ for stage in (os.environ['FIXTURE_STAGES'].split(',') if os.environ.get('FIXTURE_STAGES') else run.STAGES):
   def fake01b(device,offline):
    b=fake_backend.make(4096)
    def gen(s,seed,cap,T=None,p=1.,k=0):
@@ -43,10 +50,24 @@ with tempfile.TemporaryDirectory() as d:
                 H_raw_first=1.,H_policy_first=.5,pmax=.6,margin=.3,H_raw_mean=1.,H_policy_mean=.5,surprisal_raw_sum=3.,surprisal_policy_sum=4.,filter_delta=0.,tie_variants=0,
                 gen_config=dict(do_sample=T is not None,temperature=T,top_p=p if T is not None else None,top_k=k if T is not None else None,repetition_penalty=1.0,num_beams=1,max_new_tokens=cap,suppress_tokens=271,eos_token_id=b.eos,use_model_defaults=False,seed=seed),positions=pos)
    b.generate=gen;return b
-  run.Backend={'01':lambda device,offline:fake_backend.make(4096),'01B':fake01b,'02':fake02}.get(stage,FakeBackend)
-  tasks=run.read('corpus_'+stage)
+  def fake02b(device,offline):
+   b=fake_backend.make(4096)
+   def gen(s,seed,cap,T=None,p=1.,k=0):
+    # prefix-consistent across caps: the same seed gives the same token stream; only the stopping point depends on cap
+    t=next(t for t in tasks if t['text']==s);rng=np.random.default_rng(seed%2**32);x=b.prefix(s);n0=int(rng.integers(3,140));stream=[int(v) for v in rng.integers(0,1000,size=200)];kind=rng.random();fence=rng.random()<.3
+    ans=t['target'] if t['target'] else 'def solve(xs):\n    return '+{'C_SORT':'sorted(xs)','C_MEAN':'sum(xs)/len(xs)','C_RANGE':'max(xs)-min(xs)'}[t['family']]
+    full=ans if kind<.6 else ('Sure, here it is: '+ans if kind<.8 else 'wrong');full='```\n'+full+'\n```' if fence and kind<.6 else full
+    eos=n0<=cap;n=n0 if eos else cap;y=stream[:n]
+    if eos:y[-1]=b.eos[0]
+    pos=[dict(position=j+1,token_id=y[j],H_raw=1.,H_policy=.5,S_policy=2.,S_raw=2.,support_eff32=10,mass_removed_total=.1,unmapped_mass=0.,filter_delta=0.,tie_variant=False) for j in range(n)]
+    return dict(response=full if eos else full[:max(1,len(full)//2)],input_ids=x,output_ids=y,prompt_tokens=len(x),output_tokens=n,output_content_tokens=n-int(eos),total_tokens=len(x)+n,eos=eos,truncated=not eos,stop_reason='eos' if eos else 'length_cap',seconds=.01,
+                H_raw_first=2+len(x)%3/10,H_policy_first=.5,pmax=.6,margin=.3,H_raw_mean=1.,H_policy_mean=.5+len(x)%5/20,surprisal_raw_sum=3.,surprisal_policy_sum=4.,filter_delta=0.,tie_variants=0,
+                gen_config=dict(do_sample=T is not None,temperature=T,top_p=p if T is not None else None,top_k=k if T is not None else None,repetition_penalty=1.0,num_beams=1,max_new_tokens=cap,suppress_tokens=271,eos_token_id=b.eos,use_model_defaults=False,seed=seed),positions=pos)
+   b.generate=gen;return b
+  run.Backend={'01':lambda device,offline:fake_backend.make(4096),'01B':fake01b,'02':fake02,'02B':fake02b}.get(stage,FakeBackend)
+  tasks=run.read('corpus_'+stage)+(run.read('corpus_02B_x') if stage=='02B' else [])
   a=types.SimpleNamespace(stage=stage,run_id='fixture',offline=True,pilot=False,max_seconds=0)
-  retry,error=run.execute(a,'cpu');assert error is None,(stage,error)
+  retry,error,_=run.execute(a,'cpu');assert error is None,(stage,error)
   f=Path(d)/'runs'/'fixture'/(stage+'_cpu')
   assert len(list((f/'raw').glob('*.json')))==len(run.plan(stage))
   assert (f/f'MORSM_AI_PASSO_{stage}_RELATORIO_FINAL.md').exists()

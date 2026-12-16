@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "X03_3_detailed_structured_T0.3_R0",
+    "task_id": "X03_3_detailed_structured",
+    "family": "X03",
+    "style": "detailed",
+    "phase": "test",
+    "rep": 0,
+    "seed": 653748042,
+    "cap": 96,
+    "pilot": false,
+    "instance": "X03_3",
+    "contract": "structured",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "top_k": 0,
+    "block": "ext_test"
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:21:02Z"
+}

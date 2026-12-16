@@ -1,0 +1,30 @@
+{
+ "nome": "passo02b_test_total_tokens_contract",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T00:54:31",
+ "veredito": "SEM PROBLEMAS DETECTADOS",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-16T00:54:31",
+  "grupos": [
+   "plain",
+   "structured"
+  ],
+  "n": [
+   24,
+   24
+  ],
+  "normal": false,
+  "levene_p": 0.7540520344089765,
+  "teste": "Wilcoxon pareado",
+  "p": 1.809021518874531e-05,
+  "efeito": "δ de Cliff = −0,46"
+ },
+ "achados": [],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

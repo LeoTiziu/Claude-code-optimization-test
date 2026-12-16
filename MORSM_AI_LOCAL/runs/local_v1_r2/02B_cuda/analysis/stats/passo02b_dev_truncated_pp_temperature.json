@@ -1,0 +1,30 @@
+{
+ "nome": "passo02b_dev_truncated_pp_temperature",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T00:54:26",
+ "veredito": "SEM PROBLEMAS DETECTADOS",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-16T00:54:26",
+  "grupos": [
+   "0.3",
+   "0.9"
+  ],
+  "n": [
+   54,
+   54
+  ],
+  "normal": false,
+  "levene_p": 0.4191531288566659,
+  "teste": "Wilcoxon pareado",
+  "p": 0.00814116439452509,
+  "efeito": "δ de Cliff = −0,09"
+ },
+ "achados": [],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

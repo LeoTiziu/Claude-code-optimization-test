@@ -1,0 +1,39 @@
+{
+ "nome": "passo02b_dev_output_tokens_contract",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T00:54:18",
+ "veredito": "COM RESSALVAS",
+ "n_erros": 0,
+ "n_avisos": 1,
+ "resumo": {
+  "data": "2026-12-16T00:54:18",
+  "grupos": [
+   "plain",
+   "structured"
+  ],
+  "n": [
+   54,
+   54
+  ],
+  "normal": false,
+  "levene_p": 0.018863024061255836,
+  "teste": "Wilcoxon pareado",
+  "p": 1.1991847685569384e-07,
+  "efeito": "δ de Cliff = −0,17"
+ },
+ "achados": [
+  {
+   "severidade": "AVISO",
+   "codigo": "VARIANCIAS_DIFERENTES",
+   "achado": "variâncias diferentes entre grupos (Levene)",
+   "evidencia": "p = 0,019",
+   "consequencia": "ANOVA clássica e t de Student ficam inadequados",
+   "sugestao": "use Welch ou teste não paramétrico"
+  }
+ ],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

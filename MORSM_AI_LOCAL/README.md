@@ -107,3 +107,17 @@ python step02.py gate runs/local_v1_r2/02_cuda
 python addendum_01b.py runs/local_v1_r2/01B_cuda runs/local_v1/01B_cuda   # adendo 01-B (somente leitura)
 ```
 Protocolo em `PROTOCOL_02.md`; decisão de entrada em `decisions/01B.md`.
+
+## Passo 02-B (estrutura e funcionalidade; protocolo `02B-local-1.0.0`)
+Autorização: `decisions/02.md`. Protocolo: `PROTOCOL_02B.md`. Plano: 4620 execuções (780 preservadas do plano original + 3840 aditivas).
+```
+python local_setup.py freeze 02B
+python run.py 02B --run-id local_v1_r2 --device auto --workdir %LOCALAPPDATA%\morsm_ai\work --pilot
+python step02b.py gate %LOCALAPPDATA%\morsm_ai\work\local_v1_r2\02B_cuda --pilot
+python run.py 02B --run-id local_v1_r2 --device auto --workdir %LOCALAPPDATA%\morsm_ai\work
+python step02b.py gate %LOCALAPPDATA%\morsm_ai\work\local_v1_r2\02B_cuda
+python stats_addendum_02b.py %LOCALAPPDATA%\morsm_ai\work\local_v1_r2\02B_cuda
+python run.py 02B --report-only %LOCALAPPDATA%\morsm_ai\work\local_v1_r2\02B_cuda
+python run.py 02B --run-id local_v1_r2 --export-only %LOCALAPPDATA%\morsm_ai\work\local_v1_r2\02B_cuda
+```
+Não avançar ao 02-C sem `decisions/02B.md` com o hash do relatório do 02-B.

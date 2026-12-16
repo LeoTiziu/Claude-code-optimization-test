@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "C_MEAN_1_concise_structured_T0.3_R2",
+    "task_id": "C_MEAN_1_concise_structured",
+    "family": "C_MEAN",
+    "style": "concise",
+    "phase": "code",
+    "rep": 2,
+    "seed": 2737673322,
+    "cap": 128,
+    "pilot": false,
+    "instance": "C_MEAN_1",
+    "contract": "structured",
+    "temperature": 0.3
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:30:40Z"
+}

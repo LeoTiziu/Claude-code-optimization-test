@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F08_1_detailed_structured_T0.3_R4",
+    "task_id": "F08_1_detailed_structured",
+    "family": "F08",
+    "style": "detailed",
+    "phase": "main",
+    "rep": 4,
+    "seed": 3560743174,
+    "cap": 96,
+    "pilot": false,
+    "instance": "F08_1",
+    "contract": "structured",
+    "temperature": 0.3
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:14:30Z"
+}

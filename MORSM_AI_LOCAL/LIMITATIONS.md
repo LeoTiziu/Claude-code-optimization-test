@@ -22,3 +22,14 @@
 - O top-p da biblioteca ordena em float32 sem desempate estável; casos de fronteira são sinalizados por `tie_variant`, não removidos.
 - As características de trajetória (H médio, S_sample) são pós-geração; AUC e LOFO são descritivos e não indicam generalização.
 - A reprodutibilidade por semente é verificada só no mesmo perfil; sem promessa bit a bit entre versões ou hardware. Tempos incluem o aquecimento da GPU na primeira corrida.
+
+## Passo 02-B
+- 6 famílias de desenvolvimento (9 instâncias) e 4 externas (6): o intervalo de predição entre famílias tem 4 e 2 graus de liberdade e é amplo por construção; as famílias externas reutilizam tipos de saída e avaliador.
+- Instâncias, famílias externas e oráculos escritos pelo mesmo autor do avaliador primário: independência de código, não de pessoa. Contratos (F01C, F10, F08) e exemplos ND ainda precisam de revisão humana.
+- O estilo binário mistura redação, comprimento e contrato; o fatorial não separa comprimento, conteúdo informativo e formato. Nenhuma afirmação causal sobre "clareza".
+- Contraste de código: 60 execuções em 3 funções; só descreve.
+- Os intervalos de bootstrap são condicionais às famílias escolhidas; sementes são réplicas de geração, não diversidade de tarefas.
+- Top-k não foi testado; k = 0 é categoria desativada.
+- O teto 192 é uma escolha de grade (2 × 96); execuções ainda truncadas a 192 permanecem censuradas.
+- Reprodutibilidade por semente só no mesmo perfil de hardware e versões; sem promessa bit a bit.
+- Os limiares do critério de utilidade preditiva são convenção do projeto.

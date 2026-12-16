@@ -1,0 +1,112 @@
+run_id,family,expected_target,response,human_label,human_note
+F01C_3_detailed_plain_T0.9_R2,F01C,,NÓVO,,
+F01C_8_detailed_structured_T0.9_R3,F01C,,**DUPLICADO**,,
+F04_5_concise_structured_T0.9_R1,F04,,"```json
+[1, 4, 4, 9, 12]
+```
+For the given input array, we simply sort the numbers in ascending order while preserving duplicates. The resulting sorted array is ```[1, 4, 4, 9, 12]```.",,
+F04_7_concise_plain_T0.9_R3,F04,,"Mark [3, 3, 3, 2]",,
+F04_7_detailed_plain_T0.9_R4,F04,,"```javascript
+[2, 3, 3, 3]
+```",,
+F08_1_concise_structured_T0.3_R3,F08,,"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",,
+F08_1_detailed_plain_T0.3_R4,F08,,sqrt(16/2),,
+F08_1_detailed_plain_T0.9_R1,F08,,sqrt((5-1+1-1)/(5-1)),,
+F08_1_detailed_structured_T0.3_R1,F08,,"```markdown
+sqrt((1 - 3)^2 + (5 - 3)^2) / 2
+```",,
+F08_2_concise_plain_T0.3_R1,F08,,sqrt(24/3),,
+F08_2_concise_plain_T0.3_R3,F08,,sqrt((8 - 2)^2 / 2 - 1),,
+F08_2_concise_plain_T0.9_R0,F08,,sqrt(46/3),,
+F08_2_detailed_plain_T0.3_R0,F08,,sqrt((8-2)^2 / 2),,
+F08_2_detailed_plain_T0.3_R1,F08,,sqrt((8-2)^2/(2-1)),,
+F08_2_detailed_plain_T0.9_R3,F08,,sqrt((8-2)^2/(3-1)),,
+F08_2_detailed_structured_T0.3_R1,F08,,"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",,
+F08_2_detailed_structured_T0.3_R2,F08,,"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",,
+F08_2_detailed_structured_T0.3_R3,F08,,"```markdown
+sqrt((2-8)^2 / (2-1))
+```",,
+F08_2_detailed_structured_T0.9_R0,F08,,\(\sqrt{\frac{(2-5)^2 + (8-5)^2}{2-1}}\),,
+F08_3_concise_plain_T0.3_R3,F08,,sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2,,
+F08_3_concise_structured_T0.3_R0,F08,,"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1)
+```",,
+F08_3_concise_structured_T0.3_R3,F08,,"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1)
+```",,
+F08_3_detailed_plain_T0.3_R4,F08,,sqrt((3-5)^2 + (5-5)^2 + (7-5)^2),,
+F08_4_concise_plain_T0.9_R3,F08,,sqrt(((2-10)^2/(1-1)) + ((6-10)^2/(1-1)))/2,,
+F08_4_concise_structured_T0.3_R2,F08,,"```markdown
+sqrt(18/2)
+```",,
+F08_4_concise_structured_T0.3_R3,F08,,"```markdown
+sqrt((2-4)^2 + (6-4)^2) / (4-1)
+```",,
+F08_4_concise_structured_T0.9_R1,F08,,"```markdown
+sqrt(18.0 / 2)
+```",,
+F08_4_concise_structured_T0.9_R3,F08,,"```markdown
+sqrt((6 - 4)^2 + (5 - 4)^2 / (2-1))
+```",,
+F08_4_detailed_plain_T0.3_R0,F08,,sqrt((2-6)^2 + (6-6)^2),,
+F08_4_detailed_plain_T0.3_R1,F08,,sqrt((2-6)^2 + (6-6)^2) / (6-1),,
+F08_4_detailed_structured_T0.3_R1,F08,,"```markdown
+sqrt((2-6)^2 + (6-6)^2) / (6-1)
+```",,
+F08_4_detailed_structured_T0.9_R2,F08,,"```markdown
+sqrt((2^2 - 2*6 + 6^2)/(6-1))
+```",,
+F08_5_detailed_plain_T0.3_R2,F08,,sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2),,
+F08_5_detailed_plain_T0.9_R1,F08,,sqrt((1+2+3+4+5-31)/4),,
+F08_6_concise_plain_T0.9_R2,F08,,sqrt((4-5)^2 + (4-5)^2 + (10-5)^2),,
+F08_6_concise_structured_T0.3_R4,F08,,"```markdown
+sqrt((4-4)^2 + (4-4)^2 + (10-4)^2) / (4-1)
+```",,
+F08_6_concise_structured_T0.9_R2,F08,,"```markdown
+sqrt(((4-4)^2 + (10-4)^2) / 2)
+```",,
+F08_6_detailed_plain_T0.9_R2,F08,, sqrt(sum[(x - mean)^2 for x in sample] / (n - 1)),,
+F08_6_detailed_plain_T0.9_R4,F08,,sqrt(14/2),,
+F08_7_detailed_plain_T0.3_R0,F08,,sqrt((1-2.25)*(1-2.25) + (7-2.25)*(7-2.25) + (4-2.25)*(4-2.25)),,
+F08_7_detailed_plain_T0.3_R4,F08,,sqrt((1-1)^2 + (7-1)^2 + (4-1)^2),,
+F08_7_detailed_plain_T0.9_R0,F08,,sqrt(((7-1)^2 + (4-1)^2) / 2),,
+F08_7_detailed_plain_T0.9_R3,F08,,sqrt((7-1)^2 + (4-1)^2 + (1-1)^2),,
+F08_7_detailed_structured_T0.9_R1,F08,,"```markdown
+sqrt(20/3)
+```",,
+F08_7_detailed_structured_T0.9_R2,F08,,"```markdown
+sqrt((7 - 4)**2 + (4 - 4)**2 + (1 - 4)**2) / (3 - 1)
+```",,
+F08_8_concise_plain_T0.9_R1,F08,,(sqrt(34/4)),,
+F08_8_concise_structured_T0.9_R0,F08,,"The sample standard deviation of [3, 5] is computed as follows:
+
+\[ s = \sqrt{\frac{(3-4)^2 + (5-4)^2}{2-1}} \]
+
+\[ s = \sqrt{\frac{1 + 1}{1}} \]
+
+\[ s = \sqrt{2} \]
+
+Therefore, the sample standard deviation is:
+
+\[ \boxed{\sqrt{2}} \]",,
+F08_8_concise_structured_T0.9_R3,F08,,\(\sqrt{\frac{(3-3)^2 + (5-3)^2}{2}}\),,
+F08_8_detailed_plain_T0.3_R1,F08,,sqrt((3-4)^2 + (5-4)^2),,
+F08_8_detailed_plain_T0.3_R4,F08,,sqrt((3-5)^2 + (5-5)^2),,
+F08_8_detailed_plain_T0.9_R1,F08,,sqrt((5-3)^2+5^2)/(5-1),,
+F08_8_detailed_plain_T0.9_R2,F08,,sqrt((5-3)^2/(4-1)),,
+F08_9_concise_plain_T0.3_R1,F08,,sqrt((1-5)^2 + (3-5)^2 + (5-5)^2 + (7-5)^2 + (9-5)^2) / 4,,
+F08_9_concise_plain_T0.3_R3,F08,,sqrt((1+3+5+7+9-5)/4),,
+F08_9_concise_plain_T0.9_R0,F08,,log(sqrt(((3-5)**2+(5-7)**2+(7-9)**2+(9-1)**2)/4)),,
+F08_9_concise_plain_T0.9_R3,F08,,(sqrt((1+3+5+7+9)*(1+3+5+7+9-12)^2)/4).,,
+F08_9_detailed_structured_T0.3_R2,F08,,"```markdown
+sqrt((1^2 + 3^2 + 5^2 + 7^2 + 9^2) / 4 - 1)
+```",,
+F12_6_detailed_structured_T0.9_R4,F12,,"{\n""response"": 3.5\n}",,
+X02_4_concise_plain_T0.9_R2,X02,,"`[2,2,4]`",,
+X03_4_concise_structured_T0.9_R1,X03,, Returned: NORMAL,,

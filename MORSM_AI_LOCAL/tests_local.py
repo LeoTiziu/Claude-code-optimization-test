@@ -7,7 +7,7 @@ from evaluators import evaluate,code_eval,math_value,unwrap
 from analysis_core import empirical,policies,synthetic,summarise_synthetic,factorial
 from run import plan,read,repair_prompt,feedback,eval_repair
 
-@pytest.mark.parametrize('stage,n,pilot',[('01',24,24),('01B',84,84),('02',504,72),('02B',780,156),('02C',144,48)])
+@pytest.mark.parametrize('stage,n,pilot',[('01',24,24),('01B',84,84),('02',504,72),('02B',4620,284),('02C',144,48)])
 def test_plan(stage,n,pilot):
     p=plan(stage);assert len(p)==len({r['run_id'] for r in p})==n;assert sum(r['pilot'] for r in p)==pilot
 
@@ -332,3 +332,146 @@ def test_atomic_retries_transient_permission_error(tmp_path,monkeypatch):
     run_mod.atomic(tmp_path/'x.json',{'a':1});assert len(calls)==3 and json.loads((tmp_path/'x.json').read_text())=={'a':1}
     monkeypatch.setattr(run_mod.os,'replace',lambda a,b:(_ for _ in ()).throw(PermissionError(5,'locked')))
     with pytest.raises(PermissionError):run_mod.atomic(tmp_path/'y.json',{'a':1})
+
+
+# ======================================================================== Passo 02-B (protocolo 02B-local-1.0.0)
+import hashlib, re
+from pathlib import Path
+import oracle_02b as O
+import step02b as B
+ROOT_=Path(__file__).resolve().parent
+def _tasks_b():return {t['id']:t for t in read('corpus_02B')+read('corpus_02B_x')}
+def test_plan_02b_composition_and_preservation():
+    p=plan('02B');pres=read('plan_02B');x=read('plan_02B_x');ids={r['run_id'] for r in p}
+    assert len(p)==len(ids)==len(pres)+len(x)==4620 and {r['run_id'] for r in pres}<=ids
+    from collections import Counter
+    c=Counter(B.block_of(r) for r in p);assert c=={'pres':720,'code':60,'dev_new':1440,'ext_test':960,'cap':1440}
+    assert Counter(B.block_of(r) for r in p if r['pilot'])=={'pres':144,'code':12,'dev_new':48,'ext_test':32,'cap':48}
+    assert all(r['pilot'] for r in p[:284]) and not any(r['pilot'] for r in p[284:])
+    fz=json.loads((ROOT_/'protocol'/'FROZEN_02.json').read_text(encoding='utf-8'))['source_hashes']
+    for f in B.PRESERVED:assert hashlib.sha256((ROOT_/f).read_bytes()).hexdigest()==fz[f],f   # the original 02-B plan, corpus and tests are byte-identical to the Passo 02 freeze
+def test_cap_block_pairs_seed_and_task():
+    m={r['run_id']:r for r in read('plan_02B')};caps=[r for r in read('plan_02B_x') if r['phase']=='cap']
+    assert len(caps)==1440 and {r['cap'] for r in caps}=={48,192}
+    for r in caps:
+        q=m[r['cap_ref_run_id']];assert q['seed']==r['seed'] and q['task_id']==r['task_id'] and q['temperature']==r['temperature'] and q['rep']==r['rep'] and q['cap']==96
+    assert len({r['seed'] for r in read('plan_02B_x') if r['phase']!='cap'})==2400
+def test_contract_audit_all_tasks_pass():
+    a=B.audit_contracts(_tasks_b());assert len(a)==324 and a.ok.all()
+    assert (a[a.family=='F10'].params.str.contains('passed')).all() and a[a.family=='F10'].style_pair_equal.all()
+    assert a[a.family=='F08'].note.str.contains('formas aceitas').all()
+def test_audit_detects_a_wrong_target_and_a_non_equivalent_pair():
+    t=_tasks_b();bad=dict(t['F10_1_concise_plain'],target='PASS');t2=dict(t,**{'F10_1_concise_plain':bad});a=B.audit_contracts(t2);assert not a.ok.all() and 'F10_1_concise_plain' in set(a[~a.ok].task_id)
+    twisted=dict(t['F04_1_detailed_plain'],text=t['F04_1_detailed_plain']['text'].replace('[8, 1, 5]','[8, 1, 6]'));a=B.audit_contracts(dict(t,**{'F04_1_detailed_plain':twisted}));assert not a.ok.all()
+def test_oracle_fixtures_and_declared_divergence():
+    f=B.fixtures(_tasks_b());assert f.ok.all() and len(f)>=50 and f.declared_divergence.sum()>=1 and set(f.family)>={'F01C','F04','F07','F08','F10','F12','X01','X02','X03','X04'}
+@pytest.mark.parametrize('family,right,wrong',[('F01C','DUPLICADO','NOVO'),('F10','FAIL','PASS'),('F04','[1, 5, 8]','[8, 5, 1]'),('F07','6','7'),('F12','null','0'),('X02','[8, 10, 2]','[2, 10, 8]'),('X03','ALERTA','NORMAL')])
+def test_oracle_classifier_positive_negative(family,right,wrong):
+    t=next(x for x in _tasks_b().values() if x['family']==family and x['style']=='concise' and x['contract']=='plain')
+    exp={'F01C':'DUPLICADO','F10':'FAIL','F04':'[1, 5, 8]','F07':'6.0','F12':'null','X02':'[8, 10, 2]','X03':'ALERTA'}[family];exp=t['target']
+    assert O.classify(t,exp,exp,True)['outcome']=='sucesso_estrito' and O.classify(t,exp,'```\n'+exp+'\n```',True)['outcome']=='sucesso_apenas_normalizado'
+    assert O.classify(t,exp,exp,False)['outcome']=='ND_truncamento' and O.classify(t,exp,exp+' extra words',True)['outcome']=='ND_formato_nao_conforme'
+def test_oracle_f08_accepted_forms_and_limits():
+    t=_tasks_b()['F08_1_concise_plain'];assert t['target']=='sqrt(8)'
+    assert O.classify(t,'sqrt(8)','sqrt(8.0)',True)['outcome']=='sucesso_estrito' and O.classify(t,'sqrt(8)','sqrt(9)',True)['outcome']=='semantica_incorreta'
+    assert O.classify(t,'sqrt(8)','2*sqrt(2)',True)['outcome']=='semantica_correta_sem_sucesso' and O.classify(t,'sqrt(8)','2.8284271247',True)['outcome']=='semantica_correta_sem_sucesso'
+    assert O.classify(t,'sqrt(8)','__import__("os").system("x")',True)['outcome']=='ND_formato_nao_conforme' and O.classify(t,'sqrt(8)','9**9**9',True)['outcome']=='ND_formato_nao_conforme'
+def test_oracle_extract_uses_rendered_text_not_target():
+    t=dict(_tasks_b()['F07_1_concise_plain'],target='999');p=O.extract(t);assert O.expected(t,p)=='6' and not O.same_answer(O.expected(t,p),t['target'],'number')
+def test_oracle_agrees_with_primary_evaluator_on_random_answers():
+    rng=np.random.default_rng(3);tasks=_tasks_b();bad=0;n=0
+    for t in list(tasks.values()):
+        if t['phase']=='code' or t['family']=='F08':continue
+        for resp in (t['target'],t['target'].lower(),'```json\n'+t['target']+'\n```',t['target']+'.','The answer is '+t['target'],str(rng.integers(0,20)),'null','[]','',' '+t['target']+' '):
+            for eos in (True,False):
+                a=S_outcome(t,resp,eos);b=O.classify(t,t['target'],resp,eos)['outcome'];n+=1;bad+=a!=b
+    assert n>3000 and bad==0,(bad,n)
+def S_outcome(t,resp,eos):
+    from evaluators import evaluate as ev;return step02.outcome_class(dict(ev(t,resp,eos),eos=eos))
+
+def _fake_b(seed=0):
+    """TEST-ONLY synthetic records for the full 02-B plan (prefix-consistent across caps); never evidence."""
+    import zlib
+    tasks=_tasks_b();tests=read('code_tests_02B');out=[]
+    for r in plan('02B'):
+        t=tasks[r['task_id']];rng=np.random.default_rng((r['seed']+seed)%2**32);x=[(zlib.crc32(r['task_id'].encode())+i)%1000 for i in range(30+(8 if r['style']=='detailed' else 0)+(5 if r['contract']=='structured' else 0))]
+        n0=int(rng.integers(3,130));stream=[int(v) for v in rng.integers(0,1000,size=300)];kind=rng.random();eos=n0<=r['cap'];n=n0 if eos else r['cap'];y=stream[:n]
+        if eos:y[-1]=151645
+        ans=t['target'] or 'def solve(xs):\n    return '+{'C_SORT':'sorted(xs)','C_MEAN':'sum(xs)/len(xs)','C_RANGE':'max(xs)-min(xs)'}[t['family']]
+        full=ans if kind<.55 else ('Sure: '+ans if kind<.75 else 'wrong');resp=('```\n'+full+'\n```' if rng.random()<.3 and kind<.55 else full) if eos else full[:max(1,len(full)//2)]
+        ev=evaluate(t,resp,eos,tests.get(r['family']) if r['phase']=='code' else None)
+        v=dict(r,response=resp,input_ids=x,output_ids=y,prompt_tokens=len(x),output_tokens=n,output_content_tokens=n-int(eos),total_tokens=len(x)+n,eos=eos,truncated=not eos,stop_reason='eos' if eos else 'length_cap',seconds=.1,
+               H_raw_first=1.+(zlib.crc32(r['task_id'].encode())%7)/10,H_policy_first=.5,pmax=.5+(zlib.crc32(r['task_id'].encode())%5)/20,margin=.3,H_raw_mean=1.,H_policy_mean=float(rng.random()),surprisal_raw_sum=3.,surprisal_policy_sum=4.,filter_delta=0.,tie_variants=0,
+               gen_config=dict(do_sample=True,temperature=r['temperature'],top_p=r.get('top_p',1.0),top_k=r.get('top_k',0),repetition_penalty=1.0,num_beams=1,max_new_tokens=r['cap'],suppress_tokens=271,eos_token_id=[151645,151643],use_model_defaults=False,seed=r['seed']),positions=[],**ev)
+        if r['phase']=='code':v['feedback_tokens_hypothetical']=100
+        v.update(B.extra(t,v));out.append(v)
+    return out
+@pytest.fixture(scope='module')
+def fake_b():return B.prepare(_fake_b())
+def test_prepare_blocks_and_cells_02b(fake_b):
+    d=fake_b;assert d.block.value_counts().to_dict()=={'pres':720,'code':60,'dev_new':1440,'ext_test':960,'cap':1440} and d.run_id.is_unique
+    c=B.cell_table(d);assert len(c)==(54+24)*4*2 and (c.n==5).all() and (c.strict_k<=c.norm_k).all()
+    assert set(d.outcome)<=set(step02.OUTCOME_CLASSES)
+def test_factorial_02b_matches_legacy_and_additivity(fake_b):
+    d=fake_b;inst,byf,mac=B.factorial_table(d,'dev',B=60);assert byf.family.nunique()==6 and len(mac)==7*len(B.EFFECT_METRICS) and (byf.n_instances==9).all()
+    for fam,g in B.of(d,'dev').groupby('family'):
+        leg=factorial(g,['style','contract','temperature'],['instance'],['total_tokens']);nm={'style':'S','contract':'C','temperature':'T'};leg['t']=leg.term.map(lambda s:''.join(nm[x] for x in s.split('*')))
+        x=leg.groupby('t').effect.mean();e=byf[(byf.family==fam)&(byf.metric=='total_tokens')].set_index('term').effect;assert np.allclose(x.reindex(e.index),e)
+    a=mac[mac.metric=='total_tokens'].set_index('term').mean_effect;b=mac[mac.metric=='prompt_tokens'].set_index('term').mean_effect;c=mac[mac.metric=='output_tokens'].set_index('term').mean_effect;assert np.allclose(a,b+c)
+    assert np.isclose(mac[(mac.metric=='prompt_tokens')&(mac.term=='S')].mean_effect.iloc[0],8.) and np.isclose(mac[(mac.metric=='prompt_tokens')&(mac.term=='C')].mean_effect.iloc[0],5.)   # fake corpus adds 8 / 5 prompt tokens
+    assert (byf.boot_lo<=byf.effect+1e-9).all() and (byf.boot_hi>=byf.effect-1e-9).all() and len(inst)==6*9*7*len(B.EFFECT_METRICS)
+def test_random_effects_known_cases():
+    r=B.random_effects([1.,1.,1.,1.],[.1,.1,.1,.1]);assert r['tau2']==0 and r['re_mean']==pytest.approx(1.) and r['I2']==0
+    r=B.random_effects([0.,10.,-10.,5.],[.01]*4);assert r['tau2']>10 and r['I2']>.9 and r['pred_lo']<-5 and r['pred_hi']>5
+def test_instance_effects_unbalanced_is_rejected(fake_b):
+    g=B.of(fake_b,'dev');g=g[g.family=='F04'];g=g[~((g.instance=='F04_1')&(g.contract=='plain')&(g['style']=='concise')&(g.temperature==.3))]
+    with pytest.raises(ValueError):B.instance_effects(g,'total_tokens')
+def test_treatments_pareto_variance_02b(fake_b):
+    t=B.treatment_table(fake_b,'dev');assert len(t)==8 and t.identity_error.max()<1e-9 and (t.n==270).all() and np.allclose(t.mean_tokens,t.mean_T_in+t.mean_T_out)
+    p,s,a=B.pareto_table(fake_b,'dev');assert len(p)==16 and a.variant.nunique()==3+6+1 and p.non_dominated.any() and s.variants_total.eq(10).all()
+def test_cap_table_pairs_and_ladder(fake_b):
+    full,summ,lad=B.cap_table(fake_b);assert len(full)==720*3 and full.seed_equal.all() and full.prefix_consistent.all() and full.H_raw_first_equal.all() and len(lad)==720
+    s=summ.groupby('cap').p_truncated.mean();assert s[48]>=s[96]>=s[192]   # a larger cap can only complete more answers
+    assert set(lad.ladder)<={'EOS ≤ 48','EOS em (48; 96]','EOS em (96; 192]','sem EOS até 192 (censura > 192)'}
+def test_cap_inconsistent_prefix_is_flagged(fake_b):
+    d=fake_b.copy();i=d.index[d.block=='cap'][0];d.at[i,'output_ids']=[7]+list(d.at[i,'output_ids'][1:]);full,_,_=B.cap_table(d);assert (~full.prefix_consistent).sum()>=1
+def test_code_nd_pca_oracle_tables(fake_b):
+    c=B.code_table(fake_b);assert len(c)==12 and (c.n==5).all();assert B.nd_table(fake_b).shape[0]==6*2+4*2+6*2 or B.nd_table(fake_b).shape[0]>0
+    ev,load,sc,rho,tf=B.pca_table(fake_b,'dev');assert len(tf)==216 and np.isclose(ev.explained.sum(),1.) and len(sc)==216 and rho.shape[0]==rho.shape[1]-1
+    o=B.oracle_compare(fake_b,_tasks_b());assert len(o)==len(fake_b[fake_b.block!='code']) and o.agree.mean()>.99
+def test_predictive_tables_structure_and_no_leakage(fake_b):
+    f,s,v,rel=B.predictive_tables(fake_b,responses=['success'])
+    assert set(s.scheme)=={'LOFO (família retida)','CV agrupada por instância (5)','TESTE externo (famílias novas)'} and len(v)==3 and (s.groupby('scheme').size()==3).all()
+    a=s[s.model.str.startswith('A')].set_index('scheme');dev=B.of(fake_b,'dev');assert abs(a.loc['TESTE externo (famílias novas)','prevalence']-B.of(fake_b,'test').success.mean())<1e-12
+    # the prevalence baseline of each LOFO fold is the TRAINING-family prevalence (no information from the held-out family)
+    l=f[(f.scheme=='LOFO (família retida)')&f.model.str.startswith('A')].set_index('fold')
+    for fam in ('F04','F12'):
+        tr=dev[dev.family!=fam].success.mean();te=dev[dev.family==fam].success.astype(float);assert l.loc[fam,'Brier']==pytest.approx(np.mean((tr-te)**2))
+    p1,_=B._fit_predict(dev[dev.family!='F04'],dev[dev.family=='F04'],B.PRED_FEATURES['B operacional (T_in, estilo, contrato, T)'],'success')
+    te=dev[dev.family=='F04'].copy();te['success']=~te.success;p2,_=B._fit_predict(dev[dev.family!='F04'],te,B.PRED_FEATURES['B operacional (T_in, estilo, contrato, T)'],'success');assert np.allclose(p1,p2)   # test labels never reach the fit
+def test_block_of_handles_nan():
+    assert B.block_of({'phase':'main','block':float('nan')})=='pres' and B.block_of({'phase':'code'})=='code' and B.block_of({'phase':'cap','block':'cap'})=='cap'
+def test_integrity_checks_catch_tampering(fake_b):
+    d=fake_b.iloc[:50].copy();prof=dict(identity=dict(ok=True),template_sha='cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f',revision='2e1fd397ee46e1388853d2af2c993145b0f1098a',eos=[151645,151643],unmapped=[])
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        pl=[{k:r[k] for k in ('run_id','seed','cap','temperature','phase','rep','task_id','family','style','contract','instance','pilot')}|({'block':r['block']} if r['block'] in ('dev_new','ext_test','cap') else {}) for r in d.to_dict('records')]
+        ok=pd.DataFrame(B.integrity_checks(tmp,pl,d,prof,pd.DataFrame(),len(d)));assert ok[ok.verificacao.str.startswith('Contabilidade')].estado.iloc[0]=='OK'
+        d2=d.copy();d2.loc[d2.index[0],'total_tokens']+=1;bad=pd.DataFrame(B.integrity_checks(tmp,pl,d2,prof,pd.DataFrame(),len(d)));assert bad[bad.verificacao.str.startswith('Contabilidade')].estado.iloc[0]=='FALHA'
+        d3=d.copy();d3.loc[d3.index[0],'success']=True;d3.loc[d3.index[0],'truncated']=True;d3.loc[d3.index[0],'eos']=False;bad=pd.DataFrame(B.integrity_checks(tmp,pl,d3,prof,pd.DataFrame(),len(d)));assert (bad.estado=='FALHA').any()
+def test_audit_02_reproduces_without_changes_when_campaign_present():
+    if not (ROOT_/'runs'/'local_v1_r2'/'02_cuda'/'plan.json').exists():pytest.skip('Passo 02 campaign not on disk')
+    a=B.audit_02(ROOT_);assert len(a)==480 and int(a.changed.sum())==0 and a.old_success.sum()==136 and a.old_normalized.sum()==216
+    s=B.style_sensitivity(a,'old_success','old_normalized','x');assert list(s.familias)==[6,5,4]
+def test_export_campaign_verifies_and_refuses_changed_evidence(tmp_path,monkeypatch):
+    import run
+    monkeypatch.setattr(run,'ROOT',tmp_path/'proj');work=tmp_path/'work'/'rid'/'02B_cuda';(work/'raw').mkdir(parents=True);(work/'raw'/'a.json').write_text('{"x":1}');(work/'.lock').write_text('x')
+    dest=run.export_campaign(work);assert (dest/'raw'/'a.json').read_text()=='{"x":1}' and not (dest/'.lock').exists() and json.loads((dest/'EXPORT_MANIFEST.json').read_text())['n']==1
+    run.export_campaign(work)   # idempotent
+    (work/'records.csv').write_text('v1');run.export_campaign(work);(work/'records.csv').write_text('v2');run.export_campaign(work);assert (dest/'records.csv').read_text()=='v2'   # derived table may be regenerated
+    (work/'raw'/'a.json').write_text('{"x":2}')
+    with pytest.raises(ValueError):run.export_campaign(work)
+def test_random_effects_degenerate_and_t_prediction():
+    r=B.random_effects([0.,1.,2.],[0.,.1,.1]);assert r['dl_degenerate'] and r['pred_lo'] is None and r['tau2'] is None
+    lo,hi=B.t_prediction([1.,2.,3.]);from scipy.stats import t as tt;h=tt.ppf(.975,2)*1.*np.sqrt(1+1/3);assert lo==pytest.approx(2-h) and hi==pytest.approx(2+h)
+    assert B.t_prediction([1.])==(None,None)

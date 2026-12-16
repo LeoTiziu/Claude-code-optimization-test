@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "C_RANGE_1_concise_structured_T0.3_R3",
+    "task_id": "C_RANGE_1_concise_structured",
+    "family": "C_RANGE",
+    "style": "concise",
+    "phase": "code",
+    "rep": 3,
+    "seed": 3699861170,
+    "cap": 128,
+    "pilot": false,
+    "instance": "C_RANGE_1",
+    "contract": "structured",
+    "temperature": 0.3
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:21:13Z"
+}

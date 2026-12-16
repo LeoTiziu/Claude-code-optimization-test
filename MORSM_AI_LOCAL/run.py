@@ -25,7 +25,11 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def utc():return time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
 def seed(s):return int(hashlib.sha256(s.encode()).hexdigest()[:8],16)
 def plan(stage):
-    if stage in ('02','02B'):return read('plan_'+stage)
+    if stage=='02':return read('plan_02')
+    if stage=='02B':
+        import random
+        allr=read('plan_02B')+read('plan_02B_x');pil=[r for r in allr if r['pilot']];rest=[r for r in allr if not r['pilot']]
+        random.Random(20261230).shuffle(rest);return pil+rest   # pilots first (preserved order block + additive blocks), then a fixed random order: blocks never run in sequence
     if stage in ('01','01B'):
         tasks=read('corpus_'+stage);tasks=[t for t in tasks if stage!='01' or t['family'] in ['F01','F02','F04','F05','F07','F10']]
         return [dict(run_id=t['id'],task_id=t['id'],family=t['family'],style=t['style'],language=t['language'],representation=t.get('representation'),source=t.get('source','original'),phase='probe' if stage=='01' else 'generation',seed=seed('local'+stage+t['id']),rep=0,cap=48,pilot=True,temperature=None) for t in tasks]
@@ -54,6 +58,8 @@ def eval_repair(c,d):
 def precompute(stage,b,folder,tasks,planned=None):
     if stage=='02':
         import step02;return step02.precompute(b,folder,tasks,planned)
+    if stage=='02B':
+        import step02b;return step02b.precompute(b,folder,tasks,planned)
     if stage=='01B':
         import step01b;return step01b.precompute(b,folder,tasks)
     if stage=='01':
@@ -93,6 +99,8 @@ def report(stage,folder,records,planned,error):
         import step01b;return step01b.report(folder,records,planned,error,ROOT)
     if stage=='02':
         import step02_report;return step02_report.report(folder,records,planned,error,ROOT)
+    if stage=='02B':
+        import step02b_report;return step02b_report.report(folder,records,planned,error,ROOT)
     import matplotlib
     matplotlib.use('Agg');import matplotlib.pyplot as plt
     d=pd.DataFrame(records);d.to_csv(folder/'records.csv',index=False);expected=len(planned);complete=len(records)==expected and not error
@@ -167,19 +175,19 @@ class Lock:
     def __exit__(self,*a):self.p.unlink(missing_ok=True)
 
 def execute(args,device):
-    stage=args.stage;folder=ROOT/'runs'/args.run_id/(stage+'_'+device);folder.mkdir(parents=True,exist_ok=True)
-    if stage in ('01','01B','02'):check_frozen(stage)
+    stage=args.stage;folder=(Path(args.workdir).resolve() if getattr(args,'workdir',None) else ROOT/'runs')/args.run_id/(stage+'_'+device);folder.mkdir(parents=True,exist_ok=True)
+    if stage in ('01','01B','02','02B'):check_frozen(stage)
     (folder/'attempts').mkdir(exist_ok=True)
     with Lock(folder,getattr(args,'recover_lock',False)):return _execute(args,device,stage,folder)
 def _execute(args,device,stage,folder):
     planned=plan(stage);freeze(folder/'plan.json',planned)
     if (folder/'traceback.txt').exists():os.replace(folder/'traceback.txt',folder/'attempts'/f'traceback_previous_session_{time.time_ns()}.txt')
     signature=source_signature();freeze(folder/'source_hashes.json',signature)
-    if stage in ('01','01B','02'):
+    if stage in ('01','01B','02','02B'):
         for n in (f'FROZEN_{stage}.json','ENVIRONMENT.json'):
             q=ROOT/'protocol'/n
             if q.exists() and not (folder/('protocol_'+n)).exists():atomic(folder/('protocol_'+n),load(q))  # snapshot at campaign start
-    tasks={t.get('id',t.get('case_id')):t for t in read('corpus_'+stage)};records=[];err=None;backend=None;retry_cpu=False;started=time.monotonic()
+    tasks={t.get('id',t.get('case_id')):t for t in read('corpus_'+stage)+(read('corpus_02B_x') if stage=='02B' else [])};records=[];err=None;backend=None;retry_cpu=False;started=time.monotonic()
     try:
         b=Backend(device,args.offline);backend=b;freeze(folder/'profile.json',b.profile)
         # No fabricated outputs: only a successful local inference may produce a real record.
@@ -188,12 +196,12 @@ def _execute(args,device,stage,folder):
             old=ROOT/'runs'/args.run_id/('02B_'+device)/'records.csv'
             # Historical re-evaluation is deterministic; it does not pool inference profiles.
             # Prefer same profile, but accept another completed 02B profile if needed.
-            def full(q):return q.exists() and all((q.parent/'raw'/(r['run_id']+'.json')).exists() for r in plan('02B'))
+            def full(q):return q.exists() and all((q.parent/'raw'/(r['run_id']+'.json')).exists() for r in read('plan_02B'))   # the 780 PRESERVED runs of the original 02-B plan
             if not full(old):old=ROOT/'runs'/args.run_id/('02B_'+('cpu' if device=='cuda' else 'cuda'))/'records.csv'
             if not full(old):raise ValueError('02C requires a completed local 02B profile')
             freeze(folder/'retrospective_source.json',dict(profile=old.parent.name,records_sha=sha(old),plan_sha=sha(old.parent/'plan.json')))
             # Re-read raw JSON records, never parse CSV text/booleans to reconstruct outputs.
-            olddir=old.parent/'raw';oldplan=plan('02B');oldtasks={t['id']:t for t in read('corpus_02B')};tests=read('code_tests_02B');audit=[]
+            olddir=old.parent/'raw';oldplan=read('plan_02B');oldtasks={t['id']:t for t in read('corpus_02B')};tests=read('code_tests_02B');audit=[]
             for r in oldplan:
                 z=load(olddir/(r['run_id']+'.json'));t=oldtasks[r['task_id']];ev=evaluate(t,z['response'],z['eos'],tests.get(r['family']) if r['phase']=='code' else None,True);audit.append(dict(run_id=r['run_id'],family=r['family'],phase=r['phase'],old_success=z['success'],old_semantic=z['semantic_ok'],new_success=ev['normalized_success'],new_semantic=ev['semantic_ok'],removed_fence=ev['removed_fence'],total_tokens=z['total_tokens']))
             ad=pd.DataFrame(audit);ad.to_csv(folder/'retrospective.csv',index=False);ad.groupby(['phase','family']).agg(n=('run_id','size'),old_success=('old_success','sum'),new_success=('new_success','sum'),tokens=('total_tokens','sum')).to_csv(folder/'retrospective_summary.csv')
@@ -222,6 +230,8 @@ def _execute(args,device,stage,folder):
                         tests=read('code_tests_02B').get(r['family']) if stage=='02B' and r['phase']=='code' else None;t0=time.perf_counter();v.update(evaluate(t,v['response'],v['eos'],tests));v['eval_seconds']=time.perf_counter()-t0
                         if stage=='02':
                             import step02;v.update(step02.extra(t,v))
+                        if stage=='02B':
+                            import step02b;v.update(step02b.extra(t,v))
                         if tests is not None:
                             diag=json.dumps(dict(diagnostic=v['diagnostic'],tests=v['details']),ensure_ascii=False);v['feedback_text']=diag;v['feedback_tokens_hypothetical']=len(b.tok.encode(diag,add_special_tokens=False))
                         if stage=='01B':
@@ -240,10 +250,28 @@ def _execute(args,device,stage,folder):
                 v=load(p)
                 if all(v.get(k)==val for k,val in r.items()) and (stage=='01' or v.get('prompt_tokens')==len(v.get('input_ids',[])) and v.get('output_tokens')==len(v.get('output_ids',[])) and v.get('total_tokens')==v['prompt_tokens']+v['output_tokens']):records.append(v)
         report(stage,folder,records,planned,err);del backend;gc.collect()
-    return retry_cpu,err
+    return retry_cpu,err,folder
+
+def export_campaign(folder):
+    """Copy a campaign folder written outside the synced tree into runs/<run-id>/<profile>; every file is verified by SHA-256 after the copy;
+    nothing at the destination is deleted or silently replaced with different content (a differing existing file is an error)."""
+    dest=ROOT/'runs'/folder.parent.name/folder.name;rows=[]
+    for q in sorted(folder.rglob('*')):
+        if not q.is_file() or q.name=='.lock' or q.suffix=='.tmp':continue
+        rel=q.relative_to(folder);t=dest/rel;h=sha(q)
+        if t.exists():
+            if sha(t)!=h:
+                if q.name.startswith(('MORSM_AI_PASSO_','REPORT_FOR_REVIEW','EVIDENCIAS_','ADENDO_','gate_','console_')) or q.name=='records.csv' or rel.parts[0] in ('analysis','figures'):pass   # derived deliverables (regenerated from raw/): replaced; raw/, attempts/, manifest/, repro/, plan and profile never
+                else:raise ValueError(f'Export would change existing evidence: {t}')
+            else:rows.append(dict(file=str(rel).replace('\\','/'),sha256=h,bytes=q.stat().st_size,copied=False));continue
+        t.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(q,t)
+        if sha(t)!=h:raise ValueError(f'Hash mismatch after copy: {t}')
+        rows.append(dict(file=str(rel).replace('\\','/'),sha256=h,bytes=q.stat().st_size,copied=True))
+    atomic(dest/'EXPORT_MANIFEST.json',dict(utc=utc(),source=str(folder),files=rows,n=len(rows)));return dest
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('stage',choices=STAGES);p.add_argument('--run-id',default='local_v1');p.add_argument('--device',choices=['auto','cuda','cpu'],default='auto');p.add_argument('--pilot',action='store_true');p.add_argument('--offline',action='store_true');p.add_argument('--plan-only',action='store_true');p.add_argument('--max-seconds',type=int,default=0);p.add_argument('--recover-lock',action='store_true')
+    p.add_argument('--workdir',help='Write the campaign here (a local, non-synced directory) and export to runs/ with SHA-256 verification when the session ends cleanly');p.add_argument('--export-only',metavar='PROFILE_DIR',help='Copy an existing campaign folder to runs/<run-id>/<profile> with hash verification (no model)')
     p.add_argument('--report-only',metavar='PROFILE_DIR',help='Regenerate the report of an existing campaign folder from its raw evidence (no model)');a=p.parse_args()
     import re
     if not re.fullmatch('[A-Za-z0-9_-]+',a.run_id):p.error('Unsafe run ID')
@@ -252,8 +280,13 @@ def main():
         folder=Path(a.report_only).resolve();planned=load(folder/'plan.json');recs=[load(folder/'raw'/(r['run_id']+'.json')) for r in planned if (folder/'raw'/(r['run_id']+'.json')).exists()]
         err=(folder/'traceback.txt').read_text(encoding='utf-8') if (folder/'traceback.txt').exists() else None
         report(a.stage,folder,recs,planned,err);return 0
+    if a.export_only:
+        d=export_campaign(Path(a.export_only).resolve());print('Exported to',d);return 0
     device='cuda' if a.device=='auto' else a.device
-    fallback,error=execute(a,device)
+    fallback,error,folder=execute(a,device)
+    if a.workdir and not fallback:
+        try:print('Exported to',export_campaign(folder))
+        except Exception:print('EXPORT FAILED (campaign preserved in workdir):',traceback.format_exc(),file=sys.stderr);return 1
     if fallback and a.device=='auto':
         # Fresh process prevents retained GPU exception/frame allocations. CPU stage has distinct directory.
         import subprocess

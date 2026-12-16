@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F10_2_detailed_plain_T0.3_R0",
+    "task_id": "F10_2_detailed_plain",
+    "family": "F10",
+    "style": "detailed",
+    "phase": "main",
+    "rep": 0,
+    "seed": 4252260265,
+    "cap": 96,
+    "pilot": true,
+    "instance": "F10_2",
+    "contract": "plain",
+    "temperature": 0.3
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:07:02Z"
+}

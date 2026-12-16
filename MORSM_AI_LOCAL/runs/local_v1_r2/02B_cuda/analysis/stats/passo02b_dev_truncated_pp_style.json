@@ -1,0 +1,30 @@
+{
+ "nome": "passo02b_dev_truncated_pp_style",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T00:54:17",
+ "veredito": "SEM PROBLEMAS DETECTADOS",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-16T00:54:17",
+  "grupos": [
+   "concise",
+   "detailed"
+  ],
+  "n": [
+   54,
+   54
+  ],
+  "normal": false,
+  "levene_p": 0.6684910808705703,
+  "teste": "Wilcoxon pareado",
+  "p": 0.22596602036331281,
+  "efeito": "δ de Cliff = −0,05"
+ },
+ "achados": [],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

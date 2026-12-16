@@ -46,3 +46,11 @@
 - Testes: 62 → 106 (estágios, empates, warpers reais, derivada, Wilson, Pareto, variância, CPS ND, contrastes × `analysis_core.factorial`, LOFO, gates, 26 fixtures do avaliador); fixture de integração do 02 com backend artificial.
 - Protocolo `02-local-1.0.1`: `run.atomic` repete a escrita (até 10 vezes) diante de `PermissionError` transitório (travamento do OneDrive); campanha `local_v1/02_cuda` (1.0.0) interrompida após 149 registros e preservada; campanha `local_v1_r2/02_cuda` completa (D32). Teste novo: `test_atomic_retries_transient_permission_error` (107 testes).
 - Análise `02-analysis-1.0.1` (pós-campanha, só relatório): seções 6.9 e 8.1, AUC histórico com orientação explícita; `stats_addendum_02.py` (analisador obrigatório + comparação de `output_ids` entre campanhas).
+
+## Passo 02-B — protocolo `02B-local-1.0.0` (análise `02B-analysis-1.0.0`)
+- `oracle_02b.py` (novo): extração de parâmetros do texto renderizado, resposta esperada em aritmética exata (`fractions`) e classificador independente (sem `eval`/`exec`).
+- `build_02b_x.py` (novo): gera `data/corpus_02B_x.json` (240 textos: +6 instâncias por família de desenvolvimento e 4 famílias externas) e `data/plan_02B_x.json` (3840 execuções: `dev_new`, `ext_test`, `cap`). `plan_02B.json`, `corpus_02B.json` e `code_tests_02B.json` intactos.
+- `step02b.py` (novo): auditoria de contratos e fixtures do oráculo, extras por registro, `audit_02` (reavaliação retrospectiva do Passo 02), contrastes por instância com bootstrap e DerSimonian–Laird, Pareto, tabela de teto, código, PCA, modelos preditivos (LOFO, CV agrupada, teste externo) com critério pré-registrado, gates.
+- `step02b_report.py` (novo): 13 figuras PNG+SVG com verificação de marcas, relatório, REPORT_FOR_REVIEW, ZIP determinístico. `stats_addendum_02b.py` (novo): analisador obrigatório.
+- `evaluators.py`: `evaluator_family` (aditivo). `run.py`: plano 02B combinado, despacho do 02-B, `check_frozen('02B')`, `--workdir`, `export_campaign`, `--export-only`; 02C lê `plan_02B.json`. `local_setup.py`: congelamento do 02B.
+- Testes: 107 → 135 (+ fixture do 02B com 4620 registros sintéticos e relatório completo).

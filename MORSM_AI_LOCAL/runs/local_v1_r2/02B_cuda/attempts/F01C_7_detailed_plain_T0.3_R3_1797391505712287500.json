@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F01C_7_detailed_plain_T0.3_R3",
+    "task_id": "F01C_7_detailed_plain",
+    "family": "F01C",
+    "style": "detailed",
+    "phase": "ext",
+    "rep": 3,
+    "seed": 3537383199,
+    "cap": 96,
+    "pilot": false,
+    "instance": "F01C_7",
+    "contract": "plain",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "top_k": 0,
+    "block": "dev_new"
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:25:05Z"
+}

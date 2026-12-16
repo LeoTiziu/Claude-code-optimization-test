@@ -1,0 +1,47 @@
+{
+ "nome": "passo02b_test_success_pp_temperature",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T00:54:37",
+ "veredito": "COM RESSALVAS",
+ "n_erros": 0,
+ "n_avisos": 2,
+ "resumo": {
+  "data": "2026-12-16T00:54:37",
+  "grupos": [
+   "0.3",
+   "0.9"
+  ],
+  "n": [
+   24,
+   24
+  ],
+  "normal": false,
+  "levene_p": 0.008873149585161744,
+  "teste": "t pareado",
+  "p": 0.0024690759352887517,
+  "efeito": "δ de Cliff = 0,12"
+ },
+ "achados": [
+  {
+   "severidade": "AVISO",
+   "codigo": "PRESSUPOSTO",
+   "achado": "teste t com dados não normais",
+   "evidencia": "Shapiro–Wilk p < 0,05",
+   "consequencia": "p aproximado",
+   "sugestao": "use o teste não paramétrico indicado"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "VARIANCIAS_DIFERENTES",
+   "achado": "variâncias diferentes entre grupos (Levene)",
+   "evidencia": "p = 0,009",
+   "consequencia": "ANOVA clássica e t de Student ficam inadequados",
+   "sugestao": "use Welch ou teste não paramétrico"
+  }
+ ],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

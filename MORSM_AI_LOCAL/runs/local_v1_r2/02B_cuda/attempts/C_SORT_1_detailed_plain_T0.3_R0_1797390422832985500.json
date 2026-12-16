@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "C_SORT_1_detailed_plain_T0.3_R0",
+    "task_id": "C_SORT_1_detailed_plain",
+    "family": "C_SORT",
+    "style": "detailed",
+    "phase": "code",
+    "rep": 0,
+    "seed": 3080075638,
+    "cap": 128,
+    "pilot": true,
+    "instance": "C_SORT_1",
+    "contract": "plain",
+    "temperature": 0.3
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:07:03Z"
+}

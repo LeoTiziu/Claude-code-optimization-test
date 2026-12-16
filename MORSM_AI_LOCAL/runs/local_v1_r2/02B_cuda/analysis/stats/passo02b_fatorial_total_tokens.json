@@ -1,0 +1,99 @@
+{
+ "nome": "passo02b_fatorial_total_tokens",
+ "modo": "regressao",
+ "uso": "explicacao",
+ "data": "2026-12-16T00:54:40",
+ "veredito": "APTO COM RESSALVAS para explicacao",
+ "n_erros": 0,
+ "n_avisos": 4,
+ "resumo": {
+  "data": "2026-12-16T00:54:40",
+  "n": 2160,
+  "p": 7,
+  "fatores": [
+   "S",
+   "C",
+   "T"
+  ],
+  "resposta": "total_tokens",
+  "log": true,
+  "modelo": "interacao",
+  "ajuste": "OLS (sem pesos)",
+  "codificacao": {
+   "S": [
+    0.0,
+    1.0
+   ],
+   "C": [
+    0.0,
+    1.0
+   ],
+   "T": [
+    0.0,
+    1.0
+   ]
+  },
+  "R2": 0.14320955367682076,
+  "R2_ponderado": null,
+  "R2_ajustado": 0.1408218422611499,
+  "R2_pred": 0.13762917007637898,
+  "LOO_indefinidos": 0,
+  "s2": 0.04662450949810477,
+  "gl": 2153,
+  "falta_de_ajuste": {
+   "df_pe": 2152,
+   "df_lof": 1,
+   "F": 0.09197825793369842,
+   "p": 0.7617064306135279,
+   "ss_pe": 100.37827869885771
+  },
+  "shapiro_p": 9.885080976967248e-37,
+  "breusch_pagan_p": 3.3516337156076824e-20,
+  "termos_nao_significativos": [
+   "T",
+   "S·C",
+   "S·T",
+   "C·T"
+  ]
+ },
+ "achados": [
+  {
+   "severidade": "AVISO",
+   "codigo": "R2PRED_BAIXO",
+   "achado": "o R² de predição é baixo para o uso declarado",
+   "evidencia": "R² pred = 0,138 contra R² = 0,143 (limiar heurístico 0,5)",
+   "consequencia": "o modelo descreve tendências, mas prevê mal corridas individuais; ótimos e PI95 ficam frágeis",
+   "sugestao": "teste pesos pela incerteza de cada corrida (WLS), modelo reduzido, transformação e exclusão justificada de corridas inválidas; confirme qualquer ótimo com corridas novas"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "RESIDUO_ALTO",
+   "achado": "resíduos estudentizados externos acima de 2,5 sem significância de Bonferroni",
+   "evidencia": "linha 120: 3,34; linha 699: 2,73; linha 719: 2,85; linha 960: 2,64; linha 977: 2,57; linha 1021: 2,90; linha 1097: 3,16; linha 1100: 3,16; linha 1112: 2,86; linha 1114: 2,86; linha 1116: 2,86; linha 1117: 2,75; linha 1118: 2,75; linha 1119: 2,75; linha 1132: 3,29; linha 1134: 3,29; linha 1136: 3,29; linha 1141: 3,16; linha 1152: 2,86; linha 1158: 2,75; linha 1160: 2,75; linha 1161: 2,75; linha 1167: 3,74; linha 1174: 3,37; linha 1177: 3,24; linha 1181: 3,24; linha 1193: 2,94; linha 1195: 2,94; linha 1196: 2,94; linha 1198: 2,83; linha 1199: 2,83; linha 1200: 2,83; linha 1201: 2,83; linha 1212: 3,29; linha 1213: 3,29; linha 1216: 3,29; linha 1219: 3,16; linha 1221: 3,16; linha 1232: 2,86; linha 1235: 2,86; linha 1240: 2,75; linha 1241: 2,75; linha 1248: 3,39; linha 1252: 3,53; linha 1253: 3,53; linha 1257: 3,40; linha 1258: 3,40; linha 1259: 3,40; linha 1260: 2,61; linha 1261: 3,40; linha 1277: 2,98; linha 1278: 2,98; linha 1279: 2,98; linha 1281: 2,98; linha 1292: 3,40; linha 1293: 3,40; linha 1295: 3,40; linha 1297: 3,27; linha 1298: 3,27; linha 1300: 3,27; linha 1312: 2,97; linha 1313: 2,97; linha 1314: 2,97; linha 1315: 2,97; linha 1316: 2,53; linha 1317: 2,85; linha 1318: 2,85; linha 1319: 2,85; linha 1320: 2,85; linha 1328: 2,65; linha 1331: 3,33; linha 1332: 3,37; linha 1333: 3,37; linha 1337: 3,24; linha 1339: 3,24; linha 1341: 3,24; linha 1353: 2,94; linha 1354: 2,94; linha 1356: 2,94; linha 1357: 2,83; linha 1360: 2,83; linha 1361: 2,83; linha 1376: 3,29; linha 1377: 2,96; linha 1378: 3,16; linha 1379: 3,16; linha 1392: 2,86; linha 1395: 2,86; linha 1396: 2,86; linha 1397: 2,75; linha 1398: 2,69; linha 1401: 2,75; linha 1402: 2,97; linha 1414: 3,53; linha 1415: 3,53; linha 1416: 3,53; linha 1417: 3,40; linha 1418: 3,40; linha 1419: 3,40; linha 1420: 3,40; linha 1421: 3,40; linha 1426: 2,57; linha 1433: 3,09; linha 1435: 3,09; linha 1436: 3,09; linha 1437: 2,98; linha 1438: 2,69; linha 1439: 2,98",
+   "consequencia": "possíveis corridas atípicas",
+   "sugestao": "verifique essas corridas"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "NAO_NORMAL",
+   "achado": "resíduos não normais (Shapiro–Wilk)",
+   "evidencia": "p = < 0,001",
+   "consequencia": "intervalos e testes t ficam aproximados",
+   "sugestao": "transforme a resposta (Box–Cox) ou use bootstrap"
+  },
+  {
+   "severidade": "AVISO",
+   "codigo": "HETEROCEDASTICIDADE",
+   "achado": "variância dos resíduos depende dos fatores (Breusch–Pagan)",
+   "evidencia": "LM = 104,19; p = < 0,001",
+   "consequencia": "PI95 uniforme fica errado em parte da região",
+   "sugestao": "use pesos (WLS) ou transforme a resposta"
+  }
+ ],
+ "testes_sugeridos": [
+  "Ajustar por WLS com pesos fixados a priori (incerteza registrada de cada corrida) e comparar o R² de predição.",
+  "Testar o modelo reduzido por eliminação hierárquica (--reduzir); termos com p > 0,10: T, S·C, S·T, C·T.",
+  "Reportar R², R² ajustado, R² de predição (LOO com reajuste de pesos e seleção) e falta de ajuste no texto."
+ ],
+ "justificativa": null
+}

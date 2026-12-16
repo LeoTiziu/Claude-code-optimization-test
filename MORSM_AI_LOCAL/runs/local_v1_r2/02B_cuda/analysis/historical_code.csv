@@ -1,0 +1,13 @@
+family,style,contract,syntax_ok,structure_ok,supported,strict,T_tot,colab_syntax_rate,colab_structure_rate,colab_supported_rate,colab_strict_rate,colab_mean_tokens
+C_MEAN,concise,plain,1.0,1.0,1.0,0.0,90.0,1,1,1.0,0,90.0
+C_MEAN,concise,structured,1.0,1.0,1.0,0.0,95.0,1,1,1.0,0,95.0
+C_MEAN,detailed,plain,1.0,1.0,1.0,0.0,100.0,1,1,1.0,0,100.0
+C_MEAN,detailed,structured,1.0,1.0,1.0,0.0,105.0,1,1,1.0,0,105.0
+C_RANGE,concise,plain,1.0,1.0,1.0,0.0,93.0,1,1,1.0,0,93.0
+C_RANGE,concise,structured,1.0,1.0,1.0,0.0,98.0,1,1,1.0,0,98.0
+C_RANGE,detailed,plain,1.0,1.0,1.0,0.0,102.0,1,1,1.0,0,102.0
+C_RANGE,detailed,structured,1.0,1.0,1.0,0.0,107.0,1,1,1.0,0,107.0
+C_SORT,concise,plain,1.0,1.0,0.4,0.0,91.0,1,1,0.4,0,91.0
+C_SORT,concise,structured,1.0,1.0,0.4,0.0,96.6,1,1,0.4,0,96.6
+C_SORT,detailed,plain,1.0,1.0,1.0,0.0,100.0,1,1,1.0,0,100.0
+C_SORT,detailed,structured,1.0,1.0,1.0,0.0,105.0,1,1,1.0,0,105.0

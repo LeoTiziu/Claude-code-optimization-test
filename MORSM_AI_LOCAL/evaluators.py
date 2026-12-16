@@ -86,7 +86,7 @@ def code_eval(s,tests,extended=False):
     d['tests_passed']=sum(r['passed'] for r in d['details']);d['semantic_ok']=d['tests_passed']==len(tests);return d
 
 def answer(t,s,extended=False):
-    f=t['family']; target=t['target'];fmt=False;sem=None
+    f=t.get('evaluator_family') or t['family']; target=t['target'];fmt=False;sem=None
     try:
         if f in ('F04','F06','F12'):
             v=json.loads(s,parse_constant=lambda v:(_ for _ in ()).throw(ValueError(v)));e=json.loads(target)

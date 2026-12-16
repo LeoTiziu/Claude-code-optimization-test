@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F08_2_concise_plain_T0.3_R1_cap48",
+    "task_id": "F08_2_concise_plain",
+    "family": "F08",
+    "style": "concise",
+    "phase": "cap",
+    "rep": 1,
+    "seed": 3469161152,
+    "cap": 48,
+    "pilot": false,
+    "instance": "F08_2",
+    "contract": "plain",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "top_k": 0,
+    "block": "cap",
+    "cap_ref_run_id": "F08_2_concise_plain_T0.3_R1"
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:49:35Z"
+}

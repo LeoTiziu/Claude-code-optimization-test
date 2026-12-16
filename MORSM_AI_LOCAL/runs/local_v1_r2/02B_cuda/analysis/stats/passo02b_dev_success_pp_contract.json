@@ -1,0 +1,30 @@
+{
+ "nome": "passo02b_dev_success_pp_contract",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T00:54:19",
+ "veredito": "SEM PROBLEMAS DETECTADOS",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-16T00:54:19",
+  "grupos": [
+   "plain",
+   "structured"
+  ],
+  "n": [
+   54,
+   54
+  ],
+  "normal": false,
+  "levene_p": 0.8378405624533026,
+  "teste": "Wilcoxon pareado",
+  "p": 0.3387032621335757,
+  "efeito": "δ de Cliff = 0,04"
+ },
+ "achados": [],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

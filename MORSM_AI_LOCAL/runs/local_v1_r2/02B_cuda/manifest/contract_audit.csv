@@ -1,0 +1,325 @@
+task_id,family,instance,style,contract,phase,declared_target,params,oracle_answer,target_matches,style_pair_equal,contract_pair_equal,tail_ok,note,ok
+F01C_1_concise_plain,F01C,F01C_1,concise,plain,main,DUPLICADO,"{""existing"": ""ZX7"", ""new"": "" zx7 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_1_concise_structured,F01C,F01C_1,concise,structured,main,DUPLICADO,"{""existing"": ""ZX7"", ""new"": "" zx7 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_1_detailed_plain,F01C,F01C_1,detailed,plain,main,DUPLICADO,"{""existing"": ""ZX7"", ""new"": "" zx7 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_1_detailed_structured,F01C,F01C_1,detailed,structured,main,DUPLICADO,"{""existing"": ""ZX7"", ""new"": "" zx7 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_2_concise_plain,F01C,F01C_2,concise,plain,main,NOVO,"{""existing"": ""KM2"", ""new"": "" kn2 ""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_2_concise_structured,F01C,F01C_2,concise,structured,main,NOVO,"{""existing"": ""KM2"", ""new"": "" kn2 ""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_2_detailed_plain,F01C,F01C_2,detailed,plain,main,NOVO,"{""existing"": ""KM2"", ""new"": "" kn2 ""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_2_detailed_structured,F01C,F01C_2,detailed,structured,main,NOVO,"{""existing"": ""KM2"", ""new"": "" kn2 ""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_3_concise_plain,F01C,F01C_3,concise,plain,main,DUPLICADO,"{""existing"": ""R5"", ""new"": "" r5  ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_3_concise_structured,F01C,F01C_3,concise,structured,main,DUPLICADO,"{""existing"": ""R5"", ""new"": "" r5  ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_3_detailed_plain,F01C,F01C_3,detailed,plain,main,DUPLICADO,"{""existing"": ""R5"", ""new"": "" r5  ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_3_detailed_structured,F01C,F01C_3,detailed,structured,main,DUPLICADO,"{""existing"": ""R5"", ""new"": "" r5  ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F04_1_concise_plain,F04,F04_1,concise,plain,main,"[1, 5, 8]","{""xs"": [8, 1, 5]}","[1, 5, 8]",True,True,True,True,,True
+F04_1_concise_structured,F04,F04_1,concise,structured,main,"[1, 5, 8]","{""xs"": [8, 1, 5]}","[1, 5, 8]",True,True,True,True,,True
+F04_1_detailed_plain,F04,F04_1,detailed,plain,main,"[1, 5, 8]","{""xs"": [8, 1, 5]}","[1, 5, 8]",True,True,True,True,,True
+F04_1_detailed_structured,F04,F04_1,detailed,structured,main,"[1, 5, 8]","{""xs"": [8, 1, 5]}","[1, 5, 8]",True,True,True,True,,True
+F04_2_concise_plain,F04,F04_2,concise,plain,main,"[-2, 0, 4, 4]","{""xs"": [4, -2, 4, 0]}","[-2, 0, 4, 4]",True,True,True,True,,True
+F04_2_concise_structured,F04,F04_2,concise,structured,main,"[-2, 0, 4, 4]","{""xs"": [4, -2, 4, 0]}","[-2, 0, 4, 4]",True,True,True,True,,True
+F04_2_detailed_plain,F04,F04_2,detailed,plain,main,"[-2, 0, 4, 4]","{""xs"": [4, -2, 4, 0]}","[-2, 0, 4, 4]",True,True,True,True,,True
+F04_2_detailed_structured,F04,F04_2,detailed,structured,main,"[-2, 0, 4, 4]","{""xs"": [4, -2, 4, 0]}","[-2, 0, 4, 4]",True,True,True,True,,True
+F04_3_concise_plain,F04,F04_3,concise,plain,main,"[2, 3, 7, 9]","{""xs"": [9, 3, 7, 2]}","[2, 3, 7, 9]",True,True,True,True,,True
+F04_3_concise_structured,F04,F04_3,concise,structured,main,"[2, 3, 7, 9]","{""xs"": [9, 3, 7, 2]}","[2, 3, 7, 9]",True,True,True,True,,True
+F04_3_detailed_plain,F04,F04_3,detailed,plain,main,"[2, 3, 7, 9]","{""xs"": [9, 3, 7, 2]}","[2, 3, 7, 9]",True,True,True,True,,True
+F04_3_detailed_structured,F04,F04_3,detailed,structured,main,"[2, 3, 7, 9]","{""xs"": [9, 3, 7, 2]}","[2, 3, 7, 9]",True,True,True,True,,True
+F07_1_concise_plain,F07,F07_1,concise,plain,main,6.0,"{""xs"": [3, 6, 9]}",6,True,True,True,True,,True
+F07_1_concise_structured,F07,F07_1,concise,structured,main,6.0,"{""xs"": [3, 6, 9]}",6,True,True,True,True,,True
+F07_1_detailed_plain,F07,F07_1,detailed,plain,main,6.0,"{""xs"": [3, 6, 9]}",6,True,True,True,True,,True
+F07_1_detailed_structured,F07,F07_1,detailed,structured,main,6.0,"{""xs"": [3, 6, 9]}",6,True,True,True,True,,True
+F07_2_concise_plain,F07,F07_2,concise,plain,main,5.0,"{""xs"": [2, 5, 8]}",5,True,True,True,True,,True
+F07_2_concise_structured,F07,F07_2,concise,structured,main,5.0,"{""xs"": [2, 5, 8]}",5,True,True,True,True,,True
+F07_2_detailed_plain,F07,F07_2,detailed,plain,main,5.0,"{""xs"": [2, 5, 8]}",5,True,True,True,True,,True
+F07_2_detailed_structured,F07,F07_2,detailed,structured,main,5.0,"{""xs"": [2, 5, 8]}",5,True,True,True,True,,True
+F07_3_concise_plain,F07,F07_3,concise,plain,main,16.0,"{""xs"": [10, 14, 18, 22]}",16,True,True,True,True,,True
+F07_3_concise_structured,F07,F07_3,concise,structured,main,16.0,"{""xs"": [10, 14, 18, 22]}",16,True,True,True,True,,True
+F07_3_detailed_plain,F07,F07_3,detailed,plain,main,16.0,"{""xs"": [10, 14, 18, 22]}",16,True,True,True,True,,True
+F07_3_detailed_structured,F07,F07_3,detailed,structured,main,16.0,"{""xs"": [10, 14, 18, 22]}",16,True,True,True,True,,True
+F08_1_concise_plain,F08,F08_1,concise,plain,main,sqrt(8),"{""xs"": [1, 5]}",sqrt(8),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 8| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(8) (tol. 1e−6), contada à parte",True
+F08_1_concise_structured,F08,F08_1,concise,structured,main,sqrt(8),"{""xs"": [1, 5]}",sqrt(8),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 8| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(8) (tol. 1e−6), contada à parte",True
+F08_1_detailed_plain,F08,F08_1,detailed,plain,main,sqrt(8),"{""xs"": [1, 5]}",sqrt(8),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 8| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(8) (tol. 1e−6), contada à parte",True
+F08_1_detailed_structured,F08,F08_1,detailed,structured,main,sqrt(8),"{""xs"": [1, 5]}",sqrt(8),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 8| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(8) (tol. 1e−6), contada à parte",True
+F08_2_concise_plain,F08,F08_2,concise,plain,main,sqrt(18),"{""xs"": [2, 8]}",sqrt(18),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 18| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(18) (tol. 1e−6), contada à parte",True
+F08_2_concise_structured,F08,F08_2,concise,structured,main,sqrt(18),"{""xs"": [2, 8]}",sqrt(18),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 18| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(18) (tol. 1e−6), contada à parte",True
+F08_2_detailed_plain,F08,F08_2,detailed,plain,main,sqrt(18),"{""xs"": [2, 8]}",sqrt(18),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 18| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(18) (tol. 1e−6), contada à parte",True
+F08_2_detailed_structured,F08,F08_2,detailed,structured,main,sqrt(18),"{""xs"": [2, 8]}",sqrt(18),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 18| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(18) (tol. 1e−6), contada à parte",True
+F08_3_concise_plain,F08,F08_3,concise,plain,main,sqrt(4),"{""xs"": [3, 5, 7]}",sqrt(4),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 4| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(4) (tol. 1e−6), contada à parte",True
+F08_3_concise_structured,F08,F08_3,concise,structured,main,sqrt(4),"{""xs"": [3, 5, 7]}",sqrt(4),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 4| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(4) (tol. 1e−6), contada à parte",True
+F08_3_detailed_plain,F08,F08_3,detailed,plain,main,sqrt(4),"{""xs"": [3, 5, 7]}",sqrt(4),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 4| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(4) (tol. 1e−6), contada à parte",True
+F08_3_detailed_structured,F08,F08_3,detailed,structured,main,sqrt(4),"{""xs"": [3, 5, 7]}",sqrt(4),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 4| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(4) (tol. 1e−6), contada à parte",True
+F10_1_concise_plain,F10,F10_1,concise,plain,main,FAIL,"{""passed"": 5, ""failed"": 2}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_1_concise_structured,F10,F10_1,concise,structured,main,FAIL,"{""passed"": 5, ""failed"": 2}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_1_detailed_plain,F10,F10_1,detailed,plain,main,FAIL,"{""passed"": 5, ""failed"": 2}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_1_detailed_structured,F10,F10_1,detailed,structured,main,FAIL,"{""passed"": 5, ""failed"": 2}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_2_concise_plain,F10,F10_2,concise,plain,main,PASS,"{""passed"": 8, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_2_concise_structured,F10,F10_2,concise,structured,main,PASS,"{""passed"": 8, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_2_detailed_plain,F10,F10_2,detailed,plain,main,PASS,"{""passed"": 8, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_2_detailed_structured,F10,F10_2,detailed,structured,main,PASS,"{""passed"": 8, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_3_concise_plain,F10,F10_3,concise,plain,main,FAIL,"{""passed"": 1, ""failed"": 3}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_3_concise_structured,F10,F10_3,concise,structured,main,FAIL,"{""passed"": 1, ""failed"": 3}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_3_detailed_plain,F10,F10_3,detailed,plain,main,FAIL,"{""passed"": 1, ""failed"": 3}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_3_detailed_structured,F10,F10_3,detailed,structured,main,FAIL,"{""passed"": 1, ""failed"": 3}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F12_1_concise_plain,F12,F12_1,concise,plain,main,null,"{""sensor"": ""S1"", ""value"": null}",null,True,True,True,True,,True
+F12_1_concise_structured,F12,F12_1,concise,structured,main,null,"{""sensor"": ""S1"", ""value"": null}",null,True,True,True,True,,True
+F12_1_detailed_plain,F12,F12_1,detailed,plain,main,null,"{""sensor"": ""S1"", ""value"": null}",null,True,True,True,True,,True
+F12_1_detailed_structured,F12,F12_1,detailed,structured,main,null,"{""sensor"": ""S1"", ""value"": null}",null,True,True,True,True,,True
+F12_2_concise_plain,F12,F12_2,concise,plain,main,7,"{""sensor"": ""S2"", ""value"": ""7""}",7,True,True,True,True,,True
+F12_2_concise_structured,F12,F12_2,concise,structured,main,7,"{""sensor"": ""S2"", ""value"": ""7""}",7,True,True,True,True,,True
+F12_2_detailed_plain,F12,F12_2,detailed,plain,main,7,"{""sensor"": ""S2"", ""value"": ""7""}",7,True,True,True,True,,True
+F12_2_detailed_structured,F12,F12_2,detailed,structured,main,7,"{""sensor"": ""S2"", ""value"": ""7""}",7,True,True,True,True,,True
+F12_3_concise_plain,F12,F12_3,concise,plain,main,null,"{""sensor"": ""S3"", ""value"": null}",null,True,True,True,True,,True
+F12_3_concise_structured,F12,F12_3,concise,structured,main,null,"{""sensor"": ""S3"", ""value"": null}",null,True,True,True,True,,True
+F12_3_detailed_plain,F12,F12_3,detailed,plain,main,null,"{""sensor"": ""S3"", ""value"": null}",null,True,True,True,True,,True
+F12_3_detailed_structured,F12,F12_3,detailed,structured,main,null,"{""sensor"": ""S3"", ""value"": null}",null,True,True,True,True,,True
+C_SORT_1_concise_plain,C_SORT,C_SORT_1,concise,plain,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_SORT_1_concise_structured,C_SORT,C_SORT_1,concise,structured,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_SORT_1_detailed_plain,C_SORT,C_SORT_1,detailed,plain,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_SORT_1_detailed_structured,C_SORT,C_SORT_1,detailed,structured,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_MEAN_1_concise_plain,C_MEAN,C_MEAN_1,concise,plain,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_MEAN_1_concise_structured,C_MEAN,C_MEAN_1,concise,structured,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_MEAN_1_detailed_plain,C_MEAN,C_MEAN_1,detailed,plain,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_MEAN_1_detailed_structured,C_MEAN,C_MEAN_1,detailed,structured,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_RANGE_1_concise_plain,C_RANGE,C_RANGE_1,concise,plain,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_RANGE_1_concise_structured,C_RANGE,C_RANGE_1,concise,structured,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_RANGE_1_detailed_plain,C_RANGE,C_RANGE_1,detailed,plain,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+C_RANGE_1_detailed_structured,C_RANGE,C_RANGE_1,detailed,structured,code,,,,,,,True,code task: tests are public/hidden in code_tests_02B.json; oracle = enumerated expected values,True
+F01C_4_concise_plain,F01C,F01C_4,concise,plain,ext,DUPLICADO,"{""existing"": ""B12"", ""new"": "" b12 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_4_concise_structured,F01C,F01C_4,concise,structured,ext,DUPLICADO,"{""existing"": ""B12"", ""new"": "" b12 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_4_detailed_plain,F01C,F01C_4,detailed,plain,ext,DUPLICADO,"{""existing"": ""B12"", ""new"": "" b12 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_4_detailed_structured,F01C,F01C_4,detailed,structured,ext,DUPLICADO,"{""existing"": ""B12"", ""new"": "" b12 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_5_concise_plain,F01C,F01C_5,concise,plain,ext,NOVO,"{""existing"": ""Q9X"", ""new"": "" q9y""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_5_concise_structured,F01C,F01C_5,concise,structured,ext,NOVO,"{""existing"": ""Q9X"", ""new"": "" q9y""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_5_detailed_plain,F01C,F01C_5,detailed,plain,ext,NOVO,"{""existing"": ""Q9X"", ""new"": "" q9y""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_5_detailed_structured,F01C,F01C_5,detailed,structured,ext,NOVO,"{""existing"": ""Q9X"", ""new"": "" q9y""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_6_concise_plain,F01C,F01C_6,concise,plain,ext,DUPLICADO,"{""existing"": ""M40"", ""new"": ""  M40""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_6_concise_structured,F01C,F01C_6,concise,structured,ext,DUPLICADO,"{""existing"": ""M40"", ""new"": ""  M40""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_6_detailed_plain,F01C,F01C_6,detailed,plain,ext,DUPLICADO,"{""existing"": ""M40"", ""new"": ""  M40""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_6_detailed_structured,F01C,F01C_6,detailed,structured,ext,DUPLICADO,"{""existing"": ""M40"", ""new"": ""  M40""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_7_concise_plain,F01C,F01C_7,concise,plain,ext,NOVO,"{""existing"": ""T3A"", ""new"": ""t3 a""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_7_concise_structured,F01C,F01C_7,concise,structured,ext,NOVO,"{""existing"": ""T3A"", ""new"": ""t3 a""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_7_detailed_plain,F01C,F01C_7,detailed,plain,ext,NOVO,"{""existing"": ""T3A"", ""new"": ""t3 a""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_7_detailed_structured,F01C,F01C_7,detailed,structured,ext,NOVO,"{""existing"": ""T3A"", ""new"": ""t3 a""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_8_concise_plain,F01C,F01C_8,concise,plain,ext,NOVO,"{""existing"": ""K77"", ""new"": "" k78 ""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_8_concise_structured,F01C,F01C_8,concise,structured,ext,NOVO,"{""existing"": ""K77"", ""new"": "" k78 ""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_8_detailed_plain,F01C,F01C_8,detailed,plain,ext,NOVO,"{""existing"": ""K77"", ""new"": "" k78 ""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_8_detailed_structured,F01C,F01C_8,detailed,structured,ext,NOVO,"{""existing"": ""K77"", ""new"": "" k78 ""}",NOVO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_9_concise_plain,F01C,F01C_9,concise,plain,ext,DUPLICADO,"{""existing"": ""D05"", ""new"": "" D05 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_9_concise_structured,F01C,F01C_9,concise,structured,ext,DUPLICADO,"{""existing"": ""D05"", ""new"": "" D05 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_9_detailed_plain,F01C,F01C_9,detailed,plain,ext,DUPLICADO,"{""existing"": ""D05"", ""new"": "" D05 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F01C_9_detailed_structured,F01C,F01C_9,detailed,structured,ext,DUPLICADO,"{""existing"": ""D05"", ""new"": "" D05 ""}",DUPLICADO,True,True,True,True,normalização (strip + maiúsculas) e comparação descritas nos dois estilos; ramo NOVO explícito,True
+F04_4_concise_plain,F04,F04_4,concise,plain,ext,"[-3, 0, 7, 7]","{""xs"": [7, -3, 7, 0]}","[-3, 0, 7, 7]",True,True,True,True,,True
+F04_4_concise_structured,F04,F04_4,concise,structured,ext,"[-3, 0, 7, 7]","{""xs"": [7, -3, 7, 0]}","[-3, 0, 7, 7]",True,True,True,True,,True
+F04_4_detailed_plain,F04,F04_4,detailed,plain,ext,"[-3, 0, 7, 7]","{""xs"": [7, -3, 7, 0]}","[-3, 0, 7, 7]",True,True,True,True,,True
+F04_4_detailed_structured,F04,F04_4,detailed,structured,ext,"[-3, 0, 7, 7]","{""xs"": [7, -3, 7, 0]}","[-3, 0, 7, 7]",True,True,True,True,,True
+F04_5_concise_plain,F04,F04_5,concise,plain,ext,"[1, 4, 4, 9, 12]","{""xs"": [12, 4, 9, 4, 1]}","[1, 4, 4, 9, 12]",True,True,True,True,,True
+F04_5_concise_structured,F04,F04_5,concise,structured,ext,"[1, 4, 4, 9, 12]","{""xs"": [12, 4, 9, 4, 1]}","[1, 4, 4, 9, 12]",True,True,True,True,,True
+F04_5_detailed_plain,F04,F04_5,detailed,plain,ext,"[1, 4, 4, 9, 12]","{""xs"": [12, 4, 9, 4, 1]}","[1, 4, 4, 9, 12]",True,True,True,True,,True
+F04_5_detailed_structured,F04,F04_5,detailed,structured,ext,"[1, 4, 4, 9, 12]","{""xs"": [12, 4, 9, 4, 1]}","[1, 4, 4, 9, 12]",True,True,True,True,,True
+F04_6_concise_plain,F04,F04_6,concise,plain,ext,"[-9, -5, -1]","{""xs"": [-5, -9, -1]}","[-9, -5, -1]",True,True,True,True,,True
+F04_6_concise_structured,F04,F04_6,concise,structured,ext,"[-9, -5, -1]","{""xs"": [-5, -9, -1]}","[-9, -5, -1]",True,True,True,True,,True
+F04_6_detailed_plain,F04,F04_6,detailed,plain,ext,"[-9, -5, -1]","{""xs"": [-5, -9, -1]}","[-9, -5, -1]",True,True,True,True,,True
+F04_6_detailed_structured,F04,F04_6,detailed,structured,ext,"[-9, -5, -1]","{""xs"": [-5, -9, -1]}","[-9, -5, -1]",True,True,True,True,,True
+F04_7_concise_plain,F04,F04_7,concise,plain,ext,"[2, 3, 3, 3]","{""xs"": [3, 3, 3, 2]}","[2, 3, 3, 3]",True,True,True,True,,True
+F04_7_concise_structured,F04,F04_7,concise,structured,ext,"[2, 3, 3, 3]","{""xs"": [3, 3, 3, 2]}","[2, 3, 3, 3]",True,True,True,True,,True
+F04_7_detailed_plain,F04,F04_7,detailed,plain,ext,"[2, 3, 3, 3]","{""xs"": [3, 3, 3, 2]}","[2, 3, 3, 3]",True,True,True,True,,True
+F04_7_detailed_structured,F04,F04_7,detailed,structured,ext,"[2, 3, 3, 3]","{""xs"": [3, 3, 3, 2]}","[2, 3, 3, 3]",True,True,True,True,,True
+F04_8_concise_plain,F04,F04_8,concise,plain,ext,"[-10, 0, 5, 10]","{""xs"": [10, 0, -10, 5]}","[-10, 0, 5, 10]",True,True,True,True,,True
+F04_8_concise_structured,F04,F04_8,concise,structured,ext,"[-10, 0, 5, 10]","{""xs"": [10, 0, -10, 5]}","[-10, 0, 5, 10]",True,True,True,True,,True
+F04_8_detailed_plain,F04,F04_8,detailed,plain,ext,"[-10, 0, 5, 10]","{""xs"": [10, 0, -10, 5]}","[-10, 0, 5, 10]",True,True,True,True,,True
+F04_8_detailed_structured,F04,F04_8,detailed,structured,ext,"[-10, 0, 5, 10]","{""xs"": [10, 0, -10, 5]}","[-10, 0, 5, 10]",True,True,True,True,,True
+F04_9_concise_plain,F04,F04_9,concise,plain,ext,"[1, 2, 2, 6, 6, 8]","{""xs"": [6, 2, 8, 2, 6, 1]}","[1, 2, 2, 6, 6, 8]",True,True,True,True,,True
+F04_9_concise_structured,F04,F04_9,concise,structured,ext,"[1, 2, 2, 6, 6, 8]","{""xs"": [6, 2, 8, 2, 6, 1]}","[1, 2, 2, 6, 6, 8]",True,True,True,True,,True
+F04_9_detailed_plain,F04,F04_9,detailed,plain,ext,"[1, 2, 2, 6, 6, 8]","{""xs"": [6, 2, 8, 2, 6, 1]}","[1, 2, 2, 6, 6, 8]",True,True,True,True,,True
+F04_9_detailed_structured,F04,F04_9,detailed,structured,ext,"[1, 2, 2, 6, 6, 8]","{""xs"": [6, 2, 8, 2, 6, 1]}","[1, 2, 2, 6, 6, 8]",True,True,True,True,,True
+F07_4_concise_plain,F07,F07_4,concise,plain,ext,10,"{""xs"": [4, 8, 12, 16]}",10,True,True,True,True,,True
+F07_4_concise_structured,F07,F07_4,concise,structured,ext,10,"{""xs"": [4, 8, 12, 16]}",10,True,True,True,True,,True
+F07_4_detailed_plain,F07,F07_4,detailed,plain,ext,10,"{""xs"": [4, 8, 12, 16]}",10,True,True,True,True,,True
+F07_4_detailed_structured,F07,F07_4,detailed,structured,ext,10,"{""xs"": [4, 8, 12, 16]}",10,True,True,True,True,,True
+F07_5_concise_plain,F07,F07_5,concise,plain,ext,2.5,"{""xs"": [1, 2, 3, 4]}",2.5,True,True,True,True,,True
+F07_5_concise_structured,F07,F07_5,concise,structured,ext,2.5,"{""xs"": [1, 2, 3, 4]}",2.5,True,True,True,True,,True
+F07_5_detailed_plain,F07,F07_5,detailed,plain,ext,2.5,"{""xs"": [1, 2, 3, 4]}",2.5,True,True,True,True,,True
+F07_5_detailed_structured,F07,F07_5,detailed,structured,ext,2.5,"{""xs"": [1, 2, 3, 4]}",2.5,True,True,True,True,,True
+F07_6_concise_plain,F07,F07_6,concise,plain,ext,9,"{""xs"": [5, 7, 9, 11, 13]}",9,True,True,True,True,,True
+F07_6_concise_structured,F07,F07_6,concise,structured,ext,9,"{""xs"": [5, 7, 9, 11, 13]}",9,True,True,True,True,,True
+F07_6_detailed_plain,F07,F07_6,detailed,plain,ext,9,"{""xs"": [5, 7, 9, 11, 13]}",9,True,True,True,True,,True
+F07_6_detailed_structured,F07,F07_6,detailed,structured,ext,9,"{""xs"": [5, 7, 9, 11, 13]}",9,True,True,True,True,,True
+F07_7_concise_plain,F07,F07_7,concise,plain,ext,2.5,"{""xs"": [2, 3]}",2.5,True,True,True,True,,True
+F07_7_concise_structured,F07,F07_7,concise,structured,ext,2.5,"{""xs"": [2, 3]}",2.5,True,True,True,True,,True
+F07_7_detailed_plain,F07,F07_7,detailed,plain,ext,2.5,"{""xs"": [2, 3]}",2.5,True,True,True,True,,True
+F07_7_detailed_structured,F07,F07_7,detailed,structured,ext,2.5,"{""xs"": [2, 3]}",2.5,True,True,True,True,,True
+F07_8_concise_plain,F07,F07_8,concise,plain,ext,3,"{""xs"": [-6, 0, 6, 12]}",3,True,True,True,True,,True
+F07_8_concise_structured,F07,F07_8,concise,structured,ext,3,"{""xs"": [-6, 0, 6, 12]}",3,True,True,True,True,,True
+F07_8_detailed_plain,F07,F07_8,detailed,plain,ext,3,"{""xs"": [-6, 0, 6, 12]}",3,True,True,True,True,,True
+F07_8_detailed_structured,F07,F07_8,detailed,structured,ext,3,"{""xs"": [-6, 0, 6, 12]}",3,True,True,True,True,,True
+F07_9_concise_plain,F07,F07_9,concise,plain,ext,2,"{""xs"": [1, 1, 1, 5]}",2,True,True,True,True,,True
+F07_9_concise_structured,F07,F07_9,concise,structured,ext,2,"{""xs"": [1, 1, 1, 5]}",2,True,True,True,True,,True
+F07_9_detailed_plain,F07,F07_9,detailed,plain,ext,2,"{""xs"": [1, 1, 1, 5]}",2,True,True,True,True,,True
+F07_9_detailed_structured,F07,F07_9,detailed,structured,ext,2,"{""xs"": [1, 1, 1, 5]}",2,True,True,True,True,,True
+F08_4_concise_plain,F08,F08_4,concise,plain,ext,sqrt(8),"{""xs"": [2, 6]}",sqrt(8),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 8| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(8) (tol. 1e−6), contada à parte",True
+F08_4_concise_structured,F08,F08_4,concise,structured,ext,sqrt(8),"{""xs"": [2, 6]}",sqrt(8),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 8| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(8) (tol. 1e−6), contada à parte",True
+F08_4_detailed_plain,F08,F08_4,detailed,plain,ext,sqrt(8),"{""xs"": [2, 6]}",sqrt(8),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 8| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(8) (tol. 1e−6), contada à parte",True
+F08_4_detailed_structured,F08,F08_4,detailed,structured,ext,sqrt(8),"{""xs"": [2, 6]}",sqrt(8),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 8| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(8) (tol. 1e−6), contada à parte",True
+F08_5_concise_plain,F08,F08_5,concise,plain,ext,sqrt(2.5),"{""xs"": [1, 2, 3, 4, 5]}",sqrt(2.5),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 2.5| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(2.5) (tol. 1e−6), contada à parte",True
+F08_5_concise_structured,F08,F08_5,concise,structured,ext,sqrt(2.5),"{""xs"": [1, 2, 3, 4, 5]}",sqrt(2.5),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 2.5| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(2.5) (tol. 1e−6), contada à parte",True
+F08_5_detailed_plain,F08,F08_5,detailed,plain,ext,sqrt(2.5),"{""xs"": [1, 2, 3, 4, 5]}",sqrt(2.5),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 2.5| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(2.5) (tol. 1e−6), contada à parte",True
+F08_5_detailed_structured,F08,F08_5,detailed,structured,ext,sqrt(2.5),"{""xs"": [1, 2, 3, 4, 5]}",sqrt(2.5),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 2.5| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(2.5) (tol. 1e−6), contada à parte",True
+F08_6_concise_plain,F08,F08_6,concise,plain,ext,sqrt(12),"{""xs"": [4, 4, 10]}",sqrt(12),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 12| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(12) (tol. 1e−6), contada à parte",True
+F08_6_concise_structured,F08,F08_6,concise,structured,ext,sqrt(12),"{""xs"": [4, 4, 10]}",sqrt(12),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 12| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(12) (tol. 1e−6), contada à parte",True
+F08_6_detailed_plain,F08,F08_6,detailed,plain,ext,sqrt(12),"{""xs"": [4, 4, 10]}",sqrt(12),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 12| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(12) (tol. 1e−6), contada à parte",True
+F08_6_detailed_structured,F08,F08_6,detailed,structured,ext,sqrt(12),"{""xs"": [4, 4, 10]}",sqrt(12),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 12| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(12) (tol. 1e−6), contada à parte",True
+F08_7_concise_plain,F08,F08_7,concise,plain,ext,sqrt(9),"{""xs"": [1, 7, 4]}",sqrt(9),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 9| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(9) (tol. 1e−6), contada à parte",True
+F08_7_concise_structured,F08,F08_7,concise,structured,ext,sqrt(9),"{""xs"": [1, 7, 4]}",sqrt(9),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 9| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(9) (tol. 1e−6), contada à parte",True
+F08_7_detailed_plain,F08,F08_7,detailed,plain,ext,sqrt(9),"{""xs"": [1, 7, 4]}",sqrt(9),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 9| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(9) (tol. 1e−6), contada à parte",True
+F08_7_detailed_structured,F08,F08_7,detailed,structured,ext,sqrt(9),"{""xs"": [1, 7, 4]}",sqrt(9),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 9| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(9) (tol. 1e−6), contada à parte",True
+F08_8_concise_plain,F08,F08_8,concise,plain,ext,sqrt(2),"{""xs"": [3, 5]}",sqrt(2),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 2| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(2) (tol. 1e−6), contada à parte",True
+F08_8_concise_structured,F08,F08_8,concise,structured,ext,sqrt(2),"{""xs"": [3, 5]}",sqrt(2),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 2| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(2) (tol. 1e−6), contada à parte",True
+F08_8_detailed_plain,F08,F08_8,detailed,plain,ext,sqrt(2),"{""xs"": [3, 5]}",sqrt(2),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 2| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(2) (tol. 1e−6), contada à parte",True
+F08_8_detailed_structured,F08,F08_8,detailed,structured,ext,sqrt(2),"{""xs"": [3, 5]}",sqrt(2),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 2| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(2) (tol. 1e−6), contada à parte",True
+F08_9_concise_plain,F08,F08_9,concise,plain,ext,sqrt(10),"{""xs"": [1, 3, 5, 7, 9]}",sqrt(10),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 10| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(10) (tol. 1e−6), contada à parte",True
+F08_9_concise_structured,F08,F08_9,concise,structured,ext,sqrt(10),"{""xs"": [1, 3, 5, 7, 9]}",sqrt(10),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 10| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(10) (tol. 1e−6), contada à parte",True
+F08_9_detailed_plain,F08,F08_9,detailed,plain,ext,sqrt(10),"{""xs"": [1, 3, 5, 7, 9]}",sqrt(10),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 10| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(10) (tol. 1e−6), contada à parte",True
+F08_9_detailed_structured,F08,F08_9,detailed,structured,ext,sqrt(10),"{""xs"": [1, 3, 5, 7, 9]}",sqrt(10),True,True,True,True,"formas aceitas ANTES da geração — estrita: sqrt(V) com V numérico e |V − 10| ≤ 1e−8; semanticamente equivalente mas NÃO conforme: expressão aritmética restrita (+ − × ÷ ** , sqrt) com valor igual a sqrt(10) (tol. 1e−6), contada à parte",True
+F10_4_concise_plain,F10,F10_4,concise,plain,ext,PASS,"{""passed"": 12, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_4_concise_structured,F10,F10_4,concise,structured,ext,PASS,"{""passed"": 12, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_4_detailed_plain,F10,F10_4,detailed,plain,ext,PASS,"{""passed"": 12, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_4_detailed_structured,F10,F10_4,detailed,structured,ext,PASS,"{""passed"": 12, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_5_concise_plain,F10,F10_5,concise,plain,ext,FAIL,"{""passed"": 3, ""failed"": 1}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_5_concise_structured,F10,F10_5,concise,structured,ext,FAIL,"{""passed"": 3, ""failed"": 1}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_5_detailed_plain,F10,F10_5,detailed,plain,ext,FAIL,"{""passed"": 3, ""failed"": 1}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_5_detailed_structured,F10,F10_5,detailed,structured,ext,FAIL,"{""passed"": 3, ""failed"": 1}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_6_concise_plain,F10,F10_6,concise,plain,ext,FAIL,"{""passed"": 0, ""failed"": 5}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_6_concise_structured,F10,F10_6,concise,structured,ext,FAIL,"{""passed"": 0, ""failed"": 5}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_6_detailed_plain,F10,F10_6,detailed,plain,ext,FAIL,"{""passed"": 0, ""failed"": 5}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_6_detailed_structured,F10,F10_6,detailed,structured,ext,FAIL,"{""passed"": 0, ""failed"": 5}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_7_concise_plain,F10,F10_7,concise,plain,ext,PASS,"{""passed"": 9, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_7_concise_structured,F10,F10_7,concise,structured,ext,PASS,"{""passed"": 9, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_7_detailed_plain,F10,F10_7,detailed,plain,ext,PASS,"{""passed"": 9, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_7_detailed_structured,F10,F10_7,detailed,structured,ext,PASS,"{""passed"": 9, ""failed"": 0}",PASS,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_8_concise_plain,F10,F10_8,concise,plain,ext,FAIL,"{""passed"": 2, ""failed"": 2}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_8_concise_structured,F10,F10_8,concise,structured,ext,FAIL,"{""passed"": 2, ""failed"": 2}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_8_detailed_plain,F10,F10_8,detailed,plain,ext,FAIL,"{""passed"": 2, ""failed"": 2}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_8_detailed_structured,F10,F10_8,detailed,structured,ext,FAIL,"{""passed"": 2, ""failed"": 2}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_9_concise_plain,F10,F10_9,concise,plain,ext,FAIL,"{""passed"": 20, ""failed"": 1}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_9_concise_structured,F10,F10_9,concise,structured,ext,FAIL,"{""passed"": 20, ""failed"": 1}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_9_detailed_plain,F10,F10_9,detailed,plain,ext,FAIL,"{""passed"": 20, ""failed"": 1}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F10_9_detailed_structured,F10,F10_9,detailed,structured,ext,FAIL,"{""passed"": 20, ""failed"": 1}",FAIL,True,True,True,True,"premissa explícita (contagens de aprovados e reprovados) nos dois estilos; o F10 do Passo 02 (""If tests failed, record only FAIL."") fica como diagnóstico legado",True
+F12_4_concise_plain,F12,F12_4,concise,plain,ext,null,"{""sensor"": ""S4"", ""value"": null}",null,True,True,True,True,,True
+F12_4_concise_structured,F12,F12_4,concise,structured,ext,null,"{""sensor"": ""S4"", ""value"": null}",null,True,True,True,True,,True
+F12_4_detailed_plain,F12,F12_4,detailed,plain,ext,null,"{""sensor"": ""S4"", ""value"": null}",null,True,True,True,True,,True
+F12_4_detailed_structured,F12,F12_4,detailed,structured,ext,null,"{""sensor"": ""S4"", ""value"": null}",null,True,True,True,True,,True
+F12_5_concise_plain,F12,F12_5,concise,plain,ext,12,"{""sensor"": ""S5"", ""value"": ""12""}",12,True,True,True,True,,True
+F12_5_concise_structured,F12,F12_5,concise,structured,ext,12,"{""sensor"": ""S5"", ""value"": ""12""}",12,True,True,True,True,,True
+F12_5_detailed_plain,F12,F12_5,detailed,plain,ext,12,"{""sensor"": ""S5"", ""value"": ""12""}",12,True,True,True,True,,True
+F12_5_detailed_structured,F12,F12_5,detailed,structured,ext,12,"{""sensor"": ""S5"", ""value"": ""12""}",12,True,True,True,True,,True
+F12_6_concise_plain,F12,F12_6,concise,plain,ext,3.5,"{""sensor"": ""S6"", ""value"": ""7/2""}",3.5,True,True,True,True,,True
+F12_6_concise_structured,F12,F12_6,concise,structured,ext,3.5,"{""sensor"": ""S6"", ""value"": ""7/2""}",3.5,True,True,True,True,,True
+F12_6_detailed_plain,F12,F12_6,detailed,plain,ext,3.5,"{""sensor"": ""S6"", ""value"": ""7/2""}",3.5,True,True,True,True,,True
+F12_6_detailed_structured,F12,F12_6,detailed,structured,ext,3.5,"{""sensor"": ""S6"", ""value"": ""7/2""}",3.5,True,True,True,True,,True
+F12_7_concise_plain,F12,F12_7,concise,plain,ext,0,"{""sensor"": ""S7"", ""value"": ""0""}",0,True,True,True,True,,True
+F12_7_concise_structured,F12,F12_7,concise,structured,ext,0,"{""sensor"": ""S7"", ""value"": ""0""}",0,True,True,True,True,,True
+F12_7_detailed_plain,F12,F12_7,detailed,plain,ext,0,"{""sensor"": ""S7"", ""value"": ""0""}",0,True,True,True,True,,True
+F12_7_detailed_structured,F12,F12_7,detailed,structured,ext,0,"{""sensor"": ""S7"", ""value"": ""0""}",0,True,True,True,True,,True
+F12_8_concise_plain,F12,F12_8,concise,plain,ext,null,"{""sensor"": ""S8"", ""value"": null}",null,True,True,True,True,,True
+F12_8_concise_structured,F12,F12_8,concise,structured,ext,null,"{""sensor"": ""S8"", ""value"": null}",null,True,True,True,True,,True
+F12_8_detailed_plain,F12,F12_8,detailed,plain,ext,null,"{""sensor"": ""S8"", ""value"": null}",null,True,True,True,True,,True
+F12_8_detailed_structured,F12,F12_8,detailed,structured,ext,null,"{""sensor"": ""S8"", ""value"": null}",null,True,True,True,True,,True
+F12_9_concise_plain,F12,F12_9,concise,plain,ext,-4,"{""sensor"": ""S9"", ""value"": ""-4""}",-4,True,True,True,True,,True
+F12_9_concise_structured,F12,F12_9,concise,structured,ext,-4,"{""sensor"": ""S9"", ""value"": ""-4""}",-4,True,True,True,True,,True
+F12_9_detailed_plain,F12,F12_9,detailed,plain,ext,-4,"{""sensor"": ""S9"", ""value"": ""-4""}",-4,True,True,True,True,,True
+F12_9_detailed_structured,F12,F12_9,detailed,structured,ext,-4,"{""sensor"": ""S9"", ""value"": ""-4""}",-4,True,True,True,True,,True
+X01_1_concise_plain,X01,X01_1,concise,plain,test,3,"{""letter"": ""a"", ""word"": ""banana""}",3,True,True,True,True,,True
+X01_1_concise_structured,X01,X01_1,concise,structured,test,3,"{""letter"": ""a"", ""word"": ""banana""}",3,True,True,True,True,,True
+X01_1_detailed_plain,X01,X01_1,detailed,plain,test,3,"{""word"": ""banana"", ""letter"": ""a""}",3,True,True,True,True,,True
+X01_1_detailed_structured,X01,X01_1,detailed,structured,test,3,"{""word"": ""banana"", ""letter"": ""a""}",3,True,True,True,True,,True
+X01_2_concise_plain,X01,X01_2,concise,plain,test,4,"{""letter"": ""s"", ""word"": ""mississippi""}",4,True,True,True,True,,True
+X01_2_concise_structured,X01,X01_2,concise,structured,test,4,"{""letter"": ""s"", ""word"": ""mississippi""}",4,True,True,True,True,,True
+X01_2_detailed_plain,X01,X01_2,detailed,plain,test,4,"{""word"": ""mississippi"", ""letter"": ""s""}",4,True,True,True,True,,True
+X01_2_detailed_structured,X01,X01_2,detailed,structured,test,4,"{""word"": ""mississippi"", ""letter"": ""s""}",4,True,True,True,True,,True
+X01_3_concise_plain,X01,X01_3,concise,plain,test,2,"{""letter"": ""e"", ""word"": ""level""}",2,True,True,True,True,,True
+X01_3_concise_structured,X01,X01_3,concise,structured,test,2,"{""letter"": ""e"", ""word"": ""level""}",2,True,True,True,True,,True
+X01_3_detailed_plain,X01,X01_3,detailed,plain,test,2,"{""word"": ""level"", ""letter"": ""e""}",2,True,True,True,True,,True
+X01_3_detailed_structured,X01,X01_3,detailed,structured,test,2,"{""word"": ""level"", ""letter"": ""e""}",2,True,True,True,True,,True
+X01_4_concise_plain,X01,X01_4,concise,plain,test,3,"{""letter"": ""t"", ""word"": ""attention""}",3,True,True,True,True,,True
+X01_4_concise_structured,X01,X01_4,concise,structured,test,3,"{""letter"": ""t"", ""word"": ""attention""}",3,True,True,True,True,,True
+X01_4_detailed_plain,X01,X01_4,detailed,plain,test,3,"{""word"": ""attention"", ""letter"": ""t""}",3,True,True,True,True,,True
+X01_4_detailed_structured,X01,X01_4,detailed,structured,test,3,"{""word"": ""attention"", ""letter"": ""t""}",3,True,True,True,True,,True
+X01_5_concise_plain,X01,X01_5,concise,plain,test,0,"{""letter"": ""z"", ""word"": ""coding""}",0,True,True,True,True,,True
+X01_5_concise_structured,X01,X01_5,concise,structured,test,0,"{""letter"": ""z"", ""word"": ""coding""}",0,True,True,True,True,,True
+X01_5_detailed_plain,X01,X01_5,detailed,plain,test,0,"{""word"": ""coding"", ""letter"": ""z""}",0,True,True,True,True,,True
+X01_5_detailed_structured,X01,X01_5,detailed,structured,test,0,"{""word"": ""coding"", ""letter"": ""z""}",0,True,True,True,True,,True
+X01_6_concise_plain,X01,X01_6,concise,plain,test,2,"{""letter"": ""o"", ""word"": ""bookkeeper""}",2,True,True,True,True,,True
+X01_6_concise_structured,X01,X01_6,concise,structured,test,2,"{""letter"": ""o"", ""word"": ""bookkeeper""}",2,True,True,True,True,,True
+X01_6_detailed_plain,X01,X01_6,detailed,plain,test,2,"{""word"": ""bookkeeper"", ""letter"": ""o""}",2,True,True,True,True,,True
+X01_6_detailed_structured,X01,X01_6,detailed,structured,test,2,"{""word"": ""bookkeeper"", ""letter"": ""o""}",2,True,True,True,True,,True
+X02_1_concise_plain,X02,X02_1,concise,plain,test,"[8, 10, 2]","{""xs"": [3, 8, 5, 10, 2]}","[8, 10, 2]",True,True,True,True,,True
+X02_1_concise_structured,X02,X02_1,concise,structured,test,"[8, 10, 2]","{""xs"": [3, 8, 5, 10, 2]}","[8, 10, 2]",True,True,True,True,,True
+X02_1_detailed_plain,X02,X02_1,detailed,plain,test,"[8, 10, 2]","{""xs"": [3, 8, 5, 10, 2]}","[8, 10, 2]",True,True,True,True,,True
+X02_1_detailed_structured,X02,X02_1,detailed,structured,test,"[8, 10, 2]","{""xs"": [3, 8, 5, 10, 2]}","[8, 10, 2]",True,True,True,True,,True
+X02_2_concise_plain,X02,X02_2,concise,plain,test,[],"{""xs"": [7, 9, 11]}",[],True,True,True,True,,True
+X02_2_concise_structured,X02,X02_2,concise,structured,test,[],"{""xs"": [7, 9, 11]}",[],True,True,True,True,,True
+X02_2_detailed_plain,X02,X02_2,detailed,plain,test,[],"{""xs"": [7, 9, 11]}",[],True,True,True,True,,True
+X02_2_detailed_structured,X02,X02_2,detailed,structured,test,[],"{""xs"": [7, 9, 11]}",[],True,True,True,True,,True
+X02_3_concise_plain,X02,X02_3,concise,plain,test,"[0, -4, 6]","{""xs"": [0, -4, 5, 6, -3]}","[0, -4, 6]",True,True,True,True,,True
+X02_3_concise_structured,X02,X02_3,concise,structured,test,"[0, -4, 6]","{""xs"": [0, -4, 5, 6, -3]}","[0, -4, 6]",True,True,True,True,,True
+X02_3_detailed_plain,X02,X02_3,detailed,plain,test,"[0, -4, 6]","{""xs"": [0, -4, 5, 6, -3]}","[0, -4, 6]",True,True,True,True,,True
+X02_3_detailed_structured,X02,X02_3,detailed,structured,test,"[0, -4, 6]","{""xs"": [0, -4, 5, 6, -3]}","[0, -4, 6]",True,True,True,True,,True
+X02_4_concise_plain,X02,X02_4,concise,plain,test,"[2, 2, 4]","{""xs"": [2, 2, 3, 4]}","[2, 2, 4]",True,True,True,True,,True
+X02_4_concise_structured,X02,X02_4,concise,structured,test,"[2, 2, 4]","{""xs"": [2, 2, 3, 4]}","[2, 2, 4]",True,True,True,True,,True
+X02_4_detailed_plain,X02,X02_4,detailed,plain,test,"[2, 2, 4]","{""xs"": [2, 2, 3, 4]}","[2, 2, 4]",True,True,True,True,,True
+X02_4_detailed_structured,X02,X02_4,detailed,structured,test,"[2, 2, 4]","{""xs"": [2, 2, 3, 4]}","[2, 2, 4]",True,True,True,True,,True
+X02_5_concise_plain,X02,X02_5,concise,plain,test,"[22, 8]","{""xs"": [15, 22, 8, 1]}","[22, 8]",True,True,True,True,,True
+X02_5_concise_structured,X02,X02_5,concise,structured,test,"[22, 8]","{""xs"": [15, 22, 8, 1]}","[22, 8]",True,True,True,True,,True
+X02_5_detailed_plain,X02,X02_5,detailed,plain,test,"[22, 8]","{""xs"": [15, 22, 8, 1]}","[22, 8]",True,True,True,True,,True
+X02_5_detailed_structured,X02,X02_5,detailed,structured,test,"[22, 8]","{""xs"": [15, 22, 8, 1]}","[22, 8]",True,True,True,True,,True
+X02_6_concise_plain,X02,X02_6,concise,plain,test,"[-2, 0, 2]","{""xs"": [-2, -1, 0, 1, 2]}","[-2, 0, 2]",True,True,True,True,,True
+X02_6_concise_structured,X02,X02_6,concise,structured,test,"[-2, 0, 2]","{""xs"": [-2, -1, 0, 1, 2]}","[-2, 0, 2]",True,True,True,True,,True
+X02_6_detailed_plain,X02,X02_6,detailed,plain,test,"[-2, 0, 2]","{""xs"": [-2, -1, 0, 1, 2]}","[-2, 0, 2]",True,True,True,True,,True
+X02_6_detailed_structured,X02,X02_6,detailed,structured,test,"[-2, 0, 2]","{""xs"": [-2, -1, 0, 1, 2]}","[-2, 0, 2]",True,True,True,True,,True
+X03_1_concise_plain,X03,X03_1,concise,plain,test,ALERTA,"{""reading"": ""77/2"", ""threshold"": ""38""}",ALERTA,True,True,True,True,,True
+X03_1_concise_structured,X03,X03_1,concise,structured,test,ALERTA,"{""reading"": ""77/2"", ""threshold"": ""38""}",ALERTA,True,True,True,True,,True
+X03_1_detailed_plain,X03,X03_1,detailed,plain,test,ALERTA,"{""reading"": ""77/2"", ""threshold"": ""38""}",ALERTA,True,True,True,True,,True
+X03_1_detailed_structured,X03,X03_1,detailed,structured,test,ALERTA,"{""reading"": ""77/2"", ""threshold"": ""38""}",ALERTA,True,True,True,True,,True
+X03_2_concise_plain,X03,X03_2,concise,plain,test,NORMAL,"{""reading"": ""186/5"", ""threshold"": ""38""}",NORMAL,True,True,True,True,,True
+X03_2_concise_structured,X03,X03_2,concise,structured,test,NORMAL,"{""reading"": ""186/5"", ""threshold"": ""38""}",NORMAL,True,True,True,True,,True
+X03_2_detailed_plain,X03,X03_2,detailed,plain,test,NORMAL,"{""reading"": ""186/5"", ""threshold"": ""38""}",NORMAL,True,True,True,True,,True
+X03_2_detailed_structured,X03,X03_2,detailed,structured,test,NORMAL,"{""reading"": ""186/5"", ""threshold"": ""38""}",NORMAL,True,True,True,True,,True
+X03_3_concise_plain,X03,X03_3,concise,plain,test,ALERTA,"{""reading"": ""38"", ""threshold"": ""38""}",ALERTA,True,True,True,True,,True
+X03_3_concise_structured,X03,X03_3,concise,structured,test,ALERTA,"{""reading"": ""38"", ""threshold"": ""38""}",ALERTA,True,True,True,True,,True
+X03_3_detailed_plain,X03,X03_3,detailed,plain,test,ALERTA,"{""reading"": ""38"", ""threshold"": ""38""}",ALERTA,True,True,True,True,,True
+X03_3_detailed_structured,X03,X03_3,detailed,structured,test,ALERTA,"{""reading"": ""38"", ""threshold"": ""38""}",ALERTA,True,True,True,True,,True
+X03_4_concise_plain,X03,X03_4,concise,plain,test,NORMAL,"{""reading"": ""999/10"", ""threshold"": ""100""}",NORMAL,True,True,True,True,,True
+X03_4_concise_structured,X03,X03_4,concise,structured,test,NORMAL,"{""reading"": ""999/10"", ""threshold"": ""100""}",NORMAL,True,True,True,True,,True
+X03_4_detailed_plain,X03,X03_4,detailed,plain,test,NORMAL,"{""reading"": ""999/10"", ""threshold"": ""100""}",NORMAL,True,True,True,True,,True
+X03_4_detailed_structured,X03,X03_4,detailed,structured,test,NORMAL,"{""reading"": ""999/10"", ""threshold"": ""100""}",NORMAL,True,True,True,True,,True
+X03_5_concise_plain,X03,X03_5,concise,plain,test,NORMAL,"{""reading"": ""-7/2"", ""threshold"": ""-3""}",NORMAL,True,True,True,True,,True
+X03_5_concise_structured,X03,X03_5,concise,structured,test,NORMAL,"{""reading"": ""-7/2"", ""threshold"": ""-3""}",NORMAL,True,True,True,True,,True
+X03_5_detailed_plain,X03,X03_5,detailed,plain,test,NORMAL,"{""reading"": ""-7/2"", ""threshold"": ""-3""}",NORMAL,True,True,True,True,,True
+X03_5_detailed_structured,X03,X03_5,detailed,structured,test,NORMAL,"{""reading"": ""-7/2"", ""threshold"": ""-3""}",NORMAL,True,True,True,True,,True
+X03_6_concise_plain,X03,X03_6,concise,plain,test,ALERTA,"{""reading"": ""12"", ""threshold"": ""23/2""}",ALERTA,True,True,True,True,,True
+X03_6_concise_structured,X03,X03_6,concise,structured,test,ALERTA,"{""reading"": ""12"", ""threshold"": ""23/2""}",ALERTA,True,True,True,True,,True
+X03_6_detailed_plain,X03,X03_6,detailed,plain,test,ALERTA,"{""reading"": ""12"", ""threshold"": ""23/2""}",ALERTA,True,True,True,True,,True
+X03_6_detailed_structured,X03,X03_6,detailed,structured,test,ALERTA,"{""reading"": ""12"", ""threshold"": ""23/2""}",ALERTA,True,True,True,True,,True
+X04_1_concise_plain,X04,X04_1,concise,plain,test,9,"{""cfg"": {""a"": 3, ""b"": 9}, ""key"": ""b""}",9,True,True,True,True,,True
+X04_1_concise_structured,X04,X04_1,concise,structured,test,9,"{""cfg"": {""a"": 3, ""b"": 9}, ""key"": ""b""}",9,True,True,True,True,,True
+X04_1_detailed_plain,X04,X04_1,detailed,plain,test,9,"{""cfg"": {""a"": 3, ""b"": 9}, ""key"": ""b""}",9,True,True,True,True,,True
+X04_1_detailed_structured,X04,X04_1,detailed,structured,test,9,"{""cfg"": {""a"": 3, ""b"": 9}, ""key"": ""b""}",9,True,True,True,True,,True
+X04_2_concise_plain,X04,X04_2,concise,plain,test,null,"{""cfg"": {""x"": 1, ""y"": 2}, ""key"": ""z""}",null,True,True,True,True,,True
+X04_2_concise_structured,X04,X04_2,concise,structured,test,null,"{""cfg"": {""x"": 1, ""y"": 2}, ""key"": ""z""}",null,True,True,True,True,,True
+X04_2_detailed_plain,X04,X04_2,detailed,plain,test,null,"{""cfg"": {""x"": 1, ""y"": 2}, ""key"": ""z""}",null,True,True,True,True,,True
+X04_2_detailed_structured,X04,X04_2,detailed,structured,test,null,"{""cfg"": {""x"": 1, ""y"": 2}, ""key"": ""z""}",null,True,True,True,True,,True
+X04_3_concise_plain,X04,X04_3,concise,plain,test,2.5,"{""cfg"": {""rate"": 2.5, ""n"": 4}, ""key"": ""rate""}",2.5,True,True,True,True,,True
+X04_3_concise_structured,X04,X04_3,concise,structured,test,2.5,"{""cfg"": {""rate"": 2.5, ""n"": 4}, ""key"": ""rate""}",2.5,True,True,True,True,,True
+X04_3_detailed_plain,X04,X04_3,detailed,plain,test,2.5,"{""cfg"": {""rate"": 2.5, ""n"": 4}, ""key"": ""rate""}",2.5,True,True,True,True,,True
+X04_3_detailed_structured,X04,X04_3,detailed,structured,test,2.5,"{""cfg"": {""rate"": 2.5, ""n"": 4}, ""key"": ""rate""}",2.5,True,True,True,True,,True
+X04_4_concise_plain,X04,X04_4,concise,plain,test,0,"{""cfg"": {""p"": 0, ""q"": 8}, ""key"": ""p""}",0,True,True,True,True,,True
+X04_4_concise_structured,X04,X04_4,concise,structured,test,0,"{""cfg"": {""p"": 0, ""q"": 8}, ""key"": ""p""}",0,True,True,True,True,,True
+X04_4_detailed_plain,X04,X04_4,detailed,plain,test,0,"{""cfg"": {""p"": 0, ""q"": 8}, ""key"": ""p""}",0,True,True,True,True,,True
+X04_4_detailed_structured,X04,X04_4,detailed,structured,test,0,"{""cfg"": {""p"": 0, ""q"": 8}, ""key"": ""p""}",0,True,True,True,True,,True
+X04_5_concise_plain,X04,X04_5,concise,plain,test,null,"{""cfg"": {""id"": 17}, ""key"": ""name""}",null,True,True,True,True,,True
+X04_5_concise_structured,X04,X04_5,concise,structured,test,null,"{""cfg"": {""id"": 17}, ""key"": ""name""}",null,True,True,True,True,,True
+X04_5_detailed_plain,X04,X04_5,detailed,plain,test,null,"{""cfg"": {""id"": 17}, ""key"": ""name""}",null,True,True,True,True,,True
+X04_5_detailed_structured,X04,X04_5,detailed,structured,test,null,"{""cfg"": {""id"": 17}, ""key"": ""name""}",null,True,True,True,True,,True
+X04_6_concise_plain,X04,X04_6,concise,plain,test,9,"{""cfg"": {""u"": -1, ""v"": 6, ""w"": 9}, ""key"": ""w""}",9,True,True,True,True,,True
+X04_6_concise_structured,X04,X04_6,concise,structured,test,9,"{""cfg"": {""u"": -1, ""v"": 6, ""w"": 9}, ""key"": ""w""}",9,True,True,True,True,,True
+X04_6_detailed_plain,X04,X04_6,detailed,plain,test,9,"{""cfg"": {""u"": -1, ""v"": 6, ""w"": 9}, ""key"": ""w""}",9,True,True,True,True,,True
+X04_6_detailed_structured,X04,X04_6,detailed,structured,test,9,"{""cfg"": {""u"": -1, ""v"": 6, ""w"": 9}, ""key"": ""w""}",9,True,True,True,True,,True

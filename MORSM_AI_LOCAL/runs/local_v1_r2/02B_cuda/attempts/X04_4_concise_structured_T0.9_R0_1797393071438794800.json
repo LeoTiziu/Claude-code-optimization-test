@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "X04_4_concise_structured_T0.9_R0",
+    "task_id": "X04_4_concise_structured",
+    "family": "X04",
+    "style": "concise",
+    "phase": "test",
+    "rep": 0,
+    "seed": 1178044760,
+    "cap": 96,
+    "pilot": false,
+    "instance": "X04_4",
+    "contract": "structured",
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 0,
+    "block": "ext_test"
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:51:11Z"
+}

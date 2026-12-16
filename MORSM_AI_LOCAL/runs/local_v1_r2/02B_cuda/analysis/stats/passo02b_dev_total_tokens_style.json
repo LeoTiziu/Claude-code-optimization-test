@@ -1,0 +1,39 @@
+{
+ "nome": "passo02b_dev_total_tokens_style",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T00:54:13",
+ "veredito": "COM RESSALVAS",
+ "n_erros": 0,
+ "n_avisos": 1,
+ "resumo": {
+  "data": "2026-12-16T00:54:13",
+  "grupos": [
+   "concise",
+   "detailed"
+  ],
+  "n": [
+   54,
+   54
+  ],
+  "normal": false,
+  "levene_p": 0.5382493124100104,
+  "teste": "t pareado",
+  "p": 9.418411013758358e-18,
+  "efeito": "δ de Cliff = −0,36"
+ },
+ "achados": [
+  {
+   "severidade": "AVISO",
+   "codigo": "PRESSUPOSTO",
+   "achado": "teste t com dados não normais",
+   "evidencia": "Shapiro–Wilk p < 0,05",
+   "consequencia": "p aproximado",
+   "sugestao": "use o teste não paramétrico indicado"
+  }
+ ],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

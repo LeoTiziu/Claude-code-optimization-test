@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F12_2_concise_plain_T0.9_R0",
+    "task_id": "F12_2_concise_plain",
+    "family": "F12",
+    "style": "concise",
+    "phase": "main",
+    "rep": 0,
+    "seed": 4055265828,
+    "cap": 96,
+    "pilot": true,
+    "instance": "F12_2",
+    "contract": "plain",
+    "temperature": 0.9
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:06:05Z"
+}

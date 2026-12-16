@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "X01_4_detailed_plain_T0.9_R4",
+    "task_id": "X01_4_detailed_plain",
+    "family": "X01",
+    "style": "detailed",
+    "phase": "test",
+    "rep": 4,
+    "seed": 1776786636,
+    "cap": 96,
+    "pilot": false,
+    "instance": "X01_4",
+    "contract": "plain",
+    "temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 0,
+    "block": "ext_test"
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:31:05Z"
+}

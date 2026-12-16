@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "C_RANGE_1_detailed_plain_T0.3_R4",
+    "task_id": "C_RANGE_1_detailed_plain",
+    "family": "C_RANGE",
+    "style": "detailed",
+    "phase": "code",
+    "rep": 4,
+    "seed": 883364281,
+    "cap": 128,
+    "pilot": false,
+    "instance": "C_RANGE_1",
+    "contract": "plain",
+    "temperature": 0.3
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:34:06Z"
+}

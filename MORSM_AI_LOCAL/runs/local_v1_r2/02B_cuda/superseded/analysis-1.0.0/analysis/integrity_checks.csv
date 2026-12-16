@@ -1,0 +1,30 @@
+verificacao,estado,detalhe
+Identidade tokenizer/modelo (151936; 271 não mapeados; EOS 151645/151643),OK,"{""vocab_head"": 151936, ""unmapped_count"": 271, ""eos"": [151645, 151643]}"
+SHA-256 do chat template,OK,cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f
+Revisão do modelo congelada,OK,2e1fd397ee46e1388853d2af2c993145b0f1098a
+"Plano, corpus e testes funcionais PRESERVADOS do 02-B idênticos aos hashes congelados no Passo 02",OK,"{""data/plan_02B.json"": ""ca20ecc6387c"", ""data/corpus_02B.json"": ""e89772032a74"", ""data/code_tests_02B.json"": ""868a41e5749d""}"
+Gerações válidas 4620/4620,OK,
+run_id únicos e pertencentes ao plano,OK,
+"Metadados (semente, cap, T, fase, bloco, instância) iguais ao plano congelado",OK,
+Contabilidade: T_tot = T_in + T_out; T_out = |output_ids| (EOS incluído); conteúdo = T_out − EOS,OK,
+EOS somente no último token e eos coerente,OK,
+T_out ≤ cap; truncado ⇔ sem EOS ⇔ T_out = cap; stop_reason coerente,OK,160 truncadas; 0 com EOS exatamente no limite
+Sem IDs não mapeados na saída,OK,
+Truncamento nunca é sucesso,OK,
+"Auditoria da política (HF scores × política independente) ≤ 2e−4, ou núcleo equivalente por empate",OK,máx. filter_delta 1.27e-06; variantes de empate (posições) 0; execuções com empate 0
+"Sem defaults ocultos: repetition_penalty = 1,0; num_beams = 1; use_model_defaults = False; T, p, k, semente = plano",OK,
+"H_raw_first invariante ao sorteio, ao teto e à semente para prefixo fixo (dispersão ≤ 1e-05)",OK,dispersão máx. 0 bits
+Prefixo (input_ids) idêntico entre sementes e tetos da mesma tarefa,OK,
+Nenhum gabarito no prompt: prompt = texto do corpus renderizado (alvo só no avaliador e no oráculo),OK,por construção
+Bloco de teto: mesma semente e mesmo prefixo que a execução principal pareada,OK,2160 linhas
+"Bloco de teto: saída curta é prefixo da longa (ou igual, se terminou com EOS)",OK,0 inconsistentes de 2160; reprodutibilidade só no perfil/versões deste perfil
+"Pré-teste de reprodutibilidade por semente (mesma semente, mesmo perfil): ids de saída idênticos",OK,5/5; NÃO é promessa de reprodutibilidade bit a bit entre versões/hardware
+Auditoria de contratos: alvo = oráculo recalculado do texto; pares de estilo e de contrato equivalentes; cauda do contrato correta,OK,324/324 tarefas
+Fixtures positivos/negativos do oráculo independente × avaliador primário,OK,55/55 casos; divergências declaradas 1
+MAT-12: N_plan = N_valid + N_failed + N_pending + N_invalid,OK,"{""N_plan"": 4620, ""N_valid"": 4620, ""N_failed"": 0, ""N_pending"": 0, ""N_invalid"": 0}"
+Sem intent órfão,OK,
+Figuras PNG+SVG com contagem de marcas verificada,OK,13/13
+Identidade de variância total (ddof = 0): V_intra + V_entre = variância agrupada,OK,erro máx. 1.14e-13
+Efeito em T_tot = efeito em T_in + efeito em T_out (7 termos),OK,erro máx. 1.33e-15
+Contrastes: implementação do 02-B = analysis_core.factorial (efeito = 2·média Ȳ_c s_c),OK,erro máx. 7.11e-15
+Composição da campanha: 720 principais preservadas + 60 código + 1440 dev novas + 960 externas + 1440 teto,OK,"{""cap"": 1440, ""dev_new"": 1440, ""ext_test"": 960, ""pres"": 720, ""code"": 60}"

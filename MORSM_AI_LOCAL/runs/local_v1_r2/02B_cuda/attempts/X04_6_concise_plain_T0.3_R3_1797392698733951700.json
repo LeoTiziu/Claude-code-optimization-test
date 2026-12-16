@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "X04_6_concise_plain_T0.3_R3",
+    "task_id": "X04_6_concise_plain",
+    "family": "X04",
+    "style": "concise",
+    "phase": "test",
+    "rep": 3,
+    "seed": 3556564618,
+    "cap": 96,
+    "pilot": false,
+    "instance": "X04_6",
+    "contract": "plain",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "top_k": 0,
+    "block": "ext_test"
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:44:58Z"
+}

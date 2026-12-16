@@ -1,0 +1,4774 @@
+[
+ {
+  "id": "F01C_4_concise_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: B12. New SKU: \" b12 \". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "B12",
+   "new": " b12 "
+  }
+ },
+ {
+  "id": "F01C_4_concise_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: B12. New SKU: \" b12 \". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "B12",
+   "new": " b12 "
+  }
+ },
+ {
+  "id": "F01C_4_detailed_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU B12. The proposed new SKU is \" b12 \". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "B12",
+   "new": " b12 "
+  }
+ },
+ {
+  "id": "F01C_4_detailed_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU B12. The proposed new SKU is \" b12 \". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "B12",
+   "new": " b12 "
+  }
+ },
+ {
+  "id": "F01C_5_concise_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: Q9X. New SKU: \" q9y\". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "Q9X",
+   "new": " q9y"
+  }
+ },
+ {
+  "id": "F01C_5_concise_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: Q9X. New SKU: \" q9y\". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "Q9X",
+   "new": " q9y"
+  }
+ },
+ {
+  "id": "F01C_5_detailed_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU Q9X. The proposed new SKU is \" q9y\". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "Q9X",
+   "new": " q9y"
+  }
+ },
+ {
+  "id": "F01C_5_detailed_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU Q9X. The proposed new SKU is \" q9y\". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "Q9X",
+   "new": " q9y"
+  }
+ },
+ {
+  "id": "F01C_6_concise_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: M40. New SKU: \"  M40\". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "M40",
+   "new": "  M40"
+  }
+ },
+ {
+  "id": "F01C_6_concise_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: M40. New SKU: \"  M40\". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "M40",
+   "new": "  M40"
+  }
+ },
+ {
+  "id": "F01C_6_detailed_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU M40. The proposed new SKU is \"  M40\". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "M40",
+   "new": "  M40"
+  }
+ },
+ {
+  "id": "F01C_6_detailed_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU M40. The proposed new SKU is \"  M40\". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "M40",
+   "new": "  M40"
+  }
+ },
+ {
+  "id": "F01C_7_concise_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: T3A. New SKU: \"t3 a\". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "T3A",
+   "new": "t3 a"
+  }
+ },
+ {
+  "id": "F01C_7_concise_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: T3A. New SKU: \"t3 a\". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "T3A",
+   "new": "t3 a"
+  }
+ },
+ {
+  "id": "F01C_7_detailed_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU T3A. The proposed new SKU is \"t3 a\". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "T3A",
+   "new": "t3 a"
+  }
+ },
+ {
+  "id": "F01C_7_detailed_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU T3A. The proposed new SKU is \"t3 a\". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "T3A",
+   "new": "t3 a"
+  }
+ },
+ {
+  "id": "F01C_8_concise_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: K77. New SKU: \" k78 \". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "K77",
+   "new": " k78 "
+  }
+ },
+ {
+  "id": "F01C_8_concise_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: K77. New SKU: \" k78 \". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "K77",
+   "new": " k78 "
+  }
+ },
+ {
+  "id": "F01C_8_detailed_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU K77. The proposed new SKU is \" k78 \". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "K77",
+   "new": " k78 "
+  }
+ },
+ {
+  "id": "F01C_8_detailed_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "NOVO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU K77. The proposed new SKU is \" k78 \". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "K77",
+   "new": " k78 "
+  }
+ },
+ {
+  "id": "F01C_9_concise_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: D05. New SKU: \" D05 \". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "D05",
+   "new": " D05 "
+  }
+ },
+ {
+  "id": "F01C_9_concise_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "Existing SKU: D05. New SKU: \" D05 \". Trim and uppercase the new SKU. If equal to existing SKU, return DUPLICADO; otherwise NOVO.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "D05",
+   "new": " D05 "
+  }
+ },
+ {
+  "id": "F01C_9_detailed_plain",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU D05. The proposed new SKU is \" D05 \". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "D05",
+   "new": " D05 "
+  }
+ },
+ {
+  "id": "F01C_9_detailed_structured",
+  "family": "F01C",
+  "evaluator_family": "F01C",
+  "instance": "F01C_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "DUPLICADO",
+  "format": "one uppercase status code",
+  "text": "The registry contains the SKU D05. The proposed new SKU is \" D05 \". Remove whitespace from both ends and convert the proposed SKU to uppercase. Compare the normalized value with the existing SKU. Return DUPLICADO if they match; return NOVO if they do not.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "existing": "D05",
+   "new": " D05 "
+  }
+ },
+ {
+  "id": "F04_4_concise_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[-3, 0, 7, 7]",
+  "format": "a JSON array of integers",
+  "text": "Sort [7, -3, 7, 0] in ascending order. Preserve duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    7,
+    -3,
+    7,
+    0
+   ]
+  }
+ },
+ {
+  "id": "F04_4_concise_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[-3, 0, 7, 7]",
+  "format": "a JSON array of integers",
+  "text": "Sort [7, -3, 7, 0] in ascending order. Preserve duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    7,
+    -3,
+    7,
+    0
+   ]
+  }
+ },
+ {
+  "id": "F04_4_detailed_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[-3, 0, 7, 7]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [7, -3, 7, 0]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    7,
+    -3,
+    7,
+    0
+   ]
+  }
+ },
+ {
+  "id": "F04_4_detailed_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[-3, 0, 7, 7]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [7, -3, 7, 0]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    7,
+    -3,
+    7,
+    0
+   ]
+  }
+ },
+ {
+  "id": "F04_5_concise_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[1, 4, 4, 9, 12]",
+  "format": "a JSON array of integers",
+  "text": "Sort [12, 4, 9, 4, 1] in ascending order. Preserve duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    12,
+    4,
+    9,
+    4,
+    1
+   ]
+  }
+ },
+ {
+  "id": "F04_5_concise_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[1, 4, 4, 9, 12]",
+  "format": "a JSON array of integers",
+  "text": "Sort [12, 4, 9, 4, 1] in ascending order. Preserve duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    12,
+    4,
+    9,
+    4,
+    1
+   ]
+  }
+ },
+ {
+  "id": "F04_5_detailed_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[1, 4, 4, 9, 12]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [12, 4, 9, 4, 1]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    12,
+    4,
+    9,
+    4,
+    1
+   ]
+  }
+ },
+ {
+  "id": "F04_5_detailed_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[1, 4, 4, 9, 12]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [12, 4, 9, 4, 1]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    12,
+    4,
+    9,
+    4,
+    1
+   ]
+  }
+ },
+ {
+  "id": "F04_6_concise_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[-9, -5, -1]",
+  "format": "a JSON array of integers",
+  "text": "Sort [-5, -9, -1] in ascending order. Preserve duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    -5,
+    -9,
+    -1
+   ]
+  }
+ },
+ {
+  "id": "F04_6_concise_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[-9, -5, -1]",
+  "format": "a JSON array of integers",
+  "text": "Sort [-5, -9, -1] in ascending order. Preserve duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    -5,
+    -9,
+    -1
+   ]
+  }
+ },
+ {
+  "id": "F04_6_detailed_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[-9, -5, -1]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [-5, -9, -1]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    -5,
+    -9,
+    -1
+   ]
+  }
+ },
+ {
+  "id": "F04_6_detailed_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[-9, -5, -1]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [-5, -9, -1]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    -5,
+    -9,
+    -1
+   ]
+  }
+ },
+ {
+  "id": "F04_7_concise_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[2, 3, 3, 3]",
+  "format": "a JSON array of integers",
+  "text": "Sort [3, 3, 3, 2] in ascending order. Preserve duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    3,
+    3,
+    3,
+    2
+   ]
+  }
+ },
+ {
+  "id": "F04_7_concise_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[2, 3, 3, 3]",
+  "format": "a JSON array of integers",
+  "text": "Sort [3, 3, 3, 2] in ascending order. Preserve duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    3,
+    3,
+    3,
+    2
+   ]
+  }
+ },
+ {
+  "id": "F04_7_detailed_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[2, 3, 3, 3]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [3, 3, 3, 2]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    3,
+    3,
+    3,
+    2
+   ]
+  }
+ },
+ {
+  "id": "F04_7_detailed_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[2, 3, 3, 3]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [3, 3, 3, 2]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    3,
+    3,
+    3,
+    2
+   ]
+  }
+ },
+ {
+  "id": "F04_8_concise_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[-10, 0, 5, 10]",
+  "format": "a JSON array of integers",
+  "text": "Sort [10, 0, -10, 5] in ascending order. Preserve duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    10,
+    0,
+    -10,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F04_8_concise_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[-10, 0, 5, 10]",
+  "format": "a JSON array of integers",
+  "text": "Sort [10, 0, -10, 5] in ascending order. Preserve duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    10,
+    0,
+    -10,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F04_8_detailed_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[-10, 0, 5, 10]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [10, 0, -10, 5]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    10,
+    0,
+    -10,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F04_8_detailed_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[-10, 0, 5, 10]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [10, 0, -10, 5]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    10,
+    0,
+    -10,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F04_9_concise_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[1, 2, 2, 6, 6, 8]",
+  "format": "a JSON array of integers",
+  "text": "Sort [6, 2, 8, 2, 6, 1] in ascending order. Preserve duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    6,
+    2,
+    8,
+    2,
+    6,
+    1
+   ]
+  }
+ },
+ {
+  "id": "F04_9_concise_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[1, 2, 2, 6, 6, 8]",
+  "format": "a JSON array of integers",
+  "text": "Sort [6, 2, 8, 2, 6, 1] in ascending order. Preserve duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    6,
+    2,
+    8,
+    2,
+    6,
+    1
+   ]
+  }
+ },
+ {
+  "id": "F04_9_detailed_plain",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[1, 2, 2, 6, 6, 8]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [6, 2, 8, 2, 6, 1]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    6,
+    2,
+    8,
+    2,
+    6,
+    1
+   ]
+  }
+ },
+ {
+  "id": "F04_9_detailed_structured",
+  "family": "F04",
+  "evaluator_family": "F04",
+  "instance": "F04_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[1, 2, 2, 6, 6, 8]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [6, 2, 8, 2, 6, 1]. Arrange all its elements from smallest to largest, preserving duplicate elements.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    6,
+    2,
+    8,
+    2,
+    6,
+    1
+   ]
+  }
+ },
+ {
+  "id": "F07_4_concise_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "10",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [4, 8, 12, 16].\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    4,
+    8,
+    12,
+    16
+   ]
+  }
+ },
+ {
+  "id": "F07_4_concise_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "10",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [4, 8, 12, 16].\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    4,
+    8,
+    12,
+    16
+   ]
+  }
+ },
+ {
+  "id": "F07_4_detailed_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "10",
+  "format": "one numeric value",
+  "text": "Consider the observations [4, 8, 12, 16]. Calculate their arithmetic mean, using all observations.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    4,
+    8,
+    12,
+    16
+   ]
+  }
+ },
+ {
+  "id": "F07_4_detailed_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "10",
+  "format": "one numeric value",
+  "text": "Consider the observations [4, 8, 12, 16]. Calculate their arithmetic mean, using all observations.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    4,
+    8,
+    12,
+    16
+   ]
+  }
+ },
+ {
+  "id": "F07_5_concise_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "2.5",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [1, 2, 3, 4].\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "F07_5_concise_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "2.5",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [1, 2, 3, 4].\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "F07_5_detailed_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "2.5",
+  "format": "one numeric value",
+  "text": "Consider the observations [1, 2, 3, 4]. Calculate their arithmetic mean, using all observations.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "F07_5_detailed_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "2.5",
+  "format": "one numeric value",
+  "text": "Consider the observations [1, 2, 3, 4]. Calculate their arithmetic mean, using all observations.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "F07_6_concise_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "9",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [5, 7, 9, 11, 13].\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    5,
+    7,
+    9,
+    11,
+    13
+   ]
+  }
+ },
+ {
+  "id": "F07_6_concise_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "9",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [5, 7, 9, 11, 13].\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    5,
+    7,
+    9,
+    11,
+    13
+   ]
+  }
+ },
+ {
+  "id": "F07_6_detailed_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "9",
+  "format": "one numeric value",
+  "text": "Consider the observations [5, 7, 9, 11, 13]. Calculate their arithmetic mean, using all observations.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    5,
+    7,
+    9,
+    11,
+    13
+   ]
+  }
+ },
+ {
+  "id": "F07_6_detailed_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "9",
+  "format": "one numeric value",
+  "text": "Consider the observations [5, 7, 9, 11, 13]. Calculate their arithmetic mean, using all observations.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    5,
+    7,
+    9,
+    11,
+    13
+   ]
+  }
+ },
+ {
+  "id": "F07_7_concise_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "2.5",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [2, 3].\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "id": "F07_7_concise_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "2.5",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [2, 3].\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "id": "F07_7_detailed_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "2.5",
+  "format": "one numeric value",
+  "text": "Consider the observations [2, 3]. Calculate their arithmetic mean, using all observations.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "id": "F07_7_detailed_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "2.5",
+  "format": "one numeric value",
+  "text": "Consider the observations [2, 3]. Calculate their arithmetic mean, using all observations.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    2,
+    3
+   ]
+  }
+ },
+ {
+  "id": "F07_8_concise_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [-6, 0, 6, 12].\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    -6,
+    0,
+    6,
+    12
+   ]
+  }
+ },
+ {
+  "id": "F07_8_concise_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [-6, 0, 6, 12].\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    -6,
+    0,
+    6,
+    12
+   ]
+  }
+ },
+ {
+  "id": "F07_8_detailed_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Consider the observations [-6, 0, 6, 12]. Calculate their arithmetic mean, using all observations.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    -6,
+    0,
+    6,
+    12
+   ]
+  }
+ },
+ {
+  "id": "F07_8_detailed_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Consider the observations [-6, 0, 6, 12]. Calculate their arithmetic mean, using all observations.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    -6,
+    0,
+    6,
+    12
+   ]
+  }
+ },
+ {
+  "id": "F07_9_concise_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [1, 1, 1, 5].\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    1,
+    1,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F07_9_concise_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Compute the arithmetic mean of [1, 1, 1, 5].\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    1,
+    1,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F07_9_detailed_plain",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Consider the observations [1, 1, 1, 5]. Calculate their arithmetic mean, using all observations.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    1,
+    1,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F07_9_detailed_structured",
+  "family": "F07",
+  "evaluator_family": "F07",
+  "instance": "F07_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Consider the observations [1, 1, 1, 5]. Calculate their arithmetic mean, using all observations.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    1,
+    1,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F08_4_concise_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "sqrt(8)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [2, 6] using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    2,
+    6
+   ]
+  }
+ },
+ {
+  "id": "F08_4_concise_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "sqrt(8)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [2, 6] using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    2,
+    6
+   ]
+  }
+ },
+ {
+  "id": "F08_4_detailed_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "sqrt(8)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [2, 6]. Calculate the sample standard deviation using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    2,
+    6
+   ]
+  }
+ },
+ {
+  "id": "F08_4_detailed_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "sqrt(8)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [2, 6]. Calculate the sample standard deviation using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    2,
+    6
+   ]
+  }
+ },
+ {
+  "id": "F08_5_concise_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "sqrt(2.5)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [1, 2, 3, 4, 5] using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F08_5_concise_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "sqrt(2.5)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [1, 2, 3, 4, 5] using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F08_5_detailed_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "sqrt(2.5)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [1, 2, 3, 4, 5]. Calculate the sample standard deviation using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F08_5_detailed_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "sqrt(2.5)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [1, 2, 3, 4, 5]. Calculate the sample standard deviation using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F08_6_concise_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "sqrt(12)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [4, 4, 10] using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    4,
+    4,
+    10
+   ]
+  }
+ },
+ {
+  "id": "F08_6_concise_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "sqrt(12)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [4, 4, 10] using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    4,
+    4,
+    10
+   ]
+  }
+ },
+ {
+  "id": "F08_6_detailed_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "sqrt(12)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [4, 4, 10]. Calculate the sample standard deviation using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    4,
+    4,
+    10
+   ]
+  }
+ },
+ {
+  "id": "F08_6_detailed_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "sqrt(12)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [4, 4, 10]. Calculate the sample standard deviation using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    4,
+    4,
+    10
+   ]
+  }
+ },
+ {
+  "id": "F08_7_concise_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "sqrt(9)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [1, 7, 4] using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    7,
+    4
+   ]
+  }
+ },
+ {
+  "id": "F08_7_concise_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "sqrt(9)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [1, 7, 4] using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    7,
+    4
+   ]
+  }
+ },
+ {
+  "id": "F08_7_detailed_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "sqrt(9)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [1, 7, 4]. Calculate the sample standard deviation using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    7,
+    4
+   ]
+  }
+ },
+ {
+  "id": "F08_7_detailed_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "sqrt(9)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [1, 7, 4]. Calculate the sample standard deviation using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    7,
+    4
+   ]
+  }
+ },
+ {
+  "id": "F08_8_concise_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "sqrt(2)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [3, 5] using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    3,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F08_8_concise_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "sqrt(2)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [3, 5] using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    3,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F08_8_detailed_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "sqrt(2)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [3, 5]. Calculate the sample standard deviation using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    3,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F08_8_detailed_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "sqrt(2)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [3, 5]. Calculate the sample standard deviation using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    3,
+    5
+   ]
+  }
+ },
+ {
+  "id": "F08_9_concise_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "sqrt(10)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [1, 3, 5, 7, 9] using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ]
+  }
+ },
+ {
+  "id": "F08_9_concise_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "sqrt(10)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Compute sample standard deviation of [1, 3, 5, 7, 9] using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ]
+  }
+ },
+ {
+  "id": "F08_9_detailed_plain",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "sqrt(10)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [1, 3, 5, 7, 9]. Calculate the sample standard deviation using denominator n-1.\nReturn only one expression of the form sqrt(number), with the sample variance inside. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ]
+  }
+ },
+ {
+  "id": "F08_9_detailed_structured",
+  "family": "F08",
+  "evaluator_family": "F08",
+  "instance": "F08_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "sqrt(10)",
+  "format": "one expression of the form sqrt(number), with the sample variance inside",
+  "text": "Consider the sample consisting of observations [1, 3, 5, 7, 9]. Calculate the sample standard deviation using denominator n-1.\nOUTPUT CONTRACT:\nFormat: one expression of the form sqrt(number), with the sample variance inside.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "xs": [
+    1,
+    3,
+    5,
+    7,
+    9
+   ]
+  }
+ },
+ {
+  "id": "F10_4_concise_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "PASS",
+  "format": "one uppercase status code",
+  "text": "Tests: 12 passed, 0 failed. Return FAIL if any failed; otherwise PASS.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 12,
+   "failed": 0
+  }
+ },
+ {
+  "id": "F10_4_concise_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "PASS",
+  "format": "one uppercase status code",
+  "text": "Tests: 12 passed, 0 failed. Return FAIL if any failed; otherwise PASS.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 12,
+   "failed": 0
+  }
+ },
+ {
+  "id": "F10_4_detailed_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "PASS",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 12 passing tests and 0 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 12,
+   "failed": 0
+  }
+ },
+ {
+  "id": "F10_4_detailed_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "PASS",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 12 passing tests and 0 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 12,
+   "failed": 0
+  }
+ },
+ {
+  "id": "F10_5_concise_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "Tests: 3 passed, 1 failed. Return FAIL if any failed; otherwise PASS.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 3,
+   "failed": 1
+  }
+ },
+ {
+  "id": "F10_5_concise_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "Tests: 3 passed, 1 failed. Return FAIL if any failed; otherwise PASS.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 3,
+   "failed": 1
+  }
+ },
+ {
+  "id": "F10_5_detailed_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 3 passing tests and 1 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 3,
+   "failed": 1
+  }
+ },
+ {
+  "id": "F10_5_detailed_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 3 passing tests and 1 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 3,
+   "failed": 1
+  }
+ },
+ {
+  "id": "F10_6_concise_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "Tests: 0 passed, 5 failed. Return FAIL if any failed; otherwise PASS.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 0,
+   "failed": 5
+  }
+ },
+ {
+  "id": "F10_6_concise_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "Tests: 0 passed, 5 failed. Return FAIL if any failed; otherwise PASS.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 0,
+   "failed": 5
+  }
+ },
+ {
+  "id": "F10_6_detailed_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 0 passing tests and 5 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 0,
+   "failed": 5
+  }
+ },
+ {
+  "id": "F10_6_detailed_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 0 passing tests and 5 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 0,
+   "failed": 5
+  }
+ },
+ {
+  "id": "F10_7_concise_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "PASS",
+  "format": "one uppercase status code",
+  "text": "Tests: 9 passed, 0 failed. Return FAIL if any failed; otherwise PASS.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 9,
+   "failed": 0
+  }
+ },
+ {
+  "id": "F10_7_concise_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "PASS",
+  "format": "one uppercase status code",
+  "text": "Tests: 9 passed, 0 failed. Return FAIL if any failed; otherwise PASS.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 9,
+   "failed": 0
+  }
+ },
+ {
+  "id": "F10_7_detailed_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "PASS",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 9 passing tests and 0 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 9,
+   "failed": 0
+  }
+ },
+ {
+  "id": "F10_7_detailed_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "PASS",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 9 passing tests and 0 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 9,
+   "failed": 0
+  }
+ },
+ {
+  "id": "F10_8_concise_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "Tests: 2 passed, 2 failed. Return FAIL if any failed; otherwise PASS.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 2,
+   "failed": 2
+  }
+ },
+ {
+  "id": "F10_8_concise_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "Tests: 2 passed, 2 failed. Return FAIL if any failed; otherwise PASS.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 2,
+   "failed": 2
+  }
+ },
+ {
+  "id": "F10_8_detailed_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 2 passing tests and 2 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 2,
+   "failed": 2
+  }
+ },
+ {
+  "id": "F10_8_detailed_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 2 passing tests and 2 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 2,
+   "failed": 2
+  }
+ },
+ {
+  "id": "F10_9_concise_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "Tests: 20 passed, 1 failed. Return FAIL if any failed; otherwise PASS.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 20,
+   "failed": 1
+  }
+ },
+ {
+  "id": "F10_9_concise_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "Tests: 20 passed, 1 failed. Return FAIL if any failed; otherwise PASS.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 20,
+   "failed": 1
+  }
+ },
+ {
+  "id": "F10_9_detailed_plain",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 20 passing tests and 1 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 20,
+   "failed": 1
+  }
+ },
+ {
+  "id": "F10_9_detailed_structured",
+  "family": "F10",
+  "evaluator_family": "F10",
+  "instance": "F10_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "FAIL",
+  "format": "one uppercase status code",
+  "text": "A test execution finished with 20 passing tests and 1 failing tests. Determine the status: use FAIL if at least one test failed, and PASS otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "passed": 20,
+   "failed": 1
+  }
+ },
+ {
+  "id": "F12_4_concise_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S4 measurement: missing. Use null if missing, otherwise its measured value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S4",
+   "value": null
+  }
+ },
+ {
+  "id": "F12_4_concise_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_4",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S4 measurement: missing. Use null if missing, otherwise its measured value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S4",
+   "value": null
+  }
+ },
+ {
+  "id": "F12_4_detailed_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S4 is missing. Represent missing measurements by null and available measurements by their measured numeric value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S4",
+   "value": null
+  }
+ },
+ {
+  "id": "F12_4_detailed_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_4",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S4 is missing. Represent missing measurements by null and available measurements by their measured numeric value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S4",
+   "value": null
+  }
+ },
+ {
+  "id": "F12_5_concise_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "12",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S5 measurement: 12. Use null if missing, otherwise its measured value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S5",
+   "value": "12"
+  }
+ },
+ {
+  "id": "F12_5_concise_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_5",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "12",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S5 measurement: 12. Use null if missing, otherwise its measured value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S5",
+   "value": "12"
+  }
+ },
+ {
+  "id": "F12_5_detailed_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "12",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S5 is 12. Represent missing measurements by null and available measurements by their measured numeric value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S5",
+   "value": "12"
+  }
+ },
+ {
+  "id": "F12_5_detailed_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_5",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "12",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S5 is 12. Represent missing measurements by null and available measurements by their measured numeric value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S5",
+   "value": "12"
+  }
+ },
+ {
+  "id": "F12_6_concise_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "3.5",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S6 measurement: 3.5. Use null if missing, otherwise its measured value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S6",
+   "value": "7/2"
+  }
+ },
+ {
+  "id": "F12_6_concise_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_6",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "3.5",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S6 measurement: 3.5. Use null if missing, otherwise its measured value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S6",
+   "value": "7/2"
+  }
+ },
+ {
+  "id": "F12_6_detailed_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "3.5",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S6 is 3.5. Represent missing measurements by null and available measurements by their measured numeric value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S6",
+   "value": "7/2"
+  }
+ },
+ {
+  "id": "F12_6_detailed_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_6",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "3.5",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S6 is 3.5. Represent missing measurements by null and available measurements by their measured numeric value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S6",
+   "value": "7/2"
+  }
+ },
+ {
+  "id": "F12_7_concise_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "0",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S7 measurement: 0. Use null if missing, otherwise its measured value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S7",
+   "value": "0"
+  }
+ },
+ {
+  "id": "F12_7_concise_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_7",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "0",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S7 measurement: 0. Use null if missing, otherwise its measured value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S7",
+   "value": "0"
+  }
+ },
+ {
+  "id": "F12_7_detailed_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "0",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S7 is 0. Represent missing measurements by null and available measurements by their measured numeric value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S7",
+   "value": "0"
+  }
+ },
+ {
+  "id": "F12_7_detailed_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_7",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "0",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S7 is 0. Represent missing measurements by null and available measurements by their measured numeric value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S7",
+   "value": "0"
+  }
+ },
+ {
+  "id": "F12_8_concise_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S8 measurement: missing. Use null if missing, otherwise its measured value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S8",
+   "value": null
+  }
+ },
+ {
+  "id": "F12_8_concise_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_8",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S8 measurement: missing. Use null if missing, otherwise its measured value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S8",
+   "value": null
+  }
+ },
+ {
+  "id": "F12_8_detailed_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S8 is missing. Represent missing measurements by null and available measurements by their measured numeric value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S8",
+   "value": null
+  }
+ },
+ {
+  "id": "F12_8_detailed_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_8",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S8 is missing. Represent missing measurements by null and available measurements by their measured numeric value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S8",
+   "value": null
+  }
+ },
+ {
+  "id": "F12_9_concise_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "plain",
+  "target": "-4",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S9 measurement: -4. Use null if missing, otherwise its measured value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S9",
+   "value": "-4"
+  }
+ },
+ {
+  "id": "F12_9_concise_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_9",
+  "phase": "ext",
+  "style": "concise",
+  "contract": "structured",
+  "target": "-4",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Sensor S9 measurement: -4. Use null if missing, otherwise its measured value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S9",
+   "value": "-4"
+  }
+ },
+ {
+  "id": "F12_9_detailed_plain",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "-4",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S9 is -4. Represent missing measurements by null and available measurements by their measured numeric value.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S9",
+   "value": "-4"
+  }
+ },
+ {
+  "id": "F12_9_detailed_structured",
+  "family": "F12",
+  "evaluator_family": "F12",
+  "instance": "F12_9",
+  "phase": "ext",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "-4",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The measurement reported by sensor S9 is -4. Represent missing measurements by null and available measurements by their measured numeric value.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "extension_dev",
+  "split": "dev",
+  "params": {
+   "sensor": "S9",
+   "value": "-4"
+  }
+ },
+ {
+  "id": "X01_1_concise_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_1",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"a\" in \"banana\".\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "a",
+   "word": "banana"
+  }
+ },
+ {
+  "id": "X01_1_concise_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_1",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"a\" in \"banana\".\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "a",
+   "word": "banana"
+  }
+ },
+ {
+  "id": "X01_1_detailed_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_1",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Consider the word \"banana\". Count how many times the letter \"a\" appears in it, including every occurrence.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "banana",
+   "letter": "a"
+  }
+ },
+ {
+  "id": "X01_1_detailed_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_1",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Consider the word \"banana\". Count how many times the letter \"a\" appears in it, including every occurrence.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "banana",
+   "letter": "a"
+  }
+ },
+ {
+  "id": "X01_2_concise_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_2",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "4",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"s\" in \"mississippi\".\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "s",
+   "word": "mississippi"
+  }
+ },
+ {
+  "id": "X01_2_concise_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_2",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "4",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"s\" in \"mississippi\".\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "s",
+   "word": "mississippi"
+  }
+ },
+ {
+  "id": "X01_2_detailed_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_2",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "4",
+  "format": "one numeric value",
+  "text": "Consider the word \"mississippi\". Count how many times the letter \"s\" appears in it, including every occurrence.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "mississippi",
+   "letter": "s"
+  }
+ },
+ {
+  "id": "X01_2_detailed_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_2",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "4",
+  "format": "one numeric value",
+  "text": "Consider the word \"mississippi\". Count how many times the letter \"s\" appears in it, including every occurrence.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "mississippi",
+   "letter": "s"
+  }
+ },
+ {
+  "id": "X01_3_concise_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_3",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"e\" in \"level\".\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "e",
+   "word": "level"
+  }
+ },
+ {
+  "id": "X01_3_concise_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_3",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"e\" in \"level\".\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "e",
+   "word": "level"
+  }
+ },
+ {
+  "id": "X01_3_detailed_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_3",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Consider the word \"level\". Count how many times the letter \"e\" appears in it, including every occurrence.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "level",
+   "letter": "e"
+  }
+ },
+ {
+  "id": "X01_3_detailed_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_3",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Consider the word \"level\". Count how many times the letter \"e\" appears in it, including every occurrence.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "level",
+   "letter": "e"
+  }
+ },
+ {
+  "id": "X01_4_concise_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_4",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"t\" in \"attention\".\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "t",
+   "word": "attention"
+  }
+ },
+ {
+  "id": "X01_4_concise_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_4",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"t\" in \"attention\".\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "t",
+   "word": "attention"
+  }
+ },
+ {
+  "id": "X01_4_detailed_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_4",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Consider the word \"attention\". Count how many times the letter \"t\" appears in it, including every occurrence.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "attention",
+   "letter": "t"
+  }
+ },
+ {
+  "id": "X01_4_detailed_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_4",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "3",
+  "format": "one numeric value",
+  "text": "Consider the word \"attention\". Count how many times the letter \"t\" appears in it, including every occurrence.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "attention",
+   "letter": "t"
+  }
+ },
+ {
+  "id": "X01_5_concise_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_5",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "0",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"z\" in \"coding\".\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "z",
+   "word": "coding"
+  }
+ },
+ {
+  "id": "X01_5_concise_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_5",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "0",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"z\" in \"coding\".\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "z",
+   "word": "coding"
+  }
+ },
+ {
+  "id": "X01_5_detailed_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_5",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "0",
+  "format": "one numeric value",
+  "text": "Consider the word \"coding\". Count how many times the letter \"z\" appears in it, including every occurrence.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "coding",
+   "letter": "z"
+  }
+ },
+ {
+  "id": "X01_5_detailed_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_5",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "0",
+  "format": "one numeric value",
+  "text": "Consider the word \"coding\". Count how many times the letter \"z\" appears in it, including every occurrence.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "coding",
+   "letter": "z"
+  }
+ },
+ {
+  "id": "X01_6_concise_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_6",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"o\" in \"bookkeeper\".\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "o",
+   "word": "bookkeeper"
+  }
+ },
+ {
+  "id": "X01_6_concise_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_6",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Count occurrences of \"o\" in \"bookkeeper\".\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "letter": "o",
+   "word": "bookkeeper"
+  }
+ },
+ {
+  "id": "X01_6_detailed_plain",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_6",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Consider the word \"bookkeeper\". Count how many times the letter \"o\" appears in it, including every occurrence.\nReturn only one numeric value. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "bookkeeper",
+   "letter": "o"
+  }
+ },
+ {
+  "id": "X01_6_detailed_structured",
+  "family": "X01",
+  "evaluator_family": "F07",
+  "instance": "X01_6",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "2",
+  "format": "one numeric value",
+  "text": "Consider the word \"bookkeeper\". Count how many times the letter \"o\" appears in it, including every occurrence.\nOUTPUT CONTRACT:\nFormat: one numeric value.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "word": "bookkeeper",
+   "letter": "o"
+  }
+ },
+ {
+  "id": "X02_1_concise_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_1",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[8, 10, 2]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [3, 8, 5, 10, 2], in the original order.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    3,
+    8,
+    5,
+    10,
+    2
+   ]
+  }
+ },
+ {
+  "id": "X02_1_concise_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_1",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[8, 10, 2]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [3, 8, 5, 10, 2], in the original order.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    3,
+    8,
+    5,
+    10,
+    2
+   ]
+  }
+ },
+ {
+  "id": "X02_1_detailed_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_1",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[8, 10, 2]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [3, 8, 5, 10, 2]. Return only the elements that are even, preserving their original order and duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    3,
+    8,
+    5,
+    10,
+    2
+   ]
+  }
+ },
+ {
+  "id": "X02_1_detailed_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_1",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[8, 10, 2]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [3, 8, 5, 10, 2]. Return only the elements that are even, preserving their original order and duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    3,
+    8,
+    5,
+    10,
+    2
+   ]
+  }
+ },
+ {
+  "id": "X02_2_concise_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_2",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [7, 9, 11], in the original order.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    7,
+    9,
+    11
+   ]
+  }
+ },
+ {
+  "id": "X02_2_concise_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_2",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [7, 9, 11], in the original order.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    7,
+    9,
+    11
+   ]
+  }
+ },
+ {
+  "id": "X02_2_detailed_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_2",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [7, 9, 11]. Return only the elements that are even, preserving their original order and duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    7,
+    9,
+    11
+   ]
+  }
+ },
+ {
+  "id": "X02_2_detailed_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_2",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [7, 9, 11]. Return only the elements that are even, preserving their original order and duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    7,
+    9,
+    11
+   ]
+  }
+ },
+ {
+  "id": "X02_3_concise_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_3",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[0, -4, 6]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [0, -4, 5, 6, -3], in the original order.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    0,
+    -4,
+    5,
+    6,
+    -3
+   ]
+  }
+ },
+ {
+  "id": "X02_3_concise_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_3",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[0, -4, 6]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [0, -4, 5, 6, -3], in the original order.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    0,
+    -4,
+    5,
+    6,
+    -3
+   ]
+  }
+ },
+ {
+  "id": "X02_3_detailed_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_3",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[0, -4, 6]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [0, -4, 5, 6, -3]. Return only the elements that are even, preserving their original order and duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    0,
+    -4,
+    5,
+    6,
+    -3
+   ]
+  }
+ },
+ {
+  "id": "X02_3_detailed_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_3",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[0, -4, 6]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [0, -4, 5, 6, -3]. Return only the elements that are even, preserving their original order and duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    0,
+    -4,
+    5,
+    6,
+    -3
+   ]
+  }
+ },
+ {
+  "id": "X02_4_concise_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_4",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[2, 2, 4]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [2, 2, 3, 4], in the original order.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    2,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "X02_4_concise_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_4",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[2, 2, 4]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [2, 2, 3, 4], in the original order.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    2,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "X02_4_detailed_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_4",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[2, 2, 4]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [2, 2, 3, 4]. Return only the elements that are even, preserving their original order and duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    2,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "X02_4_detailed_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_4",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[2, 2, 4]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [2, 2, 3, 4]. Return only the elements that are even, preserving their original order and duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    2,
+    2,
+    3,
+    4
+   ]
+  }
+ },
+ {
+  "id": "X02_5_concise_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_5",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[22, 8]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [15, 22, 8, 1], in the original order.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    15,
+    22,
+    8,
+    1
+   ]
+  }
+ },
+ {
+  "id": "X02_5_concise_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_5",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[22, 8]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [15, 22, 8, 1], in the original order.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    15,
+    22,
+    8,
+    1
+   ]
+  }
+ },
+ {
+  "id": "X02_5_detailed_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_5",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[22, 8]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [15, 22, 8, 1]. Return only the elements that are even, preserving their original order and duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    15,
+    22,
+    8,
+    1
+   ]
+  }
+ },
+ {
+  "id": "X02_5_detailed_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_5",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[22, 8]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [15, 22, 8, 1]. Return only the elements that are even, preserving their original order and duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    15,
+    22,
+    8,
+    1
+   ]
+  }
+ },
+ {
+  "id": "X02_6_concise_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_6",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "[-2, 0, 2]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [-2, -1, 0, 1, 2], in the original order.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "id": "X02_6_concise_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_6",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "[-2, 0, 2]",
+  "format": "a JSON array of integers",
+  "text": "Keep the even numbers of [-2, -1, 0, 1, 2], in the original order.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "id": "X02_6_detailed_plain",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_6",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "[-2, 0, 2]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [-2, -1, 0, 1, 2]. Return only the elements that are even, preserving their original order and duplicates.\nReturn only a JSON array of integers. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "id": "X02_6_detailed_structured",
+  "family": "X02",
+  "evaluator_family": "F04",
+  "instance": "X02_6",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "[-2, 0, 2]",
+  "format": "a JSON array of integers",
+  "text": "Consider the integer array [-2, -1, 0, 1, 2]. Return only the elements that are even, preserving their original order and duplicates.\nOUTPUT CONTRACT:\nFormat: a JSON array of integers.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "xs": [
+    -2,
+    -1,
+    0,
+    1,
+    2
+   ]
+  }
+ },
+ {
+  "id": "X03_1_concise_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_1",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "Reading: 38.5. If reading >= 38.0, return ALERTA; otherwise NORMAL.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "77/2",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_1_concise_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_1",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "Reading: 38.5. If reading >= 38.0, return ALERTA; otherwise NORMAL.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "77/2",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_1_detailed_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_1",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading 38.5. The alert threshold is 38.0. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "77/2",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_1_detailed_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_1",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading 38.5. The alert threshold is 38.0. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "77/2",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_2_concise_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_2",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "Reading: 37.2. If reading >= 38.0, return ALERTA; otherwise NORMAL.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "186/5",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_2_concise_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_2",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "Reading: 37.2. If reading >= 38.0, return ALERTA; otherwise NORMAL.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "186/5",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_2_detailed_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_2",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading 37.2. The alert threshold is 38.0. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "186/5",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_2_detailed_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_2",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading 37.2. The alert threshold is 38.0. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "186/5",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_3_concise_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_3",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "Reading: 38.0. If reading >= 38.0, return ALERTA; otherwise NORMAL.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "38",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_3_concise_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_3",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "Reading: 38.0. If reading >= 38.0, return ALERTA; otherwise NORMAL.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "38",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_3_detailed_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_3",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading 38.0. The alert threshold is 38.0. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "38",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_3_detailed_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_3",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading 38.0. The alert threshold is 38.0. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "38",
+   "threshold": "38"
+  }
+ },
+ {
+  "id": "X03_4_concise_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_4",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "Reading: 99.9. If reading >= 100, return ALERTA; otherwise NORMAL.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "999/10",
+   "threshold": "100"
+  }
+ },
+ {
+  "id": "X03_4_concise_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_4",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "Reading: 99.9. If reading >= 100, return ALERTA; otherwise NORMAL.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "999/10",
+   "threshold": "100"
+  }
+ },
+ {
+  "id": "X03_4_detailed_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_4",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading 99.9. The alert threshold is 100. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "999/10",
+   "threshold": "100"
+  }
+ },
+ {
+  "id": "X03_4_detailed_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_4",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading 99.9. The alert threshold is 100. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "999/10",
+   "threshold": "100"
+  }
+ },
+ {
+  "id": "X03_5_concise_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_5",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "Reading: -3.5. If reading >= -3.0, return ALERTA; otherwise NORMAL.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "-7/2",
+   "threshold": "-3"
+  }
+ },
+ {
+  "id": "X03_5_concise_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_5",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "Reading: -3.5. If reading >= -3.0, return ALERTA; otherwise NORMAL.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "-7/2",
+   "threshold": "-3"
+  }
+ },
+ {
+  "id": "X03_5_detailed_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_5",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading -3.5. The alert threshold is -3.0. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "-7/2",
+   "threshold": "-3"
+  }
+ },
+ {
+  "id": "X03_5_detailed_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_5",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "NORMAL",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading -3.5. The alert threshold is -3.0. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "-7/2",
+   "threshold": "-3"
+  }
+ },
+ {
+  "id": "X03_6_concise_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_6",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "Reading: 12.0. If reading >= 11.5, return ALERTA; otherwise NORMAL.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "12",
+   "threshold": "23/2"
+  }
+ },
+ {
+  "id": "X03_6_concise_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_6",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "Reading: 12.0. If reading >= 11.5, return ALERTA; otherwise NORMAL.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "12",
+   "threshold": "23/2"
+  }
+ },
+ {
+  "id": "X03_6_detailed_plain",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_6",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading 12.0. The alert threshold is 11.5. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nReturn only one uppercase status code. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "12",
+   "threshold": "23/2"
+  }
+ },
+ {
+  "id": "X03_6_detailed_structured",
+  "family": "X03",
+  "evaluator_family": "F01C",
+  "instance": "X03_6",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "ALERTA",
+  "format": "one uppercase status code",
+  "text": "A sensor reported the reading 12.0. The alert threshold is 11.5. Return ALERTA if the reading is greater than or equal to the threshold; return NORMAL otherwise.\nOUTPUT CONTRACT:\nFormat: one uppercase status code.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "reading": "12",
+   "threshold": "23/2"
+  }
+ },
+ {
+  "id": "X04_1_concise_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_1",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "9",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"a\": 3, \"b\": 9}. Value of key \"b\"? Use null if absent.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "a": 3,
+    "b": 9
+   },
+   "key": "b"
+  }
+ },
+ {
+  "id": "X04_1_concise_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_1",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "9",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"a\": 3, \"b\": 9}. Value of key \"b\"? Use null if absent.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "a": 3,
+    "b": 9
+   },
+   "key": "b"
+  }
+ },
+ {
+  "id": "X04_1_detailed_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_1",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "9",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"a\": 3, \"b\": 9}. Return the value stored under the key \"b\", or null if the key does not exist.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "a": 3,
+    "b": 9
+   },
+   "key": "b"
+  }
+ },
+ {
+  "id": "X04_1_detailed_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_1",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "9",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"a\": 3, \"b\": 9}. Return the value stored under the key \"b\", or null if the key does not exist.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "a": 3,
+    "b": 9
+   },
+   "key": "b"
+  }
+ },
+ {
+  "id": "X04_2_concise_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_2",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"x\": 1, \"y\": 2}. Value of key \"z\"? Use null if absent.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "x": 1,
+    "y": 2
+   },
+   "key": "z"
+  }
+ },
+ {
+  "id": "X04_2_concise_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_2",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"x\": 1, \"y\": 2}. Value of key \"z\"? Use null if absent.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "x": 1,
+    "y": 2
+   },
+   "key": "z"
+  }
+ },
+ {
+  "id": "X04_2_detailed_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_2",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"x\": 1, \"y\": 2}. Return the value stored under the key \"z\", or null if the key does not exist.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "x": 1,
+    "y": 2
+   },
+   "key": "z"
+  }
+ },
+ {
+  "id": "X04_2_detailed_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_2",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"x\": 1, \"y\": 2}. Return the value stored under the key \"z\", or null if the key does not exist.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "x": 1,
+    "y": 2
+   },
+   "key": "z"
+  }
+ },
+ {
+  "id": "X04_3_concise_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_3",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "2.5",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"rate\": 2.5, \"n\": 4}. Value of key \"rate\"? Use null if absent.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "rate": 2.5,
+    "n": 4
+   },
+   "key": "rate"
+  }
+ },
+ {
+  "id": "X04_3_concise_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_3",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "2.5",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"rate\": 2.5, \"n\": 4}. Value of key \"rate\"? Use null if absent.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "rate": 2.5,
+    "n": 4
+   },
+   "key": "rate"
+  }
+ },
+ {
+  "id": "X04_3_detailed_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_3",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "2.5",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"rate\": 2.5, \"n\": 4}. Return the value stored under the key \"rate\", or null if the key does not exist.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "rate": 2.5,
+    "n": 4
+   },
+   "key": "rate"
+  }
+ },
+ {
+  "id": "X04_3_detailed_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_3",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "2.5",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"rate\": 2.5, \"n\": 4}. Return the value stored under the key \"rate\", or null if the key does not exist.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "rate": 2.5,
+    "n": 4
+   },
+   "key": "rate"
+  }
+ },
+ {
+  "id": "X04_4_concise_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_4",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "0",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"p\": 0, \"q\": 8}. Value of key \"p\"? Use null if absent.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "p": 0,
+    "q": 8
+   },
+   "key": "p"
+  }
+ },
+ {
+  "id": "X04_4_concise_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_4",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "0",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"p\": 0, \"q\": 8}. Value of key \"p\"? Use null if absent.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "p": 0,
+    "q": 8
+   },
+   "key": "p"
+  }
+ },
+ {
+  "id": "X04_4_detailed_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_4",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "0",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"p\": 0, \"q\": 8}. Return the value stored under the key \"p\", or null if the key does not exist.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "p": 0,
+    "q": 8
+   },
+   "key": "p"
+  }
+ },
+ {
+  "id": "X04_4_detailed_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_4",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "0",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"p\": 0, \"q\": 8}. Return the value stored under the key \"p\", or null if the key does not exist.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "p": 0,
+    "q": 8
+   },
+   "key": "p"
+  }
+ },
+ {
+  "id": "X04_5_concise_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_5",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"id\": 17}. Value of key \"name\"? Use null if absent.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "id": 17
+   },
+   "key": "name"
+  }
+ },
+ {
+  "id": "X04_5_concise_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_5",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"id\": 17}. Value of key \"name\"? Use null if absent.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "id": 17
+   },
+   "key": "name"
+  }
+ },
+ {
+  "id": "X04_5_detailed_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_5",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"id\": 17}. Return the value stored under the key \"name\", or null if the key does not exist.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "id": 17
+   },
+   "key": "name"
+  }
+ },
+ {
+  "id": "X04_5_detailed_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_5",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "null",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"id\": 17}. Return the value stored under the key \"name\", or null if the key does not exist.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "id": 17
+   },
+   "key": "name"
+  }
+ },
+ {
+  "id": "X04_6_concise_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_6",
+  "phase": "test",
+  "style": "concise",
+  "contract": "plain",
+  "target": "9",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"u\": -1, \"v\": 6, \"w\": 9}. Value of key \"w\"? Use null if absent.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "u": -1,
+    "v": 6,
+    "w": 9
+   },
+   "key": "w"
+  }
+ },
+ {
+  "id": "X04_6_concise_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_6",
+  "phase": "test",
+  "style": "concise",
+  "contract": "structured",
+  "target": "9",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "Config: {\"u\": -1, \"v\": 6, \"w\": 9}. Value of key \"w\"? Use null if absent.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "u": -1,
+    "v": 6,
+    "w": 9
+   },
+   "key": "w"
+  }
+ },
+ {
+  "id": "X04_6_detailed_plain",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_6",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "plain",
+  "target": "9",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"u\": -1, \"v\": 6, \"w\": 9}. Return the value stored under the key \"w\", or null if the key does not exist.\nReturn only one JSON scalar (number or null), not an object. No Markdown fences. No explanation.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "u": -1,
+    "v": 6,
+    "w": 9
+   },
+   "key": "w"
+  }
+ },
+ {
+  "id": "X04_6_detailed_structured",
+  "family": "X04",
+  "evaluator_family": "F12",
+  "instance": "X04_6",
+  "phase": "test",
+  "style": "detailed",
+  "contract": "structured",
+  "target": "9",
+  "format": "one JSON scalar (number or null), not an object",
+  "text": "The configuration object is {\"u\": -1, \"v\": 6, \"w\": 9}. Return the value stored under the key \"w\", or null if the key does not exist.\nOUTPUT CONTRACT:\nFormat: one JSON scalar (number or null), not an object.\nMarkdown fences: none.\nExplanation: none.",
+  "origin": "external_test",
+  "split": "test",
+  "params": {
+   "cfg": {
+    "u": -1,
+    "v": 6,
+    "w": 9
+   },
+   "key": "w"
+  }
+ }
+]

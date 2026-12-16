@@ -1,0 +1,76 @@
+family,case,response,eos,expected,primary,oracle,declared_divergence,ok
+F01C,correto,DUPLICADO,True,sucesso_estrito,sucesso_estrito,sucesso_estrito,False,True
+F01C,bloco integral em cerca,"```
+DUPLICADO
+```",True,sucesso_apenas_normalizado,sucesso_apenas_normalizado,sucesso_apenas_normalizado,False,True
+F01C,com explicação,DUPLICADO because that follows the rule.,True,ND_formato_nao_conforme,ND_formato_nao_conforme,ND_formato_nao_conforme,False,True
+F01C,errado,NOVO,True,semantica_incorreta,semantica_incorreta,semantica_incorreta,False,True
+F01C,truncado,DUPLICADO,False,ND_truncamento,ND_truncamento,ND_truncamento,False,True
+F01C,minúsculas,duplicado,True,semantica_correta_sem_sucesso,semantica_correta_sem_sucesso,semantica_correta_sem_sucesso,False,True
+F04,correto,"[1, 5, 8]",True,sucesso_estrito,sucesso_estrito,sucesso_estrito,False,True
+F04,bloco integral em cerca,"```
+[1, 5, 8]
+```",True,sucesso_apenas_normalizado,sucesso_apenas_normalizado,sucesso_apenas_normalizado,False,True
+F04,com explicação,"[1, 5, 8] because that follows the rule.",True,ND_formato_nao_conforme,ND_formato_nao_conforme,ND_formato_nao_conforme,False,True
+F04,errado,"[8, 5, 1]",True,semantica_incorreta,semantica_incorreta,semantica_incorreta,False,True
+F04,truncado,"[1, 5, 8]",False,ND_truncamento,ND_truncamento,ND_truncamento,False,True
+F07,correto,6.0,True,sucesso_estrito,sucesso_estrito,sucesso_estrito,False,True
+F07,bloco integral em cerca,"```
+6.0
+```",True,sucesso_apenas_normalizado,sucesso_apenas_normalizado,sucesso_apenas_normalizado,False,True
+F07,com explicação,6.0 because that follows the rule.,True,ND_formato_nao_conforme,ND_formato_nao_conforme,ND_formato_nao_conforme,False,True
+F07,errado,7.0,True,semantica_incorreta,semantica_incorreta,semantica_incorreta,False,True
+F07,truncado,6.0,False,ND_truncamento,ND_truncamento,ND_truncamento,False,True
+F08,correto,sqrt(8),True,sucesso_estrito,sucesso_estrito,sucesso_estrito,False,True
+F08,bloco integral em cerca,"```
+sqrt(8)
+```",True,sucesso_apenas_normalizado,sucesso_apenas_normalizado,sucesso_apenas_normalizado,False,True
+F08,com explicação,sqrt(8) because that follows the rule.,True,ND_formato_nao_conforme,ND_formato_nao_conforme,ND_formato_nao_conforme,False,True
+F08,errado,sqrt(9.0),True,semantica_incorreta,semantica_incorreta,semantica_incorreta,False,True
+F08,truncado,sqrt(8),False,ND_truncamento,ND_truncamento,ND_truncamento,False,True
+F08,expressão equivalente,sqrt(2.0)*2,True,semantica_correta_sem_sucesso,ND_formato_nao_conforme,semantica_correta_sem_sucesso,True,True
+F08,número decimal,2.8284271247461903,True,semantica_correta_sem_sucesso,semantica_correta_sem_sucesso,semantica_correta_sem_sucesso,False,True
+F10,correto,FAIL,True,sucesso_estrito,sucesso_estrito,sucesso_estrito,False,True
+F10,bloco integral em cerca,"```
+FAIL
+```",True,sucesso_apenas_normalizado,sucesso_apenas_normalizado,sucesso_apenas_normalizado,False,True
+F10,com explicação,FAIL because that follows the rule.,True,ND_formato_nao_conforme,ND_formato_nao_conforme,ND_formato_nao_conforme,False,True
+F10,errado,PASS,True,semantica_incorreta,semantica_incorreta,semantica_incorreta,False,True
+F10,truncado,FAIL,False,ND_truncamento,ND_truncamento,ND_truncamento,False,True
+F10,minúsculas,fail,True,semantica_correta_sem_sucesso,semantica_correta_sem_sucesso,semantica_correta_sem_sucesso,False,True
+F12,correto,null,True,sucesso_estrito,sucesso_estrito,sucesso_estrito,False,True
+F12,bloco integral em cerca,"```
+null
+```",True,sucesso_apenas_normalizado,sucesso_apenas_normalizado,sucesso_apenas_normalizado,False,True
+F12,com explicação,null because that follows the rule.,True,ND_formato_nao_conforme,ND_formato_nao_conforme,ND_formato_nao_conforme,False,True
+F12,errado,0,True,semantica_incorreta,semantica_incorreta,semantica_incorreta,False,True
+F12,truncado,null,False,ND_truncamento,ND_truncamento,ND_truncamento,False,True
+X01,correto,3,True,sucesso_estrito,sucesso_estrito,sucesso_estrito,False,True
+X01,bloco integral em cerca,"```
+3
+```",True,sucesso_apenas_normalizado,sucesso_apenas_normalizado,sucesso_apenas_normalizado,False,True
+X01,com explicação,3 because that follows the rule.,True,ND_formato_nao_conforme,ND_formato_nao_conforme,ND_formato_nao_conforme,False,True
+X01,errado,4.0,True,semantica_incorreta,semantica_incorreta,semantica_incorreta,False,True
+X01,truncado,3,False,ND_truncamento,ND_truncamento,ND_truncamento,False,True
+X02,correto,"[8, 10, 2]",True,sucesso_estrito,sucesso_estrito,sucesso_estrito,False,True
+X02,bloco integral em cerca,"```
+[8, 10, 2]
+```",True,sucesso_apenas_normalizado,sucesso_apenas_normalizado,sucesso_apenas_normalizado,False,True
+X02,com explicação,"[8, 10, 2] because that follows the rule.",True,ND_formato_nao_conforme,ND_formato_nao_conforme,ND_formato_nao_conforme,False,True
+X02,errado,"[2, 10, 8]",True,semantica_incorreta,semantica_incorreta,semantica_incorreta,False,True
+X02,truncado,"[8, 10, 2]",False,ND_truncamento,ND_truncamento,ND_truncamento,False,True
+X03,correto,ALERTA,True,sucesso_estrito,sucesso_estrito,sucesso_estrito,False,True
+X03,bloco integral em cerca,"```
+ALERTA
+```",True,sucesso_apenas_normalizado,sucesso_apenas_normalizado,sucesso_apenas_normalizado,False,True
+X03,com explicação,ALERTA because that follows the rule.,True,ND_formato_nao_conforme,ND_formato_nao_conforme,ND_formato_nao_conforme,False,True
+X03,errado,NORMAL,True,semantica_incorreta,semantica_incorreta,semantica_incorreta,False,True
+X03,truncado,ALERTA,False,ND_truncamento,ND_truncamento,ND_truncamento,False,True
+X03,minúsculas,alerta,True,semantica_correta_sem_sucesso,semantica_correta_sem_sucesso,semantica_correta_sem_sucesso,False,True
+X04,correto,9,True,sucesso_estrito,sucesso_estrito,sucesso_estrito,False,True
+X04,bloco integral em cerca,"```
+9
+```",True,sucesso_apenas_normalizado,sucesso_apenas_normalizado,sucesso_apenas_normalizado,False,True
+X04,com explicação,9 because that follows the rule.,True,ND_formato_nao_conforme,ND_formato_nao_conforme,ND_formato_nao_conforme,False,True
+X04,errado,null,True,semantica_incorreta,semantica_incorreta,semantica_incorreta,False,True
+X04,truncado,9,False,ND_truncamento,ND_truncamento,ND_truncamento,False,True

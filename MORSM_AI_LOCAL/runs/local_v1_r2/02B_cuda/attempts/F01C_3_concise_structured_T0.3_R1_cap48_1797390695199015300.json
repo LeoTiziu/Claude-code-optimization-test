@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "run": {
+    "run_id": "F01C_3_concise_structured_T0.3_R1_cap48",
+    "task_id": "F01C_3_concise_structured",
+    "family": "F01C",
+    "style": "concise",
+    "phase": "cap",
+    "rep": 1,
+    "seed": 4033934442,
+    "cap": 48,
+    "pilot": false,
+    "instance": "F01C_3",
+    "contract": "structured",
+    "temperature": 0.3,
+    "top_p": 1.0,
+    "top_k": 0,
+    "block": "cap",
+    "cap_ref_run_id": "F01C_3_concise_structured_T0.3_R1"
+  },
+  "device": "cuda",
+  "utc": "2026-12-16T03:11:35Z"
+}

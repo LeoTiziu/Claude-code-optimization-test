@@ -48,3 +48,7 @@
 - Bytes do `run.py` congelado no 02-B não preservados (D44): a afirmação de que só a exportação mudou não é verificável byte a byte.
 - A sensibilidade do M08 continua com coberturas diferentes entre regras: comparação apenas descritiva.
 - D_LW_loio sem calibração do tamanho da referência; OAS sem limiar (ND).
+## Passo 02-B.H
+- Procedência da revisão cega não informada (revisor, método, assistência de IA, independência); a concordância de 346/346 com o oráculo nos itens de divergência não prova independência.
+- Amostra enriquecida (346 de 555 são divergências de F08): nenhuma taxa de concordância estima a campanha.
+- O detector de procedimento da F08 reconhece só formas previstas (4 respostas ficam em "outros"); foi calibrado depois de ver resultados (D55).

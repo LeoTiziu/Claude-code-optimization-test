@@ -1,0 +1,2 @@
+codigo_saida,veredito,teste,p,efeito,n_instancias,achados
+0,COM RESSALVAS,Wilcoxon pareado,0.007685794055213263,"δ de Cliff = 0,07",71,AVISO VARIANCIAS_DIFERENTES: variâncias diferentes entre grupos (Levene)

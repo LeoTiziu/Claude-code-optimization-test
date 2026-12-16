@@ -1,0 +1,7 @@
+revisão,sucesso_estrito,sucesso_apenas_normalizado,semantica_correta_sem_sucesso,semantica_incorreta,ND_truncamento,ND_formato_nao_conforme
+sucesso_estrito,71,0,0,0,0,0
+sucesso_apenas_normalizado,0,21,0,0,0,0
+semantica_correta_sem_sucesso,0,0,1,0,0,36
+semantica_incorreta,0,0,0,73,0,333
+ND_truncamento,0,0,0,0,20,0
+ND_formato_nao_conforme,0,0,0,0,0,0

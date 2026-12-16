@@ -1,0 +1,25 @@
+estrato,avaliador,n,revisao_correta,revisao_ND,concordancia_6,concordancia_3,kappa_3,FP_correta,FN_correta
+F01C: amostra das concordâncias (30),avaliador primário,30,13,0,1.0,1.0,1.0,0,0
+F01C: amostra das concordâncias (30),oráculo,30,13,0,1.0,1.0,1.0,0,0
+F04: amostra das concordâncias (15),avaliador primário,15,11,0,0.9333333333333333,0.9333333333333333,0.8369565217391305,0,0
+F04: amostra das concordâncias (15),oráculo,15,11,0,0.9333333333333333,0.9333333333333333,0.8369565217391305,0,0
+F07: amostra das concordâncias (15),avaliador primário,15,6,0,1.0,1.0,1.0,0,0
+F07: amostra das concordâncias (15),oráculo,15,6,0,1.0,1.0,1.0,0,0
+F08: amostra das concordâncias (30),avaliador primário,30,3,20,0.8333333333333334,0.8333333333333334,0.5934959349593496,0,2
+F08: amostra das concordâncias (30),oráculo,30,3,20,0.8333333333333334,0.8333333333333334,0.5934959349593496,0,2
+"F08: divergência avaliador × oráculo (todas, inclui trajetórias pareadas do teto)",avaliador primário,346,27,0,0.0,0.0,0.0,0,27
+"F08: divergência avaliador × oráculo (todas, inclui trajetórias pareadas do teto)",oráculo,346,27,0,1.0,1.0,1.0,0,0
+F10: amostra das concordâncias (30),avaliador primário,30,22,0,1.0,1.0,1.0,0,0
+F10: amostra das concordâncias (30),oráculo,30,22,0,1.0,1.0,1.0,0,0
+F12: amostra das concordâncias (15),avaliador primário,15,8,0,0.9333333333333333,0.9333333333333333,0.8739495798319328,0,0
+F12: amostra das concordâncias (15),oráculo,15,8,0,0.9333333333333333,0.9333333333333333,0.8739495798319328,0,0
+ND por formato: amostra cega do 02-B (nd_sample.csv),avaliador primário,14,6,0,0.0,0.0,0.0,0,6
+ND por formato: amostra cega do 02-B (nd_sample.csv),oráculo,14,6,0,0.0,0.0,0.0,0,6
+X01: amostra das concordâncias (15),avaliador primário,15,8,0,0.9333333333333333,0.9333333333333333,0.875,0,1
+X01: amostra das concordâncias (15),oráculo,15,8,0,0.9333333333333333,0.9333333333333333,0.875,0,1
+X02: amostra das concordâncias (15),avaliador primário,15,6,0,1.0,1.0,1.0,0,0
+X02: amostra das concordâncias (15),oráculo,15,6,0,1.0,1.0,1.0,0,0
+X03: amostra das concordâncias (15),avaliador primário,15,5,0,1.0,1.0,1.0,0,0
+X03: amostra das concordâncias (15),oráculo,15,5,0,1.0,1.0,1.0,0,0
+X04: amostra das concordâncias (15),avaliador primário,15,14,0,0.9333333333333333,0.9333333333333333,0.482758620689655,0,0
+X04: amostra das concordâncias (15),oráculo,15,14,0,0.9333333333333333,0.9333333333333333,0.482758620689655,0,0

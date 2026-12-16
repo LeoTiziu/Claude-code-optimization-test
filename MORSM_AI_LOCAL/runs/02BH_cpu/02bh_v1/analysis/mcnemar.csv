@@ -1,0 +1,9 @@
+recorte,analise,n,primario_certo_oraculo_errado,primario_errado_oraculo_certo,p_exato,aplicavel
+todos,semantica_correta (ND = não correta),555,0,27,1.4901161193847656e-08,True
+todos,sucesso_estrito,555,0,0,,False
+todos,sucesso_normalizado,555,0,0,,False
+todos,3 classes,555,0,346,1.3952482803738708e-104,True
+sem F08,semantica_correta (ND = não correta),173,0,0,,False
+sem F08,sucesso_estrito,173,0,0,,False
+sem F08,sucesso_normalizado,173,0,0,,False
+sem F08,3 classes,173,0,0,,False

@@ -1,0 +1,17 @@
+item,esperado,observado,confere
+total,555,555,True
+formato sim,133,133,True
+formato não,402,402,True
+formato ND,20,20,True
+semântica correta,129,129,True
+semântica incorreta,406,406,True
+semântica ND,20,20,True
+equivalentes não conformes,58,58,True
+correta & conforme,71,71,True
+correta & não conforme,58,58,True
+incorreta & conforme,62,62,True
+incorreta & não conforme,344,344,True
+F08 total,382,382,True
+F08 correta,31,31,True
+F08 incorreta,331,331,True
+F08 ND,20,20,True

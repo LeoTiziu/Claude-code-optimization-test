@@ -1,0 +1,24 @@
+verificacao,observado,esperado,ok,bloqueante
+SHA-256 do pacote cego original,16952ffb99204d46efeab0a49f92bebedbb3b82dddede6765bc742e65fb30cfa,16952ffb99204d46efeab0a49f92bebedbb3b82dddede6765bc742e65fb30cfa,True,True
+SHA-256 do arquivo revisado (congelado em decisions/02BH.md),4540ad2ccf46d80ec5ef3731bd73e75bc1bc9ae7420c5e5595495949ba415c10,4540ad2ccf46d80ec5ef3731bd73e75bc1bc9ae7420c5e5595495949ba415c10,True,True
+colunas do revisado = colunas do pacote,"['review_id', 'familia', 'formato_exigido', 'gabarito', 'saida_original', 'terminou_com_EOS', 'formato_conforme', 'semantica', 'equivalente_nao_conforme', 'observacao']","['review_id', 'familia', 'formato_exigido', 'gabarito', 'saida_original', 'terminou_com_EOS', 'formato_conforme', 'semantica', 'equivalente_nao_conforme', 'observacao']",True,True
+555 review_id únicos e iguais aos do pacote,555 únicos de 555,555,True,True
+coluna fixa idêntica ao pacote: familia,0,0,True,True
+coluna fixa idêntica ao pacote: formato_exigido,0,0,True,True
+coluna fixa idêntica ao pacote: gabarito,0,0,True,True
+coluna fixa idêntica ao pacote: saida_original,0,0,True,True
+coluna fixa idêntica ao pacote: terminou_com_EOS,0,0,True,True
+vocabulário de formato_conforme,ok,"['ND', 'não', 'sim']",True,True
+vocabulário de semantica,ok,"['ND', 'correta', 'incorreta']",True,True
+vocabulário de equivalente_nao_conforme,ok,"['não', 'sim']",True,True
+chave: review_id únicos,True,True,True,True
+"junção revisão × chave um a um, sem ausentes","{'both': 555, 'left_only': 0, 'right_only': 0}",{'both': 555},True,True
+run_id da chave existem nos registros do 02-B,555,555,True,True
+família da chave = família do registro = família do pacote,0,0,True,True
+classe do avaliador primário na chave = classe recalculada dos registros,0,0,True,True
+saída do pacote = resposta do registro,0,0,True,True
+EOS do pacote = EOS do registro,0,0,True,True
+campanha 02-B inalterada (manifesto antes/depois),9426,9426,True,True
+figuras: marcas desenhadas = esperadas e > 0 (6 painéis em 5 figuras),6,6,True,True
+analisador estatístico: código de saída,0,0,True,False
+torch/transformers não importados,[],[],True,True

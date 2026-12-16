@@ -1,6 +1,6 @@
 # MORSM-AI — Encerramento do Passo 02-B.M, correções do Passo 02-B e gate de entrada do Passo 02-C
 
-Gerado em 2026-12-16T16:46:35Z por `gate_02c.py` (`gate-02C-1.0.0`). Execução em CPU, sem nova inferência e sem carregar o modelo; nenhum resultado, rótulo, critério ou relatório anterior foi alterado (os originais estão preservados com hash). Este documento não é aprovação humana.
+Gerado em 2026-12-16T18:04:56Z por `gate_02c.py` (`gate-02C-1.0.0`). Execução em CPU, sem nova inferência e sem carregar o modelo; nenhum resultado, rótulo, critério ou relatório anterior foi alterado (os originais estão preservados com hash). Este documento não é aprovação humana.
 
 ## 1. Decisões humanas
 
@@ -23,8 +23,8 @@ Adendo `runs/02B_addendum_cpu/02b_add_v1/ADENDO_CORRECOES_02B.md` (`02B-addendum
 
 - A G10 vazia era um erro de chave no gráfico (os dados estavam certos). Foi corrigida; as predições individuais foram gravadas e 162/162 linhas de métricas reproduzidas (desvio máximo 1,3e-12). A AUC por família de C em GROUP é 0,4916, contra 0,7719 agrupada.
 - A alegação "17/17 replicados" foi conferida quanto ao sinal, mas 2 dos 17 são constantes de desenho (comprimento do prompt): são 15 efeitos estocásticos. A multiplicidade foi declarada (49 contrastes, cerca de 2,45 falsos esperados).
-- A revisão humana cega **não foi feita** (exige pessoa independente): há um pacote cego pronto com 555 itens. A errata estilo × contrato foi registrada.
-- Variância em três níveis: o "V_intra" é W + B_I, e a parcela entre sementes é minoritária. No Pareto externo, concise/plain/T0,3 não é dominado, mas não é único.
+- Revisão cega: o pacote de 555 itens foi revisado (`REVISAO_CEGA_02B_CORRIGIDO.csv`) e auditado no Passo 02-B.H (PARCIALMENTE CUMPRIDO; procedência não informada). Ali o avaliador primário e o oráculo concordam com a revisão em todos os desfechos de sucesso estrito e normalizado; a discordância do primário está na semântica de saídas não conformes, que ele deixa como ND por desenho. A errata estilo × contrato foi registrada.
+- Variância em três níveis: o "V_intra" é W + B_I; a parcela entre sementes é minoritária na variância total, mas a maior dentro do V_intra no agregado (menor que B_I no tratamento primário). No Pareto externo, concise/plain/T0,3 não é dominado, mas não é único.
 - Gate de EOS: a formulação foi corrigida, com teste unitário do caso de fronteira e 0 divergências nos 4620 registros. Versões de código separadas por papel; os bytes do `run.py` congelado não foram preservados (D44, não verificável byte a byte).
 
 ## 4. Referencial matemático v1.1
@@ -39,7 +39,7 @@ Adendo `runs/02B_addendum_cpu/02b_add_v1/ADENDO_CORRECOES_02B.md` (`02B-addendum
 | C02 | Relatórios de referência íntegros (02-B e 02-B.M originais) | CUMPRIDO | False | runs/local_v1_r2/02B_cuda/MORSM_AI_PASSO_02B_RELATORIO_FINAL.md 9d6a8eda947a6e4a9cc5909effa352825a47010e65ee42743d77c5adf3badb42; runs/02BM_cpu/02bm_v1/MORSM_AI_PASSO_02BM_RELATORIO_FINAL.md 4f3fa25830414b71ef8bd62ef6202570663cc4360f379b74f1645d30b91ca01f |
 | C03 | 02-B §3.1: G10 corrigida, predições individuais, consistência, AUC por família, limite do Brier no truncamento | CUMPRIDO | False | runs/02B_addendum_cpu/02b_add_v1/ADENDO_CORRECOES_02B.md SHA-256 7dfc18750c1251375530a6587c1bbe8c93b597de64f9c062c84d49fc74fcd0e4; 12/12 verificações |
 | C04 | 02-B §3.2: cinco contrastes externos, replicação dos 17, métodos de intervalo e multiplicidade | CUMPRIDO | False | adendo 02-B §2; replication_17.csv cf784c607589279e…; interval_methods.csv 051352db35df3234…; dl_intervals_17.csv f9adf989fb6a0b93… |
-| C05 | 02-B §3.3: auditoria humana independente e cega de F08/F01C/F10 e ND | PENDENTE HUMANO | True | pacote: runs/02B_addendum_cpu/02b_add_v1/revisao_humana/REVISAO_CEGA_02B.csv SHA-256 16952ffb99204d46efeab0a49f92bebedbb3b82dddede6765bc742e65fb30cfa (chave em chave_revisao_humana/); preenchido = False; aceitação explícita em decisions/02B.md ("PENDÊNCIA C05 ACEITA PELO RESPONSÁVEL") = False. O preenchimento é conferido por script; a qualidade da revisão, não |
+| C05 | 02-B §3.3: auditoria humana independente e cega de F08/F01C/F10 e ND | PARCIALMENTE CUMPRIDO | True | revisão: runs/02B_addendum_cpu/02b_add_v1/revisao_humana/REVISAO_CEGA_02B_CORRIGIDO.csv SHA-256 4540ad2ccf46d80ec5ef3731bd73e75bc1bc9ae7420c5e5595495949ba415c10; completa = True; auditada pelo 02-B.H = True (runs/02BH_cpu/02bh_v1); procedência humana independente confirmada em decisions/02BH_procedencia.md ("REVISÃO HUMANA INDEPENDENTE CONFIRMADA") = False; aceitação da pendência em decisions/02B.md = False |
 | C06 | 02-B §3.4: variância em três níveis, Pareto externo, sensibilidade sem F08, custo × desempenho por família | CUMPRIDO | False | variance_three_levels.csv 78bbffa2d46c0a43…; pareto_test.csv 4981576870272cca…; pareto_dev_sem_F08.csv 54022f477565aa8f…; family_treatment.csv 00b723910eafec01… |
 | C07 | 02-B §3.5: gate de EOS corrigido com teste unitário do caso EOS no teto | CUMPRIDO | False | analysis_core.truncation_expected (SHA-256 de analysis_core.py d3976367a7243fd1…); tests/test_closing.py; 0 divergências em 4620 registros. Requisito: o gate do 02-C deve usar esta função |
 | C08 | 02-B §3.5: versões de código de geração, avaliação e análise separadas; manifesto histórico e atual | CUMPRIDO | False | code_versions.csv d07d9af768558b1c…; EXPORT_MANIFEST.json (histórico) + EXPORT_MANIFEST_ADENDO_02B.json. Ressalva: bytes do run.py congelado não preservados (D44 declarada, não verificável byte a byte); aceitação humana pendente |
@@ -49,16 +49,16 @@ Adendo `runs/02B_addendum_cpu/02b_add_v1/ADENDO_CORRECOES_02B.md` (`02B-addendum
 | C12 | Decisão humana do 02-B.M registrada separadamente; decisions/02BM.md mantido | CUMPRIDO | False | decisions/02BM_encerramento.md SHA-256 e9845ea4cd908e4f7dc23120950f4600cf2821bec905010d4919e0a8379fd243; decisions/02BM.md inalterado |
 | C13 | Autorização humana real do 02-C em decisions/02B.md (data, texto do responsável, hashes do relatório e dos pareceres, escopo) | PENDENTE HUMANO | True | ausente; não é criado por script (proibido fabricar autorização) |
 | C14 | Corpus do 02-C congelado e íntegro (hash) e com a estrutura do plano original (campos lidos do corpus; nada executado) | CUMPRIDO | False | data/corpus_02C.json SHA-256 ed82acca0aa654970a3b685a516829ff2c4e2fed9312d2ec19e56ef418053a0c; 12 casos; famílias {'TRIM': 3, 'SECOND': 3, 'DESC': 3, 'MIDRANGE': 3}; públicos [4]; confirmação [6]; entradas disjuntas=True; código inicial reprova os públicos=True (reprovação inicial = campo registrado no corpus) |
-| C15 | Plano 02-C 144 tentativas / piloto 48 e adaptador do tokenizer (lista, mapping, tensor; rejeita lote, vazio, bool, IDs inválidos) | CUMPRIDO | False | tests_local.py: 136 passed in 8.54s (inclui test_plan[02C-144-48] e test_adapter*). O smoke real do tokenizer é a primeira tarefa do 02-C |
+| C15 | Plano 02-C 144 tentativas / piloto 48 e adaptador do tokenizer (lista, mapping, tensor; rejeita lote, vazio, bool, IDs inválidos) | CUMPRIDO | False | tests_local.py: 136 passed in 8.35s (inclui test_plan[02C-144-48] e test_adapter*). O smoke real do tokenizer é a primeira tarefa do 02-C |
 | C16 | GPU CUDA disponível; código de fallback automático para CPU presente (processo novo, perfil separado) | CUMPRIDO | False | sonda (só torch, sem modelo): {"cuda": true, "device": "NVIDIA GeForce RTX 5070 Laptop GPU", "torch": "2.14.1+cu130"}; presença do reinício em CPU em run.py (`--device auto`) verificada por leitura do código, não exercitada aqui |
-| C17 | Nenhum fator novo (kNN, Mahalanobis) acrescentado ao 02-C; nenhum script do encerramento carrega o modelo | CUMPRIDO | False | corpus_02C com o hash congelado; leitura dos 5 scripts do encerramento: nenhum importa transformers nem instancia Backend |
-| C18 | Testes automáticos do projeto | CUMPRIDO | False | tests_local.py: 136 passed in 8.54s (código 0); tests/test_step02bm.py: 30 passed in 19.82s (código 0); tests/test_closing.py: 7 passed in 1.81s (código 0) |
+| C17 | Nenhum fator novo (kNN, Mahalanobis) acrescentado ao 02-C; nenhum script do encerramento carrega o modelo | CUMPRIDO | False | corpus_02C com o hash congelado; leitura dos 7 scripts do encerramento: nenhum importa transformers nem instancia Backend |
+| C18 | Testes automáticos do projeto | CUMPRIDO | False | tests_local.py: 136 passed in 8.35s (código 0); tests/test_step02bm.py: 30 passed in 20.19s (código 0); tests/test_closing.py: 7 passed in 1.83s (código 0); tests/test_step02bh.py: 21 passed in 1.33s (código 0) |
 
-**Estado do gate: BLOQUEADO.** Condições que impedem o início: C05 (PENDENTE HUMANO), C13 (PENDENTE HUMANO).
+**Estado do gate: BLOQUEADO.** Condições que impedem o início: C05 (PARCIALMENTE CUMPRIDO), C13 (PENDENTE HUMANO).
 
 **Para aprovar, o responsável precisa:**
 
-1. **C05 — revisão cega.** Fazer, ou mandar fazer por pessoa independente, a revisão em `runs/02B_addendum_cpu/02b_add_v1/revisao_humana/` (a chave fica em `chave_revisao_humana/` e só é aberta depois). Ou aceitar a pendência por escrito, com a frase exata "PENDÊNCIA C05 ACEITA PELO RESPONSÁVEL" em `decisions/02B.md`, registrando as consequências: sem a revisão, a validade dos oráculos F08/F01C/F10 e a classe ND não estão estabelecidas, e qualquer número do 02-C que dependa deles (normalização, equivalência de F08) herda essa incerteza.
+1. **C05 — revisão cega.** A revisão (`REVISAO_CEGA_02B_CORRIGIDO.csv`) foi entregue e auditada no Passo 02-B.H (`runs/02BH_cpu/02bh_v1/`), mas a procedência não foi informada. Para cumprir C05, registrar em `decisions/02BH_procedencia.md` quem revisou, o método, se houve assistência de IA e a independência em relação ao autor dos avaliadores, com a frase exata "REVISÃO HUMANA INDEPENDENTE CONFIRMADA" se e somente se isso for verdade. Alternativa: aceitar a pendência com a frase exata "PENDÊNCIA C05 ACEITA PELO RESPONSÁVEL" em `decisions/02B.md`, registrando a consequência: a revisão serve como referência de procedência não confirmada, e sua concordância com o oráculo não prova a independência entre os dois.
 2. **C09 — revisão adversarial.** Ler `runs/encerramento_02B_02BM/REVISAO_ADVERSARIAL_ENCERRAMENTO.md` (achados e tratamento de cada um). O gate só marca C09 como cumprido se o arquivo trouxer a tabela de tratamento cobrindo todos os achados; isso confere a cobertura, não a qualidade do tratamento.
 3. **Aceitação humana de D46, D48 e da ressalva do `run.py` (D44).** Até aqui só o parecer técnico os aceitou. Registrar em `decisions/02B.md` se aceita D46/D48 (mesmo run-id `02bm_v1`) e o fato de que os bytes do `run.py` congelado do 02-B não existem mais (a afirmação de que só a exportação mudou não é verificável).
 4. **C13 — autorização.** Escrever `decisions/02B.md` com data (dd/mm/aaaa), o próprio texto de autorização, o escopo aprovado (§6 abaixo), as pendências aceitas e os hashes: relatório 02-B `9d6a8eda947a6e4a9cc5909effa352825a47010e65ee42743d77c5adf3badb42`, parecer 02-B `b8589a71413146921ba2ae2576f21af9839324c396cbe0760eb17b724a2d1c45`, parecer de encerramento `5c4d04694f8cb2b31c1fd4fe198a4f16b7320da64f86b5e4f8e41ce875fde88b`, adendo 02-B `7dfc18750c1251375530a6587c1bbe8c93b597de64f9c062c84d49fc74fcd0e4`, relatório 02-B.M rev1 `41c5e1492665bce891da955377ffcc861066425d192d56054254911044da2f6b` e este relatório. O script confere só a presença de data, hashes, "autoriz" e "escopo"; o texto humano exige leitura humana.
@@ -79,9 +79,10 @@ Ver `runs/encerramento_02B_02BM/REVISAO_ADVERSARIAL_ENCERRAMENTO.md`.
 
 | suite | passed | failed | codigo | resumo |
 | --- | --- | --- | --- | --- |
-| tests_local.py | 136 | 0 | 0 | 136 passed in 8.54s |
-| tests/test_step02bm.py | 30 | 0 | 0 | 30 passed in 19.82s |
-| tests/test_closing.py | 7 | 0 | 0 | 7 passed in 1.81s |
+| tests_local.py | 136 | 0 | 0 | 136 passed in 8.35s |
+| tests/test_step02bm.py | 30 | 0 | 0 | 30 passed in 20.19s |
+| tests/test_closing.py | 7 | 0 | 0 | 7 passed in 1.83s |
+| tests/test_step02bh.py | 21 | 0 | 0 | 21 passed in 1.33s |
 
 Sonda de GPU (só `torch`, sem carregar o modelo): `{"cuda": true, "device": "NVIDIA GeForce RTX 5070 Laptop GPU", "torch": "2.14.1+cu130"}`.
 

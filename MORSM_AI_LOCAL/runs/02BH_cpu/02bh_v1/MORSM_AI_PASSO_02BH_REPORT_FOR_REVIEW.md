@@ -1,0 +1,21 @@
+# MORSM-AI — Passo 02-B.H (auditoria dos avaliadores por revisão cega): REPORT FOR REVIEW
+
+Relatório completo: `MORSM_AI_PASSO_02BH_RELATORIO_FINAL.md`, SHA-256 `9a543da4d1dbfa50bd82839e69c67a380753d5985067f90e6f5a00a8643a9723`. Protocolo `02BH-local-1.0.0`; CPU; sem inferência. Estado computacional: **COMPUTACIONAL_COMPLETO**. Revisão científica: pendente.
+
+**Procedência:** não informada: o arquivo não identifica o revisor, o método, eventual assistência por IA nem as condições de independência e cegamento; nada disso foi confirmado pelo responsável até esta execução.
+
+**Integridade:** 555 identificadores únicos; colunas fixas idênticas ao pacote cego; junção um a um com a chave; totais esperados conferidos 16/16.
+
+**Concordância com a revisão (555 itens; amostra enriquecida, não representativa):** 3 classes — primário 0,335 (kappa 0,208), oráculo 0,959 (kappa 0,904). Semântica correta, ND = não correta: primário FP 0, FN 36, F1 0,838; oráculo FP 0, FN 9, F1 0,964. Sucesso estrito e normalizado: 0 divergências para os dois. As discordâncias do primário são todas respostas que ele deixa como ND por formato, por desenho. Medidas descritivas da amostra revisada, não da campanha.
+
+**Normalização:** das 58 equivalentes não conformes, 21 são recuperáveis pela regra congelada; as demais exigiriam regra nova e não são promovidas.
+
+**F08:** denominador fora da raiz 123; desvios incorretos (termos ausentes ou entre pares) 88; erro de cálculo da média 56; erro de cálculo da variância (divisor) 40; expressão matematicamente equivalente 28; truncamento 20; expressão fora do subconjunto analisável (texto, funções, domínio inválido) 8; erro de cálculo da variância (soma já calculada errada, divisor correto) 7; erro de cálculo da variância (aritmético) 4; erro de precedência (divisão só do último termo) 4; representação em LaTeX (fora do subconjunto analisável) 3; outros 1. Em F08, a classe semântica (3 classes) do avaliador primário coincide com a da revisão em 25/382 respostas e a do oráculo em 371/382. O avaliador primário deixou 357 respostas F08 como ND por formato; a revisão as julgou: incorreta 327, correta 30. O oráculo deixou 11 como ND por formato (incorreta 8, correta 3 pela revisão). No sucesso estrito, que é o desfecho usado nas conclusões, o avaliador primário diverge da revisão em 0 respostas F08 e o oráculo em 0.
+
+**Impacto:** nos 409 registros revisados dos blocos primários, a revisão muda o sucesso estrito em 0 itens para sucesso e 0 para não sucesso, e o sucesso normalizado em 0 e 0; no bloco de teto, fora do primário, diverge em 0 (estrito) e 0 (normalizado) de 146. Contrastes fatoriais cuja conclusão (IC exclui zero ou sinal) muda: 0 de 28; vereditos preditivos de C que mudam: 0 de 6. Como as discordâncias da revisão com os avaliadores estão só na semântica de saídas que eles deixaram como ND por formato, que não entram nos desfechos de sucesso, o recálculo sai idêntico quase por construção. As conclusões sobre sucesso, efeitos fatoriais e valor preditivo **não são refutadas no subconjunto revisado**, e o resultado negativo de Mahalanobis não precisa ser reconsiderado; isso não valida a campanha, porque os registros não revisados não foram examinados.
+
+**Procedência (indicadores observáveis):** 425 observações com 26 textos distintos; concordância total com o oráculo nos 346 itens de divergência. A auditoria F08 usa o mesmo parser aritmético do oráculo (um segundo avaliador independente reproduz 351/351 valores).
+
+**C05:** PARCIALMENTE CUMPRIDO. A revisão está completa (555/555 itens classificados, integridade conferida, chave aberta só depois do congelamento) e foi auditada aqui, mas a procedência (revisor humano independente, método, assistência de IA) não foi confirmada pelo responsável. C05 passa a CUMPRIDO só com essa confirmação registrada por escrito, ou com a aceitação explícita da pendência em `decisions/02B.md`. C13 inalterado.
+
+**Perguntas ao avaliador:** (1) Quem fez a revisão, com que método, houve assistência de IA, e o revisor é independente do autor dos avaliadores? (2) Aceita a revisão como referência para encerrar C05? (3) Quer regras novas de normalização (LaTeX, equivalência aritmética) num protocolo futuro versionado, sem efeito retroativo?

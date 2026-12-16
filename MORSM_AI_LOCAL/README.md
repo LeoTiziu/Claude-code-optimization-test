@@ -140,3 +140,8 @@ python build_referencial_v1_1.py
 python gate_02c.py --workdir $env:LOCALAPPDATA/morsm_ai/work/closing/gate_02c --export runs/encerramento_02B_02BM
 ```
 Saída principal: `runs/encerramento_02B_02BM/MORSM_AI_ENCERRAMENTO_02B_02BM_E_GATE_02C.md` e `checklist_gate_02C.csv`.
+### Passo 02-B.H — auditoria dos avaliadores por revisão cega (CPU, sem inferência)
+```powershell
+python step02bh_report.py --workdir $env:LOCALAPPDATA/morsm_ai/work/02BH_cpu/02bh_v1 --export runs/02BH_cpu/02bh_v1
+python gate_02c.py --workdir $env:LOCALAPPDATA/morsm_ai/work/closing/gate_02c --export runs/encerramento_02B_02BM
+```

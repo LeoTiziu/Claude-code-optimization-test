@@ -18,7 +18,7 @@ FIXED={'MORSM_AI_REFERENCIAL_MATEMATICO_v1_0.md':'0d9c19f6e2b2e353de6574249716cc
        'MORSM_AI_REFERENCIAL_MATEMATICO_v1_1_EXTENSAO_02BM.md':'45e231f20ffa008f9cf9bbb89ad029e5a86ba15aa9f2ec1940c132ae1654c291',
        'decisions/02BM.md':'4406f8745b9fd31158366e196a9dc89ea46a38c92bfed5d1b1f44098ec8124f9'}
 DECISAO_02BM='decisions/02BM_encerramento.md';REVIEW_FILE='REVISAO_ADVERSARIAL_ENCERRAMENTO.md'
-TESTS=[('tests_local.py',['tests_local.py']),('tests/test_step02bm.py',['tests/test_step02bm.py']),('tests/test_closing.py',['tests/test_closing.py'])]
+TESTS=[('tests_local.py',['tests_local.py']),('tests/test_step02bm.py',['tests/test_step02bm.py']),('tests/test_closing.py',['tests/test_closing.py']),('tests/test_step02bh.py',['tests/test_step02bh.py'])]
 
 def h(p):p=ROOT/p;return M.sha(p) if p.exists() else None
 def status(folder):p=folder/'STATUS.json';return jread(p) if p.exists() else {}
@@ -49,7 +49,9 @@ def run_tests(logdir):
     return pd.DataFrame(out)
 
 ACCEPT_C05='PENDÊNCIA C05 ACEITA PELO RESPONSÁVEL'   # literal marker the human must write in decisions/02B.md to accept the blind-review pendency
-CLOSING_SCRIPTS=['addendum_02b.py','closing_02bm.py','closing_02bm_report.py','build_referencial_v1_1.py','gate_02c.py']
+PROV_OK='REVISÃO HUMANA INDEPENDENTE CONFIRMADA'       # literal marker the human must write in decisions/02BH_procedencia.md (with reviewer, method, AI assistance)
+BH=ROOT/'runs'/'02BH_cpu'/'02bh_v1'
+CLOSING_SCRIPTS=['addendum_02b.py','closing_02bm.py','closing_02bm_report.py','build_referencial_v1_1.py','gate_02c.py','step02bh.py','step02bh_report.py']
 def decision_02b():
     """Minimum content of decisions/02B.md checkable by script: date, the required hashes, the words autoriz* and escopo.
     The human text itself is not verifiable by script."""
@@ -76,13 +78,16 @@ def checklist(tests,gpu,corpus):
     a_ok=s02b.get('status')=='COMPUTACIONAL_COMPLETO' and bool(integ.ok.all())
     C('C03','02-B §3.1: G10 corrigida, predições individuais, consistência, AUC por família, limite do Brier no truncamento',f'{P02B} §3.1',a_ok,f'{ADD02B.relative_to(ROOT).as_posix()}/ADENDO_CORRECOES_02B.md SHA-256 {h(ADD02B.relative_to(ROOT)/"ADENDO_CORRECOES_02B.md")}; {int(integ.ok.sum())}/{len(integ)} verificações')
     C('C04','02-B §3.2: cinco contrastes externos, replicação dos 17, métodos de intervalo e multiplicidade',f'{P02B} §3.2',a_ok and (ADD02B/'analysis'/'replication_17.csv').exists(),'adendo 02-B §2; '+hc('replication_17.csv','interval_methods.csv','dl_intervals_17.csv'))
-    pk=ADD02B/'revisao_humana'/'REVISAO_CEGA_02B.csv';filled=False
+    pk=ADD02B/'revisao_humana'/'REVISAO_CEGA_02B_CORRIGIDO.csv';filled=False
     if pk.exists():
-        b=pd.read_csv(pk,encoding='utf-8-sig',dtype=str).fillna('');filled=bool((b.semantica.str.strip()!='').all() and (b.formato_conforme.str.strip()!='').all())
-    C('C05','02-B §3.3: auditoria humana independente e cega de F08/F01C/F10 e ND',f'{P02B} §3.3; {P02BM} §4',filled,
-      f'pacote: {pk.relative_to(ROOT).as_posix()} SHA-256 {M.sha(pk) if pk.exists() else "ND"} (chave em chave_revisao_humana/); preenchido = {filled}; aceitação explícita em decisions/02B.md ("{ACCEPT_C05}") = {d_acc}. O preenchimento é conferido por script; a qualidade da revisão, não',
-      estado='CUMPRIDO' if filled else ('PENDÊNCIA ACEITA PELO RESPONSÁVEL' if d_acc else 'PENDENTE HUMANO'))
-    if rows[-1]['estado']=='PENDÊNCIA ACEITA PELO RESPONSÁVEL':rows[-1]['bloqueia_02C']=False
+        b=pd.read_csv(pk,encoding='utf-8-sig',dtype=str,keep_default_na=False);filled=bool(len(b)==555 and (b.semantica.str.strip()!='').all() and (b.formato_conforme.str.strip()!='').all())
+    s2bh=status(BH);audited=s2bh.get('status')=='COMPUTACIONAL_COMPLETO'
+    pv=ROOT/'decisions'/'02BH_procedencia.md';confirmed=pv.exists() and PROV_OK in pv.read_text(encoding='utf-8')
+    st='CUMPRIDO' if (filled and audited and confirmed) else ('PENDÊNCIA ACEITA PELO RESPONSÁVEL' if d_acc else ('PARCIALMENTE CUMPRIDO' if (filled and audited) else 'PENDENTE HUMANO'))
+    C('C05','02-B §3.3: auditoria humana independente e cega de F08/F01C/F10 e ND',f'{P02B} §3.3; {P02BM} §4',st=='CUMPRIDO',
+      f'revisão: {pk.relative_to(ROOT).as_posix()} SHA-256 {M.sha(pk) if pk.exists() else "ND"}; completa = {filled}; auditada pelo 02-B.H = {audited} ({BH.relative_to(ROOT).as_posix()}); '
+      f'procedência humana independente confirmada em decisions/02BH_procedencia.md ("{PROV_OK}") = {confirmed}; aceitação da pendência em decisions/02B.md = {d_acc}',estado=st)
+    if st=='PENDÊNCIA ACEITA PELO RESPONSÁVEL':rows[-1]['bloqueia_02C']=False
     C('C06','02-B §3.4: variância em três níveis, Pareto externo, sensibilidade sem F08, custo × desempenho por família',f'{P02B} §3.4',a_ok and (ADD02B/'analysis'/'variance_three_levels.csv').exists(),hc('variance_three_levels.csv','pareto_test.csv','pareto_dev_sem_F08.csv','family_treatment.csv'))
     tc=tests[tests.suite=='tests/test_closing.py'];t_ok=len(tc)==1 and int(tc.codigo.iloc[0])==0
     C('C07','02-B §3.5: gate de EOS corrigido com teste unitário do caso EOS no teto',f'{P02B} §3.5',a_ok and t_ok,f'analysis_core.truncation_expected (SHA-256 de analysis_core.py {h("analysis_core.py")[:16]}…); tests/test_closing.py; 0 divergências em 4620 registros. Requisito: o gate do 02-C deve usar esta função')
@@ -134,8 +139,9 @@ def report(ck,tests,gpu,w):
     A(f'Adendo `{ADD02B.relative_to(ROOT).as_posix()}/ADENDO_CORRECOES_02B.md` (`02B-addendum-1.0.0`), em CPU e sem inferência:\n')
     A(f'- A G10 vazia era um erro de chave no gráfico (os dados estavam certos). Foi corrigida; as predições individuais foram gravadas e {int(pc.ok.sum())}/{len(pc)} linhas de métricas reproduzidas (desvio máximo {f"{pc.max_abs_dev.max():.1e}".replace(".",",")}). A AUC por família de C em GROUP é 0,4916, contra 0,7719 agrupada.\n'
       '- A alegação "17/17 replicados" foi conferida quanto ao sinal, mas 2 dos 17 são constantes de desenho (comprimento do prompt): são 15 efeitos estocásticos. A multiplicidade foi declarada (49 contrastes, cerca de 2,45 falsos esperados).\n'
-      f'- A revisão humana cega **não foi feita** (exige pessoa independente): há um pacote cego pronto com {n_blind} itens. A errata estilo × contrato foi registrada.\n'
-      '- Variância em três níveis: o "V_intra" é W + B_I, e a parcela entre sementes é minoritária. No Pareto externo, concise/plain/T0,3 não é dominado, mas não é único.\n'
+      +(f'- Revisão cega: o pacote de {n_blind} itens foi revisado (`REVISAO_CEGA_02B_CORRIGIDO.csv`) e auditado no Passo 02-B.H ({ck.loc[ck.id=="C05","estado"].iloc[0]}; procedência não informada). Ali o avaliador primário e o oráculo concordam com a revisão em todos os desfechos de sucesso estrito e normalizado; a discordância do primário está na semântica de saídas não conformes, que ele deixa como ND por desenho. A errata estilo × contrato foi registrada.\n'
+       if (ADD02B/'revisao_humana'/'REVISAO_CEGA_02B_CORRIGIDO.csv').exists() else f'- A revisão humana cega **não foi feita** (exige pessoa independente): há um pacote cego pronto com {n_blind} itens. A errata estilo × contrato foi registrada.\n')
+      +'- Variância em três níveis: o "V_intra" é W + B_I; a parcela entre sementes é minoritária na variância total, mas a maior dentro do V_intra no agregado (menor que B_I no tratamento primário). No Pareto externo, concise/plain/T0,3 não é dominado, mas não é único.\n'
       '- Gate de EOS: a formulação foi corrigida, com teste unitário do caso de fronteira e 0 divergências nos 4620 registros. Versões de código separadas por papel; os bytes do `run.py` congelado não foram preservados (D44, não verificável byte a byte).\n')
     A('## 4. Referencial matemático v1.1\n')
     A(f'`MORSM_AI_REFERENCIAL_MATEMATICO_v1_1.md` (SHA-256 `{h("MORSM_AI_REFERENCIAL_MATEMATICO_v1_1.md")}`): v1.0 integral, com 70 blocos classificados (identidade matemática, método testado, hipótese testada, proposta não testada), a extensão do 02-B.M como MAT-22, os usos futuros como MAT-23 (maximin × D/I-ótimo com o mesmo orçamento, misturas em $q-1$ coordenadas, região elipsoidal calibrada em ruídos reais, monitoramento com variáveis não tautológicas) e um quadro validado × hipótese. O v1.0 e a extensão estão preservados.\n')
@@ -144,7 +150,8 @@ def report(ck,tests,gpu,w):
     verdict='BLOQUEADO' if len(blk) else 'APTO PARA DECISÃO HUMANA'
     A(f'**Estado do gate: {verdict}.** Condições que impedem o início: {", ".join(f"{r.id} ({r.estado})" for r in blk.itertuples()) or "nenhuma"}.\n')
     A('**Para aprovar, o responsável precisa:**\n\n'
-      '1. **C05 — revisão cega.** Fazer, ou mandar fazer por pessoa independente, a revisão em `runs/02B_addendum_cpu/02b_add_v1/revisao_humana/` (a chave fica em `chave_revisao_humana/` e só é aberta depois). Ou aceitar a pendência por escrito, com a frase exata "'+ACCEPT_C05+'" em `decisions/02B.md`, registrando as consequências: sem a revisão, a validade dos oráculos F08/F01C/F10 e a classe ND não estão estabelecidas, e qualquer número do 02-C que dependa deles (normalização, equivalência de F08) herda essa incerteza.\n'
+      '1. **C05 — revisão cega.** A revisão (`REVISAO_CEGA_02B_CORRIGIDO.csv`) foi entregue e auditada no Passo 02-B.H (`runs/02BH_cpu/02bh_v1/`), mas a procedência não foi informada. Para cumprir C05, registrar em `decisions/02BH_procedencia.md` quem revisou, o método, se houve assistência de IA e a independência em relação ao autor dos avaliadores, com a frase exata "'+PROV_OK+'" se e somente se isso for verdade. '
+      'Alternativa: aceitar a pendência com a frase exata "'+ACCEPT_C05+'" em `decisions/02B.md`, registrando a consequência: a revisão serve como referência de procedência não confirmada, e sua concordância com o oráculo não prova a independência entre os dois.\n'
       '2. **C09 — revisão adversarial.** Ler `'+OUTREL+'/'+REVIEW_FILE+'` (achados e tratamento de cada um). O gate só marca C09 como cumprido se o arquivo trouxer a tabela de tratamento cobrindo todos os achados; isso confere a cobertura, não a qualidade do tratamento.\n'
       '3. **Aceitação humana de D46, D48 e da ressalva do `run.py` (D44).** Até aqui só o parecer técnico os aceitou. Registrar em `decisions/02B.md` se aceita D46/D48 (mesmo run-id `02bm_v1`) e o fato de que os bytes do `run.py` congelado do 02-B não existem mais (a afirmação de que só a exportação mudou não é verificável).\n'
       f'4. **C13 — autorização.** Escrever `decisions/02B.md` com data (dd/mm/aaaa), o próprio texto de autorização, o escopo aprovado (§6 abaixo), as pendências aceitas e os hashes: relatório 02-B `{R02B_SHA}`, parecer 02-B `{P02B_SHA}`, parecer de encerramento `{h(P02BM)}`, adendo 02-B `{h(ADD02B.relative_to(ROOT)/"ADENDO_CORRECOES_02B.md")}`, relatório 02-B.M rev1 `{s02bm.get("rev1_sha256")}` e este relatório. O script confere só a presença de data, hashes, "autoriz" e "escopo"; o texto humano exige leitura humana.\n')

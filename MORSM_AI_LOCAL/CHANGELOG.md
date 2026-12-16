@@ -69,3 +69,7 @@
 - `gate_02c.py` (novo): checklist do gate de entrada do 02-C, relatório consolidado e ZIP.
 - `analysis_core.py`: acrescentada `truncation_expected` (nenhuma função existente alterada). `tests/test_closing.py` (novo).
 - `decisions/02BM_encerramento.md` (decisão humana literal). Nenhum arquivo do 02-B, do 02-B.M, do motor de geração ou dos avaliadores foi modificado.
+## Passo 02-B.H — auditoria dos avaliadores por revisão cega (16/12/2026)
+- `step02bh.py`, `step02bh_report.py`, `tests/test_step02bh.py` (novos); `PROTOCOL_02BH.md`, `protocol/FROZEN_02BH.json`, `FROZEN_02BH_amend1.json` (D55); `decisions/02BH.md`.
+- `gate_02c.py`: C05 passa a distinguir CUMPRIDO (revisão completa, auditada e procedência humana independente confirmada) de PARCIALMENTE CUMPRIDO; testes do 02-B.H incluídos. C13 não alterado.
+- Nenhum arquivo do 02-B, dos avaliadores ou do oráculo foi modificado; a revisão e a chave foram copiadas para a evidência sem alteração.

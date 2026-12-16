@@ -1,0 +1,19 @@
+{
+ "protocol_version": "02BH-local-1.0.0",
+ "amends": [
+  "protocol/FROZEN_02BH.json",
+  "protocol/FROZEN_02BH_amend1.json"
+ ],
+ "deviation": "D55 (emenda 2, pos-revisao adversarial)",
+ "frozen_utc": "2026-12-16T18:02:06Z",
+ "pytest": "21 passed in 1.47s",
+ "pytest_rc": 0,
+ "reason": "Revisao adversarial: divisor visivel de soma ja calculada auditado quando o valor esta errado; representacao separada de fora do subconjunto analisavel; divisao fora da raiz com termo extra; rotulos de regra nova da normalizacao; segundo avaliador numerico independente; textos de impacto, procedencia, natureza descritiva das inferencias. PROTOCOL_02BH.md par.5 superado nesses pontos. Classes, metricas e dados nao mudaram.",
+ "source_hashes": {
+  "step02bh.py": "0184cfd1cfecf692e2263d16f3aa4e13f50ed35ed9b8774fc6d64296024f6e88",
+  "step02bh_report.py": "df59303d7f9d6d5b6ad68251cd2a8db5f4769f4d1768e5282e5005ae8bf2abbc",
+  "tests/test_step02bh.py": "e38585fd505e8a0650a7b20a57e61b7b3afd2bb55578ce83f327be30f814e7ad",
+  "PROTOCOL_02BH.md": "b4fd122579ca69bf7bc99d1528e9319c534219f7b4e290d4778f039aa4c38061"
+ },
+ "nota_redacao": "hash de step02bh_report.py atualizado apos ajuste so de redacao (soma ja calculada: procedimento parcialmente auditavel), antes da exportacao"
+}

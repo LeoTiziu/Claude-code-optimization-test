@@ -1,0 +1,21 @@
+{
+ "protocol_version": "02BH-local-1.0.0",
+ "stage": "02BH",
+ "frozen_utc": "2026-12-16T17:49:22Z",
+ "pytest": "14 passed in 1.26s",
+ "pytest_rc": 0,
+ "nota": "congelado antes de abrir a chave (CHAVE_NAO_ABRIR_ANTES_DA_REVISAO.csv nao lida por este codigo ate a execucao real)",
+ "source_hashes": {
+  "step02bh.py": "55ba56b8075082f79f2d05ecdde5908c79e72b99933caa6f80bc7c0aa51a39c9",
+  "step02bh_report.py": "4e8e5d4e92e087f9210b3b556b537182146c340dc6b0c24fca63f4b0ae06c811",
+  "tests/test_step02bh.py": "395d74e0fa98e3a939bd7db27d6cac9f5caf678baf01526c5d48499e323d62c3",
+  "PROTOCOL_02BH.md": "b4fd122579ca69bf7bc99d1528e9319c534219f7b4e290d4778f039aa4c38061",
+  "decisions/02BH.md": "aaa3eddf6bd9ae9c203463a0fe02ff30aabc39cf0839e15e3507bfbc0e72eb06",
+  "oracle_02b.py": "137e9705c49e45e4efda86bfab27702a665fd246384f2fc5f001af190e05409f",
+  "evaluators.py": "c406765551e0cbd1918364723bd242abd8ffc7d5a9e7074de7caf68082149052",
+  "step02b.py": "307754a8a0114fd4f7755b665ccf7b86246cb501c7551c15d09267630e036704",
+  "addendum_02b.py": "aa6bbb027ef21f60c05ce663989d8fe74d00ad106b00d97b0e60921adc3c64b6",
+  "runs/02B_addendum_cpu/02b_add_v1/revisao_humana/REVISAO_CEGA_02B.csv": "16952ffb99204d46efeab0a49f92bebedbb3b82dddede6765bc742e65fb30cfa",
+  "runs/02B_addendum_cpu/02b_add_v1/revisao_humana/REVISAO_CEGA_02B_CORRIGIDO.csv": "4540ad2ccf46d80ec5ef3731bd73e75bc1bc9ae7420c5e5595495949ba415c10"
+ }
+}

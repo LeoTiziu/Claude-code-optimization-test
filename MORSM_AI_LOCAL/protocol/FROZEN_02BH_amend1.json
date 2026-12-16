@@ -1,0 +1,15 @@
+{
+ "protocol_version": "02BH-local-1.0.0",
+ "amends": "protocol/FROZEN_02BH.json",
+ "deviation": "D55",
+ "frozen_utc": "2026-12-16T17:53:22Z",
+ "pytest": "18 passed in 1.24s",
+ "pytest_rc": 0,
+ "reason": "Depois das tentativas 1 e 2: o detector de procedimento F08 marcava formas validas como erro estrutural (sem divisor com n-1=1; (x1-x2)^2/2 para n=2; soma ja calculada) e, na tentativa 2, a regra de soma ja calculada capturava quadrados sem centrar; restrita a numerador constante unico. Testes novos; texto do relatorio condicionado aos dados. Classes, metricas, comparacoes e dados nao mudaram.",
+ "source_hashes": {
+  "step02bh.py": "668883834d8ec693e2e72bfc818698bc36fe19153a50c65544af6e9b04e21959",
+  "step02bh_report.py": "337cb863e088dc24c9554998bc5ad555a6f1bf5968734e4700b25352df31c029",
+  "tests/test_step02bh.py": "5e73588672300b17d96dd4729f04329591552b13907bccdfbfabfce7959c8bfe",
+  "PROTOCOL_02BH.md": "b4fd122579ca69bf7bc99d1528e9319c534219f7b4e290d4778f039aa4c38061"
+ }
+}

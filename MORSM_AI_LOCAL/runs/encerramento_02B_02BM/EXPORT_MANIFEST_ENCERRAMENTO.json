@@ -1,13 +1,14 @@
 {
  "version": "gate-02C-1.0.0",
  "files": {
-  "checklist_gate_02C.csv": "4176b1e89a6051332d1ba507f649f2d3dd2157d69d5e9d0ae53fc652a83457b6",
-  "logs/pytest_test_closing.log": "fcc38722733eee985e48d0edb8965233bebced8d6dab3b09f4d1ed67b17b62ed",
-  "logs/pytest_test_step02bm.log": "50ca14c265e8791bb3ca82402ae33b11b7272c381071e0292e89734ee79817ab",
-  "logs/pytest_tests_local.log": "6818c7ef3b13137ad7a9496396ce9b5674c47feb87dbc9b2618ee2afb1720da7",
-  "MORSM_AI_ENCERRAMENTO_02B_02BM_E_GATE_02C.md": "276400a3657501079e587e6cbf045ed95d3feded40615c9b4d74bfe2f5a62c14",
-  "MORSM_AI_ENCERRAMENTO_02B_02BM_EVIDENCIAS.zip": "30dbbd668c5cce3bffb46f81019e2c969bb27ea5a0cfbb1b8a498e027a6a91f6",
+  "checklist_gate_02C.csv": "7d9880316f0093f97c0a18749c7eaedc53d82c31c6074eb75e38bc04d4766706",
+  "logs/pytest_test_closing.log": "c82745319773d9647dc8264b840417ab73d10d6ae6cf46a8ac9202f621dba09e",
+  "logs/pytest_test_step02bh.log": "605c5cd0fb11d9ace23b1bbda319bc5e22c69c7121c7c1c510dc946645235212",
+  "logs/pytest_test_step02bm.log": "5204474d97c9ef3041a017ea1c82c728b5d1e535337294efecb5400d09be6505",
+  "logs/pytest_tests_local.log": "daea304b694046d03f03896318e8622914352390673930d13b9ac0b886f0ae5b",
+  "MORSM_AI_ENCERRAMENTO_02B_02BM_E_GATE_02C.md": "82e1c2c37f1f325c493159bc5dc1df9cb30897979dc6efd89927fee6032212ab",
+  "MORSM_AI_ENCERRAMENTO_02B_02BM_EVIDENCIAS.zip": "80bf1e0a7ebf2f6e9dc4adf748726f0855cd44ed734d55cb02362956557de5ae",
   "REVISAO_ADVERSARIAL_ENCERRAMENTO.md": "ef8e542111425faf2e6af0174dd3e099b7f32868d71f45f009ca94f323d48ead",
-  "test_summary.csv": "f9dca536b11a0caaf6ee0635f244b5d0285cac7e865a638ae4a5eed16b2a18d4"
+  "test_summary.csv": "30bd5914dff47f5995f2e1190c08fd5c9662128b4cd2e37a69eaec2f6f793693"
  }
 }

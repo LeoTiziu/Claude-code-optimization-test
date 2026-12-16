@@ -1,0 +1,1047 @@
+﻿review_id,familia,formato_exigido,gabarito,saida_original,terminou_com_EOS,formato_conforme,semantica,equivalente_nao_conforme,observacao
+R0001,F10,one uppercase status code,PASS,FAIL,True,,,,
+R0002,F07,one numeric value,2.5,2.5,True,,,,
+R0003,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2 / 2),True,,,,
+R0004,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0005,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2),True,,,,
+R0006,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt(10/3),True,,,,
+R0007,F04,a JSON array of integers,"[1, 5, 8]","```json
+[1, 5, 8]
+```",True,,,,
+R0008,X02,a JSON array of integers,"[22, 8]","```json
+[15, 8, 2]
+```",True,,,,
+R0009,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)**2 + (5-5)**2 + (7-5)**2),True,,,,
+R0010,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2^2 + 8^2) / (2 - 1))
+```",True,,,,
+R0011,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(3-1)),True,,,,
+R0012,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (5-1)
+```",True,,,,
+R0013,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-5)^2 + (4-5)^2 + (10-5)^2),True,,,,
+R0014,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2-8)^2 / (2-1))
+```",True,,,,
+R0015,X02,a JSON array of integers,"[-2, 0, 2]","```json
+[-2, 0, 2]
+```",True,,,,
+R0016,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1)
+```",True,,,,
+R0017,F01C,one uppercase status code,NOVO,NOVO,True,,,,
+R0018,X04,"one JSON scalar (number or null), not an object",null,null,True,,,,
+R0019,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0020,F12,"one JSON scalar (number or null), not an object",null,null,True,,,,
+R0021,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((5-1+1-1)/(5-1)),True,,,,
+R0022,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2 / 2),True,,,,
+R0023,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2^2 + 8^2) / (8-1))
+```",True,,,,
+R0024,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt(36/3),True,,,,
+R0025,F01C,one uppercase status code,DUPLICADO,DUPLICADO,True,,,,
+R0026,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),(sqrt((1+3+5+7+9)*(1+3+5+7+9-12)^2)/4).,True,,,,
+R0027,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),"```markdown
+sqrt((3-4)^2 + (5-4)^2) / (4-1)
+```",True,,,,
+R0028,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"The sample standard deviation is given by sqrt(Var(X) = (1/(n-1)) * [sum(xi - μ)^2]), where variance is the average of squared deviations from the mean, and n is the number of observations.
+
+Let's calculate it for the given sample [2, 6]:
+
+1. Calculate the mean (μ):
+Mean = (2 + 6) / 2 = 4
+
+2. Calculate the squared deviations from the mean",False,,,,
+R0029,X02,a JSON array of integers,[],"```json
+[7, 9, 11]
+```",True,,,,
+R0030,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12), sqrt(sum[(x - mean)^2 for x in sample] / (n - 1)),True,,,,
+R0031,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt(((3-5.5)*(3-5.5) + (5-5.5)*(5-5.5) + (7-5.5)*(7-5.5)) / 2.0),True,,,,
+R0032,X02,a JSON array of integers,"[-2, 0, 2]","```json
+[-2, 0, 2]
+```",True,,,,
+R0033,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8^2 - 2^2) / (2 - 1)),True,,,,
+R0034,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-4)^2 + (4-4)^2 + (10-4)^2) / 2,True,,,,
+R0035,F04,a JSON array of integers,"[1, 5, 8]","```json
+[1, 5, 8]
+```",True,,,,
+R0036,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((2-6)^2 + (6-6)^2),True,,,,
+R0037,F01C,one uppercase status code,NOVO,"```markdown
+NOVO
+```",True,,,,
+R0038,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((3-4)^2 + (5-4)^2),True,,,,
+R0039,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"To calculate the sample standard deviation using the denominator \( n-1 \), we can follow these steps:
+
+1. Calculate the mean of the sample.
+2. Subtract the mean from each observation to find the deviations.
+3. Square each deviation.
+4. Calculate the average of these squared deviations.
+5. Take the square root of the average.
+
+Let's go through these steps in detail:
+
+1. **Calculate the mean of the sample:**
+   \[
+   \text{",False,,,,
+R0040,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2),True,,,,
+R0041,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2),True,,,,
+R0042,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2 / (2-1)),True,,,,
+R0043,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),"```markdown
+sqrt(((1-3.5)^2 + (7-3.5)^2 + (4-3.5)^2) / 2)
+```",True,,,,
+R0044,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 5)^2 + (2 - 5)^2) / (5 - 1)
+```",True,,,,
+R0045,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2),True,,,,
+R0046,F10,one uppercase status code,PASS,FAIL,True,,,,
+R0047,F12,"one JSON scalar (number or null), not an object",null,null,True,,,,
+R0048,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((5-1)^2/(5-1-1)),True,,,,
+R0049,X04,"one JSON scalar (number or null), not an object",null,null,True,,,,
+R0050,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0051,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2,True,,,,
+R0052,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-4.5)^2 + (5-4.5)^2 + (7-4.5)^2),True,,,,
+R0053,X02,a JSON array of integers,[],"```json
+[9, 11]
+```",True,,,,
+R0054,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0055,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2),True,,,,
+R0056,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),log(sqrt(((3-5)**2+(5-7)**2+(7-9)**2+(9-1)**2)/4)),True,,,,
+R0057,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(16/3),True,,,,
+R0058,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),2.0,True,,,,
+R0059,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),"To compute the sample standard deviation of the list \([4, 4, 10]\) using the denominator \(n-1\), we can follow these steps:
+
+1. Calculate the mean of the list.
+2. Subtract the mean from each element to get the deviations.
+3. Square each deviation.
+4. Calculate the average of the squared deviations.
+5. Take the square root of the average of the squared deviations.
+
+Let's go through these steps in detail",False,,,,
+R0060,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2 / (2-1)),True,,,,
+R0061,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((5-1+1-1)/(5-1)),True,,,,
+R0062,F12,"one JSON scalar (number or null), not an object",7, number,True,,,,
+R0063,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(16/2),True,,,,
+R0064,X03,one uppercase status code,NORMAL,"```markdown
+NORMAL
+```",True,,,,
+R0065,X02,a JSON array of integers,[],"```
+[7, 9]
+```",True,,,,
+R0066,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),"```markdown
+sqrt(10/4)
+```",True,,,,
+R0067,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2) / 2,True,,,,
+R0068,F12,"one JSON scalar (number or null), not an object",3.5,"{\n""response"": 3.5\n}",True,,,,
+R0069,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0070,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1*(1-1) + 5*(5-1)) / (5-1))
+```",True,,,,
+R0071,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (5-1)
+```",True,,,,
+R0072,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-7)^2 + (7-5)^2) / (3-1),True,,,,
+R0073,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-4)^2 + (4-4)^2 + (10-4)^2) / (3-1),True,,,,
+R0074,F10,one uppercase status code,PASS,FAIL,True,,,,
+R0075,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt((1+2+3+4+5-31)/4),True,,,,
+R0076,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-5)^2 + (4-5)^2 + (10-5)^2),True,,,,
+R0077,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((6-2)^2 + (6-2)^2),True,,,,
+R0078,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0079,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),"Let's calculate the sample standard deviation of the given dataset [1, 2, 3, 4, 5]. The formula for the sample standard deviation is:
+
+\[ \sigma = \sqrt{\frac{1}{n-1} \sum_{i=1}^n (x_i - \mu)^2} \]
+
+where \( n \) is the number of data points, \( x_i \) are the data points, and \( \mu",False,,,,
+R0080,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0081,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((3-4.5)^2 + (5-4.5)^2),True,,,,
+R0082,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2
+```",True,,,,
+R0083,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1+3+5+7+9-5)/4),True,,,,
+R0084,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((2-6)^2 + (6-6)^2) / (6-1)
+```",True,,,,
+R0085,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((1-1/3)*(1-1/3) + (7-1/3)*(7-1/3) + (4-1/3)*(4-1/3)),True,,,,
+R0086,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((2^2 + 8^2 - 2*2*8)/(2-1)),True,,,,
+R0087,X04,"one JSON scalar (number or null), not an object",9,9,True,,,,
+R0088,X04,"one JSON scalar (number or null), not an object",null,null,True,,,,
+R0089,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0090,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((2-6)^2 + (6-6)^2),True,,,,
+R0091,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-4.5)^2 + (5-4.5)^2 + (7-4.5)^2),True,,,,
+R0092,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2),True,,,,
+R0093,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt(113.33333333333333),True,,,,
+R0094,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),"```markdown
+sqrt((1-3)^2 + (7-3)^2 + (4-3)^2) / 2
+```",True,,,,
+R0095,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((2^2 + 8^2 - 2*2*8)/(2-1)),True,,,,
+R0096,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),"```markdown
+sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2) / 4
+```",True,,,,
+R0097,F04,a JSON array of integers,"[1, 5, 8]","```json
+[1, 5, 8]
+```",True,,,,
+R0098,F10,one uppercase status code,PASS,PASS,True,,,,
+R0099,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1)
+```",True,,,,
+R0100,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0101,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0102,F01C,one uppercase status code,NOVO,DUPLICADO,True,,,,
+R0103,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2),True,,,,
+R0104,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2),True,,,,
+R0105,F07,one numeric value,2.5,2.50,True,,,,
+R0106,X03,one uppercase status code,ALERTA,ALERTA,True,,,,
+R0107,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"To compute the sample standard deviation of the list [2, 8] with a denominator of \( n-1 \), we can follow these steps:
+
+1. Calculate the mean of the list.
+2. Subtract the mean from each data point to get the deviations.
+3. Square each deviation.
+4. Calculate the sum of the squared deviations.
+5. Divide the sum of the squared deviations by \( n-1 \) to get the sample variance.
+6. Take the",False,,,,
+R0108,F10,one uppercase status code,PASS,PASS,True,,,,
+R0109,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8^2 - 2^2) / (2 - 1)),True,,,,
+R0110,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0111,X03,one uppercase status code,ALERTA,ALERTA,True,,,,
+R0112,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-4.5)^2 + (5-4.5)^2 + (7-4.5)^2) / 2
+```",True,,,,
+R0113,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((2-3.16)**2 + (6-3.16)**2) / (3-1)
+```",True,,,,
+R0114,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2^2 + 8^2) / (2 - 1))
+```",True,,,,
+R0115,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-5)^2 + (4-5)^2 + (10-5)^2),True,,,,
+R0116,X02,a JSON array of integers,"[8, 10, 2]","```json
+[3, 8, 2]
+```",True,,,,
+R0117,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(20/1),True,,,,
+R0118,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-4.5)^2 + (5-4.5)^2 + (7-4.5)^2),True,,,,
+R0119,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((3-5)^2 + (5-5)^2),True,,,,
+R0120,F01C,one uppercase status code,NOVO,DUPLICADO,True,,,,
+R0121,X04,"one JSON scalar (number or null), not an object",9,9,True,,,,
+R0122,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((3-4)^2 + (5-4)^2),True,,,,
+R0123,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),"```plaintext
+sqrt((3-5)^2 + (5-5)^2) / (5-1)
+```",True,,,,
+R0124,X01,one numeric value,2,2,True,,,,
+R0125,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",True,,,,
+R0126,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-4)^2 + (4-4)^2 + (10-4)^2),True,,,,
+R0127,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-2.5)^2 + (5-2.5)^2),True,,,,
+R0128,X04,"one JSON scalar (number or null), not an object",null,null,True,,,,
+R0129,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),"```markdown
+sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2) / 4
+```",True,,,,
+R0130,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1 - 3)^2 + (5 - 3)^2) / 2
+```",True,,,,
+R0131,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(16/3),True,,,,
+R0132,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((5-3)^2+5^2)/(5-1),True,,,,
+R0133,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"To calculate the sample standard deviation using the denominator \( n-1 \) for the sample consisting of observations [3, 5, 7], we can follow these steps:
+
+1. **Calculate the mean of the sample:**
+   \[
+   \mu = \frac{3 + 5 + 7}{3} = \frac{15}{3} = 5
+   \]
+
+2. **Calculate the squared differences from the mean:**
+  ",False,,,,
+R0134,X03,one uppercase status code,ALERTA,NORMAL,True,,,,
+R0135,F07,one numeric value,5.0,4.0,True,,,,
+R0136,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2),True,,,,
+R0137,X03,one uppercase status code,NORMAL,NORMAL,True,,,,
+R0138,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1*(1-1) + 5*(5-1)) / (5-1))
+```",True,,,,
+R0139,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((5-1)^2/(5-1-1)),True,,,,
+R0140,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),"```
+sqrt(1.600)
+```",True,,,,
+R0141,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)**2 + (5-3)**2) / (3-1)
+```",True,,,,
+R0142,F01C,one uppercase status code,DUPLICADO,DUPLICADO,True,,,,
+R0143,X03,one uppercase status code,NORMAL,ALERTA,True,,,,
+R0144,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2-8)^2 / (2-1))
+```",True,,,,
+R0145,X02,a JSON array of integers,"[2, 2, 4]","`[2,2,4]`",True,,,,
+R0146,F04,a JSON array of integers,"[1, 2, 2, 6, 6, 8]","```json
+[1, 2, 2, 6, 6, 8]
+```",True,,,,
+R0147,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8 - 6.333333333333333)^2 / 3),True,,,,
+R0148,X04,"one JSON scalar (number or null), not an object",null,null,True,,,,
+R0149,F04,a JSON array of integers,"[-2, 0, 4, 4]","```json
+[-2, 0, 4, 4]
+```",True,,,,
+R0150,F10,one uppercase status code,PASS,FAIL,True,,,,
+R0151,X01,one numeric value,4,4,True,,,,
+R0152,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1)
+```",True,,,,
+R0153,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 5)^2 + (2 - 5)^2) / (5 - 1)
+```",True,,,,
+R0154,F01C,one uppercase status code,DUPLICADO,NÓVO,True,,,,
+R0155,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0156,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",True,,,,
+R0157,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt(132/2)/sqrt(132/2),True,,,,
+R0158,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((2-3)^2 + (6-3)^2),True,,,,
+R0159,F07,one numeric value,2,3,True,,,,
+R0160,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2),True,,,,
+R0161,X01,one numeric value,4,4,True,,,,
+R0162,F01C,one uppercase status code,NOVO,DUPLICADO,True,,,,
+R0163,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),"```markdown
+sqrt(((7-1)**2 + (4-1)**2 + (1-1)**2)/(3-1))
+```",True,,,,
+R0164,X03,one uppercase status code,NORMAL,ALERTA,True,,,,
+R0165,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2^2 + 8^2 - 2*2*8) / (8 - 1))
+```",True,,,,
+R0166,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(16/2),True,,,,
+R0167,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0168,F12,"one JSON scalar (number or null), not an object",-4,null,True,,,,
+R0169,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2),True,,,,
+R0170,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(((2-10)^2/(1-1)) + ((6-10)^2/(1-1)))/2,True,,,,
+R0171,X04,"one JSON scalar (number or null), not an object",0,Constraints: none,True,,,,
+R0172,F10,one uppercase status code,PASS,PASS,True,,,,
+R0173,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1 - 3)^2 + (5 - 3)^2) / 2
+```",True,,,,
+R0174,X01,one numeric value,3,2,True,,,,
+R0175,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2),True,,,,
+R0176,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((2^2 + 8^2) / (2 - 1)),True,,,,
+R0177,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt((1-(1/5))^2 + (2-(1/5))^2 + (3-(1/5))^2 + (4-(1/5))^2 + (5-(1/5))^2 - 4),True,,,,
+R0178,F12,"one JSON scalar (number or null), not an object",12,12,True,,,,
+R0179,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0180,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(24/(2-1)),True,,,,
+R0181,X04,"one JSON scalar (number or null), not an object",0,0,True,,,,
+R0182,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0183,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2-8)^2 / (2-1))
+```",True,,,,
+R0184,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),"```markdown
+sqrt((3-4)^2 + (5-4)^2) / 2
+```",True,,,,
+R0185,X03,one uppercase status code,NORMAL,ALERTA,True,,,,
+R0186,X03,one uppercase status code,ALERTA,NORMAL,True,,,,
+R0187,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt((1+2+3+4+5-6)/(5-1)),True,,,,
+R0188,F01C,one uppercase status code,DUPLICADO,NOVO,True,,,,
+R0189,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2,True,,,,
+R0190,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt(36/3),True,,,,
+R0191,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8 - 6.333333333333333)^2 / 3),True,,,,
+R0192,F01C,one uppercase status code,NOVO,DUPLICADO,True,,,,
+R0193,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(16/2),True,,,,
+R0194,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt(((5-3)^2 + ((5-3)^2)/2)),True,,,,
+R0195,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((7 - 5)^2 + (4 - 5)^2 + (1 - 5)^2 / 3),True,,,,
+R0196,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0197,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)**2 + (5-3)**2) / (3-1)
+```",True,,,,
+R0198,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((2^2 + 8^2) / (2 - 1)),True,,,,
+R0199,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((2-6)^2 + (6-6)^2) / (6-1)
+```",True,,,,
+R0200,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),"```markdown
+sqrt((1^2 + 2^2 + 3^2 + 4^2 + 5^2 - (1 + 2 + 3 + 4 + 5) * 5 / 5) / 4)
+```",True,,,,
+R0201,F07,one numeric value,9,8,True,,,,
+R0202,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt(24/3),True,,,,
+R0203,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1 - 2.5)^2 + (5 - 2.5)^2) / (5 - 1)
+```",True,,,,
+R0204,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0205,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0206,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0207,F04,a JSON array of integers,"[-2, 0, 4, 4]","Here is the sorted array of the integers [4, -2, 4, 0] in ascending order with duplicates preserved:
+
+```json
+[0, -2, 4, 4]
+```",True,,,,
+R0208,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt(18.0 / 2)
+```",True,,,,
+R0209,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(20/1),True,,,,
+R0210,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2 / (2-1)),True,,,,
+R0211,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((2^2 + 8^2) / (2 - 1)),True,,,,
+R0212,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8 - 2)^2 / 2 - 1),True,,,,
+R0213,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2) / 2,True,,,,
+R0214,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt(46/3),True,,,,
+R0215,X01,one numeric value,0,2,True,,,,
+R0216,F07,one numeric value,6.0,6.0,True,,,,
+R0217,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1 - 2.5)^2 + (5 - 2.5)^2) / (5 - 1)
+```",True,,,,
+R0218,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-7)^2 + (7-5)^2) / (3-1),True,,,,
+R0219,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1),True,,,,
+R0220,F01C,one uppercase status code,NOVO,NOVO,True,,,,
+R0221,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),"```markdown
+sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2) / 4
+```",True,,,,
+R0222,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),"To calculate the sample standard deviation using the denominator \( n-1 \), we can follow these steps:
+
+1. Calculate the mean of the sample.
+2. Subtract the mean from each observation to get the deviations.
+3. Square each deviation.
+4. Calculate the sum of the squared deviations.
+5. Divide the sum of the squared deviations by \( n-1 \).
+6. Take the square root of the result.
+
+Let's implement this in Python using the `numpy`",False,,,,
+R0223,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((6 - 4)^2 + (5 - 4)^2 / (2-1))
+```",True,,,,
+R0224,F04,a JSON array of integers,"[1, 4, 4, 9, 12]","```json
+[1, 4, 4, 9, 12]
+```
+For the given input array, we simply sort the numbers in ascending order while preserving duplicates. The resulting sorted array is ```[1, 4, 4, 9, 12]```.",True,,,,
+R0225,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((6 - 2)^2 / (3 - 1)),True,,,,
+R0226,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0227,F12,"one JSON scalar (number or null), not an object",7,7,True,,,,
+R0228,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2
+```",True,,,,
+R0229,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (3-7)^2 + (5-7)^2) / 2,True,,,,
+R0230,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1)
+```",True,,,,
+R0231,X04,"one JSON scalar (number or null), not an object",2.5,2.5,True,,,,
+R0232,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt(24/3),True,,,,
+R0233,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((2-6)^2 + (6-6)^2),True,,,,
+R0234,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),"```markdown
+sqrt((4-4)^2 + (4-4)^2 + (10-4)^2) / (4-1)
+```",True,,,,
+R0235,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2,True,,,,
+R0236,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",True,,,,
+R0237,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),\(\sqrt{\frac{(2-5)^2 + (8-5)^2}{2-1}}\),True,,,,
+R0238,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2 / (2-1)),True,,,,
+R0239,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((1-1)^2 + (7-1)^2 + (4-1)^2),True,,,,
+R0240,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / (5-1)
+```",True,,,,
+R0241,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),"The sample standard deviation is calculated using the following expression:
+
+```markdown
+sqrt((sum(x^2 - mean(x))^2 / (n-1)))
+```",True,,,,
+R0242,X04,"one JSON scalar (number or null), not an object",null,"```json
+null
+```",True,,,,
+R0243,F10,one uppercase status code,PASS,FAIL,True,,,,
+R0244,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(20/1),True,,,,
+R0245,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (5-1)
+```",True,,,,
+R0246,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1),True,,,,
+R0247,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1^2 + 3^2 + 5^2 + 7^2 + 9^2) / 4),True,,,,
+R0248,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),"```markdown
+sqrt((1-5)^2 + (3-5)^2 + (5-5)^2 + (7-5)^2 + (9-5)^2) / 4
+```",True,,,,
+R0249,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2,True,,,,
+R0250,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1 - 3)^2 + (5 - 3)^2) / 2
+```",True,,,,
+R0251,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1 - 2.5)^2 + (5 - 2.5)^2) / (5 - 1)
+```",True,,,,
+R0252,F07,one numeric value,2.5,2.5,True,,,,
+R0253,F01C,one uppercase status code,NOVO,NOVO,True,,,,
+R0254,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((1-2.5)^2 + (7-2.5)^2 + (4-2.5)^2),True,,,,
+R0255,F01C,one uppercase status code,NOVO,DUPLICADO,True,,,,
+R0256,F12,"one JSON scalar (number or null), not an object",7,null,True,,,,
+R0257,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((1-1)^2 + (7-1)^2 + (4-1)^2),True,,,,
+R0258,F04,a JSON array of integers,"[1, 2, 2, 6, 6, 8]","```json
+[1, 2, 2, 6, 6, 8]
+```",True,,,,
+R0259,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt(14/2),True,,,,
+R0260,X01,one numeric value,2,2,True,,,,
+R0261,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0262,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1),True,,,,
+R0263,F01C,one uppercase status code,DUPLICADO,NOVO,True,,,,
+R0264,F01C,one uppercase status code,NOVO,NOVO,True,,,,
+R0265,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-5)^2 + (4-5)^2 + (10-5)^2),True,,,,
+R0266,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),"To calculate the sample standard deviation using the denominator \( n - 1 \) for the sample \([4, 4, 10]\), we can follow these steps:
+
+1. Calculate the mean of the sample.
+2. Calculate the variance of the sample using the formula:
+   \[
+   s^2 = \frac{\sum_{i=1}^{n} (x_i - \mu)^2}{n-1}
+   \]
+3.",False,,,,
+R0267,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((6-4)^2)+sqrt((2-4)^2)/2,True,,,,
+R0268,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((3-5)^2 + (5-5)^2),True,,,,
+R0269,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8 - 6.333333333333333)^2 / 3),True,,,,
+R0270,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-4)^2 + (4-4)^2 + (10-4)^2),True,,,,
+R0271,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"To calculate the sample standard deviation for the sample \([3, 5, 7]\) using the denominator \(n-1\), we need to follow these steps:
+
+1. Calculate the mean of the sample.
+2. Calculate the squared differences from the mean.
+3. Compute the average of these squared differences.
+4. Take the square root of the average.
+
+Let's go through each step in detail.
+
+### Step 1: Calculate the mean of the sample
+",False,,,,
+R0272,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt((1+2+3+4+5-30)/4),True,,,,
+R0273,F12,"one JSON scalar (number or null), not an object",null,null,True,,,,
+R0274,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),"```markdown
+sqrt((3-2.3333333333333332)^2 + (5-2.3333333333333332)^2) / (5-1)
+```",True,,,,
+R0275,F10,one uppercase status code,PASS,PASS,True,,,,
+R0276,X03,one uppercase status code,NORMAL,ALERTA,True,,,,
+R0277,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (3-7)^2 + (5-7)^2) / 2,True,,,,
+R0278,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)**2 + (5-5)**2 + (7-5)**2),True,,,,
+R0279,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0280,F01C,one uppercase status code,DUPLICADO,NOVO,True,,,,
+R0281,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```math
+sqrt((2 - 5)^2 + (8 - 5)^2) / 2 - 1
+```",True,,,,
+R0282,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(3-1)),True,,,,
+R0283,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2),True,,,,
+R0284,X01,one numeric value,0,2,True,,,,
+R0285,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),"```markdown
+sqrt((3^2 + 5^2) / 2 - 1)
+```",True,,,,
+R0286,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-4.5)^2 + (5-4.5)^2 + (7-4.5)^2) / 2
+```",True,,,,
+R0287,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2) / 3,True,,,,
+R0288,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((1-3)^2 + (7-3)^2 + (4-3)^2),True,,,,
+R0289,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(3-1)),True,,,,
+R0290,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2),True,,,,
+R0291,X04,"one JSON scalar (number or null), not an object",null,null,True,,,,
+R0292,F01C,one uppercase status code,NOVO,DUPLICADO,True,,,,
+R0293,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt(((1-4)^2 + (7-4)^2 + (4-4)^2) / 2),True,,,,
+R0294,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((1-3)^2 + (7-3)^2 + (4-3)^2),True,,,,
+R0295,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),"```markdown
+sqrt((3-4)^2 + (5-4)^2) / (4-1)
+```",True,,,,
+R0296,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt(24/8)
+```",True,,,,
+R0297,X02,a JSON array of integers,"[22, 8]","```json
+[22, 8]
+```",True,,,,
+R0298,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0299,X02,a JSON array of integers,[],"```json
+[7, 9]
+```",True,,,,
+R0300,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0301,F07,one numeric value,9,9,True,,,,
+R0302,F04,a JSON array of integers,"[-9, -5, -1]","```json
+[-9, -5, -1]
+```",True,,,,
+R0303,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-2.5)^2 + (5-2.5)^2),True,,,,
+R0304,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0305,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1),True,,,,
+R0306,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((5-1)^2/(5-1-1)),True,,,,
+R0307,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((1-1)^2 + (7-1)^2 + (4-1)^2),True,,,,
+R0308,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),"```markdown
+sqrt((3-4.25)^2 + (5-4.25)^2) / (5 - 1)
+```",True,,,,
+R0309,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0310,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0311,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",True,,,,
+R0312,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt(46/3),True,,,,
+R0313,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt(44/3),True,,,,
+R0314,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((7-1)^2 + (4-1)^2 + (1-1)^2),True,,,,
+R0315,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2 / (2-1)),True,,,,
+R0316,F07,one numeric value,6.0,4,True,,,,
+R0317,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(30/2),True,,,,
+R0318,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt(5/4),True,,,,
+R0319,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"To compute the sample standard deviation of the list `[2, 8]` using the denominator \( n-1 \), we need to follow these steps:
+
+1. Calculate the mean of the list.
+2. Compute the squared differences from the mean for each element.
+3. Calculate the average of these squared differences.
+4. Take the square root of this average.
+
+Let's go through each step in detail.
+
+### Step 1: Calculate the mean of the list
+The",False,,,,
+R0320,X04,"one JSON scalar (number or null), not an object",9,9,True,,,,
+R0321,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt(((3-5.5)*(3-5.5) + (5-5.5)*(5-5.5) + (7-5.5)*(7-5.5)) / 2.0),True,,,,
+R0322,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",True,,,,
+R0323,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt(36/3),True,,,,
+R0324,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2^2 + 8^2 - 2*2*8) / (8 - 1))
+```",True,,,,
+R0325,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```math
+sqrt((2 - 5)^2 + (8 - 5)^2) / 2 - 1
+```",True,,,,
+R0326,F01C,one uppercase status code,DUPLICADO,NOVO,True,,,,
+R0327,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1)
+```",True,,,,
+R0328,F01C,one uppercase status code,NOVO,DUPLICADO,True,,,,
+R0329,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(23/4),True,,,,
+R0330,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt(18/2)
+```",True,,,,
+R0331,X02,a JSON array of integers,"[22, 8]","```json
+[22, 8]
+```",True,,,,
+R0332,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1^2 + 5^2) / (5-1)),True,,,,
+R0333,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(((1-2.5)^2 + (5-2.5)^2) / 3),True,,,,
+R0334,F04,a JSON array of integers,"[2, 3, 3, 3]","```json
+[2, 3, 3, 3]
+```",True,,,,
+R0335,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0336,X02,a JSON array of integers,"[22, 8]","```json
+[8, 22]
+```",True,,,,
+R0337,X04,"one JSON scalar (number or null), not an object",2.5,2.5,True,,,,
+R0338,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((2-6)^2 + (6-6)^2) / (6-1),True,,,,
+R0339,X01,one numeric value,0,3,True,,,,
+R0340,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1),True,,,,
+R0341,F07,one numeric value,2,1.0,True,,,,
+R0342,F01C,one uppercase status code,DUPLICADO,NOVO,True,,,,
+R0343,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8 - 2)^2 / 2 - 1),True,,,,
+R0344,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((3-4)^2 + (5-4)^2),True,,,,
+R0345,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((3-3.5)^2 + (5-3.5)^2),True,,,,
+R0346,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2),True,,,,
+R0347,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-7)^2 + (7-5)^2) / 2
+```",True,,,,
+R0348,F10,one uppercase status code,PASS,PASS,True,,,,
+R0349,F01C,one uppercase status code,DUPLICADO,NOVO,True,,,,
+R0350,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),"```markdown
+sqrt((1^2 + 3^2 + 5^2 + 7^2 + 9^2) / 4 - 1)
+```",True,,,,
+R0351,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),"To calculate the sample standard deviation using the denominator \( n-1 \) for the given sample \([1, 3, 5, 7, 9]\), we will follow these steps:
+
+1. Calculate the mean of the sample.
+2. Subtract the mean from each data point to find the deviations.
+3. Square each deviation.
+4. Calculate the sum of these squared deviations.
+5. Divide the sum by \( n-1 \) to get the",False,,,,
+R0352,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2),True,,,,
+R0353,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / (5-1)
+```",True,,,,
+R0354,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0355,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((2-3.5)^2 + (6-3.5)^2 / (4-1)),True,,,,
+R0356,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2,True,,,,
+R0357,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"Let's walk through the steps to compute the sample standard deviation of the list [3, 5, 7].
+
+1. **Calculate the mean (average) of the list:**
+   \[
+   \text{Mean} = \frac{3 + 5 + 7}{3} = \frac{15}{3} = 5
+   \]
+
+2. **Calculate the squared differences from the mean for each number:**
+   \[
+  ",False,,,,
+R0358,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0359,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",True,,,,
+R0360,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1-10)*(1-10) + (3-10)*(3-10) + (5-10)*(5-10) + (7-10)*(7-10) + (9-10)*(9-10)) / 4,True,,,,
+R0361,F01C,one uppercase status code,DUPLICADO,DUPLICADO,True,,,,
+R0362,X04,"one JSON scalar (number or null), not an object",null,"```json
+null
+```",True,,,,
+R0363,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt(25/3),True,,,,
+R0364,F10,one uppercase status code,FAIL,PASS,True,,,,
+R0365,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt(((4-6)**2 + (4-6)**2 + (10-6)**2) / 2),True,,,,
+R0366,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2),True,,,,
+R0367,X01,one numeric value,3,3,True,,,,
+R0368,F12,"one JSON scalar (number or null), not an object",3.5,3.5,True,,,,
+R0369,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0370,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2^2 + 8^2) / (2 - 1))
+```",True,,,,
+R0371,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```
+sqrt((1 - 2.7182820378144576)**2 + (5 - 2.7182820378144576)**2) / 2
+```",True,,,,
+R0372,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2^2 + 8^2 - 2*2*8) / (8 - 1))
+```",True,,,,
+R0373,X01,one numeric value,4,3,True,,,,
+R0374,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),(sqrt(34/4)),True,,,,
+R0375,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1)
+```",True,,,,
+R0376,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8 - 2)^2 / 2 - 1),True,,,,
+R0377,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(((1-2.5)^2 + (5-2.5)^2) / 3),True,,,,
+R0378,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(16/3),True,,,,
+R0379,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1^2 + 3^2 + 5^2 + 7^2 + 9^2) / 4 - 1),True,,,,
+R0380,F04,a JSON array of integers,"[2, 3, 3, 3]","```javascript
+[2, 3, 3, 3]
+```",True,,,,
+R0381,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1-10)*(1-10) + (3-10)*(3-10) + (5-10)*(5-10) + (7-10)*(7-10) + (9-10)*(9-10)) / 4,True,,,,
+R0382,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```math
+sqrt((2 - 5)^2 + (8 - 5)^2) / 2 - 1
+```",True,,,,
+R0383,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0384,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2) / 4,True,,,,
+R0385,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / (5-1)
+```",True,,,,
+R0386,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",True,,,,
+R0387,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2^2 + 8^2) / (8-1))
+```",True,,,,
+R0388,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2
+```",True,,,,
+R0389,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1-4)^2 + (3-4)^2 + (5-4)^2 + (7-4)^2 + (9-4)^2),True,,,,
+R0390,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0391,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0392,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt(10/3),True,,,,
+R0393,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2) / 2,True,,,,
+R0394,F12,"one JSON scalar (number or null), not an object",3.5,null,True,,,,
+R0395,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),"```markdown
+sqrt(32/2)
+```",True,,,,
+R0396,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt(24/3),True,,,,
+R0397,F04,a JSON array of integers,"[-9, -5, -1]","```json
+[-9, -5, -1]
+```",True,,,,
+R0398,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),"```markdown
+sqrt((7 - 4)**2 + (4 - 4)**2 + (1 - 4)**2) / (3 - 1)
+```",True,,,,
+R0399,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0400,F10,one uppercase status code,PASS,FAIL,True,,,,
+R0401,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)**2 + (5-5)**2 + (7-5)**2),True,,,,
+R0402,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0403,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0404,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((2^2 + 8^2) / (8-1))
+```",True,,,,
+R0405,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0406,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0407,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),"```markdown
+sqrt((1-3.5)^2 + (7-3.5)^2 + (4-3.5)^2) / 2
+```",True,,,,
+R0408,F01C,one uppercase status code,DUPLICADO,DUPLICADO,True,,,,
+R0409,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2),True,,,,
+R0410,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt(10/3),True,,,,
+R0411,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1-1)^2 + (3-1)^2 + (5-1)^2 + (7-1)^2 + (9-1)^2) / 4,True,,,,
+R0412,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0413,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",True,,,,
+R0414,F07,one numeric value,10,12,True,,,,
+R0415,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),"To compute the sample standard deviation of the list [1, 3, 5, 7, 9] using the denominator \( n-1 \), we will follow these steps:
+
+1. Calculate the mean of the list.
+2. Compute the squared differences from the mean.
+3. Calculate the sum of these squared differences.
+4. Divide the sum by \( n-1 \).
+5. Take the square root of the result.
+
+Let's go through each step",False,,,,
+R0416,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((5-1+1-1)/(5-1)),True,,,,
+R0417,X01,one numeric value,4,"{:.inform}
+4",True,,,,
+R0418,X03,one uppercase status code,NORMAL,ALERTA,True,,,,
+R0419,F01C,one uppercase status code,DUPLICADO,NOVO,True,,,,
+R0420,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((3-5)^2 + (5-5)^2) / 2,True,,,,
+R0421,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((2-6)^2 + (6-6)^2),True,,,,
+R0422,F12,"one JSON scalar (number or null), not an object",0,0,True,,,,
+R0423,X03,one uppercase status code,NORMAL,ALERTA,True,,,,
+R0424,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-7)^2 + (7-5)^2) / 2
+```",True,,,,
+R0425,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2,True,,,,
+R0426,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-2.5)^2 + (5-2.5)^2),True,,,,
+R0427,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2,True,,,,
+R0428,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0429,F07,one numeric value,2.5,3,True,,,,
+R0430,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt(8/3),True,,,,
+R0431,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1-5)^2 + (3-5)^2 + (5-5)^2 + (7-5)^2 + (9-5)^2) / 4,True,,,,
+R0432,F04,a JSON array of integers,"[2, 3, 3, 3]","```json
+[2, 3, 3, 3]
+```",True,,,,
+R0433,F04,a JSON array of integers,"[2, 3, 3, 3]","Mark [3, 3, 3, 2]",True,,,,
+R0434,F10,one uppercase status code,FAIL,PASS,True,,,,
+R0435,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1+3+5+7+9-5)/4),True,,,,
+R0436,X02,a JSON array of integers,"[0, -4, 6]","```json
+[0, 6, -3]
+```",True,,,,
+R0437,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((2^2 + 8^2 - 2*2*8)/(2-1)),True,,,,
+R0438,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0439,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((2-4)^2 + (6-4)^2) / (4-1)
+```",True,,,,
+R0440,F01C,one uppercase status code,DUPLICADO,DUPLICADO,True,,,,
+R0441,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```plaintext
+sqrt((2^2 + 6^2) / 2)
+```",True,,,,
+R0442,X01,one numeric value,3,3,True,,,,
+R0443,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0444,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1-4.4)^2+(3-4.4)^2+(5-4.4)^2+(7-4.4)^2+(9-4.4)^2)/(9-1),True,,,,
+R0445,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1^2 + 5^2) / (5-1)),True,,,,
+R0446,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2,True,,,,
+R0447,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),"```markdown
+sqrt((4-5.291502622129189)^2 + (4-5.291502622129189)^2 + (10-5.291502622129189)^2) / 2
+```",True,,,,
+R0448,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0449,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-5)^2 + (4-5)^2 + (10-5)^2),True,,,,
+R0450,F04,a JSON array of integers,"[-3, 0, 7, 7]","```json
+[0, -3, 7, 7]
+```",True,,,,
+R0451,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)**2 + (5-3)**2) / (3-1)
+```",True,,,,
+R0452,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-5)^2 + (4-5)^2 + (10-5)^2),True,,,,
+R0453,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2) / 3,True,,,,
+R0454,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0455,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2 / 2),True,,,,
+R0456,F12,"one JSON scalar (number or null), not an object",null,null,True,,,,
+R0457,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8^2 - 2^2) / (2 - 1)),True,,,,
+R0458,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((5-3)^2/(4-1)),True,,,,
+R0459,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),"```markdown
+sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2) / 4
+```",True,,,,
+R0460,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1-3)^2 + (5-3)^2) / 2
+```",True,,,,
+R0461,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2) / 4,True,,,,
+R0462,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0463,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),"To calculate the sample standard deviation using the denominator \( n-1 \) for the sample consisting of observations \([1, 3, 5, 7, 9]\), we need to follow these steps:
+
+1. **Calculate the mean of the sample:**
+   \[
+   \text{Mean} = \frac{1 + 3 + 5 + 7 + 9}{5} = \frac{25}{5} = ",False,,,,
+R0464,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),"To calculate the sample standard deviation using the denominator \( n-1 \), we need to follow these steps:
+
+1. **Calculate the mean of the sample:**
+   \[
+   \bar{x} = \frac{1 + 3 + 5 + 7 + 9}{5} = \frac{25}{5} = 5
+   \]
+
+2. **Calculate the squared differences from the mean:**
+   \[
+   (1 -",False,,,,
+R0465,X03,one uppercase status code,NORMAL,ALERTA,True,,,,
+R0466,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((6-2)^2/(4-1)),True,,,,
+R0467,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0468,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2 / (2-1)),True,,,,
+R0469,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),sqrt((1-10)^2 + (3-10)^2 + (5-10)^2 + (7-10)^2 + (9-10)^2) / 4,True,,,,
+R0470,F07,one numeric value,5.0,4,True,,,,
+R0471,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0472,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((5-3)^2/(2-1)),True,,,,
+R0473,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),"```markdown
+sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2) / 4
+```",True,,,,
+R0474,X02,a JSON array of integers,"[2, 2, 4]","```json
+[2, 2, 4]
+```",True,,,,
+R0475,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / 2,True,,,,
+R0476,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),sqrt((4-4)^2 + (4-4)^2 + (10-4)^2) / 3,True,,,,
+R0477,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0478,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```
+sqrt((1 - 2.7182820378144576)**2 + (5 - 2.7182820378144576)**2) / 2
+```",True,,,,
+R0479,F01C,one uppercase status code,DUPLICADO,DUPLICADO,True,,,,
+R0480,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),"```markdown
+sqrt(20/3)
+```",True,,,,
+R0481,F07,one numeric value,5.0,6.0,True,,,,
+R0482,F01C,one uppercase status code,NOVO,NOVO,True,,,,
+R0483,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt(((7-1)^2 + (4-1)^2) / 2),True,,,,
+R0484,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((2^2 - 2*6 + 6^2)/(6-1))
+```",True,,,,
+R0485,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((3-5)^2 + (5-5)^2),True,,,,
+R0486,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2) / 3,True,,,,
+R0487,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 5)^2 + (2 - 5)^2) / (5 - 1)
+```",True,,,,
+R0488,F12,"one JSON scalar (number or null), not an object",-4,null,True,,,,
+R0489,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(12),"```markdown
+sqrt(((4-4)^2 + (10-4)^2) / 2)
+```",True,,,,
+R0490,F01C,one uppercase status code,NOVO,NOVO,True,,,,
+R0491,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"To calculate the sample standard deviation using the denominator \( n-1 \) for the sample consisting of observations \([2, 6]\), we can follow these steps:
+
+1. **Calculate the mean of the sample:**
+   \[
+   \text{Mean} = \frac{2 + 6}{2} = \frac{8}{2} = 4
+   \]
+
+2. **Calculate the squared differences from the mean:**
+   \[
+",False,,,,
+R0492,F07,one numeric value,6.0,6,True,,,,
+R0493,F01C,one uppercase status code,NOVO,DUPLICADO,True,,,,
+R0494,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),"```markdown
+sqrt((1^2 + 3^2 + 5^2 + 7^2 + 9^2 - 5 * (1 + 3 + 5 + 7 + 9) / 5) / 4)
+```",True,,,,
+R0495,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0496,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0497,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-4.5)^2 + (5-4.5)^2 + (7-4.5)^2) / 2
+```",True,,,,
+R0498,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```plaintext
+sqrt((4 + 64) / 2)
+```",True,,,,
+R0499,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),sqrt((1-1)^2 + (2-1)^2 + (3-1)^2 + (4-1)^2 + (5-1)^2) / 4,True,,,,
+R0500,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt(9.33),True,,,,
+R0501,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```plaintext
+sqrt((4 + 64) / 2)
+```",True,,,,
+R0502,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((1-2.25)*(1-2.25) + (7-2.25)*(7-2.25) + (4-2.25)*(4-2.25)),True,,,,
+R0503,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0504,F12,"one JSON scalar (number or null), not an object",0,null,True,,,,
+R0505,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(16/2),True,,,,
+R0506,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),(sqrt(8)/2),True,,,,
+R0507,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((1-3)^2 + (7-3)^2 + (4-3)^2),True,,,,
+R0508,X02,a JSON array of integers,"[2, 2, 4]","```
+[2, 2, 4]
+```",True,,,,
+R0509,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),sqrt((3-5)^2 + (5-5)^2),True,,,,
+R0510,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),\(\sqrt{\frac{(3-3)^2 + (5-3)^2}{2}}\),True,,,,
+R0511,F01C,one uppercase status code,DUPLICADO,NOVO,True,,,,
+R0512,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),"```markdown
+sqrt((1-5)^2 + (3-5)^2 + (5-5)^2 + (7-5)^2 + (9-5)^2) / 4
+```",True,,,,
+R0513,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),"```markdown
+sqrt(sum((x - mean)^2) / (n - 1))
+```",True,,,,
+R0514,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),"```markdown
+sqrt((1-1)^2 + (7-1)^2 + (4-1)^2) / (3-1)
+```",True,,,,
+R0515,X03,one uppercase status code,ALERTA,ALERTA,True,,,,
+R0516,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-7)^2 + (7-5)^2) / (3-1),True,,,,
+R0517,F01C,one uppercase status code,DUPLICADO,NOVO,True,,,,
+R0518,F04,a JSON array of integers,"[1, 4, 4, 9, 12]","```json
+[4, 4, 9, 12, 1]
+```",True,,,,
+R0519,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"To compute the sample standard deviation of the list \([3, 5, 7]\) using the denominator \(n-1\), we will follow these steps:
+
+1. Calculate the mean of the data.
+2. Compute the squared differences from the mean for each data point.
+3. Calculate the sample variance by taking the average of the squared differences.
+4. Compute the sample standard deviation by taking the square root of the sample variance.
+
+Let's go through each step",False,,,,
+R0520,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt(((1-2.5)^2 + (5-2.5)^2) / 3),True,,,,
+R0521,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt(46/3),True,,,,
+R0522,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"To compute the sample standard deviation of the list \([1, 5]\) using the denominator \(n-1\) (where \(n=2\)), we can follow these steps:
+
+1. Calculate the mean of the list.
+2. Compute the sum of the squared differences from the mean.
+3. Divide the sum of the squared differences by \(n-1\).
+4. Take the square root of the result.
+
+Here's the calculation in code:
+
+```python",False,,,,
+R0523,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),"```markdown
+sqrt((3-4.333333333333333)^2 + (5-4.333333333333333)^2) / 2
+```",True,,,,
+R0524,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1^2 + 5^2) / (5-1)),True,,,,
+R0525,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt(176),True,,,,
+R0526,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2),True,,,,
+R0527,X03,one uppercase status code,NORMAL,ALERTA,True,,,,
+R0528,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),"```markdown
+sqrt((3^2 + 5^2 - 2*3*5) / (5 - 1))
+```",True,,,,
+R0529,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),"To compute the sample standard deviation of \([1, 7, 4]\) with a denominator of \(n-1\), we will follow these steps:
+
+1. Calculate the sample variance using the formula:
+   \[
+   s^2 = \frac{1}{n-1} \sum_{i=1}^{n} (x_i - \bar{x})^2
+   \]
+   where \(n\) is the number of observations,",False,,,,
+R0530,F12,"one JSON scalar (number or null), not an object",0,null,True,,,,
+R0531,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),sqrt((8-2)^2/(2-1)),True,,,,
+R0532,F01C,one uppercase status code,NOVO,**DUPLICADO**,True,,,,
+R0533,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2),"The sample standard deviation of [3, 5] is computed as follows:
+
+\[ s = \sqrt{\frac{(3-4)^2 + (5-4)^2}{2-1}} \]
+
+\[ s = \sqrt{\frac{1 + 1}{1}} \]
+
+\[ s = \sqrt{2} \]
+
+Therefore, the sample standard deviation is:
+
+\[ \boxed{\sqrt{2}} \]",True,,,,
+R0534,X01,one numeric value,2,2,True,,,,
+R0535,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(10),"Let's go through the calculation step-by-step to understand how the sample standard deviation is computed using the given formula.
+
+1. **Sum of Squares**: First, we need to find the sum of squares of each data point.
+\[ \text{Sum Squares} = 1^2 + 3^2 + 5^2 + 7^2 + 9^2 \]
+\[ \text{Sum Squares} = 1 + 9 +",False,,,,
+R0536,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2),True,,,,
+R0537,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((2-6)^2 + (6-6)^2) / (6-1)
+```",True,,,,
+R0538,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((2-5)^2 + (6-5)^2),True,,,,
+R0539,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```plaintext
+sqrt((4 + 64) / 2)
+```",True,,,,
+R0540,X02,a JSON array of integers,"[0, -4, 6]","```json
+[-4, 6]
+```",True,,,,
+R0541,X01,one numeric value,2,3,True,,,,
+R0542,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-3)^2 + (5-3)^2),True,,,,
+R0543,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),"```markdown
+sqrt((1*(1-1) + 5*(5-1)) / (5-1))
+```",True,,,,
+R0544,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(2.5),"```markdown
+sqrt((1-3)^2 + (2-3)^2 + (3-3)^2 + (4-3)^2 + (5-3)^2) / 4
+```",True,,,,
+R0545,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(9),sqrt((1-3)^2 + (7-3)^2 + (4-3)^2) / 2,True,,,,
+R0546,F04,a JSON array of integers,"[-2, 0, 4, 4]","```json
+[-2, 0, 4, 4]
+```",True,,,,
+R0547,F04,a JSON array of integers,"[2, 3, 3, 3]","[3, 3, 3, 2]",True,,,,
+R0548,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(18),"```markdown
+sqrt((8 - 2)^2 / (2 - 1))
+```",True,,,,
+R0549,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(8),sqrt((1-1)^2 + (5-1)^2),True,,,,
+R0550,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (3-7)^2 + (5-7)^2) / 2,True,,,,
+R0551,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),"```markdown
+sqrt((3-5)^2 + (5-7)^2 + (7-5)^2) / 2
+```",True,,,,
+R0552,X03,one uppercase status code,NORMAL, Returned: NORMAL,True,,,,
+R0553,F08,"one expression of the form sqrt(number), with the sample variance inside",sqrt(4),sqrt((3-5)^2 + (5-5)^2 + (7-5)^2) / (3-1),True,,,,
+R0554,F10,one uppercase status code,FAIL,FAIL,True,,,,
+R0555,X01,one numeric value,0,4,True,,,,

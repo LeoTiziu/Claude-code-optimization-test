@@ -1,0 +1,61 @@
+recorte,avaliador,analise,n,concordancia,kappa,TP,FP,FN,TN,acuracia,precisao,recall,especificidade,F1
+todos (555),avaliador primário,6 classes,555,0.33513513513513515,0.24837045084193374,,,,,,,,,
+todos (555),avaliador primário,3 classes (correta/incorreta/ND),555,0.33513513513513515,0.20809326785507135,,,,,,,,,
+todos (555),avaliador primário,binária: semantica_correta (ND = não correta),555,,0.798621190130624,93.0,0.0,36.0,426.0,0.9351351351351351,1.0,0.7209302325581395,1.0,0.8378378378378378
+todos (555),avaliador primário,binária: sucesso_estrito,555,,1.0,71.0,0.0,0.0,484.0,1.0,1.0,1.0,1.0,1.0
+todos (555),avaliador primário,binária: sucesso_normalizado,555,,1.0,92.0,0.0,0.0,463.0,1.0,1.0,1.0,1.0,1.0
+todos (555),avaliador primário,"binária: semântica correta, só casos completos (sem ND na revisão nem no avaliador)",166,,1.0,93.0,0.0,0.0,73.0,1.0,1.0,1.0,1.0,1.0
+todos (555),oráculo,6 classes,555,0.9585585585585585,0.9100771371209185,,,,,,,,,
+todos (555),oráculo,3 classes (correta/incorreta/ND),555,0.9585585585585585,0.9036843654033335,,,,,,,,,
+todos (555),oráculo,binária: semantica_correta (ND = não correta),555,,0.9534200587494757,120.0,0.0,9.0,426.0,0.9837837837837838,1.0,0.9302325581395349,1.0,0.963855421686747
+todos (555),oráculo,binária: sucesso_estrito,555,,1.0,71.0,0.0,0.0,484.0,1.0,1.0,1.0,1.0,1.0
+todos (555),oráculo,binária: sucesso_normalizado,555,,1.0,92.0,0.0,0.0,463.0,1.0,1.0,1.0,1.0,1.0
+todos (555),oráculo,"binária: semântica correta, só casos completos (sem ND na revisão nem no avaliador)",512,,1.0,120.0,0.0,0.0,392.0,1.0,1.0,1.0,1.0,1.0
+sem F08 (sensibilidade),avaliador primário,6 classes,173,0.930635838150289,0.8922789539227896,,,,,,,,,
+sem F08 (sensibilidade),avaliador primário,3 classes (correta/incorreta/ND),173,0.930635838150289,0.8680899733130004,,,,,,,,,
+sem F08 (sensibilidade),avaliador primário,binária: semantica_correta (ND = não correta),173,,0.9300444803881925,92.0,0.0,6.0,75.0,0.9653179190751445,1.0,0.9387755102040817,1.0,0.968421052631579
+sem F08 (sensibilidade),avaliador primário,binária: sucesso_estrito,173,,1.0,71.0,0.0,0.0,102.0,1.0,1.0,1.0,1.0,1.0
+sem F08 (sensibilidade),avaliador primário,binária: sucesso_normalizado,173,,1.0,92.0,0.0,0.0,81.0,1.0,1.0,1.0,1.0,1.0
+sem F08 (sensibilidade),avaliador primário,"binária: semântica correta, só casos completos (sem ND na revisão nem no avaliador)",161,,1.0,92.0,0.0,0.0,69.0,1.0,1.0,1.0,1.0,1.0
+sem F08 (sensibilidade),oráculo,6 classes,173,0.930635838150289,0.8922789539227896,,,,,,,,,
+sem F08 (sensibilidade),oráculo,3 classes (correta/incorreta/ND),173,0.930635838150289,0.8680899733130004,,,,,,,,,
+sem F08 (sensibilidade),oráculo,binária: semantica_correta (ND = não correta),173,,0.9300444803881925,92.0,0.0,6.0,75.0,0.9653179190751445,1.0,0.9387755102040817,1.0,0.968421052631579
+sem F08 (sensibilidade),oráculo,binária: sucesso_estrito,173,,1.0,71.0,0.0,0.0,102.0,1.0,1.0,1.0,1.0,1.0
+sem F08 (sensibilidade),oráculo,binária: sucesso_normalizado,173,,1.0,92.0,0.0,0.0,81.0,1.0,1.0,1.0,1.0,1.0
+sem F08 (sensibilidade),oráculo,"binária: semântica correta, só casos completos (sem ND na revisão nem no avaliador)",161,,1.0,92.0,0.0,0.0,69.0,1.0,1.0,1.0,1.0,1.0
+só F08,avaliador primário,6 classes,382,0.06544502617801047,0.05406848906491687,,,,,,,,,
+só F08,avaliador primário,3 classes (correta/incorreta/ND),382,0.06544502617801047,0.0047800100708609095,,,,,,,,,
+só F08,avaliador primário,binária: semantica_correta (ND = não correta),382,,0.05772076961026095,1.0,0.0,30.0,351.0,0.9214659685863874,1.0,0.03225806451612903,1.0,0.0625
+só F08,avaliador primário,binária: sucesso_estrito,382,,,0.0,0.0,0.0,382.0,1.0,,,1.0,
+só F08,avaliador primário,binária: sucesso_normalizado,382,,,0.0,0.0,0.0,382.0,1.0,,,1.0,
+só F08,avaliador primário,"binária: semântica correta, só casos completos (sem ND na revisão nem no avaliador)",5,,1.0,1.0,0.0,0.0,4.0,1.0,1.0,1.0,1.0,1.0
+só F08,oráculo,6 classes,382,0.9712041884816754,0.8886680973955438,,,,,,,,,
+só F08,oráculo,3 classes (correta/incorreta/ND),382,0.9712041884816754,0.8880153505849747,,,,,,,,,
+só F08,oráculo,binária: semantica_correta (ND = não correta),382,,0.9449091433516005,28.0,0.0,3.0,351.0,0.9921465968586387,1.0,0.9032258064516129,1.0,0.9491525423728813
+só F08,oráculo,binária: sucesso_estrito,382,,,0.0,0.0,0.0,382.0,1.0,,,1.0,
+só F08,oráculo,binária: sucesso_normalizado,382,,,0.0,0.0,0.0,382.0,1.0,,,1.0,
+só F08,oráculo,"binária: semântica correta, só casos completos (sem ND na revisão nem no avaliador)",351,,1.0,28.0,0.0,0.0,323.0,1.0,1.0,1.0,1.0,1.0
+346 selecionados por divergência,avaliador primário,6 classes,346,0.0,0.0,,,,,,,,,
+346 selecionados por divergência,avaliador primário,3 classes (correta/incorreta/ND),346,0.0,0.0,,,,,,,,,
+346 selecionados por divergência,avaliador primário,binária: semantica_correta (ND = não correta),346,,0.0,0.0,0.0,27.0,319.0,0.9219653179190751,,0.0,1.0,
+346 selecionados por divergência,avaliador primário,binária: sucesso_estrito,346,,,0.0,0.0,0.0,346.0,1.0,,,1.0,
+346 selecionados por divergência,avaliador primário,binária: sucesso_normalizado,346,,,0.0,0.0,0.0,346.0,1.0,,,1.0,
+346 selecionados por divergência,avaliador primário,"binária: semântica correta, só casos completos (sem ND na revisão nem no avaliador)",0,,,0.0,0.0,0.0,0.0,,,,,
+346 selecionados por divergência,oráculo,6 classes,346,1.0,1.0,,,,,,,,,
+346 selecionados por divergência,oráculo,3 classes (correta/incorreta/ND),346,1.0,1.0,,,,,,,,,
+346 selecionados por divergência,oráculo,binária: semantica_correta (ND = não correta),346,,1.0,27.0,0.0,0.0,319.0,1.0,1.0,1.0,1.0,1.0
+346 selecionados por divergência,oráculo,binária: sucesso_estrito,346,,,0.0,0.0,0.0,346.0,1.0,,,1.0,
+346 selecionados por divergência,oráculo,binária: sucesso_normalizado,346,,,0.0,0.0,0.0,346.0,1.0,,,1.0,
+346 selecionados por divergência,oráculo,"binária: semântica correta, só casos completos (sem ND na revisão nem no avaliador)",346,,1.0,27.0,0.0,0.0,319.0,1.0,1.0,1.0,1.0,1.0
+fora dos 346,avaliador primário,6 classes,209,0.8899521531100478,0.8470958712386284,,,,,,,,,
+fora dos 346,avaliador primário,3 classes (correta/incorreta/ND),209,0.8899521531100478,0.8218573969759858,,,,,,,,,
+fora dos 346,avaliador primário,binária: semantica_correta (ND = não correta),209,,0.9136482578157279,93.0,0.0,9.0,107.0,0.9569377990430622,1.0,0.9117647058823529,1.0,0.9538461538461539
+fora dos 346,avaliador primário,binária: sucesso_estrito,209,,1.0,71.0,0.0,0.0,138.0,1.0,1.0,1.0,1.0,1.0
+fora dos 346,avaliador primário,binária: sucesso_normalizado,209,,1.0,92.0,0.0,0.0,117.0,1.0,1.0,1.0,1.0,1.0
+fora dos 346,avaliador primário,"binária: semântica correta, só casos completos (sem ND na revisão nem no avaliador)",166,,1.0,93.0,0.0,0.0,73.0,1.0,1.0,1.0,1.0,1.0
+fora dos 346,oráculo,6 classes,209,0.8899521531100478,0.8470958712386284,,,,,,,,,
+fora dos 346,oráculo,3 classes (correta/incorreta/ND),209,0.8899521531100478,0.8218573969759858,,,,,,,,,
+fora dos 346,oráculo,binária: semantica_correta (ND = não correta),209,,0.9136482578157279,93.0,0.0,9.0,107.0,0.9569377990430622,1.0,0.9117647058823529,1.0,0.9538461538461539
+fora dos 346,oráculo,binária: sucesso_estrito,209,,1.0,71.0,0.0,0.0,138.0,1.0,1.0,1.0,1.0,1.0
+fora dos 346,oráculo,binária: sucesso_normalizado,209,,1.0,92.0,0.0,0.0,117.0,1.0,1.0,1.0,1.0,1.0
+fora dos 346,oráculo,"binária: semântica correta, só casos completos (sem ND na revisão nem no avaliador)",166,,1.0,93.0,0.0,0.0,73.0,1.0,1.0,1.0,1.0,1.0

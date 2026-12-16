@@ -1,0 +1,39 @@
+{
+ "nome": "passo02bh_primario_vs_oraculo",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T15:02:47",
+ "veredito": "COM RESSALVAS",
+ "n_erros": 0,
+ "n_avisos": 1,
+ "resumo": {
+  "data": "2026-12-16T15:02:47",
+  "grupos": [
+   "oraculo",
+   "primario"
+  ],
+  "n": [
+   71,
+   71
+  ],
+  "normal": false,
+  "levene_p": 0.01381105827905826,
+  "teste": "Wilcoxon pareado",
+  "p": 0.007685794055213263,
+  "efeito": "δ de Cliff = 0,07"
+ },
+ "achados": [
+  {
+   "severidade": "AVISO",
+   "codigo": "VARIANCIAS_DIFERENTES",
+   "achado": "variâncias diferentes entre grupos (Levene)",
+   "evidencia": "p = 0,014",
+   "consequencia": "ANOVA clássica e t de Student ficam inadequados",
+   "sugestao": "use Welch ou teste não paramétrico"
+  }
+ ],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

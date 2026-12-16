@@ -1,0 +1,7 @@
+check,observed,expected,ok,note
+referências reconstruídas = limiares salvos,máx |Δ| 3.6e-15,≤ 1e-09 (tolerância de reprodução congelada),True,
+rótulos e custos de generation_outcomes = records.csv do 02-B (verificação real),todos iguais,"success, normalized_success, truncated, prompt_tokens, output_tokens, total_tokens, outcome, family, instance, temperature, seed",True,
+previsões finitas em todas as combinações (verificação real),99/99,99/99,True,
+teste metamórfico em todas as 12 dobras externas (C e D_LW),12/12,12/12,True,
+"tabelas da tentativa 1 (gravadas antes da falha) idênticas às da execução válida, exceto colunas de tempo",19 iguais; diferentes: nenhuma,todas iguais,True,"audit_source.csv, bootstrap_deltas.csv, criteria.csv, distance_scores.csv, fit_coefficients.csv, fold_assignment.csv, fold_manifest.csv, m05_origin.csv, m05_origin_folds.csv, m06_association.csv, m06_quintiles.csv, model_predictions.csv, oof_variant_scores.csv, p_thresholds.csv, pred_metrics.csv, pred_metrics_family.csv, pred_reliability.csv, reproduction_abc.csv, thresholds.csv"
+"testes unitários (pytest, tabela test_results.csv)",30/30 passaram; código 0,todos; código 0,True,

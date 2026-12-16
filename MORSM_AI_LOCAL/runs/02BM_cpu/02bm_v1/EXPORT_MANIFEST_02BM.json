@@ -1,0 +1,16 @@
+{
+ "step": "02BM",
+ "protocol": "02BM-local-1.0.0",
+ "analysis": "02BM-analysis-1.0.0",
+ "generated_utc": "2026-12-16T12:13:04Z",
+ "note": "manifesto EXTERNO ao ZIP (evita hash circular); os brutos do 02-B são referenciados por hash em analysis/source_manifest_before.json, não duplicados",
+ "sha256": {
+  "MORSM_AI_PASSO_02BM_RELATORIO_FINAL.md": "4f3fa25830414b71ef8bd62ef6202570663cc4360f379b74f1645d30b91ca01f",
+  "MORSM_AI_PASSO_02BM_REPORT_FOR_REVIEW.md": "ee4cd53171153a382b6ef1127d69dae72da6df725bbae1465f21d34fdca74cf9",
+  "MORSM_AI_PASSO_02BM_EVIDENCIAS.zip": "6c593240ebb92808b11e2705c836d3977528dbb6b2876b6691b0763ca39816e4",
+  "ADENDO_ANALISE_ESTATISTICA_02BM.md": "ac4636beca35959787238111aca985789ddf48251091277f1c0eb079c10a04d9",
+  "ADENDO_PENDENCIAS_02B.md": "aaebe10c9936f986170b18f3ec0494d9200feb70c06382b92d6edbbffdcbe4d9",
+  "STATUS.json": "cc488a6ac3a5079276830623743c5f09626e85ee94b863d17aa268b7465023e6",
+  "profile_02bm.json": "9c38c3a81c2f4afb018ec6e5596f58e7975eb2730f04a407ea5c985e00cbf8b8"
+ }
+}

@@ -1,0 +1,6 @@
+item,estado,evidencia
+(i) estabilidade geométrica,DIAGNÓSTICO APENAS,ajustes LW finitos/posto completo/κ≤1e8/resíduo≤1e−10: True; κ_LW máx 162.1; resíduo máx 4.6e-16; Spearman mediano (sem uma família vs completa) 0.949
+(ii) diagnóstico de atipicidade (proxy de novidade),NÃO DEMONSTRADO,AUC de origem média 0.511 [0.457; 0.564]; taxa > q95: externas 0.098 vs dev retidas 0.050
+(iii) valor incremental de predição (D_LW vs C),NÃO DEMONSTRADO,GROUP: cumpre=False (BS D_LW 0.1949 vs C 0.1942; AUC 0.769 vs 0.772); LOFO: cumpre=False (BS D_LW 0.2424 vs C 0.2307; AUC 0.687 vs 0.696); EXT: cumpre=False (BS D_LW 0.2957 vs C 0.3000; AUC 0.524 vs 0.508)
+(iv) utilidade exploratória de abstenção (q90 de treino),DIAGNÓSTICO APENAS,"GROUP: redução D²_LW +0.0113 [-0.0030; +0.0275], cobertura 0.884; 1−p̂ +0.0502; LOFO: redução D²_LW +0.0687 [+0.0357; +0.1012], cobertura 0.708; 1−p̂ +0.0459; EXT: redução D²_LW +0.0400 [+0.0086; +0.0734], cobertura 0.844; 1−p̂ +0.0000"
+(v) necessidade de confirmação em famílias inéditas,NÃO DEMONSTRADO,as 4 famílias externas já foram examinadas no 02-B; nenhuma afirmação de validação é possível sem famílias inéditas

@@ -1,0 +1,20 @@
+{
+ "amends": "protocol/FROZEN_02BM.json",
+ "amends_sha256": "a9c8edbc58457666400f8c4520e0c04f290d34e482d3102f86f194d8f4407278",
+ "amended_utc": "2026-12-16T11:48:11Z",
+ "reason": "Tentativa 1 da execucao real falhou em m08_frame (tp.quantile resolvia para o metodo DataFrame.quantile, nao para a coluna) -> KeyError antes de qualquer resultado ser lido. Correcao de execucao, sem mudanca de metodo, criterio, tolerancia, semente ou dado: tp[\"quantile\"]. Acrescentado teste de ponta a ponta sintetico das etapas M05-M10. Tentativa 1 preservada em attempts/attempt1_failed (log, traceback, tabelas parciais). Mesmo run-id 02bm_v1 porque nao ha alteracao substantiva; o desvio fica registrado (D46).",
+ "previous_sha256": {
+  "step02bm.py": "e9cf9df0cd77a2f6d84e7aa8e9ac72cff28a1c2752ab5dcefdeacaf07450a930",
+  "tests/test_step02bm.py": "ef89132093d9e9320d590c4d67583e6042d8f4e565f101f19b8f37982c5450c4"
+ },
+ "sha256": {
+  "step02bm.py": "89008a8029afb321db2f0554a6421bfd2c5d53e5b9bc4165958c62a7f1e4c5ab",
+  "tests/test_step02bm.py": "8dc720e55ebc8c6ab9404504561b1450a9d79fdbfae569116d114cf78d114243",
+  "protocol/pytest_02BM_amend1.log": "fd72d5696aea893dbad1ebc2aa490955bec6d58b6433d89dbcdde127f61171ab",
+  "PROTOCOL_02BM.md": "64aff1af8386f6eb3d3677017e840a1a506eebc66cc51c1f23814e18bc1b206b"
+ },
+ "pytest": {
+  "exit_code": 0,
+  "summary": "29 passed in 18.60s"
+ }
+}

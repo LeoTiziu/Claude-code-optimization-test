@@ -1,0 +1,25 @@
+{
+ "protocol": "02BM-local-1.0.0",
+ "analysis": "02BM-analysis-1.0.0",
+ "device": "cpu",
+ "device_requested": "cpu",
+ "fallback": "n\u00e3o acionado: nenhuma opera\u00e7\u00e3o requer GPU",
+ "python": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "platform": "Windows-10-10.0.26300-SP0",
+ "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+ "cpu_count": 24,
+ "numpy": "2.4.6",
+ "pandas": "2.3.3",
+ "scipy": "1.17.1",
+ "sklearn": "1.9.1",
+ "matplotlib": "3.11.2",
+ "seeds": {
+  "bootstrap": 20261231,
+  "refit": 20261232
+ },
+ "torch_imported": false,
+ "run_id": "02bm_v1",
+ "source": "runs\\local_v1_r2\\02B_cuda",
+ "code_sha256": "89008a8029afb321db2f0554a6421bfd2c5d53e5b9bc4165958c62a7f1e4c5ab",
+ "started_utc": "2026-12-16T11:48:16Z"
+}

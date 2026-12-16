@@ -1,0 +1,15 @@
+{
+ "amends": "protocol/FROZEN_02BM_amend1.json",
+ "amends_sha256": "b9adfb9a2a78bf55058c1a0255f00538a8bacd609978d6d5e275f098ba907e8f",
+ "amended_utc": "2026-12-16T12:04:59Z",
+ "reason": "D48 (pos-revisao adversarial, depois de ver os resultados): (a) o bootstrap com reajuste congelado (copias renomeadas como grupos distintos, PROTOCOL_02BM.md par. 8) vaza copias identicas entre treino e teste; acrescentado boot_frame(grouped=True), em que as copias mantem o rotulo da instancia original; o resultado antigo e preservado e marcado como superado; (b) itens do protocolo de autoridade nao feitos: test_results.csv, metricas por instancia, M08 por familia x condicao; (c) duas verificacoes de integridade do run principal eram fixas em True: substituidas por verificacoes reais no adendo; metamorfico estendido as 12 dobras. Novo comando --addendum, que so escreve tabelas novas; a execucao principal 02bm_v1 nao e recalculada (codigo dela: FROZEN_02BM_amend1.json). Analise pos-hoc declarada. Revisado antes da exportacao: duas verificacoes do proprio adendo reprovaram por desenho da verificacao (igualdade exata em vez da tolerancia de reproducao 1e-9 congelada, diferenca observada 3.6e-15; coluna de tempo seconds_fold incluida na comparacao de fit_coefficients.csv). Corrigidas e o adendo foi rodado de novo; a primeira saida do adendo fica em logs/.",
+ "sha256": {
+  "step02bm.py": "bced4c5a29675a9cab0c4e797ff3befc77de0fab04219f3af2aa2bb3bb796d27",
+  "tests/test_step02bm.py": "f7102518b11fe083ebc37da91e27c060677a1a322a9c131ddf13dfc0f106913e",
+  "protocol/pytest_02BM_amend2.log": "f189b518ea62350abfc1082ff5bda801abc671501be78477d42a86ac59ee77ba"
+ },
+ "pytest": {
+  "exit_code": 0,
+  "summary": "30 passed in 17.78s"
+ }
+}

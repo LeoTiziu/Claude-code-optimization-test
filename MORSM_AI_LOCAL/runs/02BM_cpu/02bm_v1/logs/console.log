@@ -1,0 +1,209 @@
+2026-12-16T11:42:19Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T11:43:18Z auditoria: 23/23 OK; prefixos compartilhados entre chaves: 0
+2026-12-16T11:45:20Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T11:45:23Z auditoria: 23/23 OK; prefixos compartilhados entre chaves: 0
+2026-12-16T11:45:25Z   predição normalized_success GROUP 0: 1.3 s
+2026-12-16T11:45:26Z   predição normalized_success GROUP 1: 1.2 s
+2026-12-16T11:45:27Z   predição normalized_success GROUP 2: 1.3 s
+2026-12-16T11:45:29Z   predição normalized_success GROUP 3: 1.3 s
+2026-12-16T11:45:30Z   predição normalized_success GROUP 4: 1.3 s
+2026-12-16T11:45:31Z   predição normalized_success LOFO F01C: 1.3 s
+2026-12-16T11:45:33Z   predição normalized_success LOFO F04: 1.3 s
+2026-12-16T11:45:34Z   predição normalized_success LOFO F07: 1.3 s
+2026-12-16T11:45:35Z   predição normalized_success LOFO F08: 1.3 s
+2026-12-16T11:45:36Z   predição normalized_success LOFO F10: 1.3 s
+2026-12-16T11:45:38Z   predição normalized_success LOFO F12: 1.3 s
+2026-12-16T11:45:39Z   predição normalized_success EXT dev: 1.1 s
+2026-12-16T11:45:40Z   predição success GROUP 0: 0.9 s
+2026-12-16T11:45:41Z   predição success GROUP 1: 0.9 s
+2026-12-16T11:45:42Z   predição success GROUP 2: 0.9 s
+2026-12-16T11:45:43Z   predição success GROUP 3: 0.9 s
+2026-12-16T11:45:44Z   predição success GROUP 4: 0.9 s
+2026-12-16T11:45:45Z   predição success LOFO F01C: 1.0 s
+2026-12-16T11:45:45Z   predição success LOFO F04: 0.9 s
+2026-12-16T11:45:46Z   predição success LOFO F07: 1.0 s
+2026-12-16T11:45:47Z   predição success LOFO F08: 1.0 s
+2026-12-16T11:45:48Z   predição success LOFO F10: 0.9 s
+2026-12-16T11:45:49Z   predição success LOFO F12: 1.0 s
+2026-12-16T11:45:50Z   predição success EXT dev: 1.0 s
+2026-12-16T11:45:51Z   predição truncated GROUP 0: 1.0 s
+2026-12-16T11:45:52Z   predição truncated GROUP 1: 0.9 s
+2026-12-16T11:45:53Z   predição truncated GROUP 2: 0.9 s
+2026-12-16T11:45:54Z   predição truncated GROUP 3: 0.9 s
+2026-12-16T11:45:55Z   predição truncated GROUP 4: 0.9 s
+2026-12-16T11:45:56Z   predição truncated LOFO F01C: 0.9 s
+2026-12-16T11:45:57Z   predição truncated LOFO F04: 0.9 s
+2026-12-16T11:45:58Z   predição truncated LOFO F07: 0.9 s
+2026-12-16T11:45:59Z   predição truncated LOFO F08: 0.8 s
+2026-12-16T11:46:00Z   predição truncated LOFO F10: 0.9 s
+2026-12-16T11:46:00Z   predição truncated LOFO F12: 0.9 s
+2026-12-16T11:46:02Z   predição truncated EXT dev: 1.0 s
+2026-12-16T11:46:07Z   bootstrap GROUP normalized_success ok
+2026-12-16T11:46:09Z   bootstrap LOFO normalized_success ok
+2026-12-16T11:46:11Z   bootstrap EXT normalized_success ok
+2026-12-16T11:46:13Z   bootstrap GROUP success ok
+2026-12-16T11:46:15Z   bootstrap LOFO success ok
+2026-12-16T11:46:17Z   bootstrap EXT success ok
+2026-12-16T11:46:19Z   bootstrap GROUP truncated ok
+2026-12-16T11:46:21Z   bootstrap LOFO truncated ok
+2026-12-16T11:46:22Z   bootstrap EXT truncated ok
+2026-12-16T11:46:35Z FALHA:
+Traceback (most recent call last):
+  File "C:\Users\leona\AppData\Local\morsm_ai\venv\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: False
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\step02bm.py", line 838, in main
+    st=run(a.source,w,a.run_id,a.device,a.audit_only,log,a.skip_refit)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\step02bm.py", line 798, in run
+    t0=time.perf_counter();c8=m08_frame(preds,dist,go,thr_p,refs);rc,m08s,m08b=m08_tables(c8,draws);m08f=m08_by_family(c8);T('M08 risco–cobertura',t0)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\step02bm.py", line 586, in m08_frame
+    t=tp[tp.quantile==q].set_index(['scheme','fold']);c[f't_fail_{q}']=[t.at[(s,f),'thr_fail'] for s,f in zip(c.scheme,c.fold)];c[f't_err_{q}']=[t.at[(s,f),'thr_err'] for s,f in zip(c.scheme,c.fold)]
+      ~~^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\AppData\Local\morsm_ai\venv\Lib\site-packages\pandas\core\frame.py", line 4113, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\AppData\Local\morsm_ai\venv\Lib\site-packages\pandas\core\indexes\base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: False
+
+2026-12-16T11:48:15Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T11:48:18Z auditoria: 23/23 OK; prefixos compartilhados entre chaves: 0
+2026-12-16T11:48:19Z   predição normalized_success GROUP 0: 1.3 s
+2026-12-16T11:48:21Z   predição normalized_success GROUP 1: 1.2 s
+2026-12-16T11:48:22Z   predição normalized_success GROUP 2: 1.3 s
+2026-12-16T11:48:23Z   predição normalized_success GROUP 3: 1.3 s
+2026-12-16T11:48:25Z   predição normalized_success GROUP 4: 1.3 s
+2026-12-16T11:48:26Z   predição normalized_success LOFO F01C: 1.3 s
+2026-12-16T11:48:27Z   predição normalized_success LOFO F04: 1.3 s
+2026-12-16T11:48:28Z   predição normalized_success LOFO F07: 1.3 s
+2026-12-16T11:48:30Z   predição normalized_success LOFO F08: 1.2 s
+2026-12-16T11:48:31Z   predição normalized_success LOFO F10: 1.2 s
+2026-12-16T11:48:32Z   predição normalized_success LOFO F12: 1.3 s
+2026-12-16T11:48:33Z   predição normalized_success EXT dev: 1.1 s
+2026-12-16T11:48:34Z   predição success GROUP 0: 0.9 s
+2026-12-16T11:48:35Z   predição success GROUP 1: 0.9 s
+2026-12-16T11:48:36Z   predição success GROUP 2: 0.9 s
+2026-12-16T11:48:37Z   predição success GROUP 3: 0.9 s
+2026-12-16T11:48:38Z   predição success GROUP 4: 0.9 s
+2026-12-16T11:48:38Z   predição success LOFO F01C: 0.9 s
+2026-12-16T11:48:39Z   predição success LOFO F04: 0.8 s
+2026-12-16T11:48:40Z   predição success LOFO F07: 0.9 s
+2026-12-16T11:48:41Z   predição success LOFO F08: 0.9 s
+2026-12-16T11:48:42Z   predição success LOFO F10: 0.8 s
+2026-12-16T11:48:43Z   predição success LOFO F12: 1.0 s
+2026-12-16T11:48:44Z   predição success EXT dev: 1.1 s
+2026-12-16T11:48:45Z   predição truncated GROUP 0: 0.9 s
+2026-12-16T11:48:46Z   predição truncated GROUP 1: 1.0 s
+2026-12-16T11:48:47Z   predição truncated GROUP 2: 0.9 s
+2026-12-16T11:48:48Z   predição truncated GROUP 3: 0.9 s
+2026-12-16T11:48:49Z   predição truncated GROUP 4: 0.9 s
+2026-12-16T11:48:50Z   predição truncated LOFO F01C: 0.9 s
+2026-12-16T11:48:50Z   predição truncated LOFO F04: 0.9 s
+2026-12-16T11:48:51Z   predição truncated LOFO F07: 0.9 s
+2026-12-16T11:48:52Z   predição truncated LOFO F08: 0.7 s
+2026-12-16T11:48:53Z   predição truncated LOFO F10: 0.9 s
+2026-12-16T11:48:54Z   predição truncated LOFO F12: 0.9 s
+2026-12-16T11:48:55Z   predição truncated EXT dev: 0.9 s
+2026-12-16T11:49:00Z   bootstrap GROUP normalized_success ok
+2026-12-16T11:49:02Z   bootstrap LOFO normalized_success ok
+2026-12-16T11:49:04Z   bootstrap EXT normalized_success ok
+2026-12-16T11:49:06Z   bootstrap GROUP success ok
+2026-12-16T11:49:08Z   bootstrap LOFO success ok
+2026-12-16T11:49:09Z   bootstrap EXT success ok
+2026-12-16T11:49:11Z   bootstrap GROUP truncated ok
+2026-12-16T11:49:13Z   bootstrap LOFO truncated ok
+2026-12-16T11:49:15Z   bootstrap EXT truncated ok
+2026-12-16T11:49:36Z   bootstrap com reajuste 10/100
+2026-12-16T11:49:44Z   bootstrap com reajuste 20/100
+2026-12-16T11:49:52Z   bootstrap com reajuste 30/100
+2026-12-16T11:50:00Z   bootstrap com reajuste 40/100
+2026-12-16T11:50:08Z   bootstrap com reajuste 50/100
+2026-12-16T11:50:16Z   bootstrap com reajuste 60/100
+2026-12-16T11:50:24Z   bootstrap com reajuste 70/100
+2026-12-16T11:50:33Z   bootstrap com reajuste 80/100
+2026-12-16T11:50:41Z   bootstrap com reajuste 90/100
+2026-12-16T11:50:49Z   bootstrap com reajuste 100/100
+2026-12-16T11:50:51Z estado: COMPUTACIONAL_COMPLETO
+2026-12-16T11:57:05Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T11:57:08Z figuras: 10 (10/10 com marcas conferidas)
+2026-12-16T11:57:16Z analisador: 9 comparações, códigos [0]
+2026-12-16T11:57:17Z relatório final 4460dfe6f373a15885dcbc22cf30584deceb5b7365e68ccc5d4418eda9f538b9
+2026-12-16T11:57:17Z review c3d9c92659921070f93ed36cd1d40c06ba6a2afe48c49e84f79e1c645f3e25b5
+2026-12-16T11:57:17Z ZIP 9ec40fed59f6d6a4d307ba24476278bebcbf4511a5e62904c95bdd7992c2f6e6 (134 arquivos)
+2026-12-16T11:58:27Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T11:58:30Z figuras: 10 (10/10 com marcas conferidas)
+2026-12-16T11:58:38Z analisador: 9 comparações, códigos [0]
+2026-12-16T11:58:38Z relatório final 27ffdec984ce8c157b59e20d1103d1d0e835fbfdbb90514c69fb5205dd93e7e0
+2026-12-16T11:58:38Z review b864e0539137f0a3eed1f2105db6e7a832260e214613b40dd0f99ae7917a9881
+2026-12-16T11:58:39Z ZIP 97c3c49928a49d0c4b13187a68eb175401fb219ebe0571e14c69814b825e78bb (134 arquivos)
+2026-12-16T11:59:37Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T11:59:39Z figuras: 10 (10/10 com marcas conferidas)
+2026-12-16T11:59:47Z analisador: 9 comparações, códigos [0]
+2026-12-16T11:59:47Z relatório final bc7641456e4fcf69601abba76a09a213a30d961c39674025b2f56126bf85126c
+2026-12-16T11:59:47Z review 9610684a9ded26ed730c74e838a4463bd2d7e8484add648d05daedf5c967a40c
+2026-12-16T11:59:48Z ZIP 652b4acb4af2485cb12718221ddd858008660e8ae196a5c8db515be2964ab8c0 (134 arquivos)
+2026-12-16T12:04:59Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T12:05:08Z   bootstrap com reajuste 10/100
+2026-12-16T12:05:16Z   bootstrap com reajuste 20/100
+2026-12-16T12:05:24Z   bootstrap com reajuste 30/100
+2026-12-16T12:05:31Z   bootstrap com reajuste 40/100
+2026-12-16T12:05:39Z   bootstrap com reajuste 50/100
+2026-12-16T12:05:47Z   bootstrap com reajuste 60/100
+2026-12-16T12:05:55Z   bootstrap com reajuste 70/100
+2026-12-16T12:06:03Z   bootstrap com reajuste 80/100
+2026-12-16T12:06:11Z   bootstrap com reajuste 90/100
+2026-12-16T12:06:19Z   bootstrap com reajuste 100/100
+2026-12-16T12:06:45Z adendo: 4/6 OK; refit agrupado ΔBrier +0.00137
+2026-12-16T12:07:29Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T12:07:37Z   bootstrap com reajuste 10/100
+2026-12-16T12:07:45Z   bootstrap com reajuste 20/100
+2026-12-16T12:07:53Z   bootstrap com reajuste 30/100
+2026-12-16T12:08:01Z   bootstrap com reajuste 40/100
+2026-12-16T12:08:09Z   bootstrap com reajuste 50/100
+2026-12-16T12:08:17Z   bootstrap com reajuste 60/100
+2026-12-16T12:08:25Z   bootstrap com reajuste 70/100
+2026-12-16T12:08:32Z   bootstrap com reajuste 80/100
+2026-12-16T12:08:40Z   bootstrap com reajuste 90/100
+2026-12-16T12:08:48Z   bootstrap com reajuste 100/100
+2026-12-16T12:09:14Z adendo: 6/6 OK; refit agrupado ΔBrier +0.00137
+2026-12-16T12:11:51Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T12:11:51Z FALHA:
+Traceback (most recent call last):
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\step02bm.py", line 910, in main
+    import step02bm_report as R      # figures, reports and ZIP from the saved tables only (no recomputation)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\step02bm_report.py", line 469
+    rb=F['refit'];A(f'Bootstrap com reajuste completo, cópias de cada instância no mesmo grupo (adendo D48; B = {len(rb)}, GROUP): ΔBrier D_LW − C {rb.d_Brier.mean():+.5f} [{rb.d_Brier.quantile(.025):+.5f}; {rb.d_Brier.quantile(.975):+.5f}]. **D_LW não cumpre o critério em nenhum esquema, não se distingue de D_E (sem vantagem específica da covariância) e piora C no LOFO.** A AUC agrupada de C ({P.loc[(\"GROUP\",\"C\"),\"AUC\"]:.3f} em GROUP) vem quase toda de separar famílias; a AUC média por família é {P.loc[(\"GROUP\",\"C\"),\"AUC_macro\"]:.3f}. C_quad não difere de C em GROUP e piora em LOFO. D_kNN melhora a AUC no LOFO, mas é secundário, exploratório (IC sem ajuste de multiplicidade) e não cumpre o critério.')
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  ^
+SyntaxError: f-string expression part cannot include a backslash
+
+2026-12-16T12:11:58Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T12:12:01Z figuras: 10 (10/10 com marcas conferidas)
+2026-12-16T12:12:09Z analisador: 9 comparações, códigos [0]
+2026-12-16T12:12:09Z relatório final 965fb5617c4d6854b983c3d41eee6fea6c940b1a14e66aa1c6301db8c7a0366e
+2026-12-16T12:12:09Z review 1fa46ed8272acbc0ac646744d5b292ae69b37153122f503d9b6e298b71129f81
+2026-12-16T12:12:10Z ZIP 46107566dcfc59d18bc2fd096ba1d0f64b1df9d4d990f77165e2854eb5c12e42 (149 arquivos)
+2026-12-16T12:12:28Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T12:12:31Z figuras: 10 (10/10 com marcas conferidas)
+2026-12-16T12:12:38Z analisador: 9 comparações, códigos [0]
+2026-12-16T12:12:39Z relatório final c2dad58afac7b7471282b275b99d1ad0bec778365db981346bb299d3aa12e586
+2026-12-16T12:12:39Z review 4be4c4cdd88ac0da736fcaf8722f53eb99719ad64b27ccbd7f91e4e581de8ce7
+2026-12-16T12:12:39Z ZIP e461700bcac4ff2d8b8f56bd29f32929d9766a2e25081b6700d9c1710111583e (149 arquivos)
+2026-12-16T12:12:40Z exportados 131 arquivos para runs\02BM_cpu\02bm_v1 (SHA-256 conferido)
+2026-12-16T12:12:52Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T12:12:55Z figuras: 10 (10/10 com marcas conferidas)
+2026-12-16T12:13:03Z analisador: 9 comparações, códigos [0]
+2026-12-16T12:13:03Z relatório final 4f3fa25830414b71ef8bd62ef6202570663cc4360f379b74f1645d30b91ca01f
+2026-12-16T12:13:03Z review ee4cd53171153a382b6ef1127d69dae72da6df725bbae1465f21d34fdca74cf9
+2026-12-16T12:13:04Z ZIP 6c593240ebb92808b11e2705c836d3977528dbb6b2876b6691b0763ca39816e4 (149 arquivos)

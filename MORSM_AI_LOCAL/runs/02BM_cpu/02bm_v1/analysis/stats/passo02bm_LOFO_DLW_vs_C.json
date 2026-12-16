@@ -1,0 +1,30 @@
+{
+ "nome": "passo02bm_LOFO_DLW_vs_C",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T09:12:59",
+ "veredito": "SEM PROBLEMAS DETECTADOS",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-16T09:12:59",
+  "grupos": [
+   "C",
+   "D_LW"
+  ],
+  "n": [
+   54,
+   54
+  ],
+  "normal": false,
+  "levene_p": 0.36417984751930227,
+  "teste": "Wilcoxon pareado",
+  "p": 0.29549571346992676,
+  "efeito": "δ de Cliff = 0,02"
+ },
+ "achados": [],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

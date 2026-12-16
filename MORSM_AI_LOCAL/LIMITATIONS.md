@@ -33,3 +33,11 @@
 - O teto 192 é uma escolha de grade (2 × 96); execuções ainda truncadas a 192 permanecem censuradas.
 - Reprodutibilidade por semente só no mesmo perfil de hardware e versões; sem promessa bit a bit.
 - Os limiares do critério de utilidade preditiva são convenção do projeto.
+
+## Passo 02-B.M
+- Reanálise retrospectiva: as famílias externas já tinham sido vistas no 02-B; nada é confirmação externa independente.
+- Seis famílias de desenvolvimento e quatro externas; os intervalos bootstrap condicionam às famílias observadas. O bootstrap com reajuste do pipeline cobre só GROUP, resposta primária, C e D_LW (B = 100).
+- Limiares de atipicidade são quantis empíricos de referências de 172–216 variantes, sem cobertura formal nem equivalência com cartas de controle.
+- Atributos pré-geração de um único modelo, precisão e template; obtê-los em uso futuro exige prefill (custo não medido).
+- O M08 é retrospectivo: mede casos aceitos e rejeitados, não o resultado de estratégias alternativas.
+- Correções do parecer do 02-B pendentes (arquivo do parecer ausente).

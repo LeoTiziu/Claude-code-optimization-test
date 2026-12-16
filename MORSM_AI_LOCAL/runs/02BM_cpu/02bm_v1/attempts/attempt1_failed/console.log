@@ -1,0 +1,79 @@
+2026-12-16T11:42:19Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T11:43:18Z auditoria: 23/23 OK; prefixos compartilhados entre chaves: 0
+2026-12-16T11:45:20Z 02-B.M 02BM-local-1.0.0 / 02BM-analysis-1.0.0 run-id=02bm_v1 device=cpu source=runs/local_v1_r2/02B_cuda
+2026-12-16T11:45:23Z auditoria: 23/23 OK; prefixos compartilhados entre chaves: 0
+2026-12-16T11:45:25Z   predição normalized_success GROUP 0: 1.3 s
+2026-12-16T11:45:26Z   predição normalized_success GROUP 1: 1.2 s
+2026-12-16T11:45:27Z   predição normalized_success GROUP 2: 1.3 s
+2026-12-16T11:45:29Z   predição normalized_success GROUP 3: 1.3 s
+2026-12-16T11:45:30Z   predição normalized_success GROUP 4: 1.3 s
+2026-12-16T11:45:31Z   predição normalized_success LOFO F01C: 1.3 s
+2026-12-16T11:45:33Z   predição normalized_success LOFO F04: 1.3 s
+2026-12-16T11:45:34Z   predição normalized_success LOFO F07: 1.3 s
+2026-12-16T11:45:35Z   predição normalized_success LOFO F08: 1.3 s
+2026-12-16T11:45:36Z   predição normalized_success LOFO F10: 1.3 s
+2026-12-16T11:45:38Z   predição normalized_success LOFO F12: 1.3 s
+2026-12-16T11:45:39Z   predição normalized_success EXT dev: 1.1 s
+2026-12-16T11:45:40Z   predição success GROUP 0: 0.9 s
+2026-12-16T11:45:41Z   predição success GROUP 1: 0.9 s
+2026-12-16T11:45:42Z   predição success GROUP 2: 0.9 s
+2026-12-16T11:45:43Z   predição success GROUP 3: 0.9 s
+2026-12-16T11:45:44Z   predição success GROUP 4: 0.9 s
+2026-12-16T11:45:45Z   predição success LOFO F01C: 1.0 s
+2026-12-16T11:45:45Z   predição success LOFO F04: 0.9 s
+2026-12-16T11:45:46Z   predição success LOFO F07: 1.0 s
+2026-12-16T11:45:47Z   predição success LOFO F08: 1.0 s
+2026-12-16T11:45:48Z   predição success LOFO F10: 0.9 s
+2026-12-16T11:45:49Z   predição success LOFO F12: 1.0 s
+2026-12-16T11:45:50Z   predição success EXT dev: 1.0 s
+2026-12-16T11:45:51Z   predição truncated GROUP 0: 1.0 s
+2026-12-16T11:45:52Z   predição truncated GROUP 1: 0.9 s
+2026-12-16T11:45:53Z   predição truncated GROUP 2: 0.9 s
+2026-12-16T11:45:54Z   predição truncated GROUP 3: 0.9 s
+2026-12-16T11:45:55Z   predição truncated GROUP 4: 0.9 s
+2026-12-16T11:45:56Z   predição truncated LOFO F01C: 0.9 s
+2026-12-16T11:45:57Z   predição truncated LOFO F04: 0.9 s
+2026-12-16T11:45:58Z   predição truncated LOFO F07: 0.9 s
+2026-12-16T11:45:59Z   predição truncated LOFO F08: 0.8 s
+2026-12-16T11:46:00Z   predição truncated LOFO F10: 0.9 s
+2026-12-16T11:46:00Z   predição truncated LOFO F12: 0.9 s
+2026-12-16T11:46:02Z   predição truncated EXT dev: 1.0 s
+2026-12-16T11:46:07Z   bootstrap GROUP normalized_success ok
+2026-12-16T11:46:09Z   bootstrap LOFO normalized_success ok
+2026-12-16T11:46:11Z   bootstrap EXT normalized_success ok
+2026-12-16T11:46:13Z   bootstrap GROUP success ok
+2026-12-16T11:46:15Z   bootstrap LOFO success ok
+2026-12-16T11:46:17Z   bootstrap EXT success ok
+2026-12-16T11:46:19Z   bootstrap GROUP truncated ok
+2026-12-16T11:46:21Z   bootstrap LOFO truncated ok
+2026-12-16T11:46:22Z   bootstrap EXT truncated ok
+2026-12-16T11:46:35Z FALHA:
+Traceback (most recent call last):
+  File "C:\Users\leona\AppData\Local\morsm_ai\venv\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: False
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\step02bm.py", line 838, in main
+    st=run(a.source,w,a.run_id,a.device,a.audit_only,log,a.skip_refit)
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\step02bm.py", line 798, in run
+    t0=time.perf_counter();c8=m08_frame(preds,dist,go,thr_p,refs);rc,m08s,m08b=m08_tables(c8,draws);m08f=m08_by_family(c8);T('M08 risco–cobertura',t0)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\OneDrive\Desktop\MORSM-AI\MORSM_AI_LOCAL\step02bm.py", line 586, in m08_frame
+    t=tp[tp.quantile==q].set_index(['scheme','fold']);c[f't_fail_{q}']=[t.at[(s,f),'thr_fail'] for s,f in zip(c.scheme,c.fold)];c[f't_err_{q}']=[t.at[(s,f),'thr_err'] for s,f in zip(c.scheme,c.fold)]
+      ~~^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\AppData\Local\morsm_ai\venv\Lib\site-packages\pandas\core\frame.py", line 4113, in __getitem__
+    indexer = self.columns.get_loc(key)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\leona\AppData\Local\morsm_ai\venv\Lib\site-packages\pandas\core\indexes\base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: False
+

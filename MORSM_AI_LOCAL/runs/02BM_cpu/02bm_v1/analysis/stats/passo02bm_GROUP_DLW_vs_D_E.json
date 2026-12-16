@@ -1,0 +1,30 @@
+{
+ "nome": "passo02bm_GROUP_DLW_vs_D_E",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T09:12:57",
+ "veredito": "SEM PROBLEMAS DETECTADOS",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-16T09:12:57",
+  "grupos": [
+   "D_E",
+   "D_LW"
+  ],
+  "n": [
+   54,
+   54
+  ],
+  "normal": false,
+  "levene_p": 0.7071716732455476,
+  "teste": "Wilcoxon pareado",
+  "p": 0.5324694527690164,
+  "efeito": "δ de Cliff = 0,01"
+ },
+ "achados": [],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

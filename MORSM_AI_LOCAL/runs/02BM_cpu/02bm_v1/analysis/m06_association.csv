@@ -1,0 +1,111 @@
+method,split,outcome,level,n,spearman_pooled,spearman_within_family_mean,families_defined,lo,hi,B_valid
+LW,dev,normalized_rate,variante (média balanceada das 2 T),216,-0.39154288592298087,0.014796388774463006,6,-0.538934066688808,-0.23774172151253997,2000.0
+LW,dev,success_rate,variante (média balanceada das 2 T),216,-0.18706977960489224,-0.023885866438303732,6,-0.3380084942386346,-0.024075579591515902,2000.0
+LW,dev,truncated_rate,variante (média balanceada das 2 T),216,0.19562230344152434,0.11692034024667414,4,0.13028527940897533,0.26168286010947717,2000.0
+LW,dev,T_out_mean,variante (média balanceada das 2 T),216,0.18374642566354754,-0.05478636651021394,6,0.05681043551207514,0.30921322784558086,2000.0
+LW,dev,total_tokens_mean,variante (média balanceada das 2 T),216,0.2514037068571978,0.0843442189411643,6,0.15423682233212746,0.35561094737982274,2000.0
+LW,ext,normalized_rate,variante (média balanceada das 2 T),96,-0.1734416706329362,0.05756414495871992,4,-0.37554562504386063,0.050340797741049645,2000.0
+LW,ext,success_rate,variante (média balanceada das 2 T),96,-0.08680330201026354,-0.09619171481607616,4,-0.25060895505365005,0.10642167167638268,2000.0
+LW,ext,truncated_rate,variante (média balanceada das 2 T),96,0.02052411582629492,0.19110661718118177,1,-0.024068760280716923,0.07496804248599737,1827.0
+LW,ext,T_out_mean,variante (média balanceada das 2 T),96,-0.3920622256337184,-0.0331960215490268,4,-0.49323162030121614,-0.2953678342194605,2000.0
+LW,ext,total_tokens_mean,variante (média balanceada das 2 T),96,-0.39257174681777196,0.04384375598055196,4,-0.4801491389393611,-0.29400904235455644,2000.0
+LW,dev,normalized_rate,célula T=0.3,216,-0.3458153626647066,,0,,,
+LW,dev,truncated_rate,célula T=0.3,216,0.0985823633000451,,0,,,
+LW,dev,T_out_mean,célula T=0.3,216,0.1773900900938504,,0,,,
+LW,dev,normalized_rate,célula T=0.9,216,-0.38767074487723113,,0,,,
+LW,dev,truncated_rate,célula T=0.9,216,0.19615876126192303,,0,,,
+LW,dev,T_out_mean,célula T=0.9,216,0.1834486784702466,,0,,,
+LW,ext,normalized_rate,célula T=0.3,96,-0.18182123260653701,,0,,,
+LW,ext,truncated_rate,célula T=0.3,96,,,0,,,
+LW,ext,T_out_mean,célula T=0.3,96,-0.35992291726010567,,0,,,
+LW,ext,normalized_rate,célula T=0.9,96,-0.19388555534979213,,0,,,
+LW,ext,truncated_rate,célula T=0.9,96,0.02052411582629492,,0,,,
+LW,ext,T_out_mean,célula T=0.9,96,-0.39809698693152573,,0,,,
+E,dev,normalized_rate,variante (média balanceada das 2 T),216,-0.10980286129858502,0.10728877757033363,6,-0.24580097157184846,0.032899492685036856,2000.0
+E,dev,success_rate,variante (média balanceada das 2 T),216,-0.22149681451041675,0.052230971734554134,6,-0.3456304151327523,-0.09239050189733067,2000.0
+E,dev,truncated_rate,variante (média balanceada das 2 T),216,0.4376676758968648,0.3909529249743801,4,0.3836103467686043,0.4904754961238448,2000.0
+E,dev,T_out_mean,variante (média balanceada das 2 T),216,0.34580155458209105,0.18694217264148283,6,0.227707525005647,0.4492754993915003,2000.0
+E,dev,total_tokens_mean,variante (média balanceada das 2 T),216,0.3266945338614201,0.24583428205135824,6,0.2196337137112968,0.423642699443002,2000.0
+E,ext,normalized_rate,variante (média balanceada das 2 T),96,-0.3965163003084902,-0.0928661418501863,4,-0.5605285076757581,-0.1998968077446583,2000.0
+E,ext,success_rate,variante (média balanceada das 2 T),96,-0.378949237424931,-0.11004940775851131,4,-0.5427062978775372,-0.2056776243015939,2000.0
+E,ext,truncated_rate,variante (média balanceada das 2 T),96,0.20200050839563946,0.33671165884303467,1,0.09442481512529124,0.3261181289292377,1827.0
+E,ext,T_out_mean,variante (média balanceada das 2 T),96,-0.08572474391405549,0.10213914835675772,4,-0.20518186123302307,0.04415453382091995,2000.0
+E,ext,total_tokens_mean,variante (média balanceada das 2 T),96,-0.17892952002048682,0.07029506816842823,4,-0.30813805276995204,-0.044613246485570725,2000.0
+E,dev,normalized_rate,célula T=0.3,216,-0.0936626309485157,,0,,,
+E,dev,truncated_rate,célula T=0.3,216,0.3706176459355889,,0,,,
+E,dev,T_out_mean,célula T=0.3,216,0.3069838087188512,,0,,,
+E,dev,normalized_rate,célula T=0.9,216,-0.10865656023510734,,0,,,
+E,dev,truncated_rate,célula T=0.9,216,0.4375044996991673,,0,,,
+E,dev,T_out_mean,célula T=0.9,216,0.3508018862735046,,0,,,
+E,ext,normalized_rate,célula T=0.3,96,-0.39173028937555165,,0,,,
+E,ext,truncated_rate,célula T=0.3,96,,,0,,,
+E,ext,T_out_mean,célula T=0.3,96,-0.041215686977384994,,0,,,
+E,ext,normalized_rate,célula T=0.9,96,-0.4270285020362027,,0,,,
+E,ext,truncated_rate,célula T=0.9,96,0.20200050839563946,,0,,,
+E,ext,T_out_mean,célula T=0.9,96,-0.08342310256255747,,0,,,
+M,dev,normalized_rate,variante (média balanceada das 2 T),216,-0.3791252887899562,-0.009672568732064138,6,,,
+M,dev,success_rate,variante (média balanceada das 2 T),216,-0.1908635794681364,-0.03988749277846301,6,,,
+M,dev,truncated_rate,variante (média balanceada das 2 T),216,0.14391282354090282,0.10826549560728453,4,,,
+M,dev,T_out_mean,variante (média balanceada das 2 T),216,0.15898767886127535,-0.01896332378016278,6,,,
+M,dev,total_tokens_mean,variante (média balanceada das 2 T),216,0.20115166630637787,0.052578903934648515,6,,,
+M,ext,normalized_rate,variante (média balanceada das 2 T),96,-0.21641721733085215,0.016829183250263724,4,,,
+M,ext,success_rate,variante (média balanceada das 2 T),96,-0.12261018333081569,-0.1195551762854489,4,,,
+M,ext,truncated_rate,variante (média balanceada das 2 T),96,0.02052411582629492,0.1729059869734502,1,,,
+M,ext,T_out_mean,variante (média balanceada das 2 T),96,-0.40832696499241206,-0.08718378882096689,4,,,
+M,ext,total_tokens_mean,variante (média balanceada das 2 T),96,-0.459711019628007,0.000856521503378907,4,,,
+M,dev,normalized_rate,célula T=0.3,216,-0.3389194111201509,,0,,,
+M,dev,truncated_rate,célula T=0.3,216,0.034881799657983444,,0,,,
+M,dev,T_out_mean,célula T=0.3,216,0.14233581770615886,,0,,,
+M,dev,normalized_rate,célula T=0.9,216,-0.37410707576117014,,0,,,
+M,dev,truncated_rate,célula T=0.9,216,0.1445160338814903,,0,,,
+M,dev,T_out_mean,célula T=0.9,216,0.15981325195631538,,0,,,
+M,ext,normalized_rate,célula T=0.3,96,-0.21018616912477905,,0,,,
+M,ext,truncated_rate,célula T=0.3,96,,,0,,,
+M,ext,T_out_mean,célula T=0.3,96,-0.36137642075750187,,0,,,
+M,ext,normalized_rate,célula T=0.9,96,-0.23743510654075695,,0,,,
+M,ext,truncated_rate,célula T=0.9,96,0.02052411582629492,,0,,,
+M,ext,T_out_mean,célula T=0.9,96,-0.4190296707016275,,0,,,
+kNN,dev,normalized_rate,variante (média balanceada das 2 T),216,0.002434917321957173,-0.13059882723217872,6,-0.14923280108420559,0.15432918505628193,2000.0
+kNN,dev,success_rate,variante (média balanceada das 2 T),216,0.21593681929370162,-0.11486183262624648,6,0.06927118893965592,0.3641059819072139,2000.0
+kNN,dev,truncated_rate,variante (média balanceada das 2 T),216,-0.21512658407095972,0.01714261013886438,4,-0.2973478691748731,-0.136659476527233,2000.0
+kNN,dev,T_out_mean,variante (média balanceada das 2 T),216,-0.34608716334205925,-0.008653460100859276,6,-0.5080653945101861,-0.17868098257663842,2000.0
+kNN,dev,total_tokens_mean,variante (média balanceada das 2 T),216,-0.466993910474446,0.04283027056350922,6,-0.5930197542373865,-0.3262329897634198,2000.0
+kNN,ext,normalized_rate,variante (média balanceada das 2 T),96,0.2920024528621175,0.17328764102358346,4,0.08311471864352805,0.478902004466137,2000.0
+kNN,ext,success_rate,variante (média balanceada das 2 T),96,0.47038417199579957,0.03579140995879358,4,0.3706923795340192,0.5634905579088699,2000.0
+kNN,ext,truncated_rate,variante (média balanceada das 2 T),96,-0.2473696065379756,-0.19110661718118177,1,-0.3837868379579792,-0.1277564211076692,1827.0
+kNN,ext,T_out_mean,variante (média balanceada das 2 T),96,-0.5980503658647023,0.04827912095242056,4,-0.667757862028664,-0.5266984955388796,2000.0
+kNN,ext,total_tokens_mean,variante (média balanceada das 2 T),96,-0.23244692157650823,0.07186303467595484,4,-0.3588417554627132,-0.11597132360550141,2000.0
+kNN,dev,normalized_rate,célula T=0.3,216,0.03130522152963683,,0,,,
+kNN,dev,truncated_rate,célula T=0.3,216,-0.2969641561137161,,0,,,
+kNN,dev,T_out_mean,célula T=0.3,216,-0.4031620535666175,,0,,,
+kNN,dev,normalized_rate,célula T=0.9,216,-0.021735189111887154,,0,,,
+kNN,dev,truncated_rate,célula T=0.9,216,-0.2133006061852503,,0,,,
+kNN,dev,T_out_mean,célula T=0.9,216,-0.34101738922508684,,0,,,
+kNN,ext,normalized_rate,célula T=0.3,96,0.265409687817108,,0,,,
+kNN,ext,truncated_rate,célula T=0.3,96,,,0,,,
+kNN,ext,T_out_mean,célula T=0.3,96,-0.637130850126925,,0,,,
+kNN,ext,normalized_rate,célula T=0.9,96,0.2930054655553092,,0,,,
+kNN,ext,truncated_rate,célula T=0.9,96,-0.2473696065379756,,0,,,
+kNN,ext,T_out_mean,célula T=0.9,96,-0.5757034939031921,,0,,,
+PCA_T2,dev,normalized_rate,variante (média balanceada das 2 T),216,-0.09178038283996821,0.1301736743787258,6,,,
+PCA_T2,dev,success_rate,variante (média balanceada das 2 T),216,-0.14372177461590901,0.07629406161584057,6,,,
+PCA_T2,dev,truncated_rate,variante (média balanceada das 2 T),216,0.31259560329522856,0.35509345033447653,4,,,
+PCA_T2,dev,T_out_mean,variante (média balanceada das 2 T),216,0.2037019157101286,0.1136714437207099,6,,,
+PCA_T2,dev,total_tokens_mean,variante (média balanceada das 2 T),216,0.18429082737143046,0.19724835849712175,6,,,
+PCA_T2,ext,normalized_rate,variante (média balanceada das 2 T),96,-0.22948572460565225,0.02190325806948494,4,,,
+PCA_T2,ext,success_rate,variante (média balanceada das 2 T),96,-0.13791049418124499,0.0611179968023359,4,,,
+PCA_T2,ext,truncated_rate,variante (média balanceada das 2 T),96,0.0896579796622357,0.19110661718118177,1,,,
+PCA_T2,ext,T_out_mean,variante (média balanceada das 2 T),96,-0.281222810651092,0.10432202244192106,4,,,
+PCA_T2,ext,total_tokens_mean,variante (média balanceada das 2 T),96,-0.10118716714534355,0.3047163681065932,4,,,
+PCA_T2,dev,normalized_rate,célula T=0.3,216,-0.07158214948012004,,0,,,
+PCA_T2,dev,truncated_rate,célula T=0.3,216,0.2457896694176784,,0,,,
+PCA_T2,dev,T_out_mean,célula T=0.3,216,0.15370850972926384,,0,,,
+PCA_T2,dev,normalized_rate,célula T=0.9,216,-0.09565991185565341,,0,,,
+PCA_T2,dev,truncated_rate,célula T=0.9,216,0.3126165658495831,,0,,,
+PCA_T2,dev,T_out_mean,célula T=0.9,216,0.21076505663403294,,0,,,
+PCA_T2,ext,normalized_rate,célula T=0.3,96,-0.23751371067015956,,0,,,
+PCA_T2,ext,truncated_rate,célula T=0.3,96,,,0,,,
+PCA_T2,ext,T_out_mean,célula T=0.3,96,-0.2602692994264318,,0,,,
+PCA_T2,ext,normalized_rate,célula T=0.9,96,-0.2536721678547072,,0,,,
+PCA_T2,ext,truncated_rate,célula T=0.9,96,0.0896579796622357,,0,,,
+PCA_T2,ext,T_out_mean,célula T=0.9,96,-0.26930834240345725,,0,,,

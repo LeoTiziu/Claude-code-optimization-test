@@ -121,3 +121,13 @@ python run.py 02B --report-only %LOCALAPPDATA%\morsm_ai\work\local_v1_r2\02B_cud
 python run.py 02B --run-id local_v1_r2 --export-only %LOCALAPPDATA%\morsm_ai\work\local_v1_r2\02B_cuda
 ```
 Não avançar ao 02-C sem `decisions/02B.md` com o hash do relatório do 02-B.
+
+## Passo 02-B.M (Mahalanobis; protocolo `02BM-local-1.0.0`, sem inferência de LLM)
+Reanálise em CPU dos dados reais do 02-B. Ver `PROTOCOL_02BM.md` e `decisions/02BM.md`.
+```powershell
+python step02bm.py --source runs/local_v1_r2/02B_cuda --workdir $env:LOCALAPPDATA/morsm_ai/work/02BM_cpu/02bm_v1 --audit-only
+python -m pytest tests/test_step02bm.py -q
+python step02bm.py --source runs/local_v1_r2/02B_cuda --workdir $env:LOCALAPPDATA/morsm_ai/work/02BM_cpu/02bm_v1 --run-id 02bm_v1 --device cpu
+python step02bm.py --source runs/local_v1_r2/02B_cuda --workdir $env:LOCALAPPDATA/morsm_ai/work/02BM_cpu/02bm_v1 --run-id 02bm_v1 --report-only --export runs/02BM_cpu/02bm_v1
+```
+Saídas: `runs/02BM_cpu/02bm_v1/` (`MORSM_AI_PASSO_02BM_RELATORIO_FINAL.md`, `MORSM_AI_PASSO_02BM_REPORT_FOR_REVIEW.md`, `MORSM_AI_PASSO_02BM_EVIDENCIAS.zip`, `EXPORT_MANIFEST_02BM.json`).

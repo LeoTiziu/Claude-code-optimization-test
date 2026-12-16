@@ -1,0 +1,31 @@
+{
+ "step": "02BM",
+ "protocol": "02BM-local-1.0.0",
+ "analysis": "02BM-analysis-1.0.0",
+ "run_id": "02bm_v1",
+ "frozen_utc": "2026-12-16T11:45:15Z",
+ "note": "congelado ANTES da execucao real (somente a auditoria da origem foi rodada); step02bm_report.py (figuras/relatorios) sera escrito depois e nao entra no calculo",
+ "pytest": {
+  "command": "python -m pytest tests/test_step02bm.py -q",
+  "exit_code": 0,
+  "summary": "28 passed in 5.27s"
+ },
+ "sha256": {
+  "PROTOCOL_02BM.md": "64aff1af8386f6eb3d3677017e840a1a506eebc66cc51c1f23814e18bc1b206b",
+  "MORSM_AI_PASSO_02BM_PROTOCOLO_MAHALANOBIS.md": "3c9700b94ab3b485e8cb2a9ec99d461e49f18772cd4dfa592d029ed8bd5a07c2",
+  "step02bm.py": "e9cf9df0cd77a2f6d84e7aa8e9ac72cff28a1c2752ab5dcefdeacaf07450a930",
+  "tests/test_step02bm.py": "ef89132093d9e9320d590c4d67583e6042d8f4e565f101f19b8f37982c5450c4",
+  "decisions/02BM.md": "4406f8745b9fd31158366e196a9dc89ea46a38c92bfed5d1b1f44098ec8124f9",
+  "protocol/pytest_02BM.log": "6b89005961dc182a859b05c1cd64d3b3b05a85b7dbca4bd4769a290261b187d4",
+  "PROTOCOL_02B.md": "d7cfe20c65435104014cf404ebae23ec89e62a3fd9eb5d12b2a859d8ade2fd75",
+  "runs/local_v1_r2/02B_cuda/records.csv": "d67a2bc7f7675d3279437cc6fc9efe87cfed442ede5572904b2ec7dfb6ad736f",
+  "runs/local_v1_r2/02B_cuda/MORSM_AI_PASSO_02B_RELATORIO_FINAL.md": "9d6a8eda947a6e4a9cc5909effa352825a47010e65ee42743d77c5adf3badb42"
+ },
+ "versions": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1",
+  "sklearn": "1.9.1"
+ }
+}

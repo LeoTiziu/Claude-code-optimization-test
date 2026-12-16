@@ -54,3 +54,10 @@
 - `step02b_report.py` (novo): 13 figuras PNG+SVG com verificação de marcas, relatório, REPORT_FOR_REVIEW, ZIP determinístico. `stats_addendum_02b.py` (novo): analisador obrigatório.
 - `evaluators.py`: `evaluator_family` (aditivo). `run.py`: plano 02B combinado, despacho do 02-B, `check_frozen('02B')`, `--workdir`, `export_campaign`, `--export-only`; 02C lê `plan_02B.json`. `local_setup.py`: congelamento do 02B.
 - Testes: 107 → 135 (+ fixture do 02B com 4620 registros sintéticos e relatório completo).
+
+## Passo 02-B.M — protocolo `02BM-local-1.0.0` (análise `02BM-analysis-1.0.0`), reanálise sem LLM
+- `step02bm.py` (novo): auditoria da origem (hashes, 4620 brutos = registros, contabilidade de tokens, níveis, duplicatas), tabelas `prefix_features` (312), `cell_outcomes` (624) e `generation_outcomes` (3120); `Geometry` (padronização ddof = 0, covariância, espectro, κ, Mahalanobis por Cholesky com ND se κ > 1e8, pseudoinversa, Ledoit–Wolf, OAS, PCA T²/Q, kNN sem a própria instância); limiares por escores OOF do treino; pipeline preditivo aninhado (11 modelos × GROUP/LOFO/EXT × 3 respostas) com checkpoint por dobra; reprodução A/B/C do 02-B; bootstrap pareado de instâncias (B = 2000) e com reajuste (B = 100); M05, M06, M08, M09, M10; teste metamórfico em dados reais; gate computacional e científico; exportação com SHA-256.
+- `step02bm_report.py` (novo): figuras M-F01–M-F10 com marcas conferidas, adendo do analisador estatístico obrigatório, adendo de pendências do 02-B, relatório final, REPORT_FOR_REVIEW, ZIP e manifesto externo.
+- `tests/test_step02bm.py` (novo, 29 testes). `PROTOCOL_02BM.md`, `protocol/FROZEN_02BM.json` e `FROZEN_02BM_amend1.json` (D46), `decisions/02BM.md`, `MORSM_AI_REFERENCIAL_MATEMATICO_v1_1_EXTENSAO_02BM.md` (extensão versionada; a v1.0 não foi alterada).
+- Nenhum arquivo do 02-B, do motor de geração ou dos avaliadores foi modificado.
+- Pós-revisão (D48): `step02bm.py --addendum` (bootstrap com reajuste agrupado, `test_results.csv`, métricas por instância, M08 por condição, verificações reais); relatório com AUC macro × agrupada, multiplicidade e ressalvas de cobertura; 30 testes.

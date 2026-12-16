@@ -1,0 +1,13 @@
+component,seconds
+manifesto da origem (antes),0.94
+auditoria da origem,0.689
+"referências, escores e limiares (M01–M05)",0.183
+"predição aninhada (M07), 11 modelos × 3 esquemas × 3 respostas",36.644
+métricas e critério,2.78
+bootstrap pareado B=2000,16.769
+M05 e M06,12.254
+M08 risco–cobertura,0.499
+"M09, M10 e pós-geração",0.126
+bootstrap com reajuste B=100,81.251
+teste metamórfico (dados reais),0.933
+manifesto da origem (depois),0.786

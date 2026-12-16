@@ -1,0 +1,39 @@
+{
+ "nome": "passo02bm_EXT_DLW_vs_D_E",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T09:13:02",
+ "veredito": "COM RESSALVAS",
+ "n_erros": 0,
+ "n_avisos": 1,
+ "resumo": {
+  "data": "2026-12-16T09:13:02",
+  "grupos": [
+   "D_E",
+   "D_LW"
+  ],
+  "n": [
+   24,
+   24
+  ],
+  "normal": false,
+  "levene_p": 0.9019000772050736,
+  "teste": "t pareado",
+  "p": 0.6212213026678763,
+  "efeito": "δ de Cliff = 0,01"
+ },
+ "achados": [
+  {
+   "severidade": "AVISO",
+   "codigo": "PRESSUPOSTO",
+   "achado": "teste t com dados não normais",
+   "evidencia": "Shapiro–Wilk p < 0,05",
+   "consequencia": "p aproximado",
+   "sugestao": "use o teste não paramétrico indicado"
+  }
+ ],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

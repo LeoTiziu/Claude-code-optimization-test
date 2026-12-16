@@ -1,0 +1,13 @@
+{
+ "variants_per_family": {
+  "F01C": 36,
+  "F04": 36,
+  "F07": 36,
+  "F08": 36,
+  "F10": 36,
+  "F12": 36
+ },
+ "variants_per_instance_min": 4,
+ "variants_per_instance_max": 4,
+ "balanced": true
+}

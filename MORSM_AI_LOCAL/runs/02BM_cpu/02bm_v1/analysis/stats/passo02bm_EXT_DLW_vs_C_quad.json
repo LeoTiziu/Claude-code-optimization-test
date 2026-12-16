@@ -1,0 +1,30 @@
+{
+ "nome": "passo02bm_EXT_DLW_vs_C_quad",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T09:13:03",
+ "veredito": "SEM PROBLEMAS DETECTADOS",
+ "n_erros": 0,
+ "n_avisos": 0,
+ "resumo": {
+  "data": "2026-12-16T09:13:03",
+  "grupos": [
+   "C_quad",
+   "D_LW"
+  ],
+  "n": [
+   24,
+   24
+  ],
+  "normal": false,
+  "levene_p": 0.7372651723980361,
+  "teste": "Wilcoxon pareado",
+  "p": 0.746925950050354,
+  "efeito": "δ de Cliff = 0,09"
+ },
+ "achados": [],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

@@ -1,0 +1,39 @@
+{
+ "nome": "passo02bm_LOFO_DLW_vs_C_quad",
+ "modo": "grupos",
+ "uso": "explicacao",
+ "data": "2026-12-16T09:13:00",
+ "veredito": "COM RESSALVAS",
+ "n_erros": 0,
+ "n_avisos": 1,
+ "resumo": {
+  "data": "2026-12-16T09:13:00",
+  "grupos": [
+   "C_quad",
+   "D_LW"
+  ],
+  "n": [
+   54,
+   54
+  ],
+  "normal": false,
+  "levene_p": 0.8774766275490683,
+  "teste": "t pareado",
+  "p": 0.009000540150916388,
+  "efeito": "δ de Cliff = 0,14"
+ },
+ "achados": [
+  {
+   "severidade": "AVISO",
+   "codigo": "PRESSUPOSTO",
+   "achado": "teste t com dados não normais",
+   "evidencia": "Shapiro–Wilk p < 0,05",
+   "consequencia": "p aproximado",
+   "sugestao": "use o teste não paramétrico indicado"
+  }
+ ],
+ "testes_sugeridos": [
+  "Reportar a distribuição (média ± DP ou mediana e IQR, n por grupo), o tamanho de efeito com intervalo e o teste usado; não reduzir a conclusão a um valor-p."
+ ],
+ "justificativa": null
+}

@@ -1,0 +1,11 @@
+figure,marks,expected,ok
+M-F01,18,18,True
+M-F02,312,312,True
+M-F03,312,312,True
+M-F04,312,312,True
+M-F05,4,4,True
+M-F06,66,66,True
+M-F07,56,56,True
+M-F08,192,192,True
+M-F09,"(216, 432)","(216, 432)",True
+M-F10,23,23,True

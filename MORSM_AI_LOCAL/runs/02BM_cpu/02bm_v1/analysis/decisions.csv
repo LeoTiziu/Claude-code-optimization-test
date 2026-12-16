@@ -1,0 +1,10 @@
+decisao,escolha
+valor do atributo por variante,"geração de menor run_id, após a verificação de invariância nas 10 gerações"
+divisão GROUP,herdada do 02-B: GroupKFold(5) nas 2160 linhas dev ordenadas por run_id; mapa instância → dobra reutilizado por prefixo
+tolerâncias,pmax/margem 1e−6; H_raw_first 1e−5 bits; constância 1e−12; κ 1e8; reprodução 1e−9
+limiar do gate de abstenção,q90 de treino (q95 é o limiar descritivo de atipicidade)
+bootstrap com reajuste,"B = 100, só GROUP × sucesso normalizado × {C, D_LW}, por custo"
+ECE,"bins fixos [0; 0,1; …; 1]; o ECE por decis do 02-B é recalculado só para conferir a reprodução"
+limiar dos escores de p̂ em M08,quantis das probabilidades in-sample do treino (o modelo C não tem OOF interno de p̂)
+parecer do 02-B,MORSM_AI_PARECER_02B_AUTORIZACAO_CONDICIONADA_02C.md ausente: correções obrigatórias pendentes (ADENDO_PENDENCIAS_02B.md)
+dispositivo,"CPU; nenhuma operação desta etapa requer aceleração, logo o fallback GPU→CPU não é acionado; torch não é importado"

@@ -1,0 +1,4 @@
+scheme,response,Brier_A,Brier_B,Brier_C,delta_alcancavel,criterio_Brier,pre_geracao_util
+GROUP,truncated,0.042967423628876,0.0411924867969105,0.029274796257336,True,True,True
+LOFO,truncated,0.0467989197530864,0.1399143176489294,0.0924850090989738,True,False,False
+TEST,truncated,0.0048610039437585,0.0064618247353415,0.0031720009960386,False,False,False

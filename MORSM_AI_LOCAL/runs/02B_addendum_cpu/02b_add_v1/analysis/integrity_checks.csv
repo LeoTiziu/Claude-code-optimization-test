@@ -1,0 +1,13 @@
+verificação,ok,detalhe
+parecer do 02-B com o hash citado,True,b8589a714131
+relatório do 02-B com o hash citado,True,9d6a8eda947a
+registros carregados = plano (4620),True,4620/4620
+pred_folds e pred_summary reproduzidos (≤ 1e−9),True,162/162
+predições iguais às do 02-B.M (≤ 1e−9),True,máx |Δp| 6.2e-13
+tabela de calibração recalculada = salva,True,1.1e-16
+Pareto de desenvolvimento reproduzido,True,
+identidade W + B_I + B_F = Var_total (≤ 1e−9 relativo),True,5.7e-13
+regra de EOS corrigida sem divergência nos 4620,True,"{""registros"": 4620, ""truncados"": 160, ""EOS_no_teto"": 0, ""divergencias"": 0}"
+figuras: marcas desenhadas = esperadas e > 0 em cada painel,True,4 painéis
+manifesto da campanha 02-B idêntico antes/depois,True,9426 arquivos
+torch/transformers não importados,True,

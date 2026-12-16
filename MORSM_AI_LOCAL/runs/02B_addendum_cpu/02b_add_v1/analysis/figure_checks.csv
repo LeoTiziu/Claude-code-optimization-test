@@ -1,0 +1,5 @@
+figura,painel,marcas,esperadas
+A1_G10_calibracao_corrigida,success,30,30
+A1_G10_calibracao_corrigida,normalized_success,30,30
+A2_variancia_tres_niveis,dev,24,24
+A2_variancia_tres_niveis,test,24,24

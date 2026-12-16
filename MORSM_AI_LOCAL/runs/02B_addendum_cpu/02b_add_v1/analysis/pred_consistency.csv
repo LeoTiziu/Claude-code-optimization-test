@@ -1,0 +1,163 @@
+table,scheme,response,model,fold,n_saved,n_recomputed,C_equal,max_abs_dev,n_equal,ok
+pred_folds,LOFO,success,A,F01C,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,success,A,F04,360.0,360,True,3.2959746043559335e-17,True,True
+pred_folds,LOFO,success,A,F07,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,success,A,F08,360.0,360,True,7.806255641895632e-17,True,True
+pred_folds,LOFO,success,A,F10,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,success,A,F12,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,success,A,bloco 1,440.0,440,True,8.326672684688674e-17,True,True
+pred_folds,GROUP,success,A,bloco 2,440.0,440,True,7.28583859910259e-17,True,True
+pred_folds,GROUP,success,A,bloco 3,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,success,A,bloco 4,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,success,A,bloco 5,400.0,400,True,8.326672684688674e-17,True,True
+pred_folds,TEST,success,A,X01,240.0,240,True,5.551115123125783e-17,True,True
+pred_folds,TEST,success,A,X02,240.0,240,True,6.678685382510707e-17,True,True
+pred_folds,TEST,success,A,X03,240.0,240,True,5.551115123125783e-17,True,True
+pred_folds,TEST,success,A,X04,240.0,240,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,success,B,F01C,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,success,B,F04,360.0,360,True,8.326672684688674e-17,True,True
+pred_folds,LOFO,success,B,F07,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,success,B,F08,360.0,360,True,8.326672684688674e-17,True,True
+pred_folds,LOFO,success,B,F10,360.0,360,True,8.326672684688674e-17,True,True
+pred_folds,LOFO,success,B,F12,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,success,B,bloco 1,440.0,440,True,2.7755575615628914e-17,True,True
+pred_folds,GROUP,success,B,bloco 2,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,success,B,bloco 3,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,success,B,bloco 4,440.0,440,True,1.1102230246251565e-16,True,True
+pred_folds,GROUP,success,B,bloco 5,400.0,400,True,1.1102230246251565e-16,True,True
+pred_folds,TEST,success,B,X01,240.0,240,True,8.326672684688674e-17,True,True
+pred_folds,TEST,success,B,X02,240.0,240,True,6.678685382510707e-17,True,True
+pred_folds,TEST,success,B,X03,240.0,240,True,5.551115123125783e-17,True,True
+pred_folds,TEST,success,B,X04,240.0,240,True,1.1102230246251565e-16,True,True
+pred_folds,LOFO,success,C,F01C,360.0,360,True,8.326672684688674e-17,True,True
+pred_folds,LOFO,success,C,F04,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,success,C,F07,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,success,C,F08,360.0,360,True,7.806255641895632e-17,True,True
+pred_folds,LOFO,success,C,F10,360.0,360,True,2.220446049250313e-16,True,True
+pred_folds,LOFO,success,C,F12,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,success,C,bloco 1,440.0,440,True,6.938893903907228e-17,True,True
+pred_folds,GROUP,success,C,bloco 2,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,success,C,bloco 3,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,success,C,bloco 4,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,success,C,bloco 5,400.0,400,True,5.551115123125783e-17,True,True
+pred_folds,TEST,success,C,X01,240.0,240,True,8.326672684688674e-17,True,True
+pred_folds,TEST,success,C,X02,240.0,240,True,6.678685382510707e-17,True,True
+pred_folds,TEST,success,C,X03,240.0,240,True,5.551115123125783e-17,True,True
+pred_folds,TEST,success,C,X04,240.0,240,True,2.220446049250313e-16,True,True
+pred_folds,LOFO,normalized_success,A,F01C,360.0,360,True,8.326672684688674e-17,True,True
+pred_folds,LOFO,normalized_success,A,F04,360.0,360,True,0.0,True,True
+pred_folds,LOFO,normalized_success,A,F07,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,normalized_success,A,F08,360.0,360,True,7.806255641895632e-17,True,True
+pred_folds,LOFO,normalized_success,A,F10,360.0,360,True,0.0,True,True
+pred_folds,LOFO,normalized_success,A,F12,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,normalized_success,A,bloco 1,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,normalized_success,A,bloco 2,440.0,440,True,9.020562075079397e-17,True,True
+pred_folds,GROUP,normalized_success,A,bloco 3,440.0,440,True,0.0,True,True
+pred_folds,GROUP,normalized_success,A,bloco 4,440.0,440,True,9.71445146547012e-17,True,True
+pred_folds,GROUP,normalized_success,A,bloco 5,400.0,400,True,6.938893903907228e-18,True,True
+pred_folds,TEST,normalized_success,A,X01,240.0,240,True,5.551115123125783e-17,True,True
+pred_folds,TEST,normalized_success,A,X02,240.0,240,True,2.7755575615628914e-17,True,True
+pred_folds,TEST,normalized_success,A,X03,240.0,240,True,9.71445146547012e-17,True,True
+pred_folds,TEST,normalized_success,A,X04,240.0,240,True,1.1102230246251565e-16,True,True
+pred_folds,LOFO,normalized_success,B,F01C,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,normalized_success,B,F04,360.0,360,True,2.220446049250313e-16,True,True
+pred_folds,LOFO,normalized_success,B,F07,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,normalized_success,B,F08,360.0,360,True,7.806255641895632e-17,True,True
+pred_folds,LOFO,normalized_success,B,F10,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,normalized_success,B,F12,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,normalized_success,B,bloco 1,440.0,440,True,8.326672684688674e-17,True,True
+pred_folds,GROUP,normalized_success,B,bloco 2,440.0,440,True,8.326672684688674e-17,True,True
+pred_folds,GROUP,normalized_success,B,bloco 3,440.0,440,True,8.326672684688674e-17,True,True
+pred_folds,GROUP,normalized_success,B,bloco 4,440.0,440,True,9.020562075079397e-17,True,True
+pred_folds,GROUP,normalized_success,B,bloco 5,400.0,400,True,8.326672684688674e-17,True,True
+pred_folds,TEST,normalized_success,B,X01,240.0,240,True,2.220446049250313e-16,True,True
+pred_folds,TEST,normalized_success,B,X02,240.0,240,True,5.551115123125783e-17,True,True
+pred_folds,TEST,normalized_success,B,X03,240.0,240,True,8.326672684688674e-17,True,True
+pred_folds,TEST,normalized_success,B,X04,240.0,240,True,1.1102230246251565e-16,True,True
+pred_folds,LOFO,normalized_success,C,F01C,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,normalized_success,C,F04,360.0,360,True,9.367506770274758e-17,True,True
+pred_folds,LOFO,normalized_success,C,F07,360.0,360,True,8.326672684688674e-17,True,True
+pred_folds,LOFO,normalized_success,C,F08,360.0,360,True,9.71445146547012e-17,True,True
+pred_folds,LOFO,normalized_success,C,F10,360.0,360,True,6.938893903907228e-17,True,True
+pred_folds,LOFO,normalized_success,C,F12,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,normalized_success,C,bloco 1,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,normalized_success,C,bloco 2,440.0,440,True,6.938893903907228e-17,True,True
+pred_folds,GROUP,normalized_success,C,bloco 3,440.0,440,True,2.7755575615628914e-17,True,True
+pred_folds,GROUP,normalized_success,C,bloco 4,440.0,440,True,8.326672684688674e-17,True,True
+pred_folds,GROUP,normalized_success,C,bloco 5,400.0,400,True,2.220446049250313e-16,True,True
+pred_folds,TEST,normalized_success,C,X01,240.0,240,True,5.551115123125783e-17,True,True
+pred_folds,TEST,normalized_success,C,X02,240.0,240,True,5.551115123125783e-17,True,True
+pred_folds,TEST,normalized_success,C,X03,240.0,240,True,6.245004513516506e-17,True,True
+pred_folds,TEST,normalized_success,C,X04,240.0,240,True,1.1102230246251565e-16,True,True
+pred_folds,LOFO,truncated,A,F01C,360.0,360,True,7.806255641895632e-17,True,True
+pred_folds,LOFO,truncated,A,F04,360.0,360,True,7.806255641895632e-17,True,True
+pred_folds,LOFO,truncated,A,F07,360.0,360,True,4.163336342344337e-17,True,True
+pred_folds,LOFO,truncated,A,F08,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,truncated,A,F10,360.0,360,True,8.326672684688674e-17,True,True
+pred_folds,LOFO,truncated,A,F12,360.0,360,True,8.326672684688674e-17,True,True
+pred_folds,GROUP,truncated,A,bloco 1,440.0,440,True,4.163336342344337e-17,True,True
+pred_folds,GROUP,truncated,A,bloco 2,440.0,440,True,7.28583859910259e-17,True,True
+pred_folds,GROUP,truncated,A,bloco 3,440.0,440,True,7.632783294297951e-17,True,True
+pred_folds,GROUP,truncated,A,bloco 4,440.0,440,True,7.806255641895632e-17,True,True
+pred_folds,GROUP,truncated,A,bloco 5,400.0,400,True,8.326672684688674e-17,True,True
+pred_folds,TEST,truncated,A,X01,240.0,240,True,6.808789643208968e-17,True,True
+pred_folds,TEST,truncated,A,X02,240.0,240,True,8.500145032286355e-17,True,True
+pred_folds,TEST,truncated,A,X03,240.0,240,True,6.808789643208968e-17,True,True
+pred_folds,TEST,truncated,A,X04,240.0,240,True,6.808789643208968e-17,True,True
+pred_folds,LOFO,truncated,B,F01C,360.0,360,True,1.7763568394002505e-15,True,True
+pred_folds,LOFO,truncated,B,F04,360.0,360,True,8.326672684688674e-17,True,True
+pred_folds,LOFO,truncated,B,F07,360.0,360,True,7.28583859910259e-17,True,True
+pred_folds,LOFO,truncated,B,F08,360.0,360,True,5.551115123125783e-17,True,True
+pred_folds,LOFO,truncated,B,F10,360.0,360,True,2.0816681711721685e-17,True,True
+pred_folds,LOFO,truncated,B,F12,360.0,360,True,6.245004513516506e-17,True,True
+pred_folds,GROUP,truncated,B,bloco 1,440.0,440,True,6.245004513516506e-17,True,True
+pred_folds,GROUP,truncated,B,bloco 2,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,truncated,B,bloco 3,440.0,440,True,8.326672684688674e-17,True,True
+pred_folds,GROUP,truncated,B,bloco 4,440.0,440,True,9.020562075079397e-17,True,True
+pred_folds,GROUP,truncated,B,bloco 5,400.0,400,True,8.673617379884035e-17,True,True
+pred_folds,TEST,truncated,B,X01,240.0,240,True,6.245004513516506e-17,True,True
+pred_folds,TEST,truncated,B,X02,240.0,240,True,5.898059818321144e-17,True,True
+pred_folds,TEST,truncated,B,X03,240.0,240,True,3.2959746043559335e-17,True,True
+pred_folds,TEST,truncated,B,X04,240.0,240,True,6.938893903907228e-17,True,True
+pred_folds,LOFO,truncated,C,F01C,360.0,360,True,7.806255641895632e-17,True,True
+pred_folds,LOFO,truncated,C,F04,360.0,360,True,9.71445146547012e-17,True,True
+pred_folds,LOFO,truncated,C,F07,360.0,360,True,3.2959746043559335e-17,True,True
+pred_folds,LOFO,truncated,C,F08,360.0,360,True,2.220446049250313e-16,True,True
+pred_folds,LOFO,truncated,C,F10,360.0,360,True,0.0,True,True
+pred_folds,LOFO,truncated,C,F12,360.0,360,True,5.5077470362263625e-17,True,True
+pred_folds,GROUP,truncated,C,bloco 1,440.0,440,True,9.71445146547012e-17,True,True
+pred_folds,GROUP,truncated,C,bloco 2,440.0,440,True,5.551115123125783e-17,True,True
+pred_folds,GROUP,truncated,C,bloco 3,440.0,440,True,4.440892098500626e-16,True,True
+pred_folds,GROUP,truncated,C,bloco 4,440.0,440,True,8.673617379884035e-17,True,True
+pred_folds,GROUP,truncated,C,bloco 5,400.0,400,True,7.979727989493313e-17,True,True
+pred_folds,TEST,truncated,C,X01,240.0,240,True,6.245004513516506e-17,True,True
+pred_folds,TEST,truncated,C,X02,240.0,240,True,1.1102230246251565e-16,True,True
+pred_folds,TEST,truncated,C,X03,240.0,240,True,9.324138683375338e-17,True,True
+pred_folds,TEST,truncated,C,X04,240.0,240,True,4.683753385137379e-17,True,True
+pred_summary,GROUP,normalized_success,A,agrupado,,2160,True,1.7763568394002505e-15,True,True
+pred_summary,GROUP,normalized_success,B,agrupado,,2160,True,1.1102230246251565e-16,True,True
+pred_summary,GROUP,normalized_success,C,agrupado,,2160,True,1.1102230246251565e-16,True,True
+pred_summary,GROUP,success,A,agrupado,,2160,True,1.9539925233402755e-14,True,True
+pred_summary,GROUP,success,B,agrupado,,2160,True,9.43689570931383e-16,True,True
+pred_summary,GROUP,success,C,agrupado,,2160,True,1.1102230246251565e-16,True,True
+pred_summary,GROUP,truncated,A,agrupado,,2160,True,1.2576606422953773e-12,True,True
+pred_summary,GROUP,truncated,B,agrupado,,2160,True,4.718447854656915e-16,True,True
+pred_summary,GROUP,truncated,C,agrupado,,2160,True,1.4432899320127035e-15,True,True
+pred_summary,LOFO,normalized_success,A,agrupado,,2160,True,5.551115123125783e-17,True,True
+pred_summary,LOFO,normalized_success,B,agrupado,,2160,True,5.551115123125783e-17,True,True
+pred_summary,LOFO,normalized_success,C,agrupado,,2160,True,4.85722573273506e-17,True,True
+pred_summary,LOFO,success,A,agrupado,,2160,True,5.551115123125783e-17,True,True
+pred_summary,LOFO,success,B,agrupado,,2160,True,8.326672684688674e-17,True,True
+pred_summary,LOFO,success,C,agrupado,,2160,True,5.551115123125783e-17,True,True
+pred_summary,LOFO,truncated,A,agrupado,,2160,True,1.7763568394002505e-15,True,True
+pred_summary,LOFO,truncated,B,agrupado,,2160,True,2.7755575615628914e-17,True,True
+pred_summary,LOFO,truncated,C,agrupado,,2160,True,8.326672684688674e-17,True,True
+pred_summary,TEST,normalized_success,A,agrupado,,960,True,6.938893903907228e-18,True,True
+pred_summary,TEST,normalized_success,B,agrupado,,960,True,2.220446049250313e-16,True,True
+pred_summary,TEST,normalized_success,C,agrupado,,960,True,8.326672684688674e-17,True,True
+pred_summary,TEST,success,A,agrupado,,960,True,5.551115123125783e-17,True,True
+pred_summary,TEST,success,B,agrupado,,960,True,9.71445146547012e-17,True,True
+pred_summary,TEST,success,C,agrupado,,960,True,6.938893903907228e-17,True,True
+pred_summary,TEST,truncated,A,agrupado,,960,True,7.19910242530375e-17,True,True
+pred_summary,TEST,truncated,B,agrupado,,960,True,5.551115123125783e-17,True,True
+pred_summary,TEST,truncated,C,agrupado,,960,True,3.552713678800501e-15,True,True

@@ -1,0 +1,17 @@
+success,treatment,variants_nondominated,variants_total
+estrito,c|pla|T0.3,8,8
+estrito,c|pla|T0.9,6,8
+estrito,c|str|T0.3,0,8
+estrito,c|str|T0.9,0,8
+estrito,d|pla|T0.3,8,8
+estrito,d|pla|T0.9,1,8
+estrito,d|str|T0.3,0,8
+estrito,d|str|T0.9,0,8
+normalizado,c|pla|T0.3,8,8
+normalizado,c|pla|T0.9,6,8
+normalizado,c|str|T0.3,0,8
+normalizado,c|str|T0.9,0,8
+normalizado,d|pla|T0.3,8,8
+normalizado,d|pla|T0.9,1,8
+normalizado,d|str|T0.3,1,8
+normalizado,d|str|T0.9,0,8

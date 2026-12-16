@@ -3,6 +3,16 @@ from collections import Counter
 import numpy as np,pandas as pd
 from engine import entropy,softmax,policy
 
+def truncation_expected(eos,T_out,cap):
+    """Gate de EOS, formulação corrigida (parecer 02-B §3.5). Sob política de parada exclusivamente por EOS ou teto:
+    truncado ⇔ (sem EOS) ∧ (T_out = cap). EOS no último token permitido (T_out = cap com EOS) NÃO é truncamento.
+    A formulação antiga "truncado ⇔ sem EOS ⇔ T_out = cap" era falsa nesse caso de fronteira (o predicado verificado já era o correto).
+    Viola a política, e levanta ValueError: T_out < 1, T_out > cap, ou parada sem EOS antes do teto. Devolve o vetor booleano esperado."""
+    eos=np.asarray(eos,bool);T_out=np.asarray(T_out,int);cap=np.asarray(cap,int)
+    if np.any(T_out<1) or np.any(T_out>cap):raise ValueError('T_out fora de [1, cap]')
+    if np.any(~eos&(T_out<cap)):raise ValueError('parada sem EOS antes do teto: viola a política EOS/cap')
+    return ~eos&(T_out==cap)
+
 def repeated_ngram(ids,n):
     """Fraction of n-gram occurrences that repeat an earlier n-gram: (count-unique)/count; None if no n-gram."""
     g=[tuple(ids[i:i+n]) for i in range(len(ids)-n+1)]

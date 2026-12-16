@@ -1,0 +1,29 @@
+{
+ "version": "02BM-closing-1.0.0",
+ "run_id_origem": "02bm_v1",
+ "files": {
+  "ADENDO_ENCERRAMENTO_02BM.md": "b3551fd07bda9b69d5622bff7e98785adb7f6831bbcd983f39f1115416f73450",
+  "analysis/f08_lofo_style_contract.csv": "0a7328d077e13a974b2e29c32c28e97f38c6fcd0fcf1f109d9f8fd3d1e9e9025",
+  "analysis/f08_recount_checks.csv": "c10548d78ff031824c6d2d6e7b4ad024f2286402554d540bb9f2258c8c86402e",
+  "analysis/figure_checks.csv": "68e417319b61a831229dcd5922269b0c75c578caf96bebe940fd3ce0cad1db6e",
+  "analysis/integrity_checks.csv": "f2e0ee698d5d441225f414103e9482322987d07a2a837547eb5b07dc4b5fcb0e",
+  "analysis/m08_costs_rejected_q90.csv": "58c07e91e17984cc888ad5852c66db0e10a01bd47b9c74e5376831a715f00be6",
+  "analysis/m08_curve_crossing.csv": "2f3ab93906feb45974b59a9dbc1e499b3e2ac87604c501ea3f1500c69003856f",
+  "analysis/m08_oof_sensitivity.csv": "b98f1a473f3e75eba648a0aea20c10a0b085badef8c04c058f5ef08aa8c0538c",
+  "analysis/m08_oof_thresholds.csv": "040cc3b8139b01d1cfdff5346961f215a2299a8c8cdab9d2da4c1aec75be56b6",
+  "analysis/m10_flag_concordance.csv": "48f21a851d4524c8a5a159bd94bc7f780c4f0cbfcc854e085e3fc3a8b2ee30b7",
+  "analysis/m10_flag_summary.csv": "27a2a79616615487ae07caa1621dbf6a49ccd0cbc868c3e2bb178d3624834f4b",
+  "analysis/superseded_audit.csv": "bae0018beb25dd83116266aecf2701f0217106ba2645bdaadadc0a3c6e15ff4a",
+  "analysis/superseded_audit_originais.csv": "e07f3b9e755d5772aec04a131c4e4437ab11a1c8b00a5e5728fc76e39279d9ef",
+  "analysis/superseded_audit_rev1.csv": "699defa6de800c7cac187f99b92b939d070c84761252ac676c71fd8e28e2af82",
+  "figures/MF11_m08_oof_sensibilidade.png": "ab2270712e79ef47f5ae4198dda733e4bac96d62f8d642443520c87fbbef557c",
+  "figures/MF11_m08_oof_sensibilidade.svg": "2b9404019eecb64fdbe6fe3207db2a089a40ff0965060f125678943dff16a24a",
+  "figures/MF12_m10_jaccard.png": "ee493168a63da10bc13459f651c7d3949e73a508fe2ee29d8f470f43eda45e99",
+  "figures/MF12_m10_jaccard.svg": "1d431eaa9549082ca0340efa6863bf80c347684fc571f58981e92d29c67474a8",
+  "logs/console.log": "49402764eddbe426b2e6bff636960e62eb0f7ccfc22a132c5306152bf87a2156",
+  "MORSM_AI_PASSO_02BM_RELATORIO_FINAL_rev1.md": "41c5e1492665bce891da955377ffcc861066425d192d56054254911044da2f6b",
+  "MORSM_AI_PASSO_02BM_REPORT_FOR_REVIEW_rev1.md": "b060b68dd0b46ae39c69c8f163733d8c23f4d27c25fdbb2a1bb1243cd1a81f53",
+  "REGISTRO_DE_ALTERACOES_rev1.md": "d69a73296673d0399d8b6ed6c962373d1702c18cf723c8bb20df01ecd01e8427",
+  "STATUS.json": "75d9ee556b2767f173a15b84875062a98c4808730c89823f1385608f5b4a942c"
+ }
+}

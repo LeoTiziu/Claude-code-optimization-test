@@ -1,0 +1,12 @@
+verificação,ok,detalhe
+[registro] hash do parecer de encerramento,True,5c4d04694f8c
+[pré-condição; aborta antes se falhar] relatório e REPORT_FOR_REVIEW originais = hashes citados,True,4f3fa2583041 / ee4cd5317115
+F08: soma dos estratos = sinalizadas; indicador e taxa salvos reproduzidos (6 famílias),True,6/6
+"rev1: menções ao bootstrap com reajuste usam a versão agrupada, a marcam superada ou descrevem o vazamento",True,14/14 (originais: 10/13)
+gate científico não usa bootstrap com reajuste nem as verificações com ok fixo (texto de gate_scientific.csv),True,
+M08 OOF interno completo e finito em 12 dobras × 8 alvos,True,96 limiares
+M10: escores recalculados = sensitivity.csv (≤ 1e−9),True,1.1e-16
+figuras: marcas desenhadas = esperadas e > 0 em cada painel,True,4 painéis
+[consistência interna; apply() aborta antes se falhar] cada trecho alterado ocorre uma vez no original (exceto links de figura),True,32 + 8 alterações
+manifesto da exportação 02bm_v1 idêntico antes/depois,True,130 arquivos
+torch/transformers não importados,True,

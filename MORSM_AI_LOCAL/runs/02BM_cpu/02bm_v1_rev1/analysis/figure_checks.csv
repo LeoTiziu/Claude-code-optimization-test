@@ -1,0 +1,5 @@
+figura,painel,marcas,esperadas
+MF11_m08_oof_sensibilidade,GROUP,32,32
+MF11_m08_oof_sensibilidade,LOFO,32,32
+MF11_m08_oof_sensibilidade,EXT,32,32
+MF12_m10_jaccard,matriz,144,144

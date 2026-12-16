@@ -61,3 +61,11 @@
 - `tests/test_step02bm.py` (novo, 29 testes). `PROTOCOL_02BM.md`, `protocol/FROZEN_02BM.json` e `FROZEN_02BM_amend1.json` (D46), `decisions/02BM.md`, `MORSM_AI_REFERENCIAL_MATEMATICO_v1_1_EXTENSAO_02BM.md` (extensão versionada; a v1.0 não foi alterada).
 - Nenhum arquivo do 02-B, do motor de geração ou dos avaliadores foi modificado.
 - Pós-revisão (D48): `step02bm.py --addendum` (bootstrap com reajuste agrupado, `test_results.csv`, métricas por instância, M08 por condição, verificações reais); relatório com AUC macro × agrupada, multiplicidade e ressalvas de cobertura; 30 testes.
+
+## Encerramento 02-B / 02-B.M e gate do 02-C (16/12/2026)
+- `addendum_02b.py` (novo): predições individuais e consistência, G10 corrigida, AUC por família, replicação dos 17, variância em três níveis, Pareto externo, pacote de revisão cega, versões de código.
+- `closing_02bm.py`, `closing_02bm_report.py` (novos): recontagem F08, auditoria do bootstrap superado e das verificações fixas, M08 com OOF interno, concordância do M10, relatórios rev1 e registro de alterações.
+- `build_referencial_v1_1.py` (novo) e `MORSM_AI_REFERENCIAL_MATEMATICO_v1_1.md` (consolidado).
+- `gate_02c.py` (novo): checklist do gate de entrada do 02-C, relatório consolidado e ZIP.
+- `analysis_core.py`: acrescentada `truncation_expected` (nenhuma função existente alterada). `tests/test_closing.py` (novo).
+- `decisions/02BM_encerramento.md` (decisão humana literal). Nenhum arquivo do 02-B, do 02-B.M, do motor de geração ou dos avaliadores foi modificado.

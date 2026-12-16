@@ -41,3 +41,10 @@
 - Atributos pré-geração de um único modelo, precisão e template; obtê-los em uso futuro exige prefill (custo não medido).
 - O M08 é retrospectivo: mede casos aceitos e rejeitados, não o resultado de estratégias alternativas.
 - Correções do parecer do 02-B pendentes (arquivo do parecer ausente).
+- Atualização (encerramento): o parecer do 02-B foi recuperado e aplicado (`02B-addendum-1.0.0`); permanece pendente só a revisão humana cega.
+
+## Encerramento 02-B / 02-B.M
+- Revisão humana cega de F08/F01C/F10 e ND não realizada (pacote pronto); bloqueia o 02-C até ser feita ou aceita explicitamente.
+- Bytes do `run.py` congelado no 02-B não preservados (D44): a afirmação de que só a exportação mudou não é verificável byte a byte.
+- A sensibilidade do M08 continua com coberturas diferentes entre regras: comparação apenas descritiva.
+- D_LW_loio sem calibração do tamanho da referência; OAS sem limiar (ND).

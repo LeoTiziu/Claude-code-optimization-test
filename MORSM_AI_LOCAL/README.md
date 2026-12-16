@@ -131,3 +131,12 @@ python step02bm.py --source runs/local_v1_r2/02B_cuda --workdir $env:LOCALAPPDAT
 python step02bm.py --source runs/local_v1_r2/02B_cuda --workdir $env:LOCALAPPDATA/morsm_ai/work/02BM_cpu/02bm_v1 --run-id 02bm_v1 --report-only --export runs/02BM_cpu/02bm_v1
 ```
 Saídas: `runs/02BM_cpu/02bm_v1/` (`MORSM_AI_PASSO_02BM_RELATORIO_FINAL.md`, `MORSM_AI_PASSO_02BM_REPORT_FOR_REVIEW.md`, `MORSM_AI_PASSO_02BM_EVIDENCIAS.zip`, `EXPORT_MANIFEST_02BM.json`).
+
+### Encerramento 02-B / 02-B.M e gate do 02-C (CPU, sem inferência)
+```powershell
+python addendum_02b.py --workdir $env:LOCALAPPDATA/morsm_ai/work/closing/02b_add_v1 --export runs/02B_addendum_cpu/02b_add_v1
+python closing_02bm_report.py --workdir $env:LOCALAPPDATA/morsm_ai/work/closing/02bm_close_v1 --export runs/02BM_cpu/02bm_v1_rev1
+python build_referencial_v1_1.py
+python gate_02c.py --workdir $env:LOCALAPPDATA/morsm_ai/work/closing/gate_02c --export runs/encerramento_02B_02BM
+```
+Saída principal: `runs/encerramento_02B_02BM/MORSM_AI_ENCERRAMENTO_02B_02BM_E_GATE_02C.md` e `checklist_gate_02C.csv`.

@@ -1,0 +1,30 @@
+{
+  "budget_scenarios.csv": {
+    "bytes": 877,
+    "sha256": "d6a0ce35b336f4589904d74b3c3f28e8721857829c1308663fad190e3e143a2d"
+  },
+  "figures/P01_poder_precisao_02C1.png": {
+    "bytes": 152585,
+    "sha256": "a288b65cbd679201151f9a087ce5710a500c42f95f3844be9b4c702e8d1784a0"
+  },
+  "figures/P01_poder_precisao_02C1.svg": {
+    "bytes": 97990,
+    "sha256": "03a87499387773992c8ec4aec4b508989861b1459f07e3f68c66d0bd17ca025c"
+  },
+  "figures/P02_poder_cps_ni_02C1.png": {
+    "bytes": 148709,
+    "sha256": "fafe97fccf2f51292b7c74407b43e503c6041f3eea8cf2ed95abe980c504e592"
+  },
+  "figures/P02_poder_cps_ni_02C1.svg": {
+    "bytes": 107363,
+    "sha256": "d91b6211da637bbf485a81a54cc9eae92de16dc5936e3ae9eaef469d53549369"
+  },
+  "power_precision_scenarios.csv": {
+    "bytes": 3602,
+    "sha256": "e9293517c72411e15b7a253785298072a31ee14498fb68e66f5275bd9f589fa2"
+  },
+  "power_precision_summary.json": {
+    "bytes": 6084,
+    "sha256": "f02a9cfa97991e3a7ae1aa787da6abb6f94a26838b549f375efc4d3e90d89cb4"
+  }
+}

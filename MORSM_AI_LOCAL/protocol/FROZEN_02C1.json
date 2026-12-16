@@ -1,0 +1,63 @@
+{
+ "protocol_version": "02C1-local-1.0.0",
+ "evaluator_version": "02C1-eval-1.0.0",
+ "extractor_version": "02C1-extract-1.0.0",
+ "analysis_version": "02C1-analysis-1.0.0",
+ "stage": "02C.1",
+ "frozen_utc": "2026-12-16T20:06:52Z",
+ "status": "CONGELADO_AGUARDANDO_GATE_HUMANO",
+ "source_hashes": {
+  "build_corpus_02c1.py": "f87bfa8a5da9aa91f0d240977b03ebf48ba0c9629a964bd18a088621a43f08d0",
+  "step02c1_eval.py": "a35c44759ced2b2555c0ddd531c99aea86465bbf71e4b71624c52895a2030926",
+  "step02c1.py": "f43070354c01cc3f0649932e6b664680dd2d4d18f78ef611a298f3c8198c2c71",
+  "step02c1_report.py": "acf49d23cc74ed6925f04ac4971c4e680b94a69699f8e6ba8bd6438f1d101e36",
+  "step02c1_power.py": "27d16584a327a9b116d02a3d04733e7684867d6f8e1fc034414fcccb2949607d",
+  "evaluators.py": "c406765551e0cbd1918364723bd242abd8ffc7d5a9e7074de7caf68082149052",
+  "analysis_core.py": "d3976367a7243fd14fbe3b724b4641b038bbcf7445d03e7759ff769fb147b052",
+  "engine.py": "f183ae5d208f81f7816adc4c2b842a447af6e0ea0747881b82db0bd7ef7ca0b3",
+  "PROTOCOL_02C1.md": "3496b7d1ed86b1ac6b9042a7886c3b3fc01037d0463eb5dcc1942d6729bb1067",
+  "data/corpus_02C1.json": "91164718cc005fa27eacf246150ffb9818d5838d11984aa746cab9c3d83c989c",
+  "data/corpus_02C1_generation.json": "58fc454adff20b4f096277e3ffe1dd7fc16ce23bbd3a604ca18209960809f8f0",
+  "data/corpus_02C1_evaluation.json": "fa45f913dc342e92340dc3cd30952f7af6fbde6e2390f7d3441953d5411f2a56",
+  "data/corpus_02C1_dev.json": "79b2beefe6f1a6c1de0c860281846404d9ef80ae4c2ce699fccf8e607ea7df23"
+ },
+ "docs": {
+  "decisions/02C.md": "522c68efeee05ef0b8ba82a8f16bfe99cfecd680bdf5986d749b81b14266c0c7",
+  "MORSM_AI_ERRATA_02C_v1_0.md": "212ae5eca9b0689c75535950d50ad128b24e818460f6080c87a0ddfe4fac6c10",
+  "MORSM_AI_REFERENCIAL_MATEMATICO_v1_1.md": "4f5a86222dc22f585be364b59fa125271584f73a630e31eea625ff67785ebec3",
+  "MORSM_AI_REFERENCIAL_MATEMATICO_v1_1_ADENDO_02C_rev1.md": "68490780c3eed7732a44096afc89d317adc35ada7ea622af71e3490f21f9e90f",
+  "CLAUDE.md": "5e947d7a66cd51b668095ba78e4b536fc432ee06cc4c2778acc2e4f9b6f8fb91",
+  "tests/test_step02c1.py": "836589b1df567c950b162aa8c59432b531fd013b62cb56f37f3767baa68bd86c"
+ },
+ "pytest": {
+  "exit_code": 0,
+  "summary": "160 passed in 10.43s",
+  "log": "protocol/pytest_02C1.log",
+  "suites": [
+   "tests_local.py",
+   "tests/test_step02c1.py"
+  ]
+ },
+ "design": {
+  "J_cases": 48,
+  "families": 8,
+  "cases_per_family": 6,
+  "strategies": [
+   "F0",
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "primary_contrast": "F2-F0",
+  "reps": 3,
+  "plan_size": 576,
+  "pilot_size": 192,
+  "temperature": 0.3,
+  "top_p": 1.0,
+  "top_k": 0,
+  "cap": 128,
+  "order_seed": 20261221
+ },
+ "environment_sha256": "06d8898911437fe141dce9176a4e7365149578ca4d05fd1d11099c454eb60c06",
+ "human_gate_required_before_inference": "decisions/02C1.md"
+}

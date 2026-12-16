@@ -1,0 +1,18 @@
+# MORSM-AI — Registro de Tarefas v2 (`reports/handoff_antigravity_v2_02c1/TASK_LEDGER.md`)
+
+**Data-base:** 16/12/2026 · **Correção L01 aplicada:** eliminada a referência inexistente à "§9" presente no v1; todas as referências apontam para caminhos canônicos reais, distinguindo tarefas **DONE (autorizadas e concluídas)**, **TODO (pendentes após decisão)** e **BLOCKED (gate humano obrigatório)**.
+
+| ID | Tarefa | Status | Autorização | Evidência / Caminho Canônico | Dependência | Próxima Ação |
+|---|---|---|---|---|---|---|
+| T01 | Reconstruir estado, validar 5 hashes 02-C e reexecutar 6 suítes originais (234 testes) | **DONE** | `decisions/02C.md` | 5/5 MATCH; `234 passed` (código 0, 30,80 s) | — | Concluída |
+| T02 | Registrar decisão literal de encerramento 02-C (`PASS COM RESSALVAS`) | **DONE** | `decisions/02C.md` | `MORSM_AI_LOCAL/decisions/02C.md` (`522c68ef...`) | T01 | Concluída |
+| T03 | Emitir errata versionada H01–H09, `ADENDO_02C_rev1` e atualizar `DECISIONS.md` / `LIMITATIONS.md` / `CHANGELOG.md` / `README.md` | **DONE** | `decisions/02C.md` | `MORSM_AI_ERRATA_02C_v1_0.md` (`212ae5ec...`), `ADENDO_02C_rev1.md` (`68490780...`) | T02 | Concluída |
+| T04 | Criar commit Git local seletivo preservando checkpoint 02-C + errata + handoff v1 (sem push) | **DONE** | `decisions/02C.md` | Commit local `4ba45adf060c01352493801df2ff1f84dad63708` (578 arquivos) | T03 | Concluída |
+| T05 | Construir banco prospectivo inédito 02-C.1 (`48` confirmatórios + `8` dev, separação física) e simulação determinística de poder/precisão | **DONE** | `decisions/02C.md` | `build_corpus_02c1.py`, `data/corpus_02C1*.json`, `step02c1_power.py`, `runs/planning_02C1_cpu/` (CSVs + P01/P02 PNG+SVG) | T04 | Concluída |
+| T06 | Implementar extrator/avaliador seguro (`step02c1_eval.py`), executor com trava de gate (`step02c1.py`), analisador sem warnings (`step02c1_report.py`) e 24 testes (`tests/test_step02c1.py`) | **DONE** | `decisions/02C.md` | `258 passed, 0 failed` nas 7 suítes (24/24 novos com 0 warnings) | T05 | Concluída |
+| T07 | Congelar `PROTOCOL_02C1.md` + `protocol/FROZEN_02C1.json` e gerar `MORSM_AI_GATE_ENTRADA_02C1.md` | **DONE** | `decisions/02C.md` | `FROZEN_02C1.json` (`16ef1fd9...`), `MORSM_AI_GATE_ENTRADA_02C1.md` (`AGUARDANDO APROVAÇÃO HUMANA`) | T06 | Apresentar ao responsável |
+| T08 | Redigir proposta preliminar do Passo 03 (`DESENHO_PRELIMINAR_03.md`), `MORSM_AI_RELATORIO_REAJUSTE_02C1.md` e handoff versionado v2 | **DONE** | `decisions/02C.md` | `DESENHO_PRELIMINAR_03.md`, `MORSM_AI_RELATORIO_REAJUSTE_02C1.md`, `reports/handoff_antigravity_v2_02c1/` | T07 | Apresentar e aplicar **STOP** |
+| T09 | Aprovação humana do Gate 02-C.1 e registro literal em `MORSM_AI_LOCAL/decisions/02C1.md` | **BLOCKED** | **Exige nova decisão humana** | Ver questões §9 de `MORSM_AI_LOCAL/MORSM_AI_GATE_ENTRADA_02C1.md` | T08 | Aguardar resposta do responsável |
+| T10 | Commit local opcional dos arquivos da preparação 02-C.1 + `DESENHO_PRELIMINAR_03.md` + handoff v2 | **TODO** | Exige autorização humana | Working tree contém apenas novos artefatos 02-C.1 / v2 | T08 | Executar se autorizado |
+| T11 | Execução controlada do Passo 02-C.1 (`smoke → piloto R0 (192) → gate → campanha (576) → gate final → análise → revisão adversarial → STOP`) | **BLOCKED** | **PROIBIDO sem `decisions/02C1.md`** | Travado programaticamente em `step02c1.py` | T09 | Aguardar aprovação do Gate 02-C.1 |
+| T12 | Congelamento (`PROTOCOL_03.md`, `FROZEN_03.json`) e execução do Passo 03 (RSM) e etapas 04–10 | **BLOCKED** | **PROIBIDO sem conclusão do 02-C.1 e nova decisão** | Ver §6 de `MORSM_AI_LOCAL/DESENHO_PRELIMINAR_03.md` | T11 | Manter bloqueado |

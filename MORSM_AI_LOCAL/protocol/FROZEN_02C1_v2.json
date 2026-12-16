@@ -1,0 +1,71 @@
+{
+ "protocol_version": "02C1-local-1.1.0",
+ "evaluator_version": "02C1-eval-1.0.0",
+ "extractor_version": "02C1-extract-1.0.0",
+ "analysis_version": "02C1-analysis-1.1.0",
+ "stage": "02C.1",
+ "supersedes_frozen": "protocol/FROZEN_02C1.json (preservado)",
+ "frozen_utc": "2026-12-16T20:30:42Z",
+ "status": "CONGELADO_AGUARDANDO_GATE_HUMANO",
+ "source_hashes": {
+  "build_corpus_02c1.py": "f87bfa8a5da9aa91f0d240977b03ebf48ba0c9629a964bd18a088621a43f08d0",
+  "build_corpus_02c1_v2.py": "982f5db032096b144cbb005a9a97b221d3f346eff94cd430dc2d4406f66fdbe8",
+  "step02c1_eval.py": "a35c44759ced2b2555c0ddd531c99aea86465bbf71e4b71624c52895a2030926",
+  "step02c1_v2.py": "988218d1b38bd315283aa97f93bcc78f40a6ecf7397df18ce816055e98ef8926",
+  "step02c1_report_v2.py": "b5ddab0edf903c4b906970e7df2c19324f60d49e76534de3fd05c49ff82546d0",
+  "step02c1_power_v2.py": "cca564bf67d6e41275a300a9af64fc96a00c2c51829b84dddc4457ebb0d65237",
+  "evaluators.py": "c406765551e0cbd1918364723bd242abd8ffc7d5a9e7074de7caf68082149052",
+  "analysis_core.py": "d3976367a7243fd14fbe3b724b4641b038bbcf7445d03e7759ff769fb147b052",
+  "engine.py": "f183ae5d208f81f7816adc4c2b842a447af6e0ea0747881b82db0bd7ef7ca0b3",
+  "PROTOCOL_02C1_v2.md": "28e03bcd71059c7bb87439bbb484a41e96c4175592bbff78c73932dee49adf54",
+  "data/corpus_02C1_v2.json": "1ddb2397f05ad560eb328e45474772580e474e110a15a97f6daf6b759cf69245",
+  "data/corpus_02C1_v2_generation.json": "6a66e3b3383984af426cd122c64a49d1cfc9bbb6f3077653a396e92e77b140f0",
+  "data/corpus_02C1_v2_evaluation.json": "302866c8a6c972f4f1098d17acff7b1ea17a64e4f912584452d38bca1afee728",
+  "data/corpus_02C1_v2_dev.json": "1c4b7e0142cbef86eb7e640ba605991002a8dd16be7517f425a5cb8683be347e"
+ },
+ "docs": {
+  "decisions/02C.md": "522c68efeee05ef0b8ba82a8f16bfe99cfecd680bdf5986d749b81b14266c0c7",
+  "decisions/ESCOPO_V2.md": "7b79fee9cab9b11ab6fa11aa6611924eac61848a9dca9af70ba2cdc2a671bdb3",
+  "MORSM_AI_ERRATA_02C_v1_0.md": "212ae5eca9b0689c75535950d50ad128b24e818460f6080c87a0ddfe4fac6c10",
+  "MORSM_AI_REFERENCIAL_MATEMATICO_v1_1.md": "4f5a86222dc22f585be364b59fa125271584f73a630e31eea625ff67785ebec3",
+  "MORSM_AI_REFERENCIAL_MATEMATICO_v2_0_ADENDO_ESCOPO.md": "f528cd85d1022907fad5b1fcb331fa0bd8308454e6007946b323877b76a74202",
+  "MATRIZ_RASTREABILIDADE_V2.csv": "3a30290df4fda7c3a89bb1146253f55a858d44c323d4e9f2657807871c821dce",
+  "CLAUDE.md": "5e947d7a66cd51b668095ba78e4b536fc432ee06cc4c2778acc2e4f9b6f8fb91",
+  "tests/test_step02c1_v2.py": "6521a5d86992cbb1e50ee301cf78ad7553310a46f834a364e0008dc8098cf839"
+ },
+ "pytest": {
+  "exit_code": 0,
+  "summary": "166 passed in 11.89s",
+  "log": "protocol/pytest_02C1_v2.log",
+  "suites": [
+   "tests_local.py",
+   "tests/test_step02c1.py",
+   "tests/test_step02c1_v2.py"
+  ]
+ },
+ "design": {
+  "J_cases": 72,
+  "families": 12,
+  "cases_per_family": 6,
+  "strategies": [
+   "F0",
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "primary_objective": "superioridade_funcional_F2_vs_F0",
+  "primary_contrast": "F2-F0",
+  "reps": 3,
+  "plan_size": 864,
+  "pilot_size": 288,
+  "max_retries_total": 44,
+  "smoke_calls": 2,
+  "temperature": 0.3,
+  "top_p": 1.0,
+  "top_k": 0,
+  "cap": 128,
+  "order_seed": 20261222
+ },
+ "environment_sha256": "06d8898911437fe141dce9176a4e7365149578ca4d05fd1d11099c454eb60c06",
+ "human_gate_required_before_inference": "decisions/02C1.md"
+}

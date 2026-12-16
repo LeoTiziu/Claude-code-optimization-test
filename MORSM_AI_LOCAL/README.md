@@ -156,4 +156,6 @@ Autorização de entrada: `decisions/02B.md` (gate `runs/gate_02C_v1_1/`, 18/18)
 - **Mapa canônico de entregas:** `runs/` permanece a fonte canônica de todas as campanhas (incluindo `02-B.H` e `02-C`); `entregas/` guarda cópias verificadas das etapas 01 a 02-B.M e `ENCERRAMENTO_02B_02BM` (pacotes originais preservados intactos).
 
 ### Passo 02-C.1 (validação prospectiva — em preparação, STOP antes de inferência)
-Protocolo prospectivo em `PROTOCOL_02C1.md` / `protocol/FROZEN_02C1.json`, gate humano em `MORSM_AI_GATE_ENTRADA_02C1.md` e desenho preliminar da RSM em `DESENHO_PRELIMINAR_03.md`. Nenhuma inferência autorizada antes de aprovação humana do gate 02-C.1.
+- **Escopo científico v2:** `decisions/ESCOPO_V2.md`, `MORSM_AI_REFERENCIAL_MATEMATICO_v2_0_ADENDO_ESCOPO.md`, `MATRIZ_RASTREABILIDADE_V2.csv`.
+- **Protocolo ativo v2 (`02C1-local-1.1.0`, J = 72, 12 famílias):** `PROTOCOL_02C1_v2.md`, `protocol/FROZEN_02C1_v2.json` (preservando v1 `PROTOCOL_02C1.md` / `FROZEN_02C1.json`), planejamento auditado em `runs/planning_02C1_v2_cpu/`, gate humano em `MORSM_AI_GATE_ENTRADA_02C1_v2.md` e relatório consolidado em `MORSM_AI_RELATORIO_ESCOPO_V2_E_PLANEJAMENTO_02C1.md`.
+- **Passo 03 (RSM — proposta condicionada):** `DESENHO_PRELIMINAR_03_v2.md` (preservando v1 `DESENHO_PRELIMINAR_03.md`). Nenhuma inferência autorizada antes de aprovação humana do gate 02-C.1 v2 (`decisions/02C1.md`).

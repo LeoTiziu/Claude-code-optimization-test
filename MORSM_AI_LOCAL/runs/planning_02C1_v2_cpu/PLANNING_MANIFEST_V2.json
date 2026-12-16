@@ -1,0 +1,42 @@
+{
+  "audit_v1_attenuation.csv": {
+    "bytes": 355,
+    "sha256": "9778223861eec82fda06a63b07fee04db241ed426a3bfed2773d555945277560"
+  },
+  "budget_scenarios_v2.csv": {
+    "bytes": 1348,
+    "sha256": "c5a562bc5f27ccb8d8938ced35afc3091d50f880ecc43c5ab6673b0a16ea7228"
+  },
+  "figures/P01_v2_poder_precisao.png": {
+    "bytes": 152566,
+    "sha256": "70a8a85af7ecc478de69f99b2989b7f37d5f8e8acc1e851adff7e38999ac2734"
+  },
+  "figures/P01_v2_poder_precisao.svg": {
+    "bytes": 105677,
+    "sha256": "2e469cf06af7a5bb33c4fe48c3b6d59db597da1f761f34ca1cbdaf53494bcaa6"
+  },
+  "figures/P02_v2_sensibilidade_p0_cps.png": {
+    "bytes": 122006,
+    "sha256": "bb5e828cc915b3e28aa6f004b78a390f5027d5137fc90a3c3e123debfa75191b"
+  },
+  "figures/P02_v2_sensibilidade_p0_cps.svg": {
+    "bytes": 91106,
+    "sha256": "38465307a631c036de4c04449010493642758f79c3a6ccf0f9553d8627384e43"
+  },
+  "figures/P03_v2_calibracao_erro_tipo1.png": {
+    "bytes": 104996,
+    "sha256": "95db6fb843eddea9185d978c70463b2d92fb57341cdaaa90cf97c9765abe3298"
+  },
+  "figures/P03_v2_calibracao_erro_tipo1.svg": {
+    "bytes": 83008,
+    "sha256": "94648cbf81a1373e1c8b2aca6c6da8024b25b3be6ca4900b4deba8b52be887e7"
+  },
+  "power_precision_scenarios_v2.csv": {
+    "bytes": 7813,
+    "sha256": "b8ff591dab201c2b32df848165d95addc40d5bde2499617197be888436831087"
+  },
+  "power_precision_summary_v2.json": {
+    "bytes": 16856,
+    "sha256": "6a854b233378229eb511b418ea690a088729f235adbd5d9c3e369bc8b46cdff3"
+  }
+}

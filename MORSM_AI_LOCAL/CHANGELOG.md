@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 02C1-local-1.1.0 / Escopo MORSM-AI v2 — Reajuste científico, simulador auditado e executor completo (16/12/2026, sem LLM)
+- decisions/ESCOPO_V2.md, MORSM_AI_REFERENCIAL_MATEMATICO_v2_0_ADENDO_ESCOPO.md e MATRIZ_RASTREABILIDADE_V2.csv: ampliação prospectiva do escopo para qualidade funcional, confiabilidade, eficiência informacional, recursos, redundância informacional (em fases) e retrabalho, preservando o histórico 01–02-C.
+- build_corpus_02c1_v2.py e data/corpus_02C1_v2*.json: corpus ampliado genuíno J = 72 (12 famílias x 6 defeitos, +4 famílias inéditas) + 12 dev separados + separação física generation/evaluation.
+- step02c1_power_v2.py e runs/planning_02C1_v2_cpu/: simulador auditado (51 cenários, n_sim=2000, calibração marginal Gauss-Hermite, MCSE, cobertura IC95%, fronteiras erro Tipo I, figuras P01–P03 PNG+SVG e orçamento com smoke/retries).
+- step02c1_v2.py, step02c1_report_v2.py, tests/test_step02c1_v2.py: loop completo engine.Backend testado por mocks, fallback GPU->CPU isolado, objetivo primário superioridade funcional F2-F0, proxies descritivos exploratórios de redundância; 264 passed nas 8 suítes.
+- PROTOCOL_02C1_v2.md, protocol/FROZEN_02C1_v2.json (aeebdc1b...), MORSM_AI_GATE_ENTRADA_02C1_v2.md (AGUARDANDO APROVAÇÃO HUMANA), DESENHO_PRELIMINAR_03_v2.md e MORSM_AI_RELATORIO_ESCOPO_V2_E_PLANEJAMENTO_02C1.md.
+
+## 02C1-local-1.0.0 — Preparação prospectiva 02-C.1 e desenho preliminar 03 (16/12/2026, sem LLM)
+- build_corpus_02c1.py e data/corpus_02C1*.json: 48 casos novos (8 famílias x 6 defeitos) + 8 dev separados + separação física generation/evaluation (0% sobreposição com 02-C).
+- step02c1_power.py e runs/planning_02C1_cpu/: simulação determinística de poder/precisão (34 cenários), tabela de orçamento e figuras P01/P02 (PNG+SVG).
+- step02c1_eval.py, step02c1.py, step02c1_report.py, tests/test_step02c1.py (24 testes sem LLM, 0 warnings): extrator seguro extract_controlled_v1, respostas separadas, travamento de gate humano (decisions/02C1.md).
+- PROTOCOL_02C1.md, protocol/FROZEN_02C1.json (SHA-256 16ef1fd9...), MORSM_AI_GATE_ENTRADA_02C1.md (AGUARDANDO APROVAÇÃO HUMANA), DESENHO_PRELIMINAR_03.md e MORSM_AI_RELATORIO_REAJUSTE_02C1.md.
+
 ## 02C-errata-1.0.0 — Encerramento 02-C, errata documental H01–H09 e transferência (16/12/2026)
 - decisions/02C.md: registrada literalmente a aprovação humana de encerramento do Passo 02-C (PASS COM RESSALVAS), autorizando correções documentais aditivas, commit Git local seletivo, elaboração do protocolo 02-C.1 (sem inferência antes de novo gate) e desenho preliminar do Passo 03.
 - MORSM_AI_ERRATA_02C_v1_0.md e MORSM_AI_REFERENCIAL_MATEMATICO_v1_1_ADENDO_02C_rev1.md: reconciliação aditiva e versionada de H01 (T = T_in + T_out), H03 (p < 0,001 + p bruto), H04 (B0 NA em regressão), H05 (4 famílias × 3 casos), H06–H09 e recálculo exato de CPS_ph (D60), sem alterar nenhum artefato original do 02-C.

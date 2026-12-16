@@ -61,3 +61,16 @@
 - A causa do `AssertionError` do Colab (transformers 5.24.1) não foi confirmada; só é compatível com a hipótese de formato de retorno do tokenizer.
 - Divergência de SHA-256 do REPORT_FOR_REVIEW do 02-B.H não verificável byte a byte (D59).
 - Errata `02C-errata-1.0.0` (H01–H09): o desfecho primário `S` do 02-C acopla conformidade de formato e correção algorítmica (`S_estrito = 0/144`; 45/55 falhas de sintaxe são prosa ao redor de 1 bloco), e os contrastes em `S` permanecem inconclusivos sem cálculo de poder; a leitura post hoc D60 (`CPS_ph` exploratório `-16,9%` em `F2` vs `F0`) não é evidência confirmatória e motiva apenas o desenho prospectivo `02-C.1` em tarefas novas.
+
+## Passo 02-C.1 (planejamento congelado — sem inferência executada)
+- Os 48 casos do `corpus_02C1.json` são defeitos construídos inéditos (não defeitos naturais gerados por LLM); coleta de defeitos naturais permanece como bloco opcional dependente de autorização futura.
+- A simulação determinística de poder (`step02c1_power.py`) mostra que, pela identidade física `CPS_F2/CPS_F0 = (T_F2/T_F0)/(S_F2/S_F0)` (`T_F2/T_F0 ≈ 1,383`, *break-even* `ΔS ≈ +15,3 p.p.` em `p0 = 0,40`), a incerteza relativa da razão de somas `CPS_reparo` em `J = 48` permanece larga (`±22%` a `±29%`); o desenho tem alto poder em `S_funcional` (`±10,6 p.p.`), mas poder limitado para pequenas reduções de `CPS`.
+- A promoção prospectiva de `extended=True` no interpretador AST apoia-se na validação 02-B.H (amostra enriquecida por divergências, revisor único por declaração C05) e não constitui garantia universal; o avaliador histórico continua sendo reportado em paralelo.
+- `F1−F3` continua confundindo volume de tokens e informação adicional (4 testes vs. 1 contraexemplo); não identifica efeito causal puro de comprimento.
+- Telemetria elétrica/energia e custo monetário equivalente de API são `ND` na execução local.
+
+## Escopo MORSM-AI v2 e Passo 02-C.1 v2 (`02C1-local-1.1.0`, congelado sem inferência)
+- Os 72 casos de `corpus_02C1_v2.json` são defeitos construídos inéditos em 12 famílias (não defeitos naturais gerados por LLM); coleta de defeitos naturais permanece como bloco opcional dependente de autorização futura.
+- Os proxies de redundância incluídos em `step02c1_report_v2.py` (`out_trigram_repeat_ratio`, `out_prose_char_ratio`, `fb_overhead_ratio`) são **descritivos exploratórios (Fase 1)** e não constituem `RI_validada`; validação causal exige ablação pareada controlada (Subestudo 03-R proposto) e nunca deve penalizar repetições necessárias à segurança/robustez.
+- Mesmo com calibração marginal exata e `J = 72, R = 3`, a confirmação estrita de redução `≥ 10%` em `CPS_reparo` (`IC95%_sup ≤ −10%`) tem poder baixo (`10,1%` em `ΔS = +25 p.p.`, semi-largura `±16,0%`); por isso, `CPS_reparo` entra como desfecho secundário econômico no 02-C.1 v2, e a meta de `−10%` atua apenas como referência prospectiva.
+- A cobertura empírica do IC95% bootstrap percentílico por caso nas fronteiras em `J = 72` situou-se em `93,9%–94,3%` (erro Tipo I unilateral `2,8%–3,2%`, ligeiramente acima do nominal `2,5%` por natureza discreta/finita do bootstrap percentílico), devendo ser relatada junto ao p-valor pareado de permutação.

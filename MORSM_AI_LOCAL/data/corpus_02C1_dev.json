@@ -1,0 +1,1164 @@
+[
+ {
+  "case_id": "DEV_SPAN_1",
+  "family": "SPAN",
+  "split": "dev",
+  "difficulty": "low",
+  "output_type": "int",
+  "defect_type": "wrong_operator",
+  "source": "constructed_prospective_02C1",
+  "requirement": "Write a Python function `def solve(xs):` that takes a non-empty list of integers `xs` and returns the span (maximum element minus minimum element).",
+  "initial": "def solve(xs):\n    return max(xs) + min(xs)",
+  "public": {
+   "details": [
+    {
+     "input": [
+      3,
+      1,
+      9,
+      4
+     ],
+     "expected": 8,
+     "actual": 10,
+     "passed": false
+    },
+    {
+     "input": [
+      -5,
+      2,
+      -1
+     ],
+     "expected": 7,
+     "actual": -3,
+     "passed": false
+    },
+    {
+     "input": [
+      7,
+      7,
+      7
+     ],
+     "expected": 0,
+     "actual": 14,
+     "passed": false
+    },
+    {
+     "input": [
+      10,
+      -10
+     ],
+     "expected": 20,
+     "actual": 0,
+     "passed": false
+    }
+   ]
+  },
+  "confirmation": {
+   "details": [
+    {
+     "input": [
+      0,
+      100,
+      50,
+      25
+     ],
+     "expected": 100,
+     "actual": 100,
+     "passed": true
+    },
+    {
+     "input": [
+      -8,
+      -2,
+      -15,
+      -1
+     ],
+     "expected": 14,
+     "actual": -16,
+     "passed": false
+    },
+    {
+     "input": [
+      42
+     ],
+     "expected": 0,
+     "actual": 84,
+     "passed": false
+    },
+    {
+     "input": [
+      5,
+      -3,
+      8,
+      -3,
+      8
+     ],
+     "expected": 11,
+     "actual": 5,
+     "passed": false
+    },
+    {
+     "input": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "expected": 4,
+     "actual": 6,
+     "passed": false
+    },
+    {
+     "input": [
+      -100,
+      0,
+      100
+     ],
+     "expected": 200,
+     "actual": 0,
+     "passed": false
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "DEV_BOT2_DIFF_1",
+  "family": "BOT2_DIFF",
+  "split": "dev",
+  "difficulty": "low",
+  "output_type": "int",
+  "defect_type": "missing_sort",
+  "source": "constructed_prospective_02C1",
+  "requirement": "Write a Python function `def solve(xs):` that takes a list of at least 2 integers `xs` and returns the difference between the second smallest element and the smallest element (with duplicates counted individually).",
+  "initial": "def solve(xs):\n    return xs[1] - xs[0]",
+  "public": {
+   "details": [
+    {
+     "input": [
+      10,
+      2,
+      5,
+      8
+     ],
+     "expected": 3,
+     "actual": -8,
+     "passed": false
+    },
+    {
+     "input": [
+      4,
+      4,
+      9
+     ],
+     "expected": 0,
+     "actual": 0,
+     "passed": true
+    },
+    {
+     "input": [
+      -3,
+      -10,
+      0,
+      5
+     ],
+     "expected": 7,
+     "actual": -7,
+     "passed": false
+    },
+    {
+     "input": [
+      7,
+      1
+     ],
+     "expected": 6,
+     "actual": -6,
+     "passed": false
+    }
+   ]
+  },
+  "confirmation": {
+   "details": [
+    {
+     "input": [
+      100,
+      50,
+      25,
+      10
+     ],
+     "expected": 15,
+     "actual": -50,
+     "passed": false
+    },
+    {
+     "input": [
+      -1,
+      -1,
+      -1,
+      2
+     ],
+     "expected": 0,
+     "actual": 0,
+     "passed": true
+    },
+    {
+     "input": [
+      9,
+      3,
+      6,
+      3,
+      12
+     ],
+     "expected": 0,
+     "actual": -6,
+     "passed": false
+    },
+    {
+     "input": [
+      -20,
+      -5,
+      -12
+     ],
+     "expected": 8,
+     "actual": 15,
+     "passed": false
+    },
+    {
+     "input": [
+      0,
+      1,
+      2
+     ],
+     "expected": 1,
+     "actual": 1,
+     "passed": true
+    },
+    {
+     "input": [
+      8,
+      2,
+      15,
+      4,
+      20
+     ],
+     "expected": 2,
+     "actual": -6,
+     "passed": false
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "DEV_TOP3_SUM_1",
+  "family": "TOP3_SUM",
+  "split": "dev",
+  "difficulty": "medium",
+  "output_type": "int",
+  "defect_type": "wrong_slice_or_index",
+  "source": "constructed_prospective_02C1",
+  "requirement": "Write a Python function `def solve(xs):` that takes a list of at least 3 integers `xs` and returns the sum of the 3 largest elements.",
+  "initial": "def solve(xs):\n    return sum(sorted(xs)[:3])",
+  "public": {
+   "details": [
+    {
+     "input": [
+      1,
+      5,
+      2,
+      9,
+      3
+     ],
+     "expected": 17,
+     "actual": 6,
+     "passed": false
+    },
+    {
+     "input": [
+      4,
+      4,
+      4,
+      1
+     ],
+     "expected": 12,
+     "actual": 9,
+     "passed": false
+    },
+    {
+     "input": [
+      -10,
+      -2,
+      -5,
+      -1,
+      -8
+     ],
+     "expected": -8,
+     "actual": -23,
+     "passed": false
+    },
+    {
+     "input": [
+      7,
+      2,
+      6
+     ],
+     "expected": 15,
+     "actual": 15,
+     "passed": true
+    }
+   ]
+  },
+  "confirmation": {
+   "details": [
+    {
+     "input": [
+      10,
+      20,
+      30,
+      40,
+      50
+     ],
+     "expected": 120,
+     "actual": 60,
+     "passed": false
+    },
+    {
+     "input": [
+      -1,
+      -2,
+      -3
+     ],
+     "expected": -6,
+     "actual": -6,
+     "passed": true
+    },
+    {
+     "input": [
+      0,
+      0,
+      5,
+      5,
+      2
+     ],
+     "expected": 12,
+     "actual": 2,
+     "passed": false
+    },
+    {
+     "input": [
+      9,
+      1,
+      8,
+      2,
+      7,
+      3
+     ],
+     "expected": 24,
+     "actual": 6,
+     "passed": false
+    },
+    {
+     "input": [
+      -5,
+      10,
+      -2,
+      4,
+      0
+     ],
+     "expected": 14,
+     "actual": -7,
+     "passed": false
+    },
+    {
+     "input": [
+      100,
+      1,
+      2,
+      3,
+      99
+     ],
+     "expected": 202,
+     "actual": 6,
+     "passed": false
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "DEV_MEDIAN_ODD_1",
+  "family": "MEDIAN_ODD",
+  "split": "dev",
+  "difficulty": "medium",
+  "output_type": "int",
+  "defect_type": "missing_sort",
+  "source": "constructed_prospective_02C1",
+  "requirement": "Write a Python function `def solve(xs):` that takes a list of integers `xs` with odd length (>= 3) and returns its median element.",
+  "initial": "def solve(xs):\n    return xs[len(xs) // 2]",
+  "public": {
+   "details": [
+    {
+     "input": [
+      100,
+      1,
+      2
+     ],
+     "expected": 2,
+     "actual": 1,
+     "passed": false
+    },
+    {
+     "input": [
+      10,
+      2,
+      8,
+      4,
+      6
+     ],
+     "expected": 6,
+     "actual": 8,
+     "passed": false
+    },
+    {
+     "input": [
+      -7,
+      -1,
+      -3,
+      -9,
+      -5
+     ],
+     "expected": -5,
+     "actual": -3,
+     "passed": false
+    },
+    {
+     "input": [
+      3,
+      3,
+      8,
+      1,
+      3
+     ],
+     "expected": 3,
+     "actual": 8,
+     "passed": false
+    }
+   ]
+  },
+  "confirmation": {
+   "details": [
+    {
+     "input": [
+      100,
+      1,
+      50
+     ],
+     "expected": 50,
+     "actual": 1,
+     "passed": false
+    },
+    {
+     "input": [
+      7,
+      2,
+      9,
+      4,
+      5,
+      1,
+      8
+     ],
+     "expected": 5,
+     "actual": 4,
+     "passed": false
+    },
+    {
+     "input": [
+      -10,
+      0,
+      10
+     ],
+     "expected": 0,
+     "actual": 0,
+     "passed": true
+    },
+    {
+     "input": [
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "expected": 4,
+     "actual": 4,
+     "passed": true
+    },
+    {
+     "input": [
+      20,
+      15,
+      25,
+      5,
+      30,
+      10,
+      35
+     ],
+     "expected": 20,
+     "actual": 5,
+     "passed": false
+    },
+    {
+     "input": [
+      -2,
+      -8,
+      -4,
+      -6,
+      -10
+     ],
+     "expected": -6,
+     "actual": -4,
+     "passed": false
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "DEV_TRIM_SUM_1",
+  "family": "TRIM_SUM",
+  "split": "dev",
+  "difficulty": "medium",
+  "output_type": "int",
+  "defect_type": "off_by_one",
+  "source": "constructed_prospective_02C1",
+  "requirement": "Write a Python function `def solve(xs):` that takes a list of at least 5 integers `xs` and returns the sum of the remaining elements after discarding the 2 smallest and 2 largest elements.",
+  "initial": "def solve(xs):\n    return sum(sorted(xs)[1:-1])",
+  "public": {
+   "details": [
+    {
+     "input": [
+      1,
+      2,
+      10,
+      20,
+      100,
+      200
+     ],
+     "expected": 30,
+     "actual": 132,
+     "passed": false
+    },
+    {
+     "input": [
+      5,
+      1,
+      9,
+      3,
+      7
+     ],
+     "expected": 5,
+     "actual": 15,
+     "passed": false
+    },
+    {
+     "input": [
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15
+     ],
+     "expected": 5,
+     "actual": 10,
+     "passed": false
+    },
+    {
+     "input": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "expected": 8,
+     "actual": 16,
+     "passed": false
+    }
+   ]
+  },
+  "confirmation": {
+   "details": [
+    {
+     "input": [
+      10,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "expected": 12,
+     "actual": 20,
+     "passed": false
+    },
+    {
+     "input": [
+      -20,
+      -10,
+      -5,
+      -2,
+      -1
+     ],
+     "expected": -5,
+     "actual": -17,
+     "passed": false
+    },
+    {
+     "input": [
+      0,
+      100,
+      1,
+      99,
+      2,
+      98,
+      50
+     ],
+     "expected": 150,
+     "actual": 250,
+     "passed": false
+    },
+    {
+     "input": [
+      8,
+      3,
+      6,
+      1,
+      9,
+      2,
+      7,
+      4
+     ],
+     "expected": 20,
+     "actual": 30,
+     "passed": false
+    },
+    {
+     "input": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3
+     ],
+     "expected": 4,
+     "actual": 8,
+     "passed": false
+    },
+    {
+     "input": [
+      -5,
+      5,
+      -4,
+      4,
+      -3,
+      3,
+      0
+     ],
+     "expected": 0,
+     "actual": 0,
+     "passed": true
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "DEV_TAIL_DESC_1",
+  "family": "TAIL_DESC",
+  "split": "dev",
+  "difficulty": "medium",
+  "output_type": "list",
+  "defect_type": "wrong_order_or_sign",
+  "source": "constructed_prospective_02C1",
+  "requirement": "Write a Python function `def solve(xs):` that takes a list of at least 3 integers `xs` and returns a list containing the 3 smallest elements sorted in descending order.",
+  "initial": "def solve(xs):\n    return sorted(xs)[:3]",
+  "public": {
+   "details": [
+    {
+     "input": [
+      9,
+      2,
+      7,
+      1,
+      5
+     ],
+     "expected": [
+      5,
+      2,
+      1
+     ],
+     "actual": [
+      1,
+      2,
+      5
+     ],
+     "passed": false
+    },
+    {
+     "input": [
+      4,
+      4,
+      1,
+      8
+     ],
+     "expected": [
+      4,
+      4,
+      1
+     ],
+     "actual": [
+      1,
+      4,
+      4
+     ],
+     "passed": false
+    },
+    {
+     "input": [
+      -1,
+      -5,
+      0,
+      -3,
+      2
+     ],
+     "expected": [
+      -1,
+      -3,
+      -5
+     ],
+     "actual": [
+      -5,
+      -3,
+      -1
+     ],
+     "passed": false
+    },
+    {
+     "input": [
+      10,
+      3,
+      6
+     ],
+     "expected": [
+      10,
+      6,
+      3
+     ],
+     "actual": [
+      3,
+      6,
+      10
+     ],
+     "passed": false
+    }
+   ]
+  },
+  "confirmation": {
+   "details": [
+    {
+     "input": [
+      100,
+      50,
+      25,
+      12,
+      6
+     ],
+     "expected": [
+      25,
+      12,
+      6
+     ],
+     "actual": [
+      6,
+      12,
+      25
+     ],
+     "passed": false
+    },
+    {
+     "input": [
+      -10,
+      -2,
+      -8,
+      -4
+     ],
+     "expected": [
+      -4,
+      -8,
+      -10
+     ],
+     "actual": [
+      -10,
+      -8,
+      -4
+     ],
+     "passed": false
+    },
+    {
+     "input": [
+      3,
+      3,
+      3,
+      3
+     ],
+     "expected": [
+      3,
+      3,
+      3
+     ],
+     "actual": [
+      3,
+      3,
+      3
+     ],
+     "passed": true
+    },
+    {
+     "input": [
+      8,
+      1,
+      9,
+      2,
+      7,
+      0
+     ],
+     "expected": [
+      2,
+      1,
+      0
+     ],
+     "actual": [
+      0,
+      1,
+      2
+     ],
+     "passed": false
+    },
+    {
+     "input": [
+      5,
+      4,
+      3
+     ],
+     "expected": [
+      5,
+      4,
+      3
+     ],
+     "actual": [
+      3,
+      4,
+      5
+     ],
+     "passed": false
+    },
+    {
+     "input": [
+      -1,
+      1,
+      -2,
+      2,
+      -3,
+      3
+     ],
+     "expected": [
+      -1,
+      -2,
+      -3
+     ],
+     "actual": [
+      -3,
+      -2,
+      -1
+     ],
+     "passed": false
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "DEV_INNER_MEAN_1",
+  "family": "INNER_MEAN",
+  "split": "dev",
+  "difficulty": "high",
+  "output_type": "float",
+  "defect_type": "wrong_operator",
+  "source": "constructed_prospective_02C1",
+  "requirement": "Write a Python function `def solve(xs):` that takes a list of integers `xs` with even length (>= 4) and returns the arithmetic mean of the two middle elements in sorted order (as a float/number).",
+  "initial": "def solve(xs):\n    return (sorted(xs)[len(xs) // 2 - 1] + sorted(xs)[len(xs) // 2]) // 2",
+  "public": {
+   "details": [
+    {
+     "input": [
+      10,
+      2,
+      7,
+      4
+     ],
+     "expected": 5.5,
+     "actual": 5,
+     "passed": false
+    },
+    {
+     "input": [
+      1,
+      9,
+      3,
+      7,
+      5,
+      11
+     ],
+     "expected": 6.0,
+     "actual": 6,
+     "passed": true
+    },
+    {
+     "input": [
+      -6,
+      -2,
+      -10,
+      -3
+     ],
+     "expected": -4.5,
+     "actual": -5,
+     "passed": false
+    },
+    {
+     "input": [
+      3,
+      3,
+      7,
+      7
+     ],
+     "expected": 5.0,
+     "actual": 5,
+     "passed": true
+    }
+   ]
+  },
+  "confirmation": {
+   "details": [
+    {
+     "input": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "expected": 1.5,
+     "actual": 1,
+     "passed": false
+    },
+    {
+     "input": [
+      20,
+      5,
+      15,
+      10,
+      25,
+      30
+     ],
+     "expected": 17.5,
+     "actual": 17,
+     "passed": false
+    },
+    {
+     "input": [
+      -1,
+      -5,
+      -3,
+      -7,
+      -9,
+      -11
+     ],
+     "expected": -6.0,
+     "actual": -6,
+     "passed": true
+    },
+    {
+     "input": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "expected": 4.0,
+     "actual": 4,
+     "passed": true
+    },
+    {
+     "input": [
+      100,
+      1,
+      50,
+      51
+     ],
+     "expected": 50.5,
+     "actual": 50,
+     "passed": false
+    },
+    {
+     "input": [
+      8,
+      2,
+      6,
+      4,
+      12,
+      10,
+      16,
+      14
+     ],
+     "expected": 9.0,
+     "actual": 9,
+     "passed": true
+    }
+   ]
+  }
+ },
+ {
+  "case_id": "DEV_GAP_ENDS_1",
+  "family": "GAP_ENDS",
+  "split": "dev",
+  "difficulty": "high",
+  "output_type": "int",
+  "defect_type": "wrong_operator",
+  "source": "constructed_prospective_02C1",
+  "requirement": "Write a Python function `def solve(xs):` that takes a list of at least 4 integers `xs` and returns the absolute difference between the sum of the 2 largest elements and the sum of the 2 smallest elements.",
+  "initial": "def solve(xs):\n    return abs(sum(sorted(xs)[-2:]) + sum(sorted(xs)[:2]))",
+  "public": {
+   "details": [
+    {
+     "input": [
+      1,
+      2,
+      10,
+      20
+     ],
+     "expected": 27,
+     "actual": 33,
+     "passed": false
+    },
+    {
+     "input": [
+      -10,
+      -5,
+      1,
+      2,
+      8
+     ],
+     "expected": 25,
+     "actual": 5,
+     "passed": false
+    },
+    {
+     "input": [
+      5,
+      5,
+      5,
+      5
+     ],
+     "expected": 0,
+     "actual": 20,
+     "passed": false
+    },
+    {
+     "input": [
+      9,
+      3,
+      7,
+      1,
+      4
+     ],
+     "expected": 12,
+     "actual": 20,
+     "passed": false
+    }
+   ]
+  },
+  "confirmation": {
+   "details": [
+    {
+     "input": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "expected": 8,
+     "actual": 10,
+     "passed": false
+    },
+    {
+     "input": [
+      -20,
+      -15,
+      -2,
+      -1
+     ],
+     "expected": 32,
+     "actual": 38,
+     "passed": false
+    },
+    {
+     "input": [
+      100,
+      1,
+      2,
+      99
+     ],
+     "expected": 196,
+     "actual": 202,
+     "passed": false
+    },
+    {
+     "input": [
+      4,
+      8,
+      4,
+      8,
+      6
+     ],
+     "expected": 8,
+     "actual": 24,
+     "passed": false
+    },
+    {
+     "input": [
+      -5,
+      5,
+      -1,
+      1
+     ],
+     "expected": 12,
+     "actual": 0,
+     "passed": false
+    },
+    {
+     "input": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+     ],
+     "expected": 80,
+     "actual": 140,
+     "passed": false
+    }
+   ]
+  }
+ }
+]

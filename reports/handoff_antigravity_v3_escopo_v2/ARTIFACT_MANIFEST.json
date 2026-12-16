@@ -1,0 +1,219 @@
+{
+  "schema_version": "morsm-handoff-manifest-3.0.0",
+  "generated_utc": "2026-12-16T20:33:42Z",
+  "agent": "Antigravity (Gemini 4 Neon)",
+  "git_branch": "main",
+  "git_head_before_commit_v2": "4ba45adf060c01352493801df2ff1f84dad63708",
+  "previous_handoffs_preserved": [
+    "reports/handoff_antigravity/",
+    "reports/handoff_antigravity_v2_02c1/"
+  ],
+  "excluded_scopes": [
+    ".git/",
+    "__pycache__/",
+    ".pytest_cache/",
+    ".claude/",
+    "reports/handoff_antigravity_v3_escopo_v2/ (sem autorreferência)",
+    "pesos HF em ~/.cache/huggingface",
+    "venv em %LOCALAPPDATA%\\morsm_ai\\venv",
+    "Dados anteriores/ e MORSM_AI_LOCAL_PACOTE.zip (preservados fora do Git)"
+  ],
+  "total_artifacts": 39,
+  "artifacts": [
+    {
+      "path": "MORSM_AI_LOCAL/runs/local_v1_r2/02C_cuda/MORSM_AI_PASSO_02C_RELATORIO_FINAL.md",
+      "bytes": 115644,
+      "sha256": "0fd8d07d719910dffd625fab0778c4ce184b88fe38d5ad76b9f17d3df35c980b"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/protocol/FROZEN_02C.json",
+      "bytes": 2370,
+      "sha256": "8a21345e6f2105c8dfcf6667f136b8443adcd777884fd5c6f5f4c1278062117b"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/protocol/FROZEN_02C1.json",
+      "bytes": 2837,
+      "sha256": "16ef1fd9d8101e8354f0f45c0328ccabeccdf187d18282cfbf377b8af7ffe0f0"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/decisions/02C.md",
+      "bytes": 6216,
+      "sha256": "522c68efeee05ef0b8ba82a8f16bfe99cfecd680bdf5986d749b81b14266c0c7"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/decisions/ESCOPO_V2.md",
+      "bytes": 4503,
+      "sha256": "7b79fee9cab9b11ab6fa11aa6611924eac61848a9dca9af70ba2cdc2a671bdb3"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/MORSM_AI_REFERENCIAL_MATEMATICO_v2_0_ADENDO_ESCOPO.md",
+      "bytes": 12589,
+      "sha256": "f528cd85d1022907fad5b1fcb331fa0bd8308454e6007946b323877b76a74202"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/MATRIZ_RASTREABILIDADE_V2.csv",
+      "bytes": 4082,
+      "sha256": "3a30290df4fda7c3a89bb1146253f55a858d44c323d4e9f2657807871c821dce"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/DECISIONS.md",
+      "bytes": 28181,
+      "sha256": "e369bc0e4d0850bab4fd19f808a926b2ec8760cffc699715f2b6c90e39fb6028"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/LIMITATIONS.md",
+      "bytes": 10900,
+      "sha256": "db0a9bca8212197b8d7584f7c44130ed482133b939b87c7739485d946a1fbdeb"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/CHANGELOG.md",
+      "bytes": 17055,
+      "sha256": "055298cbf02affe167576ebdf5756a804645e5f41b963899699efc1207836a84"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/README.md",
+      "bytes": 14567,
+      "sha256": "8ace8ac6d174c5e32370b9fd9e9bbb8d0908a30d5c5841ec032481fd94697854"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/build_corpus_02c1_v2.py",
+      "bytes": 11616,
+      "sha256": "982f5db032096b144cbb005a9a97b221d3f346eff94cd430dc2d4406f66fdbe8"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/step02c1_power_v2.py",
+      "bytes": 24000,
+      "sha256": "cca564bf67d6e41275a300a9af64fc96a00c2c51829b84dddc4457ebb0d65237"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/step02c1_v2.py",
+      "bytes": 30736,
+      "sha256": "988218d1b38bd315283aa97f93bcc78f40a6ecf7397df18ce816055e98ef8926"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/step02c1_report_v2.py",
+      "bytes": 7454,
+      "sha256": "b5ddab0edf903c4b906970e7df2c19324f60d49e76534de3fd05c49ff82546d0"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/tests/test_step02c1_v2.py",
+      "bytes": 9031,
+      "sha256": "6521a5d86992cbb1e50ee301cf78ad7553310a46f834a364e0008dc8098cf839"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/PROTOCOL_02C1_v2.md",
+      "bytes": 7443,
+      "sha256": "28e03bcd71059c7bb87439bbb484a41e96c4175592bbff78c73932dee49adf54"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/protocol/FROZEN_02C1_v2.json",
+      "bytes": 3372,
+      "sha256": "aeebdc1ba266fd918612d8f650daf5961f215115eaf0834f1cb932ff136afc65"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/protocol/pytest_02C1_v2.log",
+      "bytes": 267,
+      "sha256": "6b2eacf0bf03548ed35ed7699aafb6d6124594296ba51c3b42d602af7a77f7b2"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/MORSM_AI_GATE_ENTRADA_02C1_v2.md",
+      "bytes": 9711,
+      "sha256": "2cb96a2217baaf21323368702ec4d37c0b5be64460315cc14f732a18639302b2"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/MORSM_AI_RELATORIO_ESCOPO_V2_E_PLANEJAMENTO_02C1.md",
+      "bytes": 7027,
+      "sha256": "ee0a57f6617379876f368046feaac4cb1e54a80cb00ee2b870d01a3943534c39"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/DESENHO_PRELIMINAR_03_v2.md",
+      "bytes": 6056,
+      "sha256": "64483d76113cb95466f0ec257351e879bd8a7258ba4fded29c2b7d140ae64446"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/data/corpus_02C1_v2.json",
+      "bytes": 160380,
+      "sha256": "1ddb2397f05ad560eb328e45474772580e474e110a15a97f6daf6b759cf69245"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/data/corpus_02C1_v2_generation.json",
+      "bytes": 82669,
+      "sha256": "6a66e3b3383984af426cd122c64a49d1cfc9bbb6f3077653a396e92e77b140f0"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/data/corpus_02C1_v2_evaluation.json",
+      "bytes": 106004,
+      "sha256": "302866c8a6c972f4f1098d17acff7b1ea17a64e4f912584452d38bca1afee728"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/data/corpus_02C1_v2_dev.json",
+      "bytes": 26636,
+      "sha256": "1c4b7e0142cbef86eb7e640ba605991002a8dd16be7517f425a5cb8683be347e"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/data/corpus_02C1_v2_dev_generation.json",
+      "bytes": 13691,
+      "sha256": "e75ee6d1be43e5b3e879019c44f2aa8023abbf362af3752be4b8f53ac7476f6b"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/data/corpus_02C1_v2_dev_evaluation.json",
+      "bytes": 17585,
+      "sha256": "e4df7b727c389551f30b33b545ab333d5f9276d6817c5e37e94243f482072afb"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/audit_v1_attenuation.csv",
+      "bytes": 355,
+      "sha256": "9778223861eec82fda06a63b07fee04db241ed426a3bfed2773d555945277560"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/budget_scenarios_v2.csv",
+      "bytes": 1348,
+      "sha256": "c5a562bc5f27ccb8d8938ced35afc3091d50f880ecc43c5ab6673b0a16ea7228"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/figures/P01_v2_poder_precisao.png",
+      "bytes": 152566,
+      "sha256": "70a8a85af7ecc478de69f99b2989b7f37d5f8e8acc1e851adff7e38999ac2734"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/figures/P01_v2_poder_precisao.svg",
+      "bytes": 105677,
+      "sha256": "2e469cf06af7a5bb33c4fe48c3b6d59db597da1f761f34ca1cbdaf53494bcaa6"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/figures/P02_v2_sensibilidade_p0_cps.png",
+      "bytes": 122006,
+      "sha256": "bb5e828cc915b3e28aa6f004b78a390f5027d5137fc90a3c3e123debfa75191b"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/figures/P02_v2_sensibilidade_p0_cps.svg",
+      "bytes": 91106,
+      "sha256": "38465307a631c036de4c04449010493642758f79c3a6ccf0f9553d8627384e43"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/figures/P03_v2_calibracao_erro_tipo1.png",
+      "bytes": 104996,
+      "sha256": "95db6fb843eddea9185d978c70463b2d92fb57341cdaaa90cf97c9765abe3298"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/figures/P03_v2_calibracao_erro_tipo1.svg",
+      "bytes": 83008,
+      "sha256": "94648cbf81a1373e1c8b2aca6c6da8024b25b3be6ca4900b4deba8b52be887e7"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/PLANNING_MANIFEST_V2.json",
+      "bytes": 1519,
+      "sha256": "2e9e4151810bdd2a002bd09e7531680317fe03d739986363041036ac0854d6b1"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/power_precision_scenarios_v2.csv",
+      "bytes": 7813,
+      "sha256": "b8ff591dab201c2b32df848165d95addc40d5bde2499617197be888436831087"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/planning_02C1_v2_cpu/power_precision_summary_v2.json",
+      "bytes": 16856,
+      "sha256": "6a854b233378229eb511b418ea690a088729f235adbd5d9c3e369bc8b46cdff3"
+    }
+  ]
+}

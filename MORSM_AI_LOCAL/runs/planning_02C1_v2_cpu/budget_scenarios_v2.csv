@@ -1,0 +1,6 @@
+cenario,J_casos,R_sementes,piloto_R0_tentativas,restante_R1_Rm_tentativas,tentativas_planejadas,smoke_chamadas,teto_retries_tecnicos_5pct,chamadas_maximas_autorizadas,tokens_esperados_planejados,tokens_teto_maximo_com_smoke_retry,tempo_gpu_estimado_min,tempo_gpu_max_com_retry_min,tempo_cpu_fallback_estimado_min,vram_pico_esperada_gb,ram_estimada_gb,disco_evidencias_mb,custo_api_externa_usd,energia_watt_hora,nota
+"Baixo (J=24, R=3)",24,3,96,192,288,2,15,305,69120,128700,4.32,4.58,96.0,3.2,6.0,29.0,0.0,ND,"Exploratório; semi-largura ~ ±15,0 p.p.; baixo poder para ΔS<=+15 p.p."
+"Intermediário (J=48, R=3)",48,3,192,384,576,2,29,607,138240,255540,8.64,9.11,192.0,3.2,6.0,52.1,0.0,ND,"Nota corrigida (v1 estimou 79,0%, não >=80%); v2 calibrada informa poder real com MCSE."
+"Prioritário / Recomendado (J=72, R=3)",72,3,288,576,864,2,44,910,207360,382800,12.96,13.65,288.0,3.2,6.0,75.1,0.0,ND,"12 famílias x 6 defeitos; poder superioridade >=90% para ΔS=+20 p.p. e precisão ~ ±8,5 p.p."
+"Alto (J=72, R=5)",72,5,288,1152,1440,2,72,1514,345600,636480,21.6,22.71,480.0,3.2,6.0,121.2,0.0,ND,Mais sementes no mesmo J=72; retorno marginal menor que ampliar J.
+"Extendido (J=96, R=3)",96,3,384,768,1152,2,58,1212,276480,509640,17.28,18.18,384.0,3.2,6.0,98.2,0.0,ND,Exigiria +24 casos novos adicionais; ganho marginal moderado sobre J=72.

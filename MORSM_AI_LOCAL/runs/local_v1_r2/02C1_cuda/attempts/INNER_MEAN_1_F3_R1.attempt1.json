@@ -1,0 +1,7 @@
+{
+ "run_id": "INNER_MEAN_1_F3_R1",
+ "attempt": 1,
+ "completed_utc": "2026-12-16T22:12:59Z",
+ "status": "completed",
+ "device": "cuda"
+}

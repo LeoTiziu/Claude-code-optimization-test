@@ -1,0 +1,31 @@
+contraste,metrica,G_familias,delta,ic95_cluster_fam_inf,ic95_cluster_fam_sup,familias_pos,familias_neg,familias_zero,p_exato_2p12,p_holm_5_fam,nota
+F2-F0,S_funcional,12,-0.13425925925925924,-0.24537037037037035,-0.027777777777777773,1.0,9.0,2.0,0.048828125,0.244140625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F1-F0,S_funcional,12,-0.09722222222222222,-0.19907407407407407,-0.00462962962962962,1.0,9.0,2.0,0.103515625,0.4140625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F3-F0,S_funcional,12,-0.0925925925925926,-0.19444444444444442,0.01851851851851852,1.0,7.0,4.0,0.140625,0.421875,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F3-F2,S_funcional,12,0.04166666666666666,-0.0046296296296296224,0.09259259259259256,6.0,4.0,2.0,0.1953125,0.421875,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F1-F3,S_funcional,12,-0.004629629629629632,-0.037037037037037035,0.03240740740740739,1.0,3.0,8.0,1.0,1.0,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F2-F0,S_contrato,12,-0.19444444444444445,-0.3055555555555555,-0.08796296296296295,1.0,10.0,1.0,0.0087890625,0.0439453125,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F1-F0,S_contrato,12,-0.08796296296296297,-0.1851851851851852,0.004629629629629627,1.0,9.0,2.0,0.126953125,0.25390625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F3-F0,S_contrato,12,-0.1064814814814815,-0.19918981481481482,-0.004629629629629629,1.0,9.0,2.0,0.076171875,0.228515625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F3-F2,S_contrato,12,0.08796296296296295,0.037037037037037035,0.1435185185185185,7.0,0.0,5.0,0.015625,0.0625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F1-F3,S_contrato,12,0.018518518518518528,-0.0185185185185185,0.06018518518518518,3.0,1.0,8.0,0.625,0.625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F2-F0,S_extraivel,12,-0.13425925925925927,-0.2037037037037037,-0.06481481481481481,1.0,9.0,2.0,0.0078125,0.03125,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F1-F0,S_extraivel,12,-0.018518518518518517,-0.0509259259259259,0.013888888888888876,1.0,4.0,7.0,0.4375,0.9140625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F3-F0,S_extraivel,12,-0.02777777777777779,-0.06944444444444446,0.009259259259259254,3.0,5.0,4.0,0.3046875,0.9140625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F3-F2,S_extraivel,12,0.10648148148148145,0.06481481481481478,0.1481481481481481,11.0,1.0,0.0,0.0029296875,0.0146484375,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F1-F3,S_extraivel,12,0.009259259259259273,-0.027777777777777762,0.046296296296296315,6.0,4.0,2.0,0.80859375,0.9140625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F2-F0,T_out,12,28.777777777777782,21.328819444444445,37.1667824074074,12.0,0.0,0.0,0.00048828125,0.00244140625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F1-F0,T_out,12,4.962962962962963,2.5133101851851847,7.777777777777779,10.0,2.0,0.0,0.00390625,0.0078125,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F3-F0,T_out,12,10.263888888888891,7.689004629629629,13.213078703703703,12.0,0.0,0.0,0.00048828125,0.00244140625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F3-F2,T_out,12,-18.51388888888889,-25.023263888888888,-12.666550925925929,0.0,12.0,0.0,0.00048828125,0.00244140625,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F1-F3,T_out,12,-5.300925925925925,-8.023263888888888,-2.5924768518518526,3.0,9.0,0.0,0.005859375,0.0078125,cluster bootstrap em G=12 famílias + inversão exata 2^12
+F2-F0,T_in,12,37.59722222222222,,,12.0,0.0,0.0,,,diferença aritmética de desenho (sem inferência)
+F1-F0,T_in,12,119.06944444444446,,,12.0,0.0,0.0,,,diferença aritmética de desenho (sem inferência)
+F3-F0,T_in,12,42.291666666666664,,,12.0,0.0,0.0,,,diferença aritmética de desenho (sem inferência)
+F3-F2,T_in,12,4.694444444444447,,,12.0,0.0,0.0,,,diferença aritmética de desenho (sem inferência)
+F1-F3,T_in,12,76.77777777777777,,,12.0,0.0,0.0,,,diferença aritmética de desenho (sem inferência)
+F2-F0,CPS_reparo_relativo,12,1.1315150659869824,0.5675700902235982,2.5046331022110997,,,,,,cluster bootstrap em G=12 famílias (razão de somas)
+F1-F0,CPS_reparo_relativo,12,1.446331542071968,0.9492013363216839,2.6186545822024003,,,,,,cluster bootstrap em G=12 famílias (razão de somas)
+F3-F0,CPS_reparo_relativo,12,0.750858337599662,0.32607680562145863,1.6458850507249077,,,,,,cluster bootstrap em G=12 famílias (razão de somas)
+F3-F2,CPS_reparo_relativo,12,-0.17858505176038245,-0.3178860688233254,-0.05870724072527199,,,,,,cluster bootstrap em G=12 famílias (razão de somas)
+F1-F3,CPS_reparo_relativo,12,0.39721843254649863,0.24571279970325496,0.5396638614409295,,,,,,cluster bootstrap em G=12 famílias (razão de somas)

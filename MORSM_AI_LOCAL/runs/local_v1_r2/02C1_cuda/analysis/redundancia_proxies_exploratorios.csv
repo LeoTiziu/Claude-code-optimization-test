@@ -1,0 +1,5 @@
+strategy,n,out_trigram_repeat_media,out_prose_char_ratio_media,n_extraiveis_prose,fb_overhead_ratio_media,classe_epistemica
+F0,216,0.02897351708781625,0.20835822277719052,206,0.0,proxy_descritivo_exploratorio_NAO_RI_validada
+F1,216,0.03273239757750885,0.19803425804796,202,1.0692805209669871,proxy_descritivo_exploratorio_NAO_RI_validada
+F2,216,0.04365009998627237,0.3826617309819279,177,0.3381247519287092,proxy_descritivo_exploratorio_NAO_RI_validada
+F3,216,0.03367016848732398,0.2481174552945715,200,0.3804924607570815,proxy_descritivo_exploratorio_NAO_RI_validada

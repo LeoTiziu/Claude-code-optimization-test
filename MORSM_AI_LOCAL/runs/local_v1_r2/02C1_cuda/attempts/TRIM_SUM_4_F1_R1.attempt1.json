@@ -1,0 +1,7 @@
+{
+ "run_id": "TRIM_SUM_4_F1_R1",
+ "attempt": 1,
+ "completed_utc": "2026-12-16T22:05:31Z",
+ "status": "completed",
+ "device": "cuda"
+}

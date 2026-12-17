@@ -1,0 +1,11 @@
+{
+  "status": "COMPUTACIONAL_COMPLETO",
+  "protocol": "02C1-local-1.1.0",
+  "utc": "2026-12-16T22:32:09Z",
+  "relatorio_sha256": "34aff4ca0a525f164b4d9d1ee9a068ed6462823290a488eccf81a2d739f6bd81",
+  "rfr_sha256": "27b1db120e79251c69dfdd17eab1a65193f609ca87c0bddbf9098c51c4305093",
+  "manifest_sha256": "dd18cbd1f5aad1e2bdfd0d2a1415b2b55ecc34848a7efcb6abee60b5ba92f37a",
+  "zip_sha256": "f950738f55bff33085c1d1fdd1e3beac1144b471dfb5751781e87f5fe684229d",
+  "zip_members": 2654,
+  "zip_bytes": 2858554
+}

@@ -1,0 +1,36 @@
+contraste,papel_contraste,metrica,papel_metrica,J_casos,delta,ic95_inf,ic95_sup,casos_pos,casos_neg,casos_zero,p_pareado,p_holm_5,nota
+F2-F0,primario,S_funcional,primaria,72,-0.13425925925925927,-0.2175925925925926,-0.04629629629629631,7.0,26.0,39.0,0.003999600039996,0.01999800019998,
+F1-F0,secundario,S_funcional,primaria,72,-0.09722222222222224,-0.17592592592592593,-0.013888888888888883,6.0,22.0,44.0,0.029897010298970104,0.10318968103189681,
+F3-F0,secundario,S_funcional,primaria,72,-0.09259259259259262,-0.17129629629629628,-0.013888888888888888,7.0,21.0,44.0,0.025797420257974202,0.10318968103189681,
+F3-F2,secundario,S_funcional,primaria,72,0.04166666666666667,7.709882115452476e-19,0.08796296296296297,14.0,5.0,53.0,0.10798920107989202,0.21597840215978403,
+F1-F3,secundario,S_funcional,primaria,72,-0.004629629629629628,-0.037037037037037035,0.027777777777777776,4.0,6.0,62.0,1.0,1.0,
+F2-F0,primario,S_contrato,secundaria,72,-0.19444444444444445,-0.27777777777777785,-0.1064814814814815,5.0,32.0,35.0,9.999000099990002e-05,0.0004999500049995,
+F1-F0,secundario,S_contrato,secundaria,72,-0.08796296296296297,-0.16666666666666666,-0.004629629629629638,6.0,22.0,44.0,0.044195580441955803,0.08839116088391161,
+F3-F0,secundario,S_contrato,secundaria,72,-0.1064814814814815,-0.1851851851851852,-0.027777777777777776,6.0,23.0,43.0,0.008999100089991,0.026997300269973,
+F3-F2,secundario,S_contrato,secundaria,72,0.08796296296296297,0.03703703703703704,0.13900462962962903,17.0,2.0,53.0,0.0023997600239976003,0.009599040095990401,
+F1-F3,secundario,S_contrato,secundaria,72,0.01851851851851852,-0.01851851851851852,0.06030092592592531,6.0,5.0,61.0,0.5104489551044895,0.5104489551044895,
+F2-F0,primario,S_extraivel,secundaria,72,-0.13425925925925927,-0.18981481481481483,-0.08333333333333333,3.0,26.0,43.0,9.999000099990002e-05,0.0004999500049995,
+F1-F0,secundario,S_extraivel,secundaria,72,-0.01851851851851852,-0.0462962962962963,0.00925925925925926,3.0,7.0,62.0,0.3427657234276572,0.6855314468553144,
+F3-F0,secundario,S_extraivel,secundaria,72,-0.027777777777777776,-0.060185185185185196,0.00462962962962963,4.0,10.0,58.0,0.17718228177182282,0.5315468453154685,
+F3-F2,secundario,S_extraivel,secundaria,72,0.10648148148148148,0.060185185185185196,0.1574074074074074,22.0,3.0,47.0,9.999000099990002e-05,0.0004999500049995,
+F1-F3,secundario,S_extraivel,secundaria,72,0.00925925925925926,-0.02314814814814815,0.041666666666666664,7.0,5.0,60.0,0.7806219378062194,0.7806219378062194,
+F2-F0,primario,T_in,aritmetica_desenho_sem_teste,72,37.59722222222222,,,72.0,0.0,0.0,,,Diferença determinada pelo desenho do prompt (sem inferência estocástica)
+F1-F0,secundario,T_in,aritmetica_desenho_sem_teste,72,119.06944444444444,,,72.0,0.0,0.0,,,Diferença determinada pelo desenho do prompt (sem inferência estocástica)
+F3-F0,secundario,T_in,aritmetica_desenho_sem_teste,72,42.291666666666664,,,72.0,0.0,0.0,,,Diferença determinada pelo desenho do prompt (sem inferência estocástica)
+F3-F2,secundario,T_in,aritmetica_desenho_sem_teste,72,4.694444444444445,,,72.0,0.0,0.0,,,Diferença determinada pelo desenho do prompt (sem inferência estocástica)
+F1-F3,secundario,T_in,aritmetica_desenho_sem_teste,72,76.77777777777777,,,72.0,0.0,0.0,,,Diferença determinada pelo desenho do prompt (sem inferência estocástica)
+F2-F0,primario,T_out,estocastica_secundaria,72,28.77777777777778,23.60648148148148,34.39374999999999,61.0,2.0,9.0,9.999000099990002e-05,0.0004999500049995,
+F1-F0,secundario,T_out,estocastica_secundaria,72,4.962962962962963,2.569328703703704,7.801851851851848,41.0,7.0,24.0,9.999000099990002e-05,0.0004999500049995,
+F3-F0,secundario,T_out,estocastica_secundaria,72,10.26388888888889,6.6201388888888895,14.213310185185186,45.0,5.0,22.0,9.999000099990002e-05,0.0004999500049995,
+F3-F2,secundario,T_out,estocastica_secundaria,72,-18.51388888888889,-23.81030092592592,-13.619675925925927,7.0,50.0,15.0,9.999000099990002e-05,0.0004999500049995,
+F1-F3,secundario,T_out,estocastica_secundaria,72,-5.3009259259259265,-8.606481481481483,-2.3702546296296307,13.0,23.0,36.0,0.000999900009999,0.000999900009999,
+F2-F0,primario,T,soma_dominada_por_T_in_sem_teste_substantivo,72,66.375,,,72.0,0.0,0.0,,,Diferença determinada pelo desenho do prompt (sem inferência estocástica)
+F1-F0,secundario,T,soma_dominada_por_T_in_sem_teste_substantivo,72,124.03240740740742,,,72.0,0.0,0.0,,,Diferença determinada pelo desenho do prompt (sem inferência estocástica)
+F3-F0,secundario,T,soma_dominada_por_T_in_sem_teste_substantivo,72,52.555555555555564,,,72.0,0.0,0.0,,,Diferença determinada pelo desenho do prompt (sem inferência estocástica)
+F3-F2,secundario,T,soma_dominada_por_T_in_sem_teste_substantivo,72,-13.819444444444443,,,28.0,44.0,0.0,,,Diferença determinada pelo desenho do prompt (sem inferência estocástica)
+F1-F3,secundario,T,soma_dominada_por_T_in_sem_teste_substantivo,72,71.47685185185186,,,72.0,0.0,0.0,,,Diferença determinada pelo desenho do prompt (sem inferência estocástica)
+F2-F0,primario,CPS_reparo_relativo,economica_primaria,72,1.1315150659869824,0.6637558769216063,1.757672764081001,,,,,,razão de somas pareada por caso (bootstrap percentílico)
+F1-F0,secundario,CPS_reparo_relativo,economica_secundaria,72,1.446331542071968,0.9756487893959261,2.0861245279685234,,,,,,razão de somas pareada por caso (bootstrap percentílico)
+F3-F0,secundario,CPS_reparo_relativo,economica_secundaria,72,0.750858337599662,0.4227221812861468,1.1834935971133314,,,,,,razão de somas pareada por caso (bootstrap percentílico)
+F3-F2,secundario,CPS_reparo_relativo,economica_secundaria,72,-0.17858505176038245,-0.2843179636785717,-0.05828257359210578,,,,,,razão de somas pareada por caso (bootstrap percentílico)
+F1-F3,secundario,CPS_reparo_relativo,economica_secundaria,72,0.39721843254649863,0.26244330893652806,0.5416704113284687,,,,,,razão de somas pareada por caso (bootstrap percentílico)

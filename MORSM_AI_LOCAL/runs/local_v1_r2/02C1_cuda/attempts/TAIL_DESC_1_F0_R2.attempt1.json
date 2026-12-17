@@ -1,0 +1,7 @@
+{
+ "run_id": "TAIL_DESC_1_F0_R2",
+ "attempt": 1,
+ "completed_utc": "2026-12-16T22:13:26Z",
+ "status": "completed",
+ "device": "cuda"
+}

@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "id": "G01",
+      "condicao": "Cardinalidade e unicidade de run_id",
+      "estado": "OK",
+      "detalhe": "esperado=288 encontrado=288"
+    },
+    {
+      "id": "G02",
+      "condicao": "Contabilidade de tokens T = T_in + T_out e |ids|",
+      "estado": "OK",
+      "detalhe": "erros=0"
+    },
+    {
+      "id": "G03",
+      "condicao": "Regra EOS/truncamento = analysis_core.truncation_expected",
+      "estado": "OK",
+      "detalhe": "erros=0"
+    },
+    {
+      "id": "G04",
+      "condicao": "Perfil único de hardware/dtype (sem mistura GPU/CPU)",
+      "estado": "OK",
+      "detalhe": "perfis=[('cuda', 'torch.float16')]"
+    },
+    {
+      "id": "G05",
+      "condicao": "Zero vazamento de testes ocultos nos prompts",
+      "estado": "OK",
+      "detalhe": "vazamentos=0"
+    },
+    {
+      "id": "G06",
+      "condicao": "Avaliação 02C1-eval-1.0.0 completa e taxonomia válida",
+      "estado": "OK",
+      "detalhe": "erros=0"
+    },
+    {
+      "id": "G07",
+      "condicao": "Pareamento completo (cada caso x semente com F0–F3)",
+      "estado": "OK",
+      "detalhe": "blocos=72/72"
+    },
+    {
+      "id": "G08",
+      "condicao": "Sem intenções órfãs em attempts/",
+      "estado": "OK",
+      "detalhe": "orfas=0"
+    }
+  ]
+}

@@ -43,7 +43,8 @@ SRC_FILE = DATA / "corpus_02C1_v2.json"
 GEN_FILE = DATA / "corpus_02C1_v2_generation.json"
 EVAL_FILE = DATA / "corpus_02C1_v2_evaluation.json"
 DEV_FILE = DATA / "corpus_02C1_v2_dev.json"
-FROZEN_FILE = PROT / "FROZEN_02C1_v2.json"
+FROZEN_FILE = PROT / "FROZEN_02C1_v2_amend1.json"
+ORIGINAL_FROZEN_FILE = PROT / "FROZEN_02C1_v2.json"
 AUTH_FILE = DECISIONS / "02C1.md"
 
 STRATEGIES = ["F0", "F1", "F2", "F3"]
@@ -183,7 +184,12 @@ def release_lock(lock: Path) -> None:
 
 def snapshot_repro_v2(folder: Path) -> None:
     repro = Path(folder) / "repro"
-    files = FROZEN_FILES_V2 + (["protocol/FROZEN_02C1_v2.json"] if FROZEN_FILE.exists() else [])
+    extra = []
+    if ORIGINAL_FROZEN_FILE.exists():
+        extra.append("protocol/FROZEN_02C1_v2.json")
+    if FROZEN_FILE.exists():
+        extra.append(f"protocol/{FROZEN_FILE.name}")
+    files = FROZEN_FILES_V2 + extra
     for rel in files:
         src = ROOT / rel
         if not src.exists():
@@ -199,7 +205,7 @@ def snapshot_repro_v2(folder: Path) -> None:
 
 def _real_backend_factory(device: str):
     from engine import Backend
-    return Backend(device=device, offline=True)
+    return Backend(device=device, local_only=True)
 
 
 def run_smoke_02c1(
@@ -638,7 +644,7 @@ def cmd_freeze_v2(_args) -> int:
         "extractor_version": EXTRACTOR_VERSION,
         "analysis_version": ANALYSIS_VERSION,
         "stage": "02C.1",
-        "supersedes_frozen": "protocol/FROZEN_02C1.json (preservado)",
+        "supersedes_frozen": "protocol/FROZEN_02C1_v2.json (preservado — emenda técnica D72: local_only=True)",
         "frozen_utc": utc(),
         "status": "CONGELADO_AGUARDANDO_GATE_HUMANO",
         "source_hashes": frozen_hashes_v2(),

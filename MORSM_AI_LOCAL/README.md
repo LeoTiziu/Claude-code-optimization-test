@@ -155,7 +155,10 @@ Autorização de entrada: `decisions/02B.md` (gate `runs/gate_02C_v1_1/`, 18/18)
 - **Encerramento e errata versionada:** `decisions/02C.md` (16/12/2026), `MORSM_AI_ERRATA_02C_v1_0.md`, `MORSM_AI_REFERENCIAL_MATEMATICO_v1_1_ADENDO_02C_rev1.md`.
 - **Mapa canônico de entregas:** `runs/` permanece a fonte canônica de todas as campanhas (incluindo `02-B.H` e `02-C`); `entregas/` guarda cópias verificadas das etapas 01 a 02-B.M e `ENCERRAMENTO_02B_02BM` (pacotes originais preservados intactos).
 
-### Passo 02-C.1 (validação prospectiva — em preparação, STOP antes de inferência)
-- **Escopo científico v2:** `decisions/ESCOPO_V2.md`, `MORSM_AI_REFERENCIAL_MATEMATICO_v2_0_ADENDO_ESCOPO.md`, `MATRIZ_RASTREABILIDADE_V2.csv`.
-- **Protocolo ativo v2 (`02C1-local-1.1.0`, J = 72, 12 famílias):** `PROTOCOL_02C1_v2.md`, `protocol/FROZEN_02C1_v2.json` (preservando v1 `PROTOCOL_02C1.md` / `FROZEN_02C1.json`), planejamento auditado em `runs/planning_02C1_v2_cpu/`, gate humano em `MORSM_AI_GATE_ENTRADA_02C1_v2.md` e relatório consolidado em `MORSM_AI_RELATORIO_ESCOPO_V2_E_PLANEJAMENTO_02C1.md`.
-- **Passo 03 (RSM — proposta condicionada):** `DESENHO_PRELIMINAR_03_v2.md` (preservando v1 `DESENHO_PRELIMINAR_03.md`). Nenhuma inferência autorizada antes de aprovação humana do gate 02-C.1 v2 (`decisions/02C1.md`).
+### Passo 02-C.1 v2 (encerrado cientificamente — resultado negativo aceito com ressalvas; STOP mantido antes do Passo 03)
+- **Escopo científico v2 e decisões:** `decisions/ESCOPO_V2.md`, `decisions/02C1.md` (autorização + D72) e `decisions/02C1_encerramento.md` (encerramento científico, `D73`).
+- **Errata e reconciliações:** `MORSM_AI_ERRATA_02C1_V2_v1_0.md` e auditoria retrospectiva sem LLM em `runs/local_v1_r2/02C1_audit_retro_cpu/`.
+- **Protocolo e congelamento:** `PROTOCOL_02C1_v2.md`, `protocol/FROZEN_02C1_v2.json` (`aeebdc1b...`) e emenda técnica `protocol/FROZEN_02C1_v2_amend1.json` (`aa840db4...`).
+- **Evidências canônicas (`864/864` GPU CUDA FP16, `G01–G08 = OK`):** `runs/local_v1_r2/02C1_cuda/` (`MORSM_AI_PASSO_02C1_V2_RELATORIO_FINAL.md`, `MORSM_AI_PASSO_02C1_V2_REPORT_FOR_REVIEW.md`, `REVISAO_ADVERSARIAL_02C1_V2.md`, `MANIFEST_02C1_V2.json`, `MORSM_AI_PASSO_02C1_V2_EVIDENCIAS.zip`).
+- **Veredito primário preservado:** **`INFERIORIDADE_FUNCIONAL_F2_VS_F0`** (`ΔS_funcional = −13,43 p.p.`, `IC95% caso [−21,76; −4,63]`, `p_Holm = 0,0200`; `IC95% família [−24,54; −2,78]`, `p_exato = 0,0488`, `p_Holm_fam = 0,2441`).
+- **Próximo estágio em preparação (sem LLM):** Subestudo **03-R** (`D74`, `PROTOCOL_03R.md`, `PROTOCOL_03RA.md`, `MORSM_AI_GATE_ENTRADA_03RA.md`) antes da RSM (`DESENHO_PRELIMINAR_03_v3.md`, **BLOQUEADO**).

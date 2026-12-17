@@ -1,0 +1,250 @@
+[
+  {
+    "family": "BOT2_DIFF",
+    "pub_lens": [
+      2,
+      3,
+      4
+    ],
+    "hid_lens": [
+      3,
+      4,
+      5
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": []
+  },
+  {
+    "family": "GAP_ENDS",
+    "pub_lens": [
+      4,
+      5
+    ],
+    "hid_lens": [
+      4,
+      5,
+      6
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": []
+  },
+  {
+    "family": "INNER_MEAN",
+    "pub_lens": [
+      4,
+      6
+    ],
+    "hid_lens": [
+      4,
+      6,
+      8
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": []
+  },
+  {
+    "family": "MEDIAN_ODD",
+    "pub_lens": [
+      3,
+      5
+    ],
+    "hid_lens": [
+      3,
+      5,
+      7
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": [
+      "mean_inner_floor"
+    ]
+  },
+  {
+    "family": "MID3_ASC",
+    "pub_lens": [
+      5,
+      7
+    ],
+    "hid_lens": [
+      5,
+      7,
+      9
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": []
+  },
+  {
+    "family": "SPAN",
+    "pub_lens": [
+      2,
+      3,
+      4
+    ],
+    "hid_lens": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": [
+      "max_minus_min",
+      "trim_range_full"
+    ]
+  },
+  {
+    "family": "SUM_EXCEPT_MAX",
+    "pub_lens": [
+      2,
+      3,
+      4
+    ],
+    "hid_lens": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": [
+      "sum_minus_max",
+      "sum_except_max_slice"
+    ]
+  },
+  {
+    "family": "TAIL_DESC",
+    "pub_lens": [
+      3,
+      4,
+      5
+    ],
+    "hid_lens": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": []
+  },
+  {
+    "family": "TOP2_MEAN",
+    "pub_lens": [
+      2,
+      3,
+      4
+    ],
+    "hid_lens": [
+      3,
+      4,
+      5
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": []
+  },
+  {
+    "family": "TOP3_SUM",
+    "pub_lens": [
+      3,
+      4,
+      5
+    ],
+    "hid_lens": [
+      3,
+      5,
+      6
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": [
+      "sorted_tail_3_sum"
+    ]
+  },
+  {
+    "family": "TRIM_RANGE",
+    "pub_lens": [
+      4,
+      5
+    ],
+    "hid_lens": [
+      4,
+      5,
+      6
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": []
+  },
+  {
+    "family": "TRIM_SUM",
+    "pub_lens": [
+      5,
+      6
+    ],
+    "hid_lens": [
+      5,
+      6,
+      7,
+      8
+    ],
+    "pub_has_neg": true,
+    "hid_has_neg": true,
+    "pub_has_dup": true,
+    "hid_has_dup": true,
+    "mutants_pass_pub_fail_hid": [],
+    "n_caught_only_hidden": 0,
+    "mutants_pass_both": []
+  }
+]

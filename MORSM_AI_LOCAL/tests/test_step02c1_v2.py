@@ -214,3 +214,12 @@ def test_gpu_to_cpu_fallback_preserves_partial_and_isolates_profile(tmp_path):
     # Perfil CPU puro, sem mistura com CUDA
     cpu_profiles = {s2.jload(p)["device"] for p in (tmp_path / "02C1_cpu" / "raw").glob("*.json")}
     assert cpu_profiles == {"cpu"}
+
+
+def test_real_backend_factory_signature_matches_engine():
+    import inspect
+    from engine import Backend
+    sig = inspect.signature(Backend.__init__)
+    assert "device" in sig.parameters and "local_only" in sig.parameters
+    src = inspect.getsource(s2._real_backend_factory)
+    assert "local_only=True" in src and "offline=" not in src

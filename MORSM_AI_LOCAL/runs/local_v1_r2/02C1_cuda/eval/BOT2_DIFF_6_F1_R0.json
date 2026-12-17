@@ -1,0 +1,43 @@
+{
+ "run_id": "BOT2_DIFF_6_F1_R0",
+ "case_id": "BOT2_DIFF_6",
+ "eval_seconds": 7.599999662488699e-06,
+ "evaluator_version": "02C1-eval-1.0.0",
+ "extractor_version": "02C1-extract-1.0.0",
+ "eos": false,
+ "S_contrato": 0,
+ "S_estrito": 0,
+ "S_extraivel": 0,
+ "S_funcional": 0,
+ "extraction_mode": "none",
+ "extraction_diagnostic": "",
+ "determined": false,
+ "syntax_ok": false,
+ "structure_ok": false,
+ "supported": false,
+ "failure_reason": "ND_truncamento",
+ "diagnostic": "no_eos_truncated",
+ "public_passed": null,
+ "public_total": 4,
+ "confirmation_passed": null,
+ "confirmation_total": 6,
+ "reg_public": {
+  "count": null,
+  "any": null,
+  "base": 1,
+  "rate": null
+ },
+ "reg_conf": {
+  "count": null,
+  "any": null,
+  "base": 0,
+  "rate": null
+ },
+ "historical_comparison": {
+  "S_hist_ext0": 0,
+  "S_hist_ext1": 0,
+  "S_estrito_hist": 0,
+  "outcome_hist_ext0": "ND_truncamento",
+  "outcome_hist_ext1": "ND_truncamento"
+ }
+}

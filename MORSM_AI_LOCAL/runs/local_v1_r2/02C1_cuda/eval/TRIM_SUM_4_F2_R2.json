@@ -1,0 +1,180 @@
+{
+ "run_id": "TRIM_SUM_4_F2_R2",
+ "case_id": "TRIM_SUM_4",
+ "eval_seconds": 0.0005105000163894147,
+ "evaluator_version": "02C1-eval-1.0.0",
+ "extractor_version": "02C1-extract-1.0.0",
+ "eos": true,
+ "S_contrato": 0,
+ "S_estrito": 0,
+ "S_extraivel": 1,
+ "S_funcional": 1,
+ "extraction_mode": "single_fenced_block",
+ "extraction_diagnostic": "",
+ "determined": true,
+ "syntax_ok": true,
+ "structure_ok": true,
+ "supported": true,
+ "failure_reason": "none",
+ "diagnostic": "",
+ "public_passed": 4,
+ "public_total": 4,
+ "confirmation_passed": 6,
+ "confirmation_total": 6,
+ "reg_public": {
+  "count": 0,
+  "any": false,
+  "base": 0,
+  "rate": null
+ },
+ "reg_conf": {
+  "count": 0,
+  "any": false,
+  "base": 0,
+  "rate": null
+ },
+ "historical_comparison": {
+  "S_hist_ext0": 0,
+  "S_hist_ext1": 0,
+  "S_estrito_hist": 0,
+  "outcome_hist_ext0": "invalida_sintaxe",
+  "outcome_hist_ext1": "invalida_sintaxe"
+ },
+ "public_details": [
+  {
+   "input": [
+    1,
+    2,
+    10,
+    20,
+    100,
+    200
+   ],
+   "expected": 30,
+   "actual": 30,
+   "passed": true
+  },
+  {
+   "input": [
+    5,
+    1,
+    9,
+    3,
+    7
+   ],
+   "expected": 5,
+   "actual": 5,
+   "passed": true
+  },
+  {
+   "input": [
+    -10,
+    -5,
+    0,
+    5,
+    10,
+    15
+   ],
+   "expected": 5,
+   "actual": 5,
+   "passed": true
+  },
+  {
+   "input": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "expected": 8,
+   "actual": 8,
+   "passed": true
+  }
+ ],
+ "confirmation_details": [
+  {
+   "input": [
+    10,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "expected": 12,
+   "actual": 12,
+   "passed": true
+  },
+  {
+   "input": [
+    -20,
+    -10,
+    -5,
+    -2,
+    -1
+   ],
+   "expected": -5,
+   "actual": -5,
+   "passed": true
+  },
+  {
+   "input": [
+    0,
+    100,
+    1,
+    99,
+    2,
+    98,
+    50
+   ],
+   "expected": 150,
+   "actual": 150,
+   "passed": true
+  },
+  {
+   "input": [
+    8,
+    3,
+    6,
+    1,
+    9,
+    2,
+    7,
+    4
+   ],
+   "expected": 20,
+   "actual": 20,
+   "passed": true
+  },
+  {
+   "input": [
+    1,
+    1,
+    2,
+    2,
+    3,
+    3
+   ],
+   "expected": 4,
+   "actual": 4,
+   "passed": true
+  },
+  {
+   "input": [
+    -5,
+    5,
+    -4,
+    4,
+    -3,
+    3,
+    0
+   ],
+   "expected": 0,
+   "actual": 0,
+   "passed": true
+  }
+ ]
+}

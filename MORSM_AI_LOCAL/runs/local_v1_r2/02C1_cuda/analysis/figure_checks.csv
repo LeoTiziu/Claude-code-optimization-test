@@ -1,0 +1,7 @@
+figura,marcas,esperadas
+G01_sucesso_desacoplado,16,16
+G02_composicao_falhas,24,24
+G03_contrastes_caso_vs_familia,10,10
+G04_tokens_decomposicao_cps,12,12
+G05_heterogeneidade_12_familias,48,48
+G06_regressoes_e_pareto,13,13

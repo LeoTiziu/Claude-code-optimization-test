@@ -1,0 +1,115 @@
+{
+  "handoff_version": "v4_02c1_exec",
+  "utc": "2026-12-16T22:34:00Z",
+  "protocol_version": "02C1-local-1.1.0",
+  "git_base_commit": "af08b9f06ca6b3d0a95d904919bf8471044def48",
+  "state": {
+    "computational": "COMPUTACIONAL_COMPLETO",
+    "scientific": "REVISAO_HUMANA_PENDENTE",
+    "primary_verdict": "INFERIORIDADE_FUNCIONAL_F2_VS_F0",
+    "step03_started": false,
+    "stop_enforced": true
+  },
+  "frozen_manifests": {
+    "FROZEN_02C.json": {
+      "path": "MORSM_AI_LOCAL/protocol/FROZEN_02C.json",
+      "sha256": "8a21345e6f2105c8dfcf6667f136b8443adcd777884fd5c6f5f4c1278062117b",
+      "source_divergences": 0
+    },
+    "FROZEN_02C1.json": {
+      "path": "MORSM_AI_LOCAL/protocol/FROZEN_02C1.json",
+      "sha256": "16ef1fd9d8101e8354f0f45c0328ccabeccdf187d18282cfbf377b8af7ffe0f0",
+      "source_divergences": 0
+    },
+    "FROZEN_02C1_v2.json": {
+      "path": "MORSM_AI_LOCAL/protocol/FROZEN_02C1_v2.json",
+      "sha256": "aeebdc1ba266fd918612d8f650daf5961f215115eaf0834f1cb932ff136afc65",
+      "note": "Preservado intacto; emendado tecnicamente por D72 (local_only=True) em FROZEN_02C1_v2_amend1.json"
+    },
+    "FROZEN_02C1_v2_amend1.json": {
+      "path": "MORSM_AI_LOCAL/protocol/FROZEN_02C1_v2_amend1.json",
+      "sha256": "aa840db4242123cceade54b9b81a7de6fef2d3805183e3f1800792dba5bfbb4b",
+      "source_divergences": 0
+    }
+  },
+  "key_artifacts": [
+    {
+      "path": "MORSM_AI_LOCAL/decisions/02C1.md",
+      "bytes": 4638,
+      "sha256": "5de3fa28b10d3cbcee7be9d00ca633558254bb34d868899075df01263d1919a9",
+      "role": "Autorização humana literal do Passo 02-C.1 v2 e aprovação da emenda técnica D72"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/DECISIONS.md",
+      "bytes": 28836,
+      "sha256": "74a73d7aa5c63a4610bdd49bb5fdfd4c5db7a9adba211953ba7f3c1b6f2281d2",
+      "role": "Registro cronológico de decisões técnicas e científicas (até D72)"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/smoke/02C1_v2_cuda_20261216/smoke.json",
+      "bytes": 4720,
+      "sha256": "a8e4afce6693797b5cf70626ca4b475b0057ce30894111846b2c229544163247",
+      "role": "Evidência do smoke isolado GPU CUDA FP16 (288/288 prompts, filter_delta=1.075e-6)"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/step02c1_v2_write.py",
+      "bytes": 69488,
+      "sha256": "9738452b7a1899360107ef59de088bc1dbe3d55b4af05a4f05d0a4aecec1799d",
+      "role": "Script não congelado de pós-análise, cluster família, figuras PNG/SVG, relatórios e empacotamento"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/local_v1_r2/02C1_cuda/gate_pilot.json",
+      "bytes": 1298,
+      "sha256": "47c09f7bc7bd1459c1e0273dac83c3e0fa872ef1f7f116fd654df3b3d3d9177b",
+      "role": "Gate do piloto R0 (288/288, G01-G08 = OK)"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/local_v1_r2/02C1_cuda/gate_final.json",
+      "bytes": 1300,
+      "sha256": "21e3315f5a4b04c9e10edb235d8382eb4ea00da56277dfd756a15373389a0f0a",
+      "role": "Gate final da campanha completa (864/864, G01-G08 = OK)"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/local_v1_r2/02C1_cuda/analysis/decisao_primaria_v2.json",
+      "bytes": 942,
+      "sha256": "be5d32c517f7ae7094967ece4384aa868936cecc8dfdb0bb571ceccb5350eee5",
+      "role": "Veredito primário congelado (INFERIORIDADE_FUNCIONAL_F2_VS_F0)"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/local_v1_r2/02C1_cuda/MORSM_AI_PASSO_02C1_V2_RELATORIO_FINAL.md",
+      "bytes": 29220,
+      "sha256": "34aff4ca0a525f164b4d9d1ee9a068ed6462823290a488eccf81a2d739f6bd81",
+      "role": "Relatório científico completo (pós-remediação adversarial)"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/local_v1_r2/02C1_cuda/MORSM_AI_PASSO_02C1_V2_REPORT_FOR_REVIEW.md",
+      "bytes": 3090,
+      "sha256": "27b1db120e79251c69dfdd17eab1a65193f609ca87c0bddbf9098c51c4305093",
+      "role": "Resumo executivo para revisão científica humana"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/local_v1_r2/02C1_cuda/REVISAO_ADVERSARIAL_02C1_V2.md",
+      "bytes": 7953,
+      "sha256": "f56ba3524a5bbad35543465a75a21ce6b438197dbbdf06e90d00016de6e11976",
+      "role": "Auditoria científica adversarial independente e matriz de remediações"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/local_v1_r2/02C1_cuda/MANIFEST_02C1_V2.json",
+      "bytes": 412875,
+      "sha256": "dd18cbd1f5aad1e2bdfd0d2a1415b2b55ecc34848a7efcb6abee60b5ba92f37a",
+      "role": "Manifesto SHA-256 de todos os 2.653 arquivos de evidência (sem autorreferência)"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/local_v1_r2/02C1_cuda/MORSM_AI_PASSO_02C1_V2_EVIDENCIAS.zip",
+      "bytes": 2858554,
+      "sha256": "f950738f55bff33085c1d1fdd1e3beac1144b471dfb5751781e87f5fe684229d",
+      "role": "ZIP determinístico completo (2.654 membros, CRC e SHA-256 verificados)"
+    },
+    {
+      "path": "MORSM_AI_LOCAL/runs/local_v1_r2/02C1_cuda/analysis/STATUS.json",
+      "bytes": 513,
+      "sha256": "8ace5ecb9eec97cae42ec3ccfc675f7776c958482ffd89b9ab64bf6df4a0b696",
+      "role": "Resumo de estado e hashes finais do pacote 02-C.1 v2"
+    }
+  ]
+}

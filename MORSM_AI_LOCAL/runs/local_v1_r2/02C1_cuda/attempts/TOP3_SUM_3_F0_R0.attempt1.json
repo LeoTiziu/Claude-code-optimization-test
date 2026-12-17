@@ -1,0 +1,7 @@
+{
+ "run_id": "TOP3_SUM_3_F0_R0",
+ "attempt": 1,
+ "completed_utc": "2026-12-16T21:50:39Z",
+ "status": "completed",
+ "device": "cuda"
+}

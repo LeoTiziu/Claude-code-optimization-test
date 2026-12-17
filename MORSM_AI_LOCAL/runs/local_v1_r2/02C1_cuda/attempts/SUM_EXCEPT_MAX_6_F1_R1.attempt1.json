@@ -1,0 +1,7 @@
+{
+ "run_id": "SUM_EXCEPT_MAX_6_F1_R1",
+ "attempt": 1,
+ "completed_utc": "2026-12-16T22:06:54Z",
+ "status": "completed",
+ "device": "cuda"
+}

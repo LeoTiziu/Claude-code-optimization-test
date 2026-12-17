@@ -1,0 +1,43 @@
+{
+ "run_id": "TOP2_MEAN_3_F3_R2",
+ "case_id": "TOP2_MEAN_3",
+ "eval_seconds": 0.0002652000111993402,
+ "evaluator_version": "02C1-eval-1.0.0",
+ "extractor_version": "02C1-extract-1.0.0",
+ "eos": true,
+ "S_contrato": 0,
+ "S_estrito": 0,
+ "S_extraivel": 1,
+ "S_funcional": 0,
+ "extraction_mode": "full_fence",
+ "extraction_diagnostic": "",
+ "determined": false,
+ "syntax_ok": true,
+ "structure_ok": true,
+ "supported": false,
+ "failure_reason": "ND_ast_nao_suportado",
+ "diagnostic": "unsupported expression",
+ "public_passed": null,
+ "public_total": 4,
+ "confirmation_passed": null,
+ "confirmation_total": 6,
+ "reg_public": {
+  "count": null,
+  "any": null,
+  "base": 1,
+  "rate": null
+ },
+ "reg_conf": {
+  "count": null,
+  "any": null,
+  "base": 2,
+  "rate": null
+ },
+ "historical_comparison": {
+  "S_hist_ext0": 0,
+  "S_hist_ext1": 0,
+  "S_estrito_hist": 0,
+  "outcome_hist_ext0": "ND_nao_suportado",
+  "outcome_hist_ext1": "ND_nao_suportado"
+ }
+}

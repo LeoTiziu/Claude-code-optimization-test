@@ -1,0 +1,9 @@
+GATE FINAL (864 tentativas — piloto R0 integrado sem alteração) — ok=true
+G01 [OK] Cardinalidade e unicidade de run_id: esperado=864 encontrado=864
+G02 [OK] Contabilidade de tokens T = T_in + T_out e |ids|: erros=0
+G03 [OK] Regra EOS/truncamento = analysis_core.truncation_expected: erros=0
+G04 [OK] Perfil único de hardware/dtype (sem mistura GPU/CPU): perfis=[('cuda', 'torch.float16')]
+G05 [OK] Zero vazamento de testes ocultos nos prompts: vazamentos=0
+G06 [OK] Avaliação 02C1-eval-1.0.0 completa e taxonomia válida: erros=0
+G07 [OK] Pareamento completo (cada caso x semente com F0–F3): blocos=216/216
+G08 [OK] Sem intenções órfãs em attempts/: orfas=0

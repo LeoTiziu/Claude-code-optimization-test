@@ -1,0 +1,7 @@
+{
+ "run_id": "SPAN_2_F1_R1",
+ "attempt": 1,
+ "completed_utc": "2026-12-16T22:11:55Z",
+ "status": "completed",
+ "device": "cuda"
+}

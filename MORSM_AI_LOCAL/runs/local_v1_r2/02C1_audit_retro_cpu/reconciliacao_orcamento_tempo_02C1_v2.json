@@ -1,0 +1,39 @@
+{
+  "pilot_R0": {
+    "n": 288,
+    "T_sum": 57405,
+    "T_in_sum": 46457,
+    "T_out_sum": 10948,
+    "gen_seconds_sum": 218.9468
+  },
+  "remaining_R1_R2": {
+    "n": 576,
+    "T_sum": 112683,
+    "T_in_sum": 92914,
+    "T_out_sum": 19769,
+    "gen_seconds_sum": 387.9889
+  },
+  "campaign_total": {
+    "n": 864,
+    "T_sum": 170088,
+    "gen_seconds_sum": 606.9357,
+    "eval_seconds_sum": 0.5616
+  },
+  "smoke_2_calls": {
+    "calls": 2,
+    "tokens_per_call_same_seed": 78,
+    "tokens_total_estimated_exact": 156,
+    "prompts_tokenized_no_gen": 288
+  },
+  "retries": {
+    "calls": 0,
+    "tokens": 0,
+    "max_authorized": 44
+  },
+  "grand_total_with_smoke": {
+    "calls": 866,
+    "calls_ceiling": 910,
+    "tokens": 170244,
+    "tokens_ceiling": 382800
+  }
+}

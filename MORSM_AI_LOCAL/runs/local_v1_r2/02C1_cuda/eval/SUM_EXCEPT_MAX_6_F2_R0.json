@@ -1,0 +1,43 @@
+{
+ "run_id": "SUM_EXCEPT_MAX_6_F2_R0",
+ "case_id": "SUM_EXCEPT_MAX_6",
+ "eval_seconds": 0.00010820000898092985,
+ "evaluator_version": "02C1-eval-1.0.0",
+ "extractor_version": "02C1-extract-1.0.0",
+ "eos": true,
+ "S_contrato": 0,
+ "S_estrito": 0,
+ "S_extraivel": 1,
+ "S_funcional": 0,
+ "extraction_mode": "single_fenced_block",
+ "extraction_diagnostic": "",
+ "determined": false,
+ "syntax_ok": true,
+ "structure_ok": false,
+ "supported": false,
+ "failure_reason": "invalida_estrutura",
+ "diagnostic": "structure",
+ "public_passed": null,
+ "public_total": 4,
+ "confirmation_passed": null,
+ "confirmation_total": 6,
+ "reg_public": {
+  "count": null,
+  "any": null,
+  "base": 0,
+  "rate": null
+ },
+ "reg_conf": {
+  "count": null,
+  "any": null,
+  "base": 1,
+  "rate": null
+ },
+ "historical_comparison": {
+  "S_hist_ext0": 0,
+  "S_hist_ext1": 0,
+  "S_estrito_hist": 0,
+  "outcome_hist_ext0": "invalida_sintaxe",
+  "outcome_hist_ext1": "invalida_sintaxe"
+ }
+}

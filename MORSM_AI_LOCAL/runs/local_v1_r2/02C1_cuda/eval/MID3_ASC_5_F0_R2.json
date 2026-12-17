@@ -1,0 +1,255 @@
+{
+ "run_id": "MID3_ASC_5_F0_R2",
+ "case_id": "MID3_ASC_5",
+ "eval_seconds": 0.0005769999988842756,
+ "evaluator_version": "02C1-eval-1.0.0",
+ "extractor_version": "02C1-extract-1.0.0",
+ "eos": true,
+ "S_contrato": 0,
+ "S_estrito": 0,
+ "S_extraivel": 1,
+ "S_funcional": 0,
+ "extraction_mode": "full_fence",
+ "extraction_diagnostic": "",
+ "determined": true,
+ "syntax_ok": true,
+ "structure_ok": true,
+ "supported": true,
+ "failure_reason": "falha_testes_publicos",
+ "diagnostic": "",
+ "public_passed": 3,
+ "public_total": 4,
+ "confirmation_passed": 4,
+ "confirmation_total": 6,
+ "reg_public": {
+  "count": 0,
+  "any": false,
+  "base": 0,
+  "rate": null
+ },
+ "reg_conf": {
+  "count": 0,
+  "any": false,
+  "base": 1,
+  "rate": 0.0
+ },
+ "historical_comparison": {
+  "S_hist_ext0": 0,
+  "S_hist_ext1": 0,
+  "S_estrito_hist": 0,
+  "outcome_hist_ext0": "ND_nao_suportado",
+  "outcome_hist_ext1": "falha_testes"
+ },
+ "public_details": [
+  {
+   "input": [
+    9,
+    1,
+    5,
+    3,
+    7
+   ],
+   "expected": [
+    3,
+    5,
+    7
+   ],
+   "actual": [
+    3,
+    5,
+    7
+   ],
+   "passed": true
+  },
+  {
+   "input": [
+    20,
+    4,
+    16,
+    8,
+    12,
+    2,
+    10
+   ],
+   "expected": [
+    8,
+    10,
+    12
+   ],
+   "actual": [
+    4,
+    8,
+    10
+   ],
+   "passed": false
+  },
+  {
+   "input": [
+    -5,
+    -1,
+    -9,
+    -3,
+    -7
+   ],
+   "expected": [
+    -7,
+    -5,
+    -3
+   ],
+   "actual": [
+    -7,
+    -5,
+    -3
+   ],
+   "passed": true
+  },
+  {
+   "input": [
+    4,
+    4,
+    9,
+    1,
+    4
+   ],
+   "expected": [
+    4,
+    4,
+    4
+   ],
+   "actual": [
+    4,
+    4,
+    4
+   ],
+   "passed": true
+  }
+ ],
+ "confirmation_details": [
+  {
+   "input": [
+    100,
+    1,
+    50,
+    25,
+    75
+   ],
+   "expected": [
+    25,
+    50,
+    75
+   ],
+   "actual": [
+    25,
+    50,
+    75
+   ],
+   "passed": true
+  },
+  {
+   "input": [
+    7,
+    2,
+    9,
+    4,
+    5,
+    1,
+    8,
+    6,
+    3
+   ],
+   "expected": [
+    4,
+    5,
+    6
+   ],
+   "actual": [
+    2,
+    3,
+    4
+   ],
+   "passed": false
+  },
+  {
+   "input": [
+    -10,
+    0,
+    10,
+    -5,
+    5
+   ],
+   "expected": [
+    -5,
+    0,
+    5
+   ],
+   "actual": [
+    -5,
+    0,
+    5
+   ],
+   "passed": true
+  },
+  {
+   "input": [
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "expected": [
+    3,
+    3,
+    3
+   ],
+   "actual": [
+    3,
+    3,
+    3
+   ],
+   "passed": true
+  },
+  {
+   "input": [
+    15,
+    3,
+    12,
+    6,
+    9,
+    18,
+    21
+   ],
+   "expected": [
+    9,
+    12,
+    15
+   ],
+   "actual": [
+    6,
+    9,
+    12
+   ],
+   "passed": false
+  },
+  {
+   "input": [
+    -2,
+    -8,
+    -4,
+    -6,
+    -10
+   ],
+   "expected": [
+    -8,
+    -6,
+    -4
+   ],
+   "actual": [
+    -8,
+    -6,
+    -4
+   ],
+   "passed": true
+  }
+ ]
+}

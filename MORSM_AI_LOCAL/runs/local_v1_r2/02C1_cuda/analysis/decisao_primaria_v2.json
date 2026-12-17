@@ -1,0 +1,25 @@
+{
+  "analysis_version": "02C1-analysis-1.1.0",
+  "objetivo_primario": "superioridade_funcional_F2_vs_F0 (delta_S_funcional > 0)",
+  "contraste_primario": "F2-F0",
+  "J_casos": 72,
+  "delta_S_funcional": -0.13425925925925927,
+  "ic95_S_funcional": [
+    -0.2175925925925926,
+    -0.04629629629629631
+  ],
+  "p_pareado_S_funcional": 0.003999600039996,
+  "p_holm_5_S_funcional": 0.01999800019998,
+  "superioridade_funcional_atendida": false,
+  "veredito_primario": "INFERIORIDADE_FUNCIONAL_F2_VS_F0",
+  "analises_secundarias": {
+    "nao_inferioridade_m5pp_secundaria": false,
+    "nota_NI": "Análise secundária; ausência de rejeição não prova equivalência.",
+    "delta_CPS_reparo_relativo": 1.1315150659869824,
+    "ic95_CPS_reparo_relativo": [
+      0.6637558769216063,
+      1.757672764081001
+    ],
+    "meta_CPS_10pct_papel": "Referência econômica prospectiva (não gate confirmatório do 02-C.1)."
+  }
+}

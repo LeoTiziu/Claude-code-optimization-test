@@ -1,0 +1,13 @@
+family,pub_lens,hid_lens,pub_has_neg,hid_has_neg,pub_has_dup,hid_has_dup,mutants_pass_pub_fail_hid,n_caught_only_hidden,mutants_pass_both
+BOT2_DIFF,"[2, 3, 4]","[3, 4, 5]",True,True,True,True,[],0,[]
+GAP_ENDS,"[4, 5]","[4, 5, 6]",True,True,True,True,[],0,[]
+INNER_MEAN,"[4, 6]","[4, 6, 8]",True,True,True,True,[],0,[]
+MEDIAN_ODD,"[3, 5]","[3, 5, 7]",True,True,True,True,[],0,['mean_inner_floor']
+MID3_ASC,"[5, 7]","[5, 7, 9]",True,True,True,True,[],0,[]
+SPAN,"[2, 3, 4]","[1, 3, 4, 5]",True,True,True,True,[],0,"['max_minus_min', 'trim_range_full']"
+SUM_EXCEPT_MAX,"[2, 3, 4]","[3, 4, 5, 6]",True,True,True,True,[],0,"['sum_minus_max', 'sum_except_max_slice']"
+TAIL_DESC,"[3, 4, 5]","[3, 4, 5, 6]",True,True,True,True,[],0,[]
+TOP2_MEAN,"[2, 3, 4]","[3, 4, 5]",True,True,True,True,[],0,[]
+TOP3_SUM,"[3, 4, 5]","[3, 5, 6]",True,True,True,True,[],0,['sorted_tail_3_sum']
+TRIM_RANGE,"[4, 5]","[4, 5, 6]",True,True,True,True,[],0,[]
+TRIM_SUM,"[5, 6]","[5, 6, 7, 8]",True,True,True,True,[],0,[]

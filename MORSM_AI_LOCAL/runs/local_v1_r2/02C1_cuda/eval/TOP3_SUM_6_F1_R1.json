@@ -1,0 +1,43 @@
+{
+ "run_id": "TOP3_SUM_6_F1_R1",
+ "case_id": "TOP3_SUM_6",
+ "eval_seconds": 1.1199997970834374e-05,
+ "evaluator_version": "02C1-eval-1.0.0",
+ "extractor_version": "02C1-extract-1.0.0",
+ "eos": false,
+ "S_contrato": 0,
+ "S_estrito": 0,
+ "S_extraivel": 0,
+ "S_funcional": 0,
+ "extraction_mode": "none",
+ "extraction_diagnostic": "",
+ "determined": false,
+ "syntax_ok": false,
+ "structure_ok": false,
+ "supported": false,
+ "failure_reason": "ND_truncamento",
+ "diagnostic": "no_eos_truncated",
+ "public_passed": null,
+ "public_total": 4,
+ "confirmation_passed": null,
+ "confirmation_total": 6,
+ "reg_public": {
+  "count": null,
+  "any": null,
+  "base": 0,
+  "rate": null
+ },
+ "reg_conf": {
+  "count": null,
+  "any": null,
+  "base": 2,
+  "rate": null
+ },
+ "historical_comparison": {
+  "S_hist_ext0": 0,
+  "S_hist_ext1": 0,
+  "S_estrito_hist": 0,
+  "outcome_hist_ext0": "ND_truncamento",
+  "outcome_hist_ext1": "ND_truncamento"
+ }
+}

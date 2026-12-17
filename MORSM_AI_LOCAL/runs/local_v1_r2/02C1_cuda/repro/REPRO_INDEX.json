@@ -1,0 +1,91 @@
+{
+  "utc": "2026-12-16T22:31:17Z",
+  "protocol": "02C1-local-1.1.0",
+  "files": [
+    {
+      "file": "protocol/FROZEN_02C1.json",
+      "sha256": "16ef1fd9d8101e8354f0f45c0328ccabeccdf187d18282cfbf377b8af7ffe0f0",
+      "bytes": 2837
+    },
+    {
+      "file": "protocol/FROZEN_02C1_v2.json",
+      "sha256": "aeebdc1ba266fd918612d8f650daf5961f215115eaf0834f1cb932ff136afc65",
+      "bytes": 3372
+    },
+    {
+      "file": "protocol/FROZEN_02C1_v2_amend1.json",
+      "sha256": "aa840db4242123cceade54b9b81a7de6fef2d3805183e3f1800792dba5bfbb4b",
+      "bytes": 3416
+    },
+    {
+      "file": "protocol/pytest_02C1_v2.log",
+      "sha256": "53f3e9f139910b66fe9f960c2c864718cf7c47b541a42a41c786f817c2d84a81",
+      "bytes": 267
+    },
+    {
+      "file": "decisions/02C1.md",
+      "sha256": "5de3fa28b10d3cbcee7be9d00ca633558254bb34d868899075df01263d1919a9",
+      "bytes": 4638
+    },
+    {
+      "file": "decisions/ESCOPO_V2.md",
+      "sha256": "7b79fee9cab9b11ab6fa11aa6611924eac61848a9dca9af70ba2cdc2a671bdb3",
+      "bytes": 4503
+    },
+    {
+      "file": "PROTOCOL_02C1_v2.md",
+      "sha256": "28e03bcd71059c7bb87439bbb484a41e96c4175592bbff78c73932dee49adf54",
+      "bytes": 7443
+    },
+    {
+      "file": "data/corpus_02C1_v2_generation.json",
+      "sha256": "6a66e3b3383984af426cd122c64a49d1cfc9bbb6f3077653a396e92e77b140f0",
+      "bytes": 82669
+    },
+    {
+      "file": "data/corpus_02C1_v2_evaluation.json",
+      "sha256": "302866c8a6c972f4f1098d17acff7b1ea17a64e4f912584452d38bca1afee728",
+      "bytes": 106004
+    },
+    {
+      "file": "step02c1.py",
+      "sha256": "f43070354c01cc3f0649932e6b664680dd2d4d18f78ef611a298f3c8198c2c71",
+      "bytes": 20710
+    },
+    {
+      "file": "step02c1_v2.py",
+      "sha256": "74b07474cf07c8b1d3412ccdd8442864b99dba8040499ce6294c6a7ed4c32b60",
+      "bytes": 30969
+    },
+    {
+      "file": "step02c1_eval.py",
+      "sha256": "a35c44759ced2b2555c0ddd531c99aea86465bbf71e4b71624c52895a2030926",
+      "bytes": 11525
+    },
+    {
+      "file": "step02c1_report.py",
+      "sha256": "acf49d23cc74ed6925f04ac4971c4e680b94a69699f8e6ba8bd6438f1d101e36",
+      "bytes": 13759
+    },
+    {
+      "file": "step02c1_report_v2.py",
+      "sha256": "b5ddab0edf903c4b906970e7df2c19324f60d49e76534de3fd05c49ff82546d0",
+      "bytes": 7454
+    },
+    {
+      "file": "step02c1_v2_write.py",
+      "sha256": "9738452b7a1899360107ef59de088bc1dbe3d55b4af05a4f05d0a4aecec1799d",
+      "bytes": 69488
+    },
+    {
+      "file": "build_corpus_02c1_v2.py",
+      "sha256": "982f5db032096b144cbb005a9a97b221d3f346eff94cd430dc2d4406f66fdbe8",
+      "bytes": 11616
+    },
+    {
+      "file": "smoke/smoke.json",
+      "sha256": "a8e4afce6693797b5cf70626ca4b475b0057ce30894111846b2c229544163247",
+      "bytes": 4720
+    }
+  ]
+}

@@ -123,7 +123,7 @@ def usage() -> dict:
 
 
 def _collector(every: int = 20) -> None:
-    """Coleta Codex e Antigravity em segundo plano enquanto o painel está aberto (idempotente; falha nunca derruba o painel)."""
+    """Coleta Claude Code, Codex e Antigravity em segundo plano enquanto o painel está aberto (idempotente; falha nunca derruba o painel)."""
     import time
     from . import agent_usage as AU
     while True:

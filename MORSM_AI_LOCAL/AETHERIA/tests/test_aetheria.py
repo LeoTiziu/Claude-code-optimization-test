@@ -384,6 +384,8 @@ def _iso(monkeypatch, tmp_path):
     monkeypatch.setattr(AU, "RAW", tmp_path / "raw")
     monkeypatch.setattr(AU, "STATE", tmp_path / "state.json")
     monkeypatch.setattr(AU, "CODEX_STATE", tmp_path / "codex_state.json")
+    monkeypatch.setattr(AU, "AG_STATE", tmp_path / "ag_tokens_state.json")
+    monkeypatch.setattr(AU, "AG_BRAINS", [])
     monkeypatch.setattr(AU, "SALT", tmp_path / "salt.key")
     return AU
 
@@ -556,3 +558,34 @@ def test_antigravity_records_activity_with_null_tokens(tmp_path, monkeypatch):
     assert r["agent"] == "antigravity" and r["provider_input_tokens"] is None and r["provider_output_tokens"] is None and r["generation_records"] == 2
     s = AU.report("antigravity")["all_time"]
     assert s["calls"] == 1 and s["calls_with_tokens"] == 0 and s["input_tokens"] == 0 and s["mean_context_per_call"] is None
+
+
+def test_antigravity_tokens_from_transcripts_replace_activity(tmp_path, monkeypatch):
+    import sqlite3
+    AU = _iso(monkeypatch, tmp_path)
+    d = tmp_path / "conv"
+    d.mkdir()
+    c = sqlite3.connect(d / "convQZ.db")
+    c.execute("create table gen_metadata (idx integer, data blob)")
+    c.commit()
+    c.close()
+    AU.collect_antigravity(d)                                                                     # linha de atividade (tokens null) da conversa convQZ
+    logs = tmp_path / ".gemini" / "antigravity-cli" / "brain" / "convQZ" / ".system_generated" / "logs"
+    logs.mkdir(parents=True)
+    tp = logs / "transcript.jsonl"
+    rows = [{"step_index": 0, "type": "USER", "created_at": "2026-12-20T10:00:00Z", "content": "pedido SEGREDO"},
+            {"step_index": 1, "created_at": "2026-12-20T10:00:05Z", "model": "gemini-x", "input_tokens": 100, "cache_read_tokens": 900, "output_tokens": 40,
+             "content": "resposta SEGREDO", "thinking": "SEGREDO", "tool_calls": [{"name": "a"}, {"name": "b"}]}]
+    tp.write_text("".join(json.dumps(r) + "\n" for r in rows) + '{"parcial": ', encoding="utf-8")
+    roots = [tmp_path / ".gemini" / "antigravity-cli" / "brain"]
+    assert AU.collect_antigravity_tokens(roots)["novos"] == 1 and AU.collect_antigravity_tokens(roots)["novos"] == 0
+    with open(tp, "a", encoding="utf-8") as f:   # completa a linha parcial (passo sem tokens) e acrescenta um passo
+        f.write('1}\n' + json.dumps({"step_index": 3, "created_at": "2026-12-20T10:01:00Z", "model": "gemini-x", "input_tokens": 5, "cache_read_tokens": 1000, "output_tokens": 7}) + "\n")
+    assert AU.collect_antigravity_tokens(roots)["novos"] == 1
+    s = AU.report("antigravity")["all_time"]
+    assert s["calls"] == 2 and s["calls_with_tokens"] == 2                                         # a atividade da mesma conversa some
+    assert s["input_tokens"] == 105 and s["cache_read_tokens"] == 1900 and s["output_tokens"] == 47 and s["tool_calls"] == 2
+    r = [x for x in AU.load() if x["agent"] == "antigravity"][0]
+    assert r["client"] == "cli" and r["thinking_tokens"] is None and r["provider_cache_creation_tokens"] is None
+    raw = "".join(p.read_text(encoding="utf-8") for p in (tmp_path / "raw").glob("*.jsonl"))
+    assert "SEGREDO" not in raw and "convQZ" not in raw                                               # nem texto nem id cru

@@ -353,6 +353,39 @@ def test_collect_claude_without_hook_and_case_insensitive_state(tmp_path, monkey
     assert len(json.loads((tmp_path / "state.json").read_text(encoding="utf-8"))) == 1
 
 
+def test_vsix_package_has_manifest_sprites_and_safe_csp(tmp_path):
+    import shutil
+    import xml.etree.ElementTree as ET
+    import zipfile
+    sys.path.insert(0, str(AETH / "scripts"))
+    import build_vsix
+    p = build_vsix.build(tmp_path)
+    with zipfile.ZipFile(p) as z:
+        names = set(z.namelist())
+        ns = {"v": "http://schemas.microsoft.com/developer/vsx-schema/2011"}
+        ident = ET.fromstring(z.read("extension.vsixmanifest")).find("v:Metadata/v:Identity", ns)
+        pkg = json.loads(z.read("extension/package.json"))
+        ext = z.read("extension/extension.js").decode("utf-8")
+    assert {"[Content_Types].xml", "extension/package.json", "extension/extension.js", "extension/media/view.js", "extension/media/view.css", "extension/media/icon.svg"} <= names
+    assert {f"extension/media/sprites/{w}_{k}.png" for w in ("merlyn", "forge", "aelyn") for k in ("idle", "act")} <= names
+    assert ident.get("Id") == pkg["name"] and ident.get("Version") == pkg["version"] and ident.get("Publisher") == pkg["publisher"]
+    assert "default-src 'none'" in ext and "script-src 'nonce-" in ext                            # webview sem script de fora
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("node ausente: sem checagem do JavaScript")
+    for f in ("extension.js", "media/view.js"):
+        assert subprocess.run([node, "--check", str(AETH / "vscode" / f)], capture_output=True).returncode == 0
+    js = ("const M=require('module');const o=M._load;M._load=(r,...a)=>r==='vscode'?{workspace:{getConfiguration:()=>({get:()=>'http://exemplo.com:1'})}}:o(r,...a);"
+          "const e=require(process.argv[1]);"
+          "const s=e.toSnapshot({today:{total:{requests:7,tokens_saved_cf:12003,saving_pct_cf:61.4},by_agent:{cli:{requests:1,tokens_saved_cf:6661,saving_pct_cf:80}}}},"
+          "{by_agent:[{agent:'claude-code',label:'Claude Code',today:{calls:3,fresh_input_tokens:10,output_tokens:5,cache_hit_pct:null}}]});"
+          "console.log(JSON.stringify({s,k:e.K(12003),p:e.PCT(61.4),off:e.toSnapshot(null,null).isOnline}))")
+    r = subprocess.run([node, "-e", js, str(AETH / "vscode" / "extension.js")], capture_output=True, text=True, timeout=60)
+    out = json.loads(r.stdout)
+    assert out["k"] == "12,0k" and out["p"] == "61,4%" and out["off"] is False
+    assert out["s"]["saved"] == 12003 and out["s"]["savings"][0]["name"] == "cli" and out["s"]["agents"][0]["cache"] is None
+
+
 def test_hook_never_fails(tmp_path):
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "AETHERIA_ENGINE_ROOT": str(tmp_path)}   # erros provocados não vão para a telemetria real
     for stdin in ("", "lixo{", json.dumps({"transcript_path": str(tmp_path / "nao_existe.jsonl")}), json.dumps({"transcript_path": 123})):

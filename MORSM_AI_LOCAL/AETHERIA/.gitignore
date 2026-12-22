@@ -1,0 +1,5 @@
+# cópias locais das configurações do usuário feitas pelo instalador
+install/backup/
+install/INSTALL_LOG.jsonl
+__pycache__/
+.pytest_cache/

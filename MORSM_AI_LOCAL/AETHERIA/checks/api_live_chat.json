@@ -1,0 +1,21 @@
+﻿{
+ "model": "aetheria-trim-1",
+ "action": "M1",
+ "usage": {
+  "input_tokens_logical": 123,
+  "baseline_input_tokens_logical_cf": 123,
+  "tokens_saved_cf": 0,
+  "saving_pct_cf": 0.0,
+  "counterfactual": true,
+  "provider_input_tokens": 123,
+  "provider_output_tokens": 10,
+  "logical_output_tokens": 9
+ },
+ "answer": "ANSWER: ord-5521",
+ "llm": {
+  "status": "ok",
+  "error": null,
+  "llm_total_ms": 343.4363,
+  "finish_reason": "stop"
+ }
+}

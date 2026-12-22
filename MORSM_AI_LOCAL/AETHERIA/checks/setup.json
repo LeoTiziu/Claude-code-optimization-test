@@ -1,0 +1,24 @@
+﻿{
+ "engine": {
+  "engine_root": "C:\\Users\\leona\\OneDrive\\Desktop\\MORSM-AI\\MORSM_AI_LOCAL",
+  "ok": true,
+  "missing": []
+ },
+ "python": "3.11.9",
+ "tokenizer": "ok (cache local)",
+ "ollama": {
+  "ok": true,
+  "local_models": [
+   "qwen2.5-coder:7b",
+   "llama3.1:8b",
+   "bge-m3:latest"
+  ],
+  "remote_ignored": [
+   "glm-5.3-flash:cloud",
+   "kimi-k3.1-pro:cloud",
+   "deepseek-v4-pro:cloud"
+  ]
+ },
+ "dashboard_venv": true,
+ "ready": true
+}

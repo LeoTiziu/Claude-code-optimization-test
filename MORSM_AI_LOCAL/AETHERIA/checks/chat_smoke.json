@@ -1,0 +1,35 @@
+﻿{
+ "id": "06603667-335c-4cdb-b4ff-17812d162d42",
+ "object": "aetheria.chat",
+ "model": "aetheria-trim-1",
+ "policy": "P11",
+ "engine": "MORSM-AI-Static-1.1.0",
+ "action": "M1",
+ "kind": "log",
+ "ood": true,
+ "fallback": "OOD → M1",
+ "prompt_sha256": "8009fc65b4fbf30cfa70a63caef0a4fd36843c395cb8959bde5ad6ea2ab479f5",
+ "usage": {
+  "input_tokens_logical": 123,
+  "baseline_input_tokens_logical_cf": 123,
+  "tokens_saved_cf": 0,
+  "saving_pct_cf": 0.0,
+  "counterfactual": true,
+  "provider_input_tokens": 123,
+  "provider_output_tokens": 10,
+  "logical_output_tokens": 9
+ },
+ "timing_ms": {
+  "decision": 57.32640001224354,
+  "total": 7454.275299969595,
+  "telemetry": 36.22660011751577
+ },
+ "degraded": null,
+ "answer": "ANSWER: ord-5521",
+ "llm": {
+  "status": "ok",
+  "error": null,
+  "llm_total_ms": 7321.9681,
+  "finish_reason": "stop"
+ }
+}

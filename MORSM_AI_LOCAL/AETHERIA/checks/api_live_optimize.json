@@ -1,0 +1,15 @@
+﻿{
+ "model": "aetheria-trim-1",
+ "action": "P01",
+ "usage": {
+  "input_tokens_logical": 1694,
+  "baseline_input_tokens_logical_cf": 7035,
+  "tokens_saved_cf": 5341,
+  "saving_pct_cf": 75.92039800995025,
+  "counterfactual": true,
+  "provider_input_tokens": null,
+  "provider_output_tokens": null,
+  "logical_output_tokens": null
+ },
+ "answer": null
+}

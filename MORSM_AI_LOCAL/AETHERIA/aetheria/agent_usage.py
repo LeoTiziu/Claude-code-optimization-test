@@ -27,6 +27,7 @@ STATE = TEL / "registry" / "claude_hook_state.json"
 CODEX_STATE = TEL / "registry" / "codex_collect_state.json"
 SALT = TEL / "registry" / "local_salt.key"
 BIG_CONTEXT = 8000   # chamadas com contexto acima disso são as candidatas naturais ao AETHERIA (descritivo)
+CLAUDE_DIR = Path.home() / ".claude" / "projects"
 CODEX_DIR = Path.home() / ".codex" / "sessions"
 AG_DIR = Path.home() / ".gemini" / "antigravity" / "conversations"
 AGENT_LABEL = {"claude-code": "Claude Code", "codex": "Codex", "ollama": "Ollama", "antigravity": "Antigravity"}
@@ -149,8 +150,11 @@ def ingest(path: str | Path, backfill: bool = False) -> dict:
     """Ingestão incremental de um transcript do Claude Code. Na primeira vez, o hook começa 'de agora'; `backfill=True` lê o histórico."""
     p = Path(path)
     st = _state()
-    key = str(p)
+    key = os.path.normcase(str(p))   # o Claude Code grava o mesmo projeto como "C--" e "c--": uma chave só por arquivo
     cur = st.get(key)
+    olds = [k for k in st if k != key and os.path.normcase(k) == key]
+    if olds:   # migra chaves antigas com outra grafia, mantendo o maior offset
+        cur = max([st.pop(k) for k in olds] + ([cur] if cur else []), key=lambda c: c.get("offset", 0))
     size = p.stat().st_size
     if cur is None and not backfill:
         st[key] = {"offset": size, "prompt_id": None, "started_utc": now()}
@@ -301,8 +305,28 @@ def collect_antigravity(root: Path | None = None) -> dict:
     return {"conversas": len(list(base.glob("*.db"))), "novos": append(new)}
 
 
+def collect_claude(root: Path | None = None, max_age_h: float = 24) -> dict:
+    """Coleta incremental dos transcripts do Claude Code alterados nas últimas `max_age_h` horas, sem depender do hook
+    (que só dispara no fim da resposta e não dispara em sessões abertas antes da instalação). Sobreposição com o hook é
+    eliminada na leitura (deduplicação por sessão e mensagem)."""
+    base = Path(root or CLAUDE_DIR)
+    if not base.exists():
+        return {"arquivos": 0, "novos": 0}
+    cut = time.time() - max_age_h * 3600
+    new = files = 0
+    for f in base.glob("*/*.jsonl"):
+        try:
+            if f.stat().st_mtime < cut:
+                continue
+        except OSError:
+            continue
+        new += ingest(f, backfill=True)["novo"]
+        files += 1
+    return {"arquivos": files, "novos": new}
+
+
 def collect_all(min_interval: float = 0) -> dict:
-    """Coleta Codex e Antigravity. `min_interval` (s) evita varrer de novo em chamadas muito próximas (status line)."""
+    """Coleta Claude Code, Codex e Antigravity. `min_interval` (s) evita varrer de novo em chamadas muito próximas (status line)."""
     stamp = TEL / "registry" / "collect_stamp"
     try:
         if min_interval and time.time() - stamp.stat().st_mtime < min_interval:
@@ -315,7 +339,7 @@ def collect_all(min_interval: float = 0) -> dict:
     except OSError:
         pass
     out = {}
-    for name, fn in (("codex", collect_codex), ("antigravity", collect_antigravity)):
+    for name, fn in (("claude-code", collect_claude), ("codex", collect_codex), ("antigravity", collect_antigravity)):
         try:
             out[name] = fn()
         except Exception as e:  # noqa: BLE001

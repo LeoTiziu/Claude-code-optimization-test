@@ -5,6 +5,7 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -318,7 +319,7 @@ def test_agent_usage_parse_dedupe_incremental_and_privacy(tmp_path, monkeypatch)
     assert AU.ingest(tp)["novo"] == 0                                                            # idempotente
     AU.ingest(tp, backfill=False)
     st = json.loads((tmp_path / "state.json").read_text(encoding="utf-8"))
-    st[str(tp)] = {"offset": 0, "prompt_id": None}
+    st[os.path.normcase(str(tp))] = {"offset": 0, "prompt_id": None}
     (tmp_path / "state.json").write_text(json.dumps(st), encoding="utf-8")
     AU.ingest(tp)                                                                                # reprocessa do zero: duplicatas somem na leitura
     rs = {r["provider_output_tokens"]: r for r in AU.load()}
@@ -328,6 +329,28 @@ def test_agent_usage_parse_dedupe_incremental_and_privacy(tmp_path, monkeypatch)
     assert rep["calls"] == 3 and rep["output_tokens"] == 56 and rep["cache_hit_pct"] == round(100 * 3000 / (3000 + 30 + 150), 1)
     raw = "".join(p.read_text(encoding="utf-8") for p in (tmp_path / "raw").glob("claude_usage_*.jsonl"))
     assert "SEGREDO" not in raw and "pedido" not in raw and "sk-abc" not in raw                  # nenhum texto vaza
+
+
+def test_collect_claude_without_hook_and_case_insensitive_state(tmp_path, monkeypatch):
+    from aetheria import agent_usage as AU
+    monkeypatch.setattr(AU, "RAW", tmp_path / "raw")
+    monkeypatch.setattr(AU, "STATE", tmp_path / "state.json")
+    monkeypatch.setattr(AU, "SALT", tmp_path / "salt.key")
+    proj = tmp_path / "projects" / "C--proj"
+    proj.mkdir(parents=True)
+    tp = proj / "s.jsonl"
+    _tx(tp, [{"type": "user", "uuid": "U1", "sessionId": "S1", "message": {"content": "pedido"}}, _msg("A", 5)])
+    old = proj / "velho.jsonl"
+    _tx(old, [_msg("V", 11)])
+    os.utime(old, (time.time() - 3 * 86400,) * 2)                                               # fora da janela: não é lido
+    assert AU.collect_claude(tmp_path / "projects")["novos"] == 1                                 # sessão sem hook: lida do início
+    with open(tp, "a", encoding="utf-8") as f:
+        f.write(json.dumps(_msg("B", 7)) + "\n")
+    assert AU.collect_claude(tmp_path / "projects")["novos"] == 1                                 # só o trecho novo
+    if os.name == "nt":   # a outra grafia do mesmo arquivo continua do mesmo ponto, sem reler
+        assert AU.ingest(str(tp).replace("C--proj", "c--proj"))["novo"] == 0
+    assert sorted(r["provider_output_tokens"] for r in AU.load()) == [5, 7]
+    assert len(json.loads((tmp_path / "state.json").read_text(encoding="utf-8"))) == 1
 
 
 def test_hook_never_fails(tmp_path):
